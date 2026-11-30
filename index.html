@@ -448,14 +448,17 @@ function profileData(p) {
 
 function saveCurrentProfile() {
   if (profileRestoring) return;
+  const old = profileStore.profiles[profileStore.active];
+  // 預算欄位被清空或輸入無效值時，沿用上次存的預算，不要把 0 存下去
+  let budget = getBudget();
+  if (!(budget > 0)) budget = (old && old.budget > 0) ? old.budget : DEFAULT_BUDGET;
   const data = {
     constructors: [...selectedConstructors],
     drivers: [...selectedDrivers],
     locked: [...lockedIds],
-    budget: getBudget(),
+    budget,
     maxSwaps: document.getElementById('maxSwapsSelect').value
   };
-  const old = profileStore.profiles[profileStore.active];
   // 空陣容且從沒存過：不建立存檔（避免新裝置的空白畫面蓋掉雲端資料）
   if (!old && !data.constructors.length && !data.drivers.length) return;
   // 內容沒變就不更新時間戳（避免多裝置同步來回覆寫）
@@ -1172,3 +1175,4 @@ window.addEventListener('DOMContentLoaded', () => {
 </script>
 </body>
 </html>
+
