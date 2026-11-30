@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>F1 Fantasy 模擬器</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Firebase（雲端同步用；未設定 FIREBASE_CONFIG 時不會啟用） -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <style>
     body { font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif; background-color: #0f172a; color: #f8fafc; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -23,7 +27,17 @@
         <span id="lastSyncBadge" class="hidden text-[11px] bg-slate-800 text-emerald-400 px-2 py-0.5 rounded"></span>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="cloudBtn" onclick="openAuthModal()" class="bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition whitespace-nowrap">☁️ 登入同步</button>
+        <span id="cloudStatus" class="text-[11px] text-slate-400"></span>
+        <div class="flex items-center gap-1" title="每位使用者各自的陣容存檔（只存在這台裝置的這個瀏覽器）">
+          <span class="text-xs text-slate-400">👤</span>
+          <select id="profileSelect" onchange="switchProfile(this.value)"
+            class="max-w-[8rem] bg-slate-800 text-slate-100 text-xs px-2 py-1 rounded border border-slate-700 focus:outline-none focus:border-indigo-400"></select>
+          <button onclick="newProfile()" title="新增使用者" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs px-2 py-1 rounded">＋</button>
+          <button onclick="renameProfile()" title="重新命名" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs px-2 py-1 rounded">✏️</button>
+          <button onclick="deleteProfile()" title="刪除此使用者存檔" class="bg-slate-800 hover:bg-rose-700 text-slate-200 text-xs px-2 py-1 rounded">🗑</button>
+        </div>
         <label for="budgetInput" class="text-xs text-slate-400">預算 ($M):</label>
         <input id="budgetInput" type="number" step="0.1" value="133.7"
           class="w-20 bg-slate-800 text-amber-400 font-bold text-right text-xs px-2 py-1 rounded border border-slate-700 focus:outline-none focus:border-amber-400" />
@@ -145,6 +159,30 @@
   </main>
 
   <!-- 資料同步與匯入 Modal -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-sm w-full">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
+        <h3 class="text-sm font-bold text-white">☁️ 登入以跨裝置同步</h3>
+        <button onclick="closeAuthModal()" class="text-slate-400 hover:text-white text-lg px-2">✕</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <p class="text-slate-400">登入後，你的陣容存檔會自動在所有裝置間同步。每個帳號的存檔彼此獨立。</p>
+        <input id="authEmail" type="email" autocomplete="username" placeholder="Email"
+          class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-slate-100 focus:outline-none focus:border-sky-400" />
+        <input id="authPassword" type="password" autocomplete="current-password" placeholder="密碼（至少 6 個字元）"
+          onkeydown="if(event.key==='Enter')authEmailLogin()"
+          class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-slate-100 focus:outline-none focus:border-sky-400" />
+        <div class="flex gap-2">
+          <button id="authLoginBtn" onclick="authEmailLogin()" class="flex-1 bg-sky-600 hover:bg-sky-500 text-white font-bold py-2 rounded-lg">登入</button>
+          <button id="authRegisterBtn" onclick="authEmailRegister()" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 rounded-lg">註冊新帳號</button>
+        </div>
+        <button id="authGoogleBtn" onclick="authGoogle()" class="w-full bg-white hover:bg-slate-200 text-slate-900 font-bold py-2 rounded-lg">使用 Google 登入</button>
+        <button onclick="authReset()" class="text-slate-400 hover:text-white underline">忘記密碼？寄送重設信</button>
+        <div id="authMsg" class="text-rose-400 min-h-[1rem]"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="dataModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-3xl w-full max-h-[88vh] flex flex-col">
       <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
@@ -166,6 +204,7 @@
             <button onclick="fetchRemoteJson(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-lg whitespace-nowrap">
               立即同步 JSON
             </button>
+            <button onclick="resetJsonUrl()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 px-3 py-2 rounded-lg whitespace-nowrap">恢復預設網址</button>
           </div>
           <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
             <input id="autoSyncCheckbox" type="checkbox" onchange="saveSyncSettings()" class="rounded bg-slate-900 border-slate-600" />
@@ -209,6 +248,19 @@
   </div>
 
 <script>
+// ===== Firebase 雲端同步設定 =====
+// 到 Firebase 控制台 → 專案設定 → 一般 → 你的應用程式（網頁）複製 firebaseConfig 貼到這裡。
+// 這些值本來就是公開的，資料安全靠 Firestore 規則保護。留空則只使用本機存檔。
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyCVhtxxIq1mPI9ZL7q86DYfWrxOEIlPR_U',
+  authDomain: 'fantasy-326bd.firebaseapp.com',
+  projectId: 'fantasy-326bd',
+  storageBucket: 'fantasy-326bd.firebasestorage.app',
+  messagingSenderId: '688999147008',
+  appId: '1:688999147008:web:7f19b0a79c8d365842dae5'
+};
+const CLOUD_ENABLED = !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+
 const DEFAULT_DATA = {
   constructors: [
     { id: 'c_mercedes', name: 'Mercedes', price: 34.0, points: 2.29 },
@@ -363,6 +415,371 @@ function loadPresetRoster() {
   updateUI();
 }
 
+// ===== 使用者存檔（每位使用者各自記住陣容、鎖定、預算）=====
+const PROFILE_KEY = 'f1_profiles_v1';
+const DEFAULT_PROFILE_NAME = '我的陣容';
+const DEFAULT_BUDGET = 133.7;
+const CLOUD_UID_KEY = 'f1_cloud_uid';
+let currentStoreKey = PROFILE_KEY; // 訪客存檔；登入後改為「帳號專屬」的本機快取
+if (CLOUD_ENABLED && localStorage.getItem(CLOUD_UID_KEY)) currentStoreKey = PROFILE_KEY + '_' + localStorage.getItem(CLOUD_UID_KEY);
+let profileStore = loadProfileStore(currentStoreKey);
+let profileRestoring = false;
+
+function loadProfileStore(key) {
+  try {
+    const st = JSON.parse(localStorage.getItem(key));
+    if (st && st.profiles) {
+      st.deleted = st.deleted || {};
+      if (!st.profiles[st.active]) st.active = Object.keys(st.profiles)[0] || DEFAULT_PROFILE_NAME;
+      return st;
+    }
+  } catch (e) {}
+  return { active: DEFAULT_PROFILE_NAME, profiles: {}, deleted: {} };
+}
+
+function persistProfileStore(push = true) {
+  try { localStorage.setItem(currentStoreKey, JSON.stringify(profileStore)); } catch (e) {}
+  if (push) schedulePush();
+}
+
+function profileData(p) {
+  return { constructors: p.constructors || [], drivers: p.drivers || [], locked: p.locked || [], budget: p.budget, maxSwaps: p.maxSwaps };
+}
+
+function saveCurrentProfile() {
+  if (profileRestoring) return;
+  const data = {
+    constructors: [...selectedConstructors],
+    drivers: [...selectedDrivers],
+    locked: [...lockedIds],
+    budget: getBudget(),
+    maxSwaps: document.getElementById('maxSwapsSelect').value
+  };
+  const old = profileStore.profiles[profileStore.active];
+  // 空陣容且從沒存過：不建立存檔（避免新裝置的空白畫面蓋掉雲端資料）
+  if (!old && !data.constructors.length && !data.drivers.length) return;
+  // 內容沒變就不更新時間戳（避免多裝置同步來回覆寫）
+  if (old && JSON.stringify(profileData(old)) === JSON.stringify(data)) return;
+  profileStore.profiles[profileStore.active] = { ...data, savedAt: Date.now() };
+  persistProfileStore();
+}
+
+function applyProfile(name) {
+  const p = profileStore.profiles[name];
+  profileRestoring = true;
+  if (p) {
+    selectedConstructors = (p.constructors || []).filter(id => findItemById(id)).slice(0, 2);
+    selectedDrivers = (p.drivers || []).filter(id => findItemById(id)).slice(0, 5);
+    lockedIds = new Set((p.locked || []).filter(id => selectedConstructors.includes(id) || selectedDrivers.includes(id)));
+    document.getElementById('budgetInput').value = p.budget > 0 ? p.budget : DEFAULT_BUDGET;
+    if (p.maxSwaps) document.getElementById('maxSwapsSelect').value = p.maxSwaps;
+  } else {
+    // 全新的使用者：空陣容、預設預算
+    selectedConstructors = [];
+    selectedDrivers = [];
+    lockedIds = new Set();
+    document.getElementById('budgetInput').value = DEFAULT_BUDGET;
+  }
+  profileRestoring = false;
+  updateUI();
+}
+
+function renderProfileSelect() {
+  const sel = document.getElementById('profileSelect');
+  sel.innerHTML = '';
+  const names = Object.keys(profileStore.profiles);
+  if (!names.includes(profileStore.active)) names.push(profileStore.active);
+  names.forEach(n => {
+    const o = document.createElement('option');
+    o.value = n; o.textContent = n;
+    if (n === profileStore.active) o.selected = true;
+    sel.appendChild(o);
+  });
+}
+
+function switchProfile(name) {
+  if (!name || name === profileStore.active) return;
+  saveCurrentProfile();
+  profileStore.active = name;
+  persistProfileStore();
+  applyProfile(name);
+}
+
+function askProfileName(message, initial = '') {
+  const raw = prompt(message, initial);
+  if (raw === null) return null;
+  const name = raw.trim().slice(0, 20);
+  if (!name) { alert('名稱不能是空的'); return null; }
+  if (name !== initial && profileStore.profiles[name]) { alert('已經有同名的使用者'); return null; }
+  return name;
+}
+
+function newProfile() {
+  const name = askProfileName('新使用者名稱：');
+  if (!name) return;
+  saveCurrentProfile();
+  profileStore.active = name;
+  profileStore.profiles[name] = { constructors: [], drivers: [], locked: [], budget: DEFAULT_BUDGET, maxSwaps: '3', savedAt: Date.now() };
+  persistProfileStore();
+  renderProfileSelect();
+  applyProfile(name);
+}
+
+function renameProfile() {
+  const old = profileStore.active;
+  const name = askProfileName('重新命名：', old);
+  if (!name || name === old) return;
+  saveCurrentProfile();
+  const now = Date.now();
+  profileStore.profiles[name] = { ...(profileStore.profiles[old] || { constructors: [], drivers: [], locked: [], budget: DEFAULT_BUDGET, maxSwaps: '3' }), savedAt: now };
+  delete profileStore.profiles[old];
+  profileStore.deleted[old] = now;
+  profileStore.active = name;
+  persistProfileStore();
+  renderProfileSelect();
+}
+
+function deleteProfile() {
+  const names = Object.keys(profileStore.profiles);
+  if (names.length <= 1) { alert('至少要保留一位使用者'); return; }
+  const cur = profileStore.active;
+  if (!confirm(`確定刪除「${cur}」的存檔？此動作無法復原。`)) return;
+  delete profileStore.profiles[cur];
+  profileStore.deleted[cur] = Date.now();
+  profileStore.active = Object.keys(profileStore.profiles)[0];
+  persistProfileStore();
+  renderProfileSelect();
+  applyProfile(profileStore.active);
+}
+
+// ===== 雲端同步（Firebase Auth + Firestore）=====
+let fbAuth = null, fbDb = null, cloudUser = null, cloudUnsub = null, cloudPushTimer = null, guestImportPending = false;
+
+function setCloudStatus(text, isErr = false) {
+  const el = document.getElementById('cloudStatus');
+  el.textContent = text || '';
+  el.className = 'text-[11px] ' + (isErr ? 'text-rose-400' : 'text-slate-400');
+}
+
+function updateCloudUI() {
+  const btn = document.getElementById('cloudBtn');
+  if (!CLOUD_ENABLED) { btn.textContent = '☁️ 雲端同步（未設定）'; return; }
+  if (cloudUser) {
+    const label = cloudUser.email || cloudUser.displayName || '已登入';
+    btn.textContent = '☁️ ' + (label.length > 16 ? label.slice(0, 15) + '…' : label);
+    btn.className = 'bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition whitespace-nowrap';
+  } else {
+    btn.textContent = '☁️ 登入同步';
+    btn.className = 'bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition whitespace-nowrap';
+    setCloudStatus('');
+  }
+}
+
+function initCloud() {
+  updateCloudUI();
+  if (!CLOUD_ENABLED) return;
+  if (typeof firebase === 'undefined') { setCloudStatus('Firebase 載入失敗，僅使用本機存檔', true); return; }
+  try {
+    firebase.initializeApp(FIREBASE_CONFIG);
+    fbAuth = firebase.auth();
+    fbDb = firebase.firestore();
+  } catch (e) { setCloudStatus('Firebase 初始化失敗：' + e.message, true); return; }
+  fbAuth.onAuthStateChanged(handleAuthChange);
+}
+
+function applyActiveOrPreset() {
+  if (profileStore.profiles[profileStore.active] || currentStoreKey !== PROFILE_KEY) applyProfile(profileStore.active);
+  else loadPresetRoster();
+}
+
+function handleAuthChange(user) {
+  if (cloudUnsub) { cloudUnsub(); cloudUnsub = null; }
+  clearTimeout(cloudPushTimer); cloudPushTimer = null;
+  if (user) {
+    cloudUser = user;
+    localStorage.setItem(CLOUD_UID_KEY, user.uid);
+    const key = PROFILE_KEY + '_' + user.uid;
+    if (currentStoreKey !== key) {
+      saveCurrentProfile(); // 先把登入前（訪客）的畫面存好
+      currentStoreKey = key;
+      profileStore = loadProfileStore(key);
+      renderProfileSelect();
+      applyActiveOrPreset();
+    }
+    guestImportPending = true;
+    updateCloudUI();
+    closeAuthModal();
+    startCloudListener();
+  } else {
+    cloudUser = null;
+    localStorage.removeItem(CLOUD_UID_KEY);
+    if (currentStoreKey !== PROFILE_KEY) {
+      try { localStorage.removeItem(currentStoreKey); } catch (e) {} // 登出時清掉這台裝置上的帳號快取
+      currentStoreKey = PROFILE_KEY;
+      profileStore = loadProfileStore(PROFILE_KEY);
+      renderProfileSelect();
+      applyActiveOrPreset();
+    }
+    updateCloudUI();
+  }
+}
+
+function storeSig(st) {
+  const prof = Object.keys(st.profiles || {}).sort().map(n => [n, st.profiles[n].savedAt || 0]);
+  const del = Object.entries(st.deleted || {}).sort();
+  return JSON.stringify([prof, del]);
+}
+
+// 以「每份存檔最後修改時間」合併；刪除用 tombstone 記錄，避免已刪的存檔被別台裝置復活
+function mergeStores(a, b) {
+  const deleted = { ...(a.deleted || {}) };
+  for (const [n, t] of Object.entries(b.deleted || {})) deleted[n] = Math.max(deleted[n] || 0, t);
+  const profiles = {};
+  const names = new Set([...Object.keys(a.profiles || {}), ...Object.keys(b.profiles || {})]);
+  for (const n of names) {
+    const pa = (a.profiles || {})[n], pb = (b.profiles || {})[n];
+    const pick = !pa ? pb : !pb ? pa : ((pa.savedAt || 0) >= (pb.savedAt || 0) ? pa : pb);
+    if ((deleted[n] || 0) > (pick.savedAt || 0)) continue;
+    profiles[n] = pick;
+  }
+  return { profiles, deleted };
+}
+
+function isPresetProfile(p) {
+  const c = ['c_mercedes', 'c_ferrari'], d = ['d_antonelli', 'd_bortoleto', 'd_russell', 'd_perez', 'd_alonso'];
+  return JSON.stringify(p.constructors) === JSON.stringify(c) && JSON.stringify(p.drivers) === JSON.stringify(d)
+    && !(p.locked || []).length && Math.abs((p.budget || 0) - DEFAULT_BUDGET) < 0.001;
+}
+
+function startCloudListener() {
+  setCloudStatus('同步中…');
+  cloudUnsub = fbDb.collection('users').doc(cloudUser.uid).onSnapshot(snap => {
+    if (snap.metadata.hasPendingWrites) return; // 自己剛寫出去的，等伺服器確認再處理
+    let remote = { profiles: {}, deleted: {} };
+    if (snap.exists) {
+      try { remote = JSON.parse(snap.data().data) || remote; } catch (e) {}
+    }
+    mergeFromCloud(remote, snap.exists);
+  }, err => setCloudStatus('同步錯誤：' + (err.code || err.message), true));
+}
+
+function mergeFromCloud(remote, existed) {
+  const activeBefore = profileStore.active;
+  const stampBefore = (profileStore.profiles[activeBefore] || {}).savedAt;
+  const merged = mergeStores(profileStore, remote);
+
+  // 第一次連線：把訪客存檔裡「雲端沒有、且不是沒動過的預設陣容」的帶上來（不會覆蓋雲端同名存檔）
+  if (guestImportPending) {
+    guestImportPending = false;
+    const guest = loadProfileStore(PROFILE_KEY);
+    const extra = Object.keys(guest.profiles).filter(n => !merged.profiles[n] && !merged.deleted[n] && !isPresetProfile(guest.profiles[n]));
+    if (extra.length && (!existed || confirm(`要把這台裝置上的訪客存檔（${extra.join('、')}）也上傳到你的帳號嗎？`))) {
+      extra.forEach(n => { merged.profiles[n] = guest.profiles[n]; });
+    }
+  }
+
+  profileStore.profiles = merged.profiles;
+  profileStore.deleted = merged.deleted;
+  if (!profileStore.profiles[profileStore.active]) {
+    const names = Object.keys(profileStore.profiles);
+    if (names.length) profileStore.active = names[0];
+  }
+  persistProfileStore(false);
+  renderProfileSelect();
+  const stampAfter = (profileStore.profiles[profileStore.active] || {}).savedAt;
+  if (profileStore.active !== activeBefore || stampAfter !== stampBefore) applyProfile(profileStore.active);
+
+  if (storeSig(merged) !== storeSig(remote)) schedulePush(); // 本機有雲端沒有的新資料
+  else setCloudStatus('已同步 ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+}
+
+function schedulePush() {
+  if (!cloudUser || !fbDb) return;
+  setCloudStatus(navigator.onLine ? '同步中…' : '離線，連線後自動同步');
+  clearTimeout(cloudPushTimer);
+  cloudPushTimer = setTimeout(pushNow, 800);
+}
+
+async function pushNow() {
+  clearTimeout(cloudPushTimer); cloudPushTimer = null;
+  if (!cloudUser || !fbDb) return;
+  try {
+    await fbDb.collection('users').doc(cloudUser.uid).set({
+      data: JSON.stringify({ profiles: profileStore.profiles, deleted: profileStore.deleted }),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    setCloudStatus('已同步 ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+  } catch (e) {
+    setCloudStatus('同步失敗：' + (e.code || e.message), true);
+  }
+}
+
+async function cloudSignOut() {
+  if (cloudPushTimer) await pushNow(); // 登出前先把還沒送出的變更送出
+  await fbAuth.signOut();
+}
+
+function openAuthModal() {
+  if (!CLOUD_ENABLED) { alert('尚未設定 Firebase。\n請在 index.html 最上方的 FIREBASE_CONFIG 填入你的 Firebase 專案設定。'); return; }
+  if (!fbAuth) { alert('Firebase 載入失敗，請檢查網路後重新整理頁面。'); return; }
+  if (cloudUser) {
+    if (confirm(`目前登入：${cloudUser.email || cloudUser.displayName || cloudUser.uid}\n\n要登出嗎？（雲端存檔會保留，登出後這台裝置會回到訪客存檔）`)) cloudSignOut();
+    return;
+  }
+  document.getElementById('authMsg').textContent = '';
+  document.getElementById('authModal').classList.remove('hidden');
+}
+function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); }
+
+function authErrText(e) {
+  const m = {
+    'auth/invalid-email': 'Email 格式不正確',
+    'auth/user-not-found': '找不到這個帳號',
+    'auth/wrong-password': '密碼錯誤',
+    'auth/invalid-credential': 'Email 或密碼錯誤',
+    'auth/email-already-in-use': '這個 Email 已經註冊過，請直接登入',
+    'auth/weak-password': '密碼至少要 6 個字元',
+    'auth/missing-password': '請輸入密碼',
+    'auth/popup-closed-by-user': '登入視窗被關閉了',
+    'auth/popup-blocked': '瀏覽器擋住了登入視窗',
+    'auth/unauthorized-domain': '這個網址還沒加入 Firebase 的「已授權網域」',
+    'auth/operation-not-allowed': '這種登入方式還沒在 Firebase 啟用',
+    'auth/network-request-failed': '網路連線失敗',
+    'auth/too-many-requests': '嘗試次數太多，請稍後再試',
+    'auth/operation-not-supported-in-this-environment': '目前的開啟方式不支援登入，請改用 https 網址（例如 GitHub Pages）開啟'
+  };
+  return m[e.code] || (e.code || e.message || '未知錯誤');
+}
+
+async function authRun(fn, okText = '') {
+  const msg = document.getElementById('authMsg');
+  msg.className = 'text-slate-300 min-h-[1rem]'; msg.textContent = '處理中…';
+  try {
+    await fn();
+    msg.className = 'text-emerald-400 min-h-[1rem]'; msg.textContent = okText;
+  } catch (e) { msg.className = 'text-rose-400 min-h-[1rem]'; msg.textContent = authErrText(e); }
+}
+function authCreds() {
+  return [document.getElementById('authEmail').value.trim(), document.getElementById('authPassword').value];
+}
+function authEmailLogin() { const [e, p] = authCreds(); return authRun(() => fbAuth.signInWithEmailAndPassword(e, p)); }
+function authEmailRegister() { const [e, p] = authCreds(); return authRun(() => fbAuth.createUserWithEmailAndPassword(e, p)); }
+function authGoogle() {
+  return authRun(async () => {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    try { await fbAuth.signInWithPopup(provider); }
+    catch (e) {
+      if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') { await fbAuth.signInWithRedirect(provider); }
+      else throw e;
+    }
+  });
+}
+function authReset() {
+  const email = document.getElementById('authEmail').value.trim();
+  if (!email) { document.getElementById('authMsg').textContent = '請先在上方輸入 Email'; return; }
+  return authRun(() => fbAuth.sendPasswordResetEmail(email), '重設密碼信已寄出，請到信箱查看');
+}
+
 function clearRoster() {
   selectedConstructors = [];
   selectedDrivers = [];
@@ -391,6 +808,7 @@ function updateUI() {
   renderSlots('selectedConstructorsGrid', cItems, 2, 'constructor');
   renderSlots('selectedDriversGrid', dItems, 5, 'driver');
   renderPool();
+  saveCurrentProfile();
 }
 
 function renderSlots(containerId, items, maxCount, type) {
@@ -551,8 +969,16 @@ function switchModalTab(tab) {
 
 const DEFAULT_JSON_URL = 'https://raw.githubusercontent.com/105294cm/fantasy/refs/heads/main/f1_fantasy_data.json';
 
+const FALLBACK_JSON_URL = 'https://cdn.jsdelivr.net/gh/105294cm/fantasy@main/f1_fantasy_data.json';
+
 function getJsonUrl() {
-  return (localStorage.getItem('f1_json_url') || '').trim() || DEFAULT_JSON_URL;
+  // 使用新 key，舊版本存下的錯誤網址不會再被讀到
+  return (localStorage.getItem('f1_json_url_v2') || '').trim() || DEFAULT_JSON_URL;
+}
+
+function resetJsonUrl() {
+  localStorage.removeItem('f1_json_url_v2');
+  document.getElementById('jsonUrlInput').value = DEFAULT_JSON_URL;
 }
 
 function isAutoSync() {
@@ -571,7 +997,9 @@ async function quickSync() {
 }
 
 function saveSyncSettings() {
-  localStorage.setItem('f1_json_url', document.getElementById('jsonUrlInput').value.trim());
+  const u = document.getElementById('jsonUrlInput').value.trim();
+  if (u && u !== DEFAULT_JSON_URL) localStorage.setItem('f1_json_url_v2', u);
+  else localStorage.removeItem('f1_json_url_v2');
   localStorage.setItem('f1_json_autosync', document.getElementById('autoSyncCheckbox').checked ? 'true' : 'false');
 }
 
@@ -614,24 +1042,40 @@ async function fetchRemoteJson(showMsg = true) {
   const st = document.getElementById('jsonStatusMsg');
   if (modalOpen) saveSyncSettings();
   if (showMsg && st) st.textContent = '同步中...';
-  try {
-    // 加上時間參數避免 GitHub CDN / 瀏覽器快取舊資料
-    const bust = url + (url.includes('?') ? '&' : '?') + 't=' + Date.now();
-    const res = await fetch(bust, { cache: 'no-store' });
+
+  const tryFetch = async (u) => {
+    // 只用網址參數避開快取，不加自訂 header，避免觸發 CORS 預檢
+    const bust = u + (u.includes('?') ? '&' : '?') + 't=' + Date.now();
+    const res = await fetch(bust);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    const { cList, dList } = normalizeJsonPayload(data);
-    if (!cList.length && !dList.length) throw new Error('無有效資料');
-    mergeUpdatedItems(cList, dList, '已同步 JSON');
-    if (st) st.textContent = `同步完成：${cList.length} 車隊、${dList.length} 車手`;
-    return true;
-  } catch (e) {
-    if (st) st.textContent = `同步失敗：${e.message}`;
-    const badge = document.getElementById('lastSyncBadge');
-    badge.textContent = `同步失敗（${e.message}），使用本機資料`;
-    badge.classList.remove('hidden');
-    return false;
+    const parsed = normalizeJsonPayload(data);
+    if (!parsed.cList.length && !parsed.dList.length) throw new Error('JSON 內沒有有效的車手/車隊資料');
+    return parsed;
+  };
+
+  const candidates = [url];
+  if (url === DEFAULT_JSON_URL) candidates.push(FALLBACK_JSON_URL);
+
+  let lastErr = null;
+  for (let i = 0; i < candidates.length; i++) {
+    try {
+      const { cList, dList } = await tryFetch(candidates[i]);
+      mergeUpdatedItems(cList, dList, i === 0 ? '已同步 JSON' : '已同步 JSON（備援）');
+      if (st) st.textContent = `同步完成：${cList.length} 車隊、${dList.length} 車手` + (i === 0 ? '' : '（使用備援來源，資料可能有延遲）');
+      return true;
+    } catch (e) {
+      lastErr = e;
+    }
   }
+  let msg = lastErr ? lastErr.message : '未知錯誤';
+  if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) msg += '（網路被擋或連不到 GitHub，請確認網路／廣告攔截／是否在 App 內建瀏覽器開啟）';
+  if (st) st.textContent = `同步失敗：${msg}`;
+  const badge = document.getElementById('lastSyncBadge');
+  badge.textContent = `同步失敗，使用本機資料`;
+  badge.title = msg;
+  badge.classList.remove('hidden');
+  return false;
 }
 
 function handleLocalJsonFile(ev) {
@@ -716,7 +1160,13 @@ function resetToDefaultData() {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-  loadPresetRoster();
+  document.getElementById('maxSwapsSelect').addEventListener('change', saveCurrentProfile);
+  renderProfileSelect();
+  if (profileStore.profiles[profileStore.active]) applyProfile(profileStore.active);
+  else if (currentStoreKey !== PROFILE_KEY) applyProfile(profileStore.active); // 已登入的帳號快取：不要用預設陣容蓋掉
+  else loadPresetRoster(); // 第一次使用：給預設陣容，並建立第一份存檔
+  renderProfileSelect();
+  initCloud();
   if (isAutoSync()) fetchRemoteJson(false);
 });
 </script>
