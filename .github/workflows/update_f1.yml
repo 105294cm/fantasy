@@ -1,37 +1,53 @@
-name: Update F1 Fantasy Data
+name: Update F1 Fantasy data
 
 on:
   schedule:
-    - cron: "0 6 * * 1" # 每週一 06:00 UTC 自動執行
-  workflow_dispatch: # 允許你在網頁手動按按鈕立刻執行
+    # GitHub 使用 UTC 時間。台灣 (UTC+8) 週一、週二早上 08:00 = UTC 週一、週二 00:00
+    - cron: "0 0 * * 1,2"
+  workflow_dispatch: # 允許在 GitHub 網頁上手動按鈕執行（用來測試）
 
 permissions:
-  contents: write
+  contents: write # 需要權限把更新後的 JSON 提交回 repo
 
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
-      - name: Install Playwright and Chromium
+      - name: Install Playwright
         run: |
           pip install playwright
-          playwright install chromium
+          playwright install --with-deps chromium
 
       - name: Run scraper
         run: python scrape_f1.py
 
-      - name: Commit and push updated JSON
+      - name: Sanity check (抓不到資料就不要覆蓋)
+        run: |
+          python - <<'EOF'
+          import json
+          d = json.load(open("f1_fantasy_data.json", encoding="utf-8"))
+          c, dr = len(d.get("constructors", [])), len(d.get("drivers", []))
+          print(f"constructors={c}, drivers={dr}")
+          assert c >= 8 and dr >= 18, "抓到的資料太少，疑似網站改版或被擋，中止更新"
+          EOF
+
+      - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add f1_fantasy_data.json
-          git diff --staged --quiet || git commit -m "chore: update F1 Fantasy JSON data"
-          git push
+          if git diff --cached --quiet; then
+            echo "資料沒有變動，不需提交"
+          else
+            git commit -m "chore: update F1 fantasy data ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi
