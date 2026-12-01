@@ -1,0 +1,61 @@
+name: rebuild-history
+
+on:
+  workflow_dispatch:
+    inputs:
+      seasons:
+        description: "Seasons to rebuild, space separated (example: 2023 2024 2025)"
+        required: true
+        default: "2023 2024 2025"
+      force:
+        description: "Rewrite races that already exist (true or false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      SEASONS: ${{ github.event.inputs.seasons }}
+      FORCE: ${{ github.event.inputs.force }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Cache raw API responses
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: jolpica-raw-${{ github.run_id }}
+          restore-keys: jolpica-raw-
+
+      - name: Rebuild history
+        run: |
+          EXTRA=""
+          if [ "$FORCE" = "true" ]; then EXTRA="--force"; fi
+          python tools/rebuild_history.py --seasons $SEASONS $EXTRA
+
+      - name: Season totals report
+        run: |
+          for s in $SEASONS; do
+            python tools/score_engine.py season data/history/$s > data/history/$s/_season_totals.json
+            python tools/check_history.py data/history/$s | tee data/history/$s/_report.txt
+          done
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/history
+          git diff --cached --quiet || git commit -m "rebuild history: $SEASONS"
+          git push
