@@ -1,0 +1,174 @@
+{
+  "Data": {
+    "announcementConfig": [
+      {
+        "Uid": 1793886293,
+        "Language": "en",
+        "ImageUrl": "",
+        "Title": "Driver Change. Action required.",
+        "Description": "Esteban Ocon and Ryo Hirakawa are out of the Brazilian GP. Please transfer them out and select different drivers for your line-up.",
+        "CancelCTA": "",
+        "ConfirmCTA": "",
+        "ConfirmRedirectType": "",
+        "ConfirmRedirectUrl": ""
+      },
+      {
+        "Uid": 1793886301,
+        "Language": "es",
+        "ImageUrl": "",
+        "Title": "Driver Change. Action required.",
+        "Description": "Esteban Ocon and Ryo Hirakawa are out of the Brazilian GP. Please transfer them out and select different drivers for your line-up.",
+        "CancelCTA": "",
+        "ConfirmCTA": "",
+        "ConfirmRedirectType": "",
+        "ConfirmRedirectUrl": ""
+      },
+      {
+        "Uid": 1793886308,
+        "Language": "de",
+        "ImageUrl": "",
+        "Title": "Driver Change. Action required.",
+        "Description": "Esteban Ocon and Ryo Hirakawa are out of the Brazilian GP. Please transfer them out and select different drivers for your line-up.",
+        "CancelCTA": "",
+        "ConfirmCTA": "",
+        "ConfirmRedirectType": "",
+        "ConfirmRedirectUrl": ""
+      },
+      {
+        "Uid": 1793886315,
+        "Language": "fr",
+        "ImageUrl": "",
+        "Title": "Driver Change. Action required.",
+        "Description": "Esteban Ocon and Ryo Hirakawa are out of the Brazilian GP. Please transfer them out and select different drivers for your line-up.",
+        "CancelCTA": "",
+        "ConfirmCTA": "",
+        "ConfirmRedirectType": "",
+        "ConfirmRedirectUrl": ""
+      },
+      {
+        "Uid": 1793886321,
+        "Language": "it",
+        "ImageUrl": "",
+        "Title": "Driver Change. Action required.",
+        "Description": "Esteban Ocon and Ryo Hirakawa are out of the Brazilian GP. Please transfer them out and select different drivers for your line-up.",
+        "CancelCTA": "",
+        "ConfirmCTA": "",
+        "ConfirmRedirectType": "",
+        "ConfirmRedirectUrl": ""
+      },
+      {
+        "Uid": 1793886328,
+        "Language": "nl",
+        "ImageUrl": "",
+        "Title": "Driver Change. Action required.",
+        "Description": "Esteban Ocon and Ryo Hirakawa are out of the Brazilian GP. Please transfer them out and select different drivers for your line-up.",
+        "CancelCTA": "",
+        "ConfirmCTA": "",
+        "ConfirmRedirectType": "",
+        "ConfirmRedirectUrl": ""
+      },
+      {
+        "Uid": 1793886335,
+        "Language": "pt-br",
+        "ImageUrl": "",
+        "Title": "Driver Change. Action required.",
+        "Description": "Esteban Ocon and Ryo Hirakawa are out of the Brazilian GP. Please transfer them out and select different drivers for your line-up.",
+        "CancelCTA": "",
+        "ConfirmCTA": "",
+        "ConfirmRedirectType": "",
+        "ConfirmRedirectUrl": ""
+      }
+    ],
+    "infoConfig": [
+      {
+        "Uid": 1793705805,
+        "Language": "en",
+        "ImageUrl": "announcements/announcement_williams_mini_league.png",
+        "Title": "JOIN THE WILLIAMS MINI-LEAGUE",
+        "Description": "Race to the top of the Williams Mini-League on F1 Fantasy! Build your ultimate team, compete against fellow fans and put your F1 knowledge to the test for the chance to win signed Williams prizes and merchandise. ",
+        "CancelCTA": "Cancel",
+        "ConfirmCTA": "Leagues",
+        "ConfirmRedirectType": "Internal",
+        "ConfirmRedirectUrl": "leagues"
+      },
+      {
+        "Uid": 1793705813,
+        "Language": "es",
+        "ImageUrl": "announcements/announcement_williams_mini_league.png",
+        "Title": "JOIN THE WILLIAMS MINI-LEAGUE",
+        "Description": "Race to the top of the Williams Mini-League on F1 Fantasy! Build your ultimate team, compete against fellow fans and put your F1 knowledge to the test for the chance to win signed Williams prizes and merchandise. ",
+        "CancelCTA": "Cancel",
+        "ConfirmCTA": "Leagues",
+        "ConfirmRedirectType": "Internal",
+        "ConfirmRedirectUrl": "leagues"
+      },
+      {
+        "Uid": 1793705822,
+        "Language": "de",
+        "ImageUrl": "announcements/announcement_williams_mini_league.png",
+        "Title": "JOIN THE WILLIAMS MINI-LEAGUE",
+        "Description": "Race to the top of the Williams Mini-League on F1 Fantasy! Build your ultimate team, compete against fellow fans and put your F1 knowledge to the test for the chance to win signed Williams prizes and merchandise. ",
+        "CancelCTA": "Cancel",
+        "ConfirmCTA": "Leagues",
+        "ConfirmRedirectType": "Internal",
+        "ConfirmRedirectUrl": "leagues"
+      },
+      {
+        "Uid": 1793705830,
+        "Language": "fr",
+        "ImageUrl": "announcements/announcement_williams_mini_league.png",
+        "Title": "JOIN THE WILLIAMS MINI-LEAGUE",
+        "Description": "Race to the top of the Williams Mini-League on F1 Fantasy! Build your ultimate team, compete against fellow fans and put your F1 knowledge to the test for the chance to win signed Williams prizes and merchandise. ",
+        "CancelCTA": "Cancel",
+        "ConfirmCTA": "Leagues",
+        "ConfirmRedirectType": "Internal",
+        "ConfirmRedirectUrl": "leagues"
+      },
+      {
+        "Uid": 1793705838,
+        "Language": "it",
+        "ImageUrl": "announcements/announcement_williams_mini_league.png",
+        "Title": "JOIN THE WILLIAMS MINI-LEAGUE",
+        "Description": "Race to the top of the Williams Mini-League on F1 Fantasy! Build your ultimate team, compete against fellow fans and put your F1 knowledge to the test for the chance to win signed Williams prizes and merchandise. ",
+        "CancelCTA": "Cancel",
+        "ConfirmCTA": "Leagues",
+        "ConfirmRedirectType": "Internal",
+        "ConfirmRedirectUrl": "leagues"
+      },
+      {
+        "Uid": 1793705847,
+        "Language": "nl",
+        "ImageUrl": "announcements/announcement_williams_mini_league.png",
+        "Title": "JOIN THE WILLIAMS MINI-LEAGUE",
+        "Description": "Race to the top of the Williams Mini-League on F1 Fantasy! Build your ultimate team, compete against fellow fans and put your F1 knowledge to the test for the chance to win signed Williams prizes and merchandise. ",
+        "CancelCTA": "Cancel",
+        "ConfirmCTA": "Leagues",
+        "ConfirmRedirectType": "Internal",
+        "ConfirmRedirectUrl": "leagues"
+      },
+      {
+        "Uid": 1793705857,
+        "Language": "pt-br",
+        "ImageUrl": "announcements/announcement_williams_mini_league.png",
+        "Title": "JOIN THE WILLIAMS MINI-LEAGUE",
+        "Description": "Race to the top of the Williams Mini-League on F1 Fantasy! Build your ultimate team, compete against fellow fans and put your F1 knowledge to the test for the chance to win signed Williams prizes and merchandise. ",
+        "CancelCTA": "Cancel",
+        "ConfirmCTA": "Leagues",
+        "ConfirmRedirectType": "Internal",
+        "ConfirmRedirectUrl": "leagues"
+      }
+    ]
+  },
+  "Meta": {
+    "Message": "Success",
+    "RetVal": 1,
+    "Success": true,
+    "Timestamp": {
+      "UTCTime": "11/5/2026 1:45:35 PM",
+      "ISTTime": "11/5/2026 7:15:35 PM",
+      "CESTTime": "11/5/2026 2:45:35 PM"
+    },
+    "StatusCode": 200,
+    "Maintenance": "0"
+  }
+}
