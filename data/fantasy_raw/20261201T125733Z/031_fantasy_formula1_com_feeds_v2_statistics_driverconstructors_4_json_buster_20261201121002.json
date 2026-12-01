@@ -1,0 +1,4374 @@
+{
+  "Data": {
+    "season": "2026",
+    "driver": [
+      {
+        "config": {
+          "category_id": 1,
+          "order": 1,
+          "key": "fPoints",
+          "title": "driver_statistics_title_fPoints",
+          "columns": [
+            {
+              "title": "statistics_drivers_fPoints_column_1",
+              "showOnMobile": true,
+              "key": "playername",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_fPoints_column_2",
+              "showOnMobile": false,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_fPoints_column_3",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_drivers_fPoints_column_4",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "text"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "11161",
+            "playername": "Kimi Antonelli",
+            "curvalue": 28.0,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 860.0,
+            "rnk": 1
+          },
+          {
+            "playerid": "131",
+            "playername": "Max Verstappen",
+            "curvalue": 29.7,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 709.0,
+            "rnk": 2
+          },
+          {
+            "playerid": "110",
+            "playername": "Lewis Hamilton",
+            "curvalue": 25.5,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 595.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "115",
+            "playername": "Charles Leclerc",
+            "curvalue": 24.8,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 553.0,
+            "rnk": 4
+          },
+          {
+            "playerid": "124",
+            "playername": "George Russell",
+            "curvalue": 27.2,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 531.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "117",
+            "playername": "Lando Norris",
+            "curvalue": 26.6,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 500.0,
+            "rnk": 6
+          },
+          {
+            "playerid": "1982",
+            "playername": "Oscar Piastri",
+            "curvalue": 23.1,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 395.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "11032",
+            "playername": "Isack Hadjar",
+            "curvalue": 16.9,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 281.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "114",
+            "playername": "Liam Lawson",
+            "curvalue": 12.1,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 228.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "18",
+            "playername": "Pierre Gasly",
+            "curvalue": 9.6,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 172.0,
+            "rnk": 10
+          },
+          {
+            "playerid": "118",
+            "playername": "Esteban Ocon",
+            "curvalue": 10.1,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 168.0,
+            "rnk": 11
+          },
+          {
+            "playerid": "125",
+            "playername": "Carlos Sainz",
+            "curvalue": 8.6,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": 156.0,
+            "rnk": 12
+          },
+          {
+            "playerid": "11059",
+            "playername": "Franco Colapinto",
+            "curvalue": 8.2,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 140.0,
+            "rnk": 13
+          },
+          {
+            "playerid": "11149",
+            "playername": "Arvid Lindblad",
+            "curvalue": 8.2,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 128.0,
+            "rnk": 14
+          },
+          {
+            "playerid": "11051",
+            "playername": "Gabriel Bortoleto",
+            "curvalue": 7.6,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 125.0,
+            "rnk": 15
+          },
+          {
+            "playerid": "11031",
+            "playername": "Oliver Bearman",
+            "curvalue": 5.0,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 83.0,
+            "rnk": 16
+          },
+          {
+            "playerid": "111",
+            "playername": "Nico Hulkenberg",
+            "curvalue": 7.2,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 70.0,
+            "rnk": 17
+          },
+          {
+            "playerid": "116",
+            "playername": "Liam Lawson",
+            "curvalue": 15.1,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 53.0,
+            "rnk": 18
+          },
+          {
+            "playerid": "121",
+            "playername": "Sergio Perez",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": 32.0,
+            "rnk": 19
+          },
+          {
+            "playerid": "130",
+            "playername": "Yuki Tsunoda",
+            "curvalue": 9.7,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 23.0,
+            "rnk": 20
+          },
+          {
+            "playerid": "12",
+            "playername": "Fernando Alonso",
+            "curvalue": 3.6,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": 20.0,
+            "rnk": 21
+          },
+          {
+            "playerid": "11167",
+            "playername": "Ryo Hirakawa",
+            "curvalue": 6.6,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 16.0,
+            "rnk": 22
+          },
+          {
+            "playerid": "11205",
+            "playername": "Rafael Câmara",
+            "curvalue": 4.2,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 3.0,
+            "rnk": 23
+          },
+          {
+            "playerid": "11",
+            "playername": "Alexander Albon",
+            "curvalue": 3.2,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": -7.0,
+            "rnk": 24
+          },
+          {
+            "playerid": "13",
+            "playername": "Valtteri Bottas",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": -131.0,
+            "rnk": 25
+          },
+          {
+            "playerid": "129",
+            "playername": "Lance Stroll",
+            "curvalue": 3.0,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": -181.0,
+            "rnk": 26
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 1,
+          "order": 2,
+          "key": "fAvg",
+          "title": "driver_statistics_title_fAvg",
+          "columns": [
+            {
+              "title": "statistics_drivers_fAvg_column_1",
+              "showOnMobile": true,
+              "key": "playername",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_fAvg_column_2",
+              "showOnMobile": false,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_fAvg_column_3",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_drivers_fAvg_column_4",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "text"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "11161",
+            "playername": "Kimi Antonelli",
+            "curvalue": 28.0,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 39.09,
+            "rnk": 1
+          },
+          {
+            "playerid": "131",
+            "playername": "Max Verstappen",
+            "curvalue": 29.7,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 32.23,
+            "rnk": 2
+          },
+          {
+            "playerid": "110",
+            "playername": "Lewis Hamilton",
+            "curvalue": 25.5,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 27.05,
+            "rnk": 3
+          },
+          {
+            "playerid": "115",
+            "playername": "Charles Leclerc",
+            "curvalue": 24.8,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 25.14,
+            "rnk": 4
+          },
+          {
+            "playerid": "124",
+            "playername": "George Russell",
+            "curvalue": 27.2,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 24.14,
+            "rnk": 5
+          },
+          {
+            "playerid": "117",
+            "playername": "Lando Norris",
+            "curvalue": 26.6,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 22.73,
+            "rnk": 6
+          },
+          {
+            "playerid": "1982",
+            "playername": "Oscar Piastri",
+            "curvalue": 23.1,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 17.95,
+            "rnk": 7
+          },
+          {
+            "playerid": "116",
+            "playername": "Liam Lawson",
+            "curvalue": 15.1,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 17.67,
+            "rnk": 8
+          },
+          {
+            "playerid": "11167",
+            "playername": "Ryo Hirakawa",
+            "curvalue": 6.6,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 16.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "11032",
+            "playername": "Isack Hadjar",
+            "curvalue": 16.9,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 14.79,
+            "rnk": 10
+          },
+          {
+            "playerid": "114",
+            "playername": "Liam Lawson",
+            "curvalue": 12.1,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 12.0,
+            "rnk": 11
+          },
+          {
+            "playerid": "118",
+            "playername": "Esteban Ocon",
+            "curvalue": 10.1,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 9.33,
+            "rnk": 12
+          },
+          {
+            "playerid": "18",
+            "playername": "Pierre Gasly",
+            "curvalue": 9.6,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 7.82,
+            "rnk": 13
+          },
+          {
+            "playerid": "130",
+            "playername": "Yuki Tsunoda",
+            "curvalue": 9.7,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 7.67,
+            "rnk": 14
+          },
+          {
+            "playerid": "125",
+            "playername": "Carlos Sainz",
+            "curvalue": 8.6,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": 7.09,
+            "rnk": 15
+          },
+          {
+            "playerid": "11059",
+            "playername": "Franco Colapinto",
+            "curvalue": 8.2,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 6.36,
+            "rnk": 16
+          },
+          {
+            "playerid": "11149",
+            "playername": "Arvid Lindblad",
+            "curvalue": 8.2,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 5.82,
+            "rnk": 17
+          },
+          {
+            "playerid": "11051",
+            "playername": "Gabriel Bortoleto",
+            "curvalue": 7.6,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 5.68,
+            "rnk": 18
+          },
+          {
+            "playerid": "11031",
+            "playername": "Oliver Bearman",
+            "curvalue": 5.0,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 3.77,
+            "rnk": 19
+          },
+          {
+            "playerid": "111",
+            "playername": "Nico Hulkenberg",
+            "curvalue": 7.2,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 3.18,
+            "rnk": 20
+          },
+          {
+            "playerid": "121",
+            "playername": "Sergio Perez",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": 1.45,
+            "rnk": 21
+          },
+          {
+            "playerid": "11205",
+            "playername": "Rafael Câmara",
+            "curvalue": 4.2,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 1.0,
+            "rnk": 22
+          },
+          {
+            "playerid": "12",
+            "playername": "Fernando Alonso",
+            "curvalue": 3.6,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": 0.91,
+            "rnk": 23
+          },
+          {
+            "playerid": "11",
+            "playername": "Alexander Albon",
+            "curvalue": 3.2,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": -0.32,
+            "rnk": 24
+          },
+          {
+            "playerid": "13",
+            "playername": "Valtteri Bottas",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": -5.95,
+            "rnk": 25
+          },
+          {
+            "playerid": "129",
+            "playername": "Lance Stroll",
+            "curvalue": 3.0,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": -8.23,
+            "rnk": 26
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 1,
+          "order": 3,
+          "key": "priceChange",
+          "title": "driver_statistics_title_priceChange",
+          "columns": [
+            {
+              "title": "statistics_drivers_priceChange_column_1",
+              "showOnMobile": true,
+              "key": "playername",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_priceChange_column_2",
+              "showOnMobile": false,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_priceChange_column_3",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_drivers_priceChange_column_4",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "price trend"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "114",
+            "playername": "Liam Lawson",
+            "curvalue": 12.1,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 5.6,
+            "rnk": 1
+          },
+          {
+            "playerid": "11161",
+            "playername": "Kimi Antonelli",
+            "curvalue": 28.0,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 4.8,
+            "rnk": 2
+          },
+          {
+            "playerid": "110",
+            "playername": "Lewis Hamilton",
+            "curvalue": 25.5,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 3.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "118",
+            "playername": "Esteban Ocon",
+            "curvalue": 10.1,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 2.8,
+            "rnk": 4
+          },
+          {
+            "playerid": "11149",
+            "playername": "Arvid Lindblad",
+            "curvalue": 8.2,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 2.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "115",
+            "playername": "Charles Leclerc",
+            "curvalue": 24.8,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 2.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "11059",
+            "playername": "Franco Colapinto",
+            "curvalue": 8.2,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 2.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "131",
+            "playername": "Max Verstappen",
+            "curvalue": 29.7,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 2.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "11032",
+            "playername": "Isack Hadjar",
+            "curvalue": 16.9,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 1.8,
+            "rnk": 9
+          },
+          {
+            "playerid": "11051",
+            "playername": "Gabriel Bortoleto",
+            "curvalue": 7.6,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 1.2,
+            "rnk": 10
+          },
+          {
+            "playerid": "116",
+            "playername": "Liam Lawson",
+            "curvalue": 15.1,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 0.6,
+            "rnk": 11
+          },
+          {
+            "playerid": "11167",
+            "playername": "Ryo Hirakawa",
+            "curvalue": 6.6,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.6,
+            "rnk": 11
+          },
+          {
+            "playerid": "111",
+            "playername": "Nico Hulkenberg",
+            "curvalue": 7.2,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 0.4,
+            "rnk": 13
+          },
+          {
+            "playerid": "124",
+            "playername": "George Russell",
+            "curvalue": 27.2,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": -0.2,
+            "rnk": 14
+          },
+          {
+            "playerid": "117",
+            "playername": "Lando Norris",
+            "curvalue": 26.6,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": -0.6,
+            "rnk": 15
+          },
+          {
+            "playerid": "130",
+            "playername": "Yuki Tsunoda",
+            "curvalue": 9.7,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": -0.6,
+            "rnk": 15
+          },
+          {
+            "playerid": "11205",
+            "playername": "Rafael Câmara",
+            "curvalue": 4.2,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": -1.8,
+            "rnk": 17
+          },
+          {
+            "playerid": "11031",
+            "playername": "Oliver Bearman",
+            "curvalue": 5.0,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": -2.4,
+            "rnk": 18
+          },
+          {
+            "playerid": "1982",
+            "playername": "Oscar Piastri",
+            "curvalue": 23.1,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": -2.4,
+            "rnk": 18
+          },
+          {
+            "playerid": "18",
+            "playername": "Pierre Gasly",
+            "curvalue": 9.6,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": -2.4,
+            "rnk": 18
+          },
+          {
+            "playerid": "13",
+            "playername": "Valtteri Bottas",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": -2.9,
+            "rnk": 21
+          },
+          {
+            "playerid": "121",
+            "playername": "Sergio Perez",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": -3.0,
+            "rnk": 22
+          },
+          {
+            "playerid": "125",
+            "playername": "Carlos Sainz",
+            "curvalue": 8.6,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": -3.2,
+            "rnk": 23
+          },
+          {
+            "playerid": "129",
+            "playername": "Lance Stroll",
+            "curvalue": 3.0,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": -5.0,
+            "rnk": 24
+          },
+          {
+            "playerid": "12",
+            "playername": "Fernando Alonso",
+            "curvalue": 3.6,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": -6.4,
+            "rnk": 25
+          },
+          {
+            "playerid": "11",
+            "playername": "Alexander Albon",
+            "curvalue": 3.2,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": -8.4,
+            "rnk": 26
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 1,
+          "order": 4,
+          "key": "mostPicked",
+          "title": "driver_statistics_title_mostPicked",
+          "columns": [
+            {
+              "title": "statistics_drivers_mostPicked_column_1",
+              "showOnMobile": true,
+              "key": "playername",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_mostPicked_column_2",
+              "showOnMobile": false,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_mostPicked_column_3",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_drivers_mostPicked_column_4",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "percentage"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "11031",
+            "playername": "Oliver Bearman",
+            "curvalue": 5.0,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 52.0,
+            "rnk": 1
+          },
+          {
+            "playerid": "11149",
+            "playername": "Arvid Lindblad",
+            "curvalue": 8.2,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 43.0,
+            "rnk": 2
+          },
+          {
+            "playerid": "11161",
+            "playername": "Kimi Antonelli",
+            "curvalue": 28.0,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 37.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "111",
+            "playername": "Nico Hulkenberg",
+            "curvalue": 7.2,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 33.0,
+            "rnk": 4
+          },
+          {
+            "playerid": "11051",
+            "playername": "Gabriel Bortoleto",
+            "curvalue": 7.6,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 33.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "11032",
+            "playername": "Isack Hadjar",
+            "curvalue": 16.9,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 29.0,
+            "rnk": 6
+          },
+          {
+            "playerid": "114",
+            "playername": "Liam Lawson",
+            "curvalue": 12.1,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 29.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "115",
+            "playername": "Charles Leclerc",
+            "curvalue": 24.8,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 25.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "125",
+            "playername": "Carlos Sainz",
+            "curvalue": 8.6,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": 22.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "131",
+            "playername": "Max Verstappen",
+            "curvalue": 29.7,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 21.0,
+            "rnk": 10
+          },
+          {
+            "playerid": "121",
+            "playername": "Sergio Perez",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": 21.0,
+            "rnk": 11
+          },
+          {
+            "playerid": "18",
+            "playername": "Pierre Gasly",
+            "curvalue": 9.6,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 21.0,
+            "rnk": 12
+          },
+          {
+            "playerid": "124",
+            "playername": "George Russell",
+            "curvalue": 27.2,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 21.0,
+            "rnk": 13
+          },
+          {
+            "playerid": "11059",
+            "playername": "Franco Colapinto",
+            "curvalue": 8.2,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 20.0,
+            "rnk": 14
+          },
+          {
+            "playerid": "13",
+            "playername": "Valtteri Bottas",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": 19.0,
+            "rnk": 15
+          },
+          {
+            "playerid": "110",
+            "playername": "Lewis Hamilton",
+            "curvalue": 25.5,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 18.0,
+            "rnk": 16
+          },
+          {
+            "playerid": "11",
+            "playername": "Alexander Albon",
+            "curvalue": 3.2,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": 11.0,
+            "rnk": 17
+          },
+          {
+            "playerid": "12",
+            "playername": "Fernando Alonso",
+            "curvalue": 3.6,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": 10.0,
+            "rnk": 18
+          },
+          {
+            "playerid": "1982",
+            "playername": "Oscar Piastri",
+            "curvalue": 23.1,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 9.0,
+            "rnk": 19
+          },
+          {
+            "playerid": "117",
+            "playername": "Lando Norris",
+            "curvalue": 26.6,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 9.0,
+            "rnk": 20
+          },
+          {
+            "playerid": "129",
+            "playername": "Lance Stroll",
+            "curvalue": 3.0,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": 4.0,
+            "rnk": 21
+          },
+          {
+            "playerid": "11205",
+            "playername": "Rafael Câmara",
+            "curvalue": 4.2,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 1.0,
+            "rnk": 22
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 1,
+          "order": 5,
+          "key": "pointsPermillion",
+          "title": "driver_statistics_title_pointsPermillion",
+          "columns": [
+            {
+              "title": "statistics_drivers_pointsPermillion_column_1",
+              "showOnMobile": true,
+              "key": "playername",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_pointsPermillion_column_2",
+              "showOnMobile": false,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_pointsPermillion_column_3",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_drivers_pointsPermillion_column_4",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "text"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "11161",
+            "playername": "Kimi Antonelli",
+            "curvalue": 28.0,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 1.4,
+            "rnk": 1
+          },
+          {
+            "playerid": "131",
+            "playername": "Max Verstappen",
+            "curvalue": 29.7,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 1.09,
+            "rnk": 2
+          },
+          {
+            "playerid": "110",
+            "playername": "Lewis Hamilton",
+            "curvalue": 25.5,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 1.06,
+            "rnk": 3
+          },
+          {
+            "playerid": "115",
+            "playername": "Charles Leclerc",
+            "curvalue": 24.8,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 1.01,
+            "rnk": 4
+          },
+          {
+            "playerid": "124",
+            "playername": "George Russell",
+            "curvalue": 27.2,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 0.89,
+            "rnk": 5
+          },
+          {
+            "playerid": "114",
+            "playername": "Liam Lawson",
+            "curvalue": 12.1,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 0.86,
+            "rnk": 6
+          },
+          {
+            "playerid": "117",
+            "playername": "Lando Norris",
+            "curvalue": 26.6,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 0.85,
+            "rnk": 7
+          },
+          {
+            "playerid": "125",
+            "playername": "Carlos Sainz",
+            "curvalue": 8.6,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": 0.82,
+            "rnk": 8
+          },
+          {
+            "playerid": "18",
+            "playername": "Pierre Gasly",
+            "curvalue": 9.6,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 0.81,
+            "rnk": 9
+          },
+          {
+            "playerid": "11059",
+            "playername": "Franco Colapinto",
+            "curvalue": 8.2,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 0.78,
+            "rnk": 10
+          },
+          {
+            "playerid": "1982",
+            "playername": "Oscar Piastri",
+            "curvalue": 23.1,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 0.78,
+            "rnk": 10
+          },
+          {
+            "playerid": "118",
+            "playername": "Esteban Ocon",
+            "curvalue": 10.1,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.76,
+            "rnk": 12
+          },
+          {
+            "playerid": "11032",
+            "playername": "Isack Hadjar",
+            "curvalue": 16.9,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 0.76,
+            "rnk": 12
+          },
+          {
+            "playerid": "11051",
+            "playername": "Gabriel Bortoleto",
+            "curvalue": 7.6,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 0.75,
+            "rnk": 14
+          },
+          {
+            "playerid": "11031",
+            "playername": "Oliver Bearman",
+            "curvalue": 5.0,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.75,
+            "rnk": 14
+          },
+          {
+            "playerid": "11149",
+            "playername": "Arvid Lindblad",
+            "curvalue": 8.2,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 0.71,
+            "rnk": 16
+          },
+          {
+            "playerid": "121",
+            "playername": "Sergio Perez",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": 0.48,
+            "rnk": 17
+          },
+          {
+            "playerid": "111",
+            "playername": "Nico Hulkenberg",
+            "curvalue": 7.2,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 0.44,
+            "rnk": 18
+          },
+          {
+            "playerid": "12",
+            "playername": "Fernando Alonso",
+            "curvalue": 3.6,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": 0.25,
+            "rnk": 19
+          },
+          {
+            "playerid": "116",
+            "playername": "Liam Lawson",
+            "curvalue": 15.1,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 0.16,
+            "rnk": 20
+          },
+          {
+            "playerid": "11167",
+            "playername": "Ryo Hirakawa",
+            "curvalue": 6.6,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.11,
+            "rnk": 21
+          },
+          {
+            "playerid": "130",
+            "playername": "Yuki Tsunoda",
+            "curvalue": 9.7,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 0.11,
+            "rnk": 21
+          },
+          {
+            "playerid": "11205",
+            "playername": "Rafael Câmara",
+            "curvalue": 4.2,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.03,
+            "rnk": 23
+          },
+          {
+            "playerid": "11",
+            "playername": "Alexander Albon",
+            "curvalue": 3.2,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": -0.1,
+            "rnk": 24
+          },
+          {
+            "playerid": "13",
+            "playername": "Valtteri Bottas",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": -1.98,
+            "rnk": 25
+          },
+          {
+            "playerid": "129",
+            "playername": "Lance Stroll",
+            "curvalue": 3.0,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": -2.74,
+            "rnk": 26
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 2,
+          "order": 6,
+          "key": "overTakepoints",
+          "title": "driver_statistics_title_overTakepoints",
+          "columns": [
+            {
+              "title": "statistics_drivers_overTakepoints_column_1",
+              "showOnMobile": true,
+              "key": "playername",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_overTakepoints_column_2",
+              "showOnMobile": false,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_overTakepoints_column_3",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_drivers_overTakepoints_column_4",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "text"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "131",
+            "playername": "Max Verstappen",
+            "curvalue": 29.7,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 164.0,
+            "rnk": 1
+          },
+          {
+            "playerid": "1982",
+            "playername": "Oscar Piastri",
+            "curvalue": 23.1,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 147.0,
+            "rnk": 2
+          },
+          {
+            "playerid": "125",
+            "playername": "Carlos Sainz",
+            "curvalue": 8.6,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": 141.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "111",
+            "playername": "Nico Hulkenberg",
+            "curvalue": 7.2,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 141.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "118",
+            "playername": "Esteban Ocon",
+            "curvalue": 10.1,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 138.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "110",
+            "playername": "Lewis Hamilton",
+            "curvalue": 25.5,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 138.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "11031",
+            "playername": "Oliver Bearman",
+            "curvalue": 5.0,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 137.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "11051",
+            "playername": "Gabriel Bortoleto",
+            "curvalue": 7.6,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 135.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "12",
+            "playername": "Fernando Alonso",
+            "curvalue": 3.6,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": 132.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "11059",
+            "playername": "Franco Colapinto",
+            "curvalue": 8.2,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 128.0,
+            "rnk": 10
+          },
+          {
+            "playerid": "124",
+            "playername": "George Russell",
+            "curvalue": 27.2,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 128.0,
+            "rnk": 10
+          },
+          {
+            "playerid": "11032",
+            "playername": "Isack Hadjar",
+            "curvalue": 16.9,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 128.0,
+            "rnk": 10
+          },
+          {
+            "playerid": "18",
+            "playername": "Pierre Gasly",
+            "curvalue": 9.6,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 124.0,
+            "rnk": 13
+          },
+          {
+            "playerid": "11149",
+            "playername": "Arvid Lindblad",
+            "curvalue": 8.2,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 120.0,
+            "rnk": 14
+          },
+          {
+            "playerid": "115",
+            "playername": "Charles Leclerc",
+            "curvalue": 24.8,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 118.0,
+            "rnk": 15
+          },
+          {
+            "playerid": "11161",
+            "playername": "Kimi Antonelli",
+            "curvalue": 28.0,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 115.0,
+            "rnk": 16
+          },
+          {
+            "playerid": "11",
+            "playername": "Alexander Albon",
+            "curvalue": 3.2,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": 113.0,
+            "rnk": 17
+          },
+          {
+            "playerid": "117",
+            "playername": "Lando Norris",
+            "curvalue": 26.6,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 113.0,
+            "rnk": 17
+          },
+          {
+            "playerid": "121",
+            "playername": "Sergio Perez",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": 110.0,
+            "rnk": 19
+          },
+          {
+            "playerid": "129",
+            "playername": "Lance Stroll",
+            "curvalue": 3.0,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": 101.0,
+            "rnk": 20
+          },
+          {
+            "playerid": "114",
+            "playername": "Liam Lawson",
+            "curvalue": 12.1,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 95.0,
+            "rnk": 21
+          },
+          {
+            "playerid": "13",
+            "playername": "Valtteri Bottas",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": 68.0,
+            "rnk": 22
+          },
+          {
+            "playerid": "116",
+            "playername": "Liam Lawson",
+            "curvalue": 15.1,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 22.0,
+            "rnk": 23
+          },
+          {
+            "playerid": "130",
+            "playername": "Yuki Tsunoda",
+            "curvalue": 9.7,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 16.0,
+            "rnk": 24
+          },
+          {
+            "playerid": "11205",
+            "playername": "Rafael Câmara",
+            "curvalue": 4.2,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 11.0,
+            "rnk": 25
+          },
+          {
+            "playerid": "11167",
+            "playername": "Ryo Hirakawa",
+            "curvalue": 6.6,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 7.0,
+            "rnk": 26
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 2,
+          "order": 7,
+          "key": "podiumsStats",
+          "title": "driver_statistics_title_podiumsStats",
+          "columns": [
+            {
+              "title": "statistics_drivers_podiumsStats_column_1",
+              "showOnMobile": true,
+              "key": "playername",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_podiumsStats_column_2",
+              "showOnMobile": false,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_podiumsStats_column_3",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_drivers_podiumsStats_column_4",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "text"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "11161",
+            "playername": "Kimi Antonelli",
+            "curvalue": 28.0,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 17.0,
+            "rnk": 1
+          },
+          {
+            "playerid": "131",
+            "playername": "Max Verstappen",
+            "curvalue": 29.7,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 13.0,
+            "rnk": 2
+          },
+          {
+            "playerid": "124",
+            "playername": "George Russell",
+            "curvalue": 27.2,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 9.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "117",
+            "playername": "Lando Norris",
+            "curvalue": 26.6,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 7.0,
+            "rnk": 4
+          },
+          {
+            "playerid": "110",
+            "playername": "Lewis Hamilton",
+            "curvalue": 25.5,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 7.0,
+            "rnk": 4
+          },
+          {
+            "playerid": "115",
+            "playername": "Charles Leclerc",
+            "curvalue": 24.8,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 6.0,
+            "rnk": 6
+          },
+          {
+            "playerid": "1982",
+            "playername": "Oscar Piastri",
+            "curvalue": 23.1,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 4.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "11032",
+            "playername": "Isack Hadjar",
+            "curvalue": 16.9,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 3.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "11",
+            "playername": "Alexander Albon",
+            "curvalue": 3.2,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": 0.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "11149",
+            "playername": "Arvid Lindblad",
+            "curvalue": 8.2,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 0.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "125",
+            "playername": "Carlos Sainz",
+            "curvalue": 8.6,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": 0.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "118",
+            "playername": "Esteban Ocon",
+            "curvalue": 10.1,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "12",
+            "playername": "Fernando Alonso",
+            "curvalue": 3.6,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": 0.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "11059",
+            "playername": "Franco Colapinto",
+            "curvalue": 8.2,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 0.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "11051",
+            "playername": "Gabriel Bortoleto",
+            "curvalue": 7.6,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 0.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "129",
+            "playername": "Lance Stroll",
+            "curvalue": 3.0,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": 0.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "114",
+            "playername": "Liam Lawson",
+            "curvalue": 12.1,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 0.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "116",
+            "playername": "Liam Lawson",
+            "curvalue": 15.1,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 0.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "111",
+            "playername": "Nico Hulkenberg",
+            "curvalue": 7.2,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 0.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "11031",
+            "playername": "Oliver Bearman",
+            "curvalue": 5.0,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "18",
+            "playername": "Pierre Gasly",
+            "curvalue": 9.6,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 0.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "11205",
+            "playername": "Rafael Câmara",
+            "curvalue": 4.2,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "11167",
+            "playername": "Ryo Hirakawa",
+            "curvalue": 6.6,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "121",
+            "playername": "Sergio Perez",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": 0.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "13",
+            "playername": "Valtteri Bottas",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": 0.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "130",
+            "playername": "Yuki Tsunoda",
+            "curvalue": 9.7,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 0.0,
+            "rnk": 9
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 2,
+          "order": 8,
+          "key": "topFinshed",
+          "title": "driver_statistics_title_topFinshed",
+          "columns": [
+            {
+              "title": "statistics_drivers_topFinshed_column_1",
+              "showOnMobile": true,
+              "key": "playername",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_topFinshed_column_2",
+              "showOnMobile": false,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_topFinshed_column_3",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_drivers_topFinshed_column_4",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "text"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "110",
+            "playername": "Lewis Hamilton",
+            "curvalue": 25.5,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 21.0,
+            "rnk": 1
+          },
+          {
+            "playerid": "11161",
+            "playername": "Kimi Antonelli",
+            "curvalue": 28.0,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 20.0,
+            "rnk": 2
+          },
+          {
+            "playerid": "115",
+            "playername": "Charles Leclerc",
+            "curvalue": 24.8,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 19.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "124",
+            "playername": "George Russell",
+            "curvalue": 27.2,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 18.0,
+            "rnk": 4
+          },
+          {
+            "playerid": "117",
+            "playername": "Lando Norris",
+            "curvalue": 26.6,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 18.0,
+            "rnk": 4
+          },
+          {
+            "playerid": "131",
+            "playername": "Max Verstappen",
+            "curvalue": 29.7,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 18.0,
+            "rnk": 4
+          },
+          {
+            "playerid": "11032",
+            "playername": "Isack Hadjar",
+            "curvalue": 16.9,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 15.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "1982",
+            "playername": "Oscar Piastri",
+            "curvalue": 23.1,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 15.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "114",
+            "playername": "Liam Lawson",
+            "curvalue": 12.1,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 14.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "11149",
+            "playername": "Arvid Lindblad",
+            "curvalue": 8.2,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 11.0,
+            "rnk": 10
+          },
+          {
+            "playerid": "18",
+            "playername": "Pierre Gasly",
+            "curvalue": 9.6,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 11.0,
+            "rnk": 10
+          },
+          {
+            "playerid": "11059",
+            "playername": "Franco Colapinto",
+            "curvalue": 8.2,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 9.0,
+            "rnk": 12
+          },
+          {
+            "playerid": "125",
+            "playername": "Carlos Sainz",
+            "curvalue": 8.6,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": 5.0,
+            "rnk": 13
+          },
+          {
+            "playerid": "11051",
+            "playername": "Gabriel Bortoleto",
+            "curvalue": 7.6,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 5.0,
+            "rnk": 13
+          },
+          {
+            "playerid": "111",
+            "playername": "Nico Hulkenberg",
+            "curvalue": 7.2,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 5.0,
+            "rnk": 13
+          },
+          {
+            "playerid": "11031",
+            "playername": "Oliver Bearman",
+            "curvalue": 5.0,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 4.0,
+            "rnk": 16
+          },
+          {
+            "playerid": "118",
+            "playername": "Esteban Ocon",
+            "curvalue": 10.1,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 3.0,
+            "rnk": 17
+          },
+          {
+            "playerid": "12",
+            "playername": "Fernando Alonso",
+            "curvalue": 3.6,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": 3.0,
+            "rnk": 17
+          },
+          {
+            "playerid": "11",
+            "playername": "Alexander Albon",
+            "curvalue": 3.2,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": 2.0,
+            "rnk": 19
+          },
+          {
+            "playerid": "116",
+            "playername": "Liam Lawson",
+            "curvalue": 15.1,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 2.0,
+            "rnk": 19
+          },
+          {
+            "playerid": "11167",
+            "playername": "Ryo Hirakawa",
+            "curvalue": 6.6,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 1.0,
+            "rnk": 21
+          },
+          {
+            "playerid": "130",
+            "playername": "Yuki Tsunoda",
+            "curvalue": 9.7,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 1.0,
+            "rnk": 21
+          },
+          {
+            "playerid": "129",
+            "playername": "Lance Stroll",
+            "curvalue": 3.0,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": 0.0,
+            "rnk": 23
+          },
+          {
+            "playerid": "11205",
+            "playername": "Rafael Câmara",
+            "curvalue": 4.2,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.0,
+            "rnk": 23
+          },
+          {
+            "playerid": "121",
+            "playername": "Sergio Perez",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": 0.0,
+            "rnk": 23
+          },
+          {
+            "playerid": "13",
+            "playername": "Valtteri Bottas",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": 0.0,
+            "rnk": 23
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 2,
+          "order": 9,
+          "key": "mostDnf",
+          "title": "driver_statistics_title_mostDnf",
+          "columns": [
+            {
+              "title": "statistics_drivers_mostDnf_column_1",
+              "showOnMobile": true,
+              "key": "playername",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_mostDnf_column_2",
+              "showOnMobile": false,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_mostDnf_column_3",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_drivers_mostDnf_column_4",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "text"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "129",
+            "playername": "Lance Stroll",
+            "curvalue": 3.0,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": 15.0,
+            "rnk": 1
+          },
+          {
+            "playerid": "13",
+            "playername": "Valtteri Bottas",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": 10.0,
+            "rnk": 2
+          },
+          {
+            "playerid": "12",
+            "playername": "Fernando Alonso",
+            "curvalue": 3.6,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": 8.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "11",
+            "playername": "Alexander Albon",
+            "curvalue": 3.2,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": 7.0,
+            "rnk": 4
+          },
+          {
+            "playerid": "121",
+            "playername": "Sergio Perez",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": 6.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "11031",
+            "playername": "Oliver Bearman",
+            "curvalue": 5.0,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 5.0,
+            "rnk": 6
+          },
+          {
+            "playerid": "11149",
+            "playername": "Arvid Lindblad",
+            "curvalue": 8.2,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 4.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "117",
+            "playername": "Lando Norris",
+            "curvalue": 26.6,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 4.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "111",
+            "playername": "Nico Hulkenberg",
+            "curvalue": 7.2,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 4.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "11059",
+            "playername": "Franco Colapinto",
+            "curvalue": 8.2,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 3.0,
+            "rnk": 10
+          },
+          {
+            "playerid": "131",
+            "playername": "Max Verstappen",
+            "curvalue": 29.7,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 3.0,
+            "rnk": 10
+          },
+          {
+            "playerid": "1982",
+            "playername": "Oscar Piastri",
+            "curvalue": 23.1,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 3.0,
+            "rnk": 10
+          },
+          {
+            "playerid": "125",
+            "playername": "Carlos Sainz",
+            "curvalue": 8.6,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": 2.0,
+            "rnk": 13
+          },
+          {
+            "playerid": "115",
+            "playername": "Charles Leclerc",
+            "curvalue": 24.8,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 2.0,
+            "rnk": 13
+          },
+          {
+            "playerid": "11051",
+            "playername": "Gabriel Bortoleto",
+            "curvalue": 7.6,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 2.0,
+            "rnk": 13
+          },
+          {
+            "playerid": "124",
+            "playername": "George Russell",
+            "curvalue": 27.2,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 2.0,
+            "rnk": 13
+          },
+          {
+            "playerid": "11032",
+            "playername": "Isack Hadjar",
+            "curvalue": 16.9,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 2.0,
+            "rnk": 13
+          },
+          {
+            "playerid": "18",
+            "playername": "Pierre Gasly",
+            "curvalue": 9.6,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 2.0,
+            "rnk": 13
+          },
+          {
+            "playerid": "118",
+            "playername": "Esteban Ocon",
+            "curvalue": 10.1,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 1.0,
+            "rnk": 19
+          },
+          {
+            "playerid": "110",
+            "playername": "Lewis Hamilton",
+            "curvalue": 25.5,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 1.0,
+            "rnk": 19
+          },
+          {
+            "playerid": "114",
+            "playername": "Liam Lawson",
+            "curvalue": 12.1,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 1.0,
+            "rnk": 19
+          },
+          {
+            "playerid": "11161",
+            "playername": "Kimi Antonelli",
+            "curvalue": 28.0,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 0.0,
+            "rnk": 22
+          },
+          {
+            "playerid": "116",
+            "playername": "Liam Lawson",
+            "curvalue": 15.1,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 0.0,
+            "rnk": 22
+          },
+          {
+            "playerid": "11205",
+            "playername": "Rafael Câmara",
+            "curvalue": 4.2,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.0,
+            "rnk": 22
+          },
+          {
+            "playerid": "11167",
+            "playername": "Ryo Hirakawa",
+            "curvalue": 6.6,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.0,
+            "rnk": 22
+          },
+          {
+            "playerid": "130",
+            "playername": "Yuki Tsunoda",
+            "curvalue": 9.7,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 0.0,
+            "rnk": 22
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 2,
+          "order": 10,
+          "key": "fastestLap",
+          "title": "driver_statistics_title_fastestLap",
+          "columns": [
+            {
+              "title": "statistics_drivers_fastestLap_column_1",
+              "showOnMobile": true,
+              "key": "playername",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_fastestLap_column_2",
+              "showOnMobile": false,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_fastestLap_column_3",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_drivers_fastestLap_column_4",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "text"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "11161",
+            "playername": "Kimi Antonelli",
+            "curvalue": 28.0,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 9.0,
+            "rnk": 1
+          },
+          {
+            "playerid": "115",
+            "playername": "Charles Leclerc",
+            "curvalue": 24.8,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 4.0,
+            "rnk": 2
+          },
+          {
+            "playerid": "124",
+            "playername": "George Russell",
+            "curvalue": 27.2,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 2.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "117",
+            "playername": "Lando Norris",
+            "curvalue": 26.6,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 2.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "110",
+            "playername": "Lewis Hamilton",
+            "curvalue": 25.5,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 2.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "131",
+            "playername": "Max Verstappen",
+            "curvalue": 29.7,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 2.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "114",
+            "playername": "Liam Lawson",
+            "curvalue": 12.1,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 1.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "11",
+            "playername": "Alexander Albon",
+            "curvalue": 3.2,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": 0.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "11149",
+            "playername": "Arvid Lindblad",
+            "curvalue": 8.2,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 0.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "125",
+            "playername": "Carlos Sainz",
+            "curvalue": 8.6,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": 0.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "118",
+            "playername": "Esteban Ocon",
+            "curvalue": 10.1,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "12",
+            "playername": "Fernando Alonso",
+            "curvalue": 3.6,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": 0.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "11059",
+            "playername": "Franco Colapinto",
+            "curvalue": 8.2,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 0.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "11051",
+            "playername": "Gabriel Bortoleto",
+            "curvalue": 7.6,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 0.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "11032",
+            "playername": "Isack Hadjar",
+            "curvalue": 16.9,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 0.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "129",
+            "playername": "Lance Stroll",
+            "curvalue": 3.0,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": 0.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "116",
+            "playername": "Liam Lawson",
+            "curvalue": 15.1,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 0.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "111",
+            "playername": "Nico Hulkenberg",
+            "curvalue": 7.2,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 0.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "11031",
+            "playername": "Oliver Bearman",
+            "curvalue": 5.0,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "1982",
+            "playername": "Oscar Piastri",
+            "curvalue": 23.1,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 0.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "18",
+            "playername": "Pierre Gasly",
+            "curvalue": 9.6,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 0.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "11205",
+            "playername": "Rafael Câmara",
+            "curvalue": 4.2,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "11167",
+            "playername": "Ryo Hirakawa",
+            "curvalue": 6.6,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "121",
+            "playername": "Sergio Perez",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": 0.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "13",
+            "playername": "Valtteri Bottas",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": 0.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "130",
+            "playername": "Yuki Tsunoda",
+            "curvalue": 9.7,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 0.0,
+            "rnk": 8
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 2,
+          "order": 11,
+          "key": "driverOfday",
+          "title": "driver_statistics_title_driverOfday",
+          "columns": [
+            {
+              "title": "statistics_drivers_driverOfday_column_1",
+              "showOnMobile": true,
+              "key": "playername",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_driverOfday_column_2",
+              "showOnMobile": false,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_drivers_driverOfday_column_3",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_drivers_driverOfday_column_4",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "text"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "131",
+            "playername": "Max Verstappen",
+            "curvalue": 29.7,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 11.0,
+            "rnk": 1
+          },
+          {
+            "playerid": "115",
+            "playername": "Charles Leclerc",
+            "curvalue": 24.8,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 3.0,
+            "rnk": 2
+          },
+          {
+            "playerid": "11161",
+            "playername": "Kimi Antonelli",
+            "curvalue": 28.0,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 3.0,
+            "rnk": 2
+          },
+          {
+            "playerid": "110",
+            "playername": "Lewis Hamilton",
+            "curvalue": 25.5,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 2.0,
+            "rnk": 4
+          },
+          {
+            "playerid": "1982",
+            "playername": "Oscar Piastri",
+            "curvalue": 23.1,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 2.0,
+            "rnk": 4
+          },
+          {
+            "playerid": "117",
+            "playername": "Lando Norris",
+            "curvalue": 26.6,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 1.0,
+            "rnk": 6
+          },
+          {
+            "playerid": "11",
+            "playername": "Alexander Albon",
+            "curvalue": 3.2,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": 0.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "11149",
+            "playername": "Arvid Lindblad",
+            "curvalue": 8.2,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 0.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "125",
+            "playername": "Carlos Sainz",
+            "curvalue": 8.6,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": 0.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "118",
+            "playername": "Esteban Ocon",
+            "curvalue": 10.1,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "12",
+            "playername": "Fernando Alonso",
+            "curvalue": 3.6,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": 0.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "11059",
+            "playername": "Franco Colapinto",
+            "curvalue": 8.2,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 0.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "11051",
+            "playername": "Gabriel Bortoleto",
+            "curvalue": 7.6,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 0.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "124",
+            "playername": "George Russell",
+            "curvalue": 27.2,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 0.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "11032",
+            "playername": "Isack Hadjar",
+            "curvalue": 16.9,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 0.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "129",
+            "playername": "Lance Stroll",
+            "curvalue": 3.0,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": 0.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "114",
+            "playername": "Liam Lawson",
+            "curvalue": 12.1,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 0.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "116",
+            "playername": "Liam Lawson",
+            "curvalue": 15.1,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 0.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "111",
+            "playername": "Nico Hulkenberg",
+            "curvalue": 7.2,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 0.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "11031",
+            "playername": "Oliver Bearman",
+            "curvalue": 5.0,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "18",
+            "playername": "Pierre Gasly",
+            "curvalue": 9.6,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 0.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "11205",
+            "playername": "Rafael Câmara",
+            "curvalue": 4.2,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "11167",
+            "playername": "Ryo Hirakawa",
+            "curvalue": 6.6,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "121",
+            "playername": "Sergio Perez",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": 0.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "13",
+            "playername": "Valtteri Bottas",
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": 0.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "130",
+            "playername": "Yuki Tsunoda",
+            "curvalue": 9.7,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 0.0,
+            "rnk": 7
+          }
+        ]
+      }
+    ],
+    "constructor": [
+      {
+        "config": {
+          "category_id": 1,
+          "order": 1,
+          "key": "fPoints",
+          "title": "constructor_statistics_title_fPoints",
+          "columns": [
+            {
+              "title": "statistics_constructors_fPoints_column_1",
+              "showOnMobile": true,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_constructors_fPoints_column_2",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_constructors_fPoints_column_3",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "text"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "28",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Mercedes",
+            "statvalue": 1724.0,
+            "rnk": 1
+          },
+          {
+            "playerid": "25",
+            "playername": null,
+            "curvalue": 29.7,
+            "teamid": null,
+            "teamname": "Ferrari",
+            "statvalue": 1409.0,
+            "rnk": 2
+          },
+          {
+            "playerid": "29",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Red Bull Racing",
+            "statvalue": 1227.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "27",
+            "playername": null,
+            "curvalue": 33.9,
+            "teamid": null,
+            "teamname": "McLaren",
+            "statvalue": 1163.0,
+            "rnk": 4
+          },
+          {
+            "playerid": "2636",
+            "playername": null,
+            "curvalue": 19.2,
+            "teamid": null,
+            "teamname": "Racing Bulls",
+            "statvalue": 674.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "23",
+            "playername": null,
+            "curvalue": 18.8,
+            "teamid": null,
+            "teamname": "Alpine",
+            "statvalue": 466.0,
+            "rnk": 6
+          },
+          {
+            "playerid": "2640",
+            "playername": null,
+            "curvalue": 13.4,
+            "teamid": null,
+            "teamname": "Audi",
+            "statvalue": 382.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "26",
+            "playername": null,
+            "curvalue": 11.8,
+            "teamid": null,
+            "teamname": "Haas F1 Team",
+            "statvalue": 330.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "210",
+            "playername": null,
+            "curvalue": 13.2,
+            "teamid": null,
+            "teamname": "Williams",
+            "statvalue": 259.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "2641",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Cadillac",
+            "statvalue": -103.0,
+            "rnk": 10
+          },
+          {
+            "playerid": "24",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Aston Martin",
+            "statvalue": -110.0,
+            "rnk": 11
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 1,
+          "order": 2,
+          "key": "fAvg",
+          "title": "constructor_statistics_title_fAvg",
+          "columns": [
+            {
+              "title": "statistics_constructors_fAvg_column_1",
+              "showOnMobile": true,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_constructors_fAvg_column_2",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_constructors_fAvg_column_3",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "text"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "28",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Mercedes",
+            "statvalue": 78.36,
+            "rnk": 1
+          },
+          {
+            "playerid": "25",
+            "playername": null,
+            "curvalue": 29.7,
+            "teamid": null,
+            "teamname": "Ferrari",
+            "statvalue": 64.05,
+            "rnk": 2
+          },
+          {
+            "playerid": "29",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Red Bull Racing",
+            "statvalue": 55.77,
+            "rnk": 3
+          },
+          {
+            "playerid": "27",
+            "playername": null,
+            "curvalue": 33.9,
+            "teamid": null,
+            "teamname": "McLaren",
+            "statvalue": 52.86,
+            "rnk": 4
+          },
+          {
+            "playerid": "2636",
+            "playername": null,
+            "curvalue": 19.2,
+            "teamid": null,
+            "teamname": "Racing Bulls",
+            "statvalue": 30.64,
+            "rnk": 5
+          },
+          {
+            "playerid": "23",
+            "playername": null,
+            "curvalue": 18.8,
+            "teamid": null,
+            "teamname": "Alpine",
+            "statvalue": 21.18,
+            "rnk": 6
+          },
+          {
+            "playerid": "2640",
+            "playername": null,
+            "curvalue": 13.4,
+            "teamid": null,
+            "teamname": "Audi",
+            "statvalue": 17.36,
+            "rnk": 7
+          },
+          {
+            "playerid": "26",
+            "playername": null,
+            "curvalue": 11.8,
+            "teamid": null,
+            "teamname": "Haas F1 Team",
+            "statvalue": 15.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "210",
+            "playername": null,
+            "curvalue": 13.2,
+            "teamid": null,
+            "teamname": "Williams",
+            "statvalue": 11.77,
+            "rnk": 9
+          },
+          {
+            "playerid": "2641",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Cadillac",
+            "statvalue": -4.68,
+            "rnk": 10
+          },
+          {
+            "playerid": "24",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Aston Martin",
+            "statvalue": -5.0,
+            "rnk": 11
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 1,
+          "order": 3,
+          "key": "priceChange",
+          "title": "constructor_statistics_title_priceChange",
+          "columns": [
+            {
+              "title": "statistics_constructors_priceChange_column_1",
+              "showOnMobile": true,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_constructors_priceChange_column_2",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_constructors_priceChange_column_3",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "price trend"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "2636",
+            "playername": null,
+            "curvalue": 19.2,
+            "teamid": null,
+            "teamname": "Racing Bulls",
+            "statvalue": 12.9,
+            "rnk": 1
+          },
+          {
+            "playerid": "2640",
+            "playername": null,
+            "curvalue": 13.4,
+            "teamid": null,
+            "teamname": "Audi",
+            "statvalue": 6.8,
+            "rnk": 2
+          },
+          {
+            "playerid": "25",
+            "playername": null,
+            "curvalue": 29.7,
+            "teamid": null,
+            "teamname": "Ferrari",
+            "statvalue": 6.4,
+            "rnk": 3
+          },
+          {
+            "playerid": "23",
+            "playername": null,
+            "curvalue": 18.8,
+            "teamid": null,
+            "teamname": "Alpine",
+            "statvalue": 6.3,
+            "rnk": 4
+          },
+          {
+            "playerid": "29",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Red Bull Racing",
+            "statvalue": 5.8,
+            "rnk": 5
+          },
+          {
+            "playerid": "27",
+            "playername": null,
+            "curvalue": 33.9,
+            "teamid": null,
+            "teamname": "McLaren",
+            "statvalue": 5.0,
+            "rnk": 6
+          },
+          {
+            "playerid": "28",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Mercedes",
+            "statvalue": 4.7,
+            "rnk": 7
+          },
+          {
+            "playerid": "26",
+            "playername": null,
+            "curvalue": 11.8,
+            "teamid": null,
+            "teamname": "Haas F1 Team",
+            "statvalue": 4.4,
+            "rnk": 8
+          },
+          {
+            "playerid": "210",
+            "playername": null,
+            "curvalue": 13.2,
+            "teamid": null,
+            "teamname": "Williams",
+            "statvalue": 1.2,
+            "rnk": 9
+          },
+          {
+            "playerid": "2641",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Cadillac",
+            "statvalue": -3.0,
+            "rnk": 10
+          },
+          {
+            "playerid": "24",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Aston Martin",
+            "statvalue": -7.3,
+            "rnk": 11
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 1,
+          "order": 4,
+          "key": "mostPicked",
+          "title": "constructor_statistics_title_mostPicked",
+          "columns": [
+            {
+              "title": "statistics_constructors_mostPicked_column_1",
+              "showOnMobile": true,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_constructors_mostPicked_column_2",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_constructors_mostPicked_column_3",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "percentage"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "25",
+            "playername": null,
+            "curvalue": 29.7,
+            "teamid": null,
+            "teamname": "Ferrari",
+            "statvalue": 39.0,
+            "rnk": 1
+          },
+          {
+            "playerid": "28",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Mercedes",
+            "statvalue": 36.0,
+            "rnk": 2
+          },
+          {
+            "playerid": "2636",
+            "playername": null,
+            "curvalue": 19.2,
+            "teamid": null,
+            "teamname": "Racing Bulls",
+            "statvalue": 33.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "26",
+            "playername": null,
+            "curvalue": 11.8,
+            "teamid": null,
+            "teamname": "Haas F1 Team",
+            "statvalue": 23.0,
+            "rnk": 4
+          },
+          {
+            "playerid": "2640",
+            "playername": null,
+            "curvalue": 13.4,
+            "teamid": null,
+            "teamname": "Audi",
+            "statvalue": 21.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "27",
+            "playername": null,
+            "curvalue": 33.9,
+            "teamid": null,
+            "teamname": "McLaren",
+            "statvalue": 10.0,
+            "rnk": 6
+          },
+          {
+            "playerid": "210",
+            "playername": null,
+            "curvalue": 13.2,
+            "teamid": null,
+            "teamname": "Williams",
+            "statvalue": 9.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "29",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Red Bull Racing",
+            "statvalue": 9.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "2641",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Cadillac",
+            "statvalue": 9.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "23",
+            "playername": null,
+            "curvalue": 18.8,
+            "teamid": null,
+            "teamname": "Alpine",
+            "statvalue": 7.0,
+            "rnk": 10
+          },
+          {
+            "playerid": "24",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Aston Martin",
+            "statvalue": 4.0,
+            "rnk": 11
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 1,
+          "order": 5,
+          "key": "pointsPermillion",
+          "title": "constructor_statistics_title_pointsPermillion",
+          "columns": [
+            {
+              "title": "statistics_constructors_pointsPermillion_column_1",
+              "showOnMobile": true,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_constructors_pointsPermillion_column_2",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_constructors_pointsPermillion_column_3",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "text"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "28",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": "28",
+            "teamname": "Mercedes",
+            "statvalue": 2.3,
+            "rnk": 1
+          },
+          {
+            "playerid": "25",
+            "playername": null,
+            "curvalue": 29.7,
+            "teamid": "25",
+            "teamname": "Ferrari",
+            "statvalue": 2.16,
+            "rnk": 2
+          },
+          {
+            "playerid": "29",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": "29",
+            "teamname": "Red Bull Racing",
+            "statvalue": 1.64,
+            "rnk": 3
+          },
+          {
+            "playerid": "2636",
+            "playername": null,
+            "curvalue": 19.2,
+            "teamid": "2636",
+            "teamname": "Racing Bulls",
+            "statvalue": 1.6,
+            "rnk": 4
+          },
+          {
+            "playerid": "27",
+            "playername": null,
+            "curvalue": 33.9,
+            "teamid": "27",
+            "teamname": "McLaren",
+            "statvalue": 1.56,
+            "rnk": 5
+          },
+          {
+            "playerid": "2640",
+            "playername": null,
+            "curvalue": 13.4,
+            "teamid": "2640",
+            "teamname": "Audi",
+            "statvalue": 1.3,
+            "rnk": 6
+          },
+          {
+            "playerid": "26",
+            "playername": null,
+            "curvalue": 11.8,
+            "teamid": "26",
+            "teamname": "Haas F1 Team",
+            "statvalue": 1.27,
+            "rnk": 7
+          },
+          {
+            "playerid": "23",
+            "playername": null,
+            "curvalue": 18.8,
+            "teamid": "23",
+            "teamname": "Alpine",
+            "statvalue": 1.13,
+            "rnk": 8
+          },
+          {
+            "playerid": "210",
+            "playername": null,
+            "curvalue": 13.2,
+            "teamid": "210",
+            "teamname": "Williams",
+            "statvalue": 0.89,
+            "rnk": 9
+          },
+          {
+            "playerid": "2641",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": "2641",
+            "teamname": "Cadillac",
+            "statvalue": -1.56,
+            "rnk": 10
+          },
+          {
+            "playerid": "24",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": "24",
+            "teamname": "Aston Martin",
+            "statvalue": -1.67,
+            "rnk": 11
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 2,
+          "order": 6,
+          "key": "overTakepoints",
+          "title": "constructor_statistics_title_overTakepoints",
+          "columns": [
+            {
+              "title": "statistics_constructors_overTakepoints_column_1",
+              "showOnMobile": true,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_constructors_overTakepoints_column_2",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_constructors_overTakepoints_column_3",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "text"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "29",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Red Bull Racing",
+            "statvalue": 314.0,
+            "rnk": 1
+          },
+          {
+            "playerid": "26",
+            "playername": null,
+            "curvalue": 11.8,
+            "teamid": null,
+            "teamname": "Haas F1 Team",
+            "statvalue": 293.0,
+            "rnk": 2
+          },
+          {
+            "playerid": "2640",
+            "playername": null,
+            "curvalue": 13.4,
+            "teamid": null,
+            "teamname": "Audi",
+            "statvalue": 276.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "27",
+            "playername": null,
+            "curvalue": 33.9,
+            "teamid": null,
+            "teamname": "McLaren",
+            "statvalue": 260.0,
+            "rnk": 4
+          },
+          {
+            "playerid": "25",
+            "playername": null,
+            "curvalue": 29.7,
+            "teamid": null,
+            "teamname": "Ferrari",
+            "statvalue": 256.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "210",
+            "playername": null,
+            "curvalue": 13.2,
+            "teamid": null,
+            "teamname": "Williams",
+            "statvalue": 254.0,
+            "rnk": 6
+          },
+          {
+            "playerid": "23",
+            "playername": null,
+            "curvalue": 18.8,
+            "teamid": null,
+            "teamname": "Alpine",
+            "statvalue": 252.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "28",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Mercedes",
+            "statvalue": 243.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "24",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Aston Martin",
+            "statvalue": 233.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "2636",
+            "playername": null,
+            "curvalue": 19.2,
+            "teamid": null,
+            "teamname": "Racing Bulls",
+            "statvalue": 231.0,
+            "rnk": 10
+          },
+          {
+            "playerid": "2641",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Cadillac",
+            "statvalue": 178.0,
+            "rnk": 11
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 2,
+          "order": 7,
+          "key": "podiumsStats",
+          "title": "constructor_statistics_title_podiumsStats",
+          "columns": [
+            {
+              "title": "statistics_constructors_podiumsStats_column_1",
+              "showOnMobile": true,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_constructors_podiumsStats_column_2",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_constructors_podiumsStats_column_3",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "text"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "28",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Mercedes",
+            "statvalue": 26.0,
+            "rnk": 1
+          },
+          {
+            "playerid": "29",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Red Bull Racing",
+            "statvalue": 16.0,
+            "rnk": 2
+          },
+          {
+            "playerid": "25",
+            "playername": null,
+            "curvalue": 29.7,
+            "teamid": null,
+            "teamname": "Ferrari",
+            "statvalue": 13.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "27",
+            "playername": null,
+            "curvalue": 33.9,
+            "teamid": null,
+            "teamname": "McLaren",
+            "statvalue": 11.0,
+            "rnk": 4
+          },
+          {
+            "playerid": "23",
+            "playername": null,
+            "curvalue": 18.8,
+            "teamid": null,
+            "teamname": "Alpine",
+            "statvalue": 0.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "24",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Aston Martin",
+            "statvalue": 0.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "2640",
+            "playername": null,
+            "curvalue": 13.4,
+            "teamid": null,
+            "teamname": "Audi",
+            "statvalue": 0.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "2641",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Cadillac",
+            "statvalue": 0.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "26",
+            "playername": null,
+            "curvalue": 11.8,
+            "teamid": null,
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "2636",
+            "playername": null,
+            "curvalue": 19.2,
+            "teamid": null,
+            "teamname": "Racing Bulls",
+            "statvalue": 0.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "210",
+            "playername": null,
+            "curvalue": 13.2,
+            "teamid": null,
+            "teamname": "Williams",
+            "statvalue": 0.0,
+            "rnk": 5
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 2,
+          "order": 8,
+          "key": "topFinshed",
+          "title": "constructor_statistics_title_topFinshed",
+          "columns": [
+            {
+              "title": "statistics_constructors_topFinshed_column_1",
+              "showOnMobile": true,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_constructors_topFinshed_column_2",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_constructors_topFinshed_column_3",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "text"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "25",
+            "playername": null,
+            "curvalue": 29.7,
+            "teamid": null,
+            "teamname": "Ferrari",
+            "statvalue": 40.0,
+            "rnk": 1
+          },
+          {
+            "playerid": "28",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Mercedes",
+            "statvalue": 38.0,
+            "rnk": 2
+          },
+          {
+            "playerid": "29",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Red Bull Racing",
+            "statvalue": 35.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "27",
+            "playername": null,
+            "curvalue": 33.9,
+            "teamid": null,
+            "teamname": "McLaren",
+            "statvalue": 33.0,
+            "rnk": 4
+          },
+          {
+            "playerid": "2636",
+            "playername": null,
+            "curvalue": 19.2,
+            "teamid": null,
+            "teamname": "Racing Bulls",
+            "statvalue": 26.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "23",
+            "playername": null,
+            "curvalue": 18.8,
+            "teamid": null,
+            "teamname": "Alpine",
+            "statvalue": 20.0,
+            "rnk": 6
+          },
+          {
+            "playerid": "2640",
+            "playername": null,
+            "curvalue": 13.4,
+            "teamid": null,
+            "teamname": "Audi",
+            "statvalue": 10.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "26",
+            "playername": null,
+            "curvalue": 11.8,
+            "teamid": null,
+            "teamname": "Haas F1 Team",
+            "statvalue": 8.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "210",
+            "playername": null,
+            "curvalue": 13.2,
+            "teamid": null,
+            "teamname": "Williams",
+            "statvalue": 7.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "24",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Aston Martin",
+            "statvalue": 3.0,
+            "rnk": 10
+          },
+          {
+            "playerid": null,
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Cadillac",
+            "statvalue": null,
+            "rnk": 11
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 2,
+          "order": 9,
+          "key": "mostDnf",
+          "title": "constructor_statistics_title_mostDnf",
+          "columns": [
+            {
+              "title": "statistics_constructors_mostDnf_column_1",
+              "showOnMobile": true,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_constructors_mostDnf_column_2",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_constructors_mostDnf_column_3",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "text"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "24",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Aston Martin",
+            "statvalue": 16.0,
+            "rnk": 1
+          },
+          {
+            "playerid": "2641",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Cadillac",
+            "statvalue": 14.0,
+            "rnk": 2
+          },
+          {
+            "playerid": "210",
+            "playername": null,
+            "curvalue": 13.2,
+            "teamid": null,
+            "teamname": "Williams",
+            "statvalue": 9.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "2640",
+            "playername": null,
+            "curvalue": 13.4,
+            "teamid": null,
+            "teamname": "Audi",
+            "statvalue": 6.0,
+            "rnk": 4
+          },
+          {
+            "playerid": "27",
+            "playername": null,
+            "curvalue": 33.9,
+            "teamid": null,
+            "teamname": "McLaren",
+            "statvalue": 6.0,
+            "rnk": 4
+          },
+          {
+            "playerid": "26",
+            "playername": null,
+            "curvalue": 11.8,
+            "teamid": null,
+            "teamname": "Haas F1 Team",
+            "statvalue": 5.0,
+            "rnk": 6
+          },
+          {
+            "playerid": "2636",
+            "playername": null,
+            "curvalue": 19.2,
+            "teamid": null,
+            "teamname": "Racing Bulls",
+            "statvalue": 5.0,
+            "rnk": 6
+          },
+          {
+            "playerid": "29",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Red Bull Racing",
+            "statvalue": 5.0,
+            "rnk": 6
+          },
+          {
+            "playerid": "23",
+            "playername": null,
+            "curvalue": 18.8,
+            "teamid": null,
+            "teamname": "Alpine",
+            "statvalue": 4.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "25",
+            "playername": null,
+            "curvalue": 29.7,
+            "teamid": null,
+            "teamname": "Ferrari",
+            "statvalue": 3.0,
+            "rnk": 10
+          },
+          {
+            "playerid": "28",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Mercedes",
+            "statvalue": 2.0,
+            "rnk": 11
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 2,
+          "order": 10,
+          "key": "fastestLap",
+          "title": "constructor_statistics_title_fastestLap",
+          "columns": [
+            {
+              "title": "statistics_constructors_fastestLap_column_1",
+              "showOnMobile": true,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_constructors_fastestLap_column_2",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_constructors_fastestLap_column_3",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "text"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "28",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Mercedes",
+            "statvalue": 11.0,
+            "rnk": 1
+          },
+          {
+            "playerid": "25",
+            "playername": null,
+            "curvalue": 29.7,
+            "teamid": null,
+            "teamname": "Ferrari",
+            "statvalue": 6.0,
+            "rnk": 2
+          },
+          {
+            "playerid": "27",
+            "playername": null,
+            "curvalue": 33.9,
+            "teamid": null,
+            "teamname": "McLaren",
+            "statvalue": 2.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "29",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Red Bull Racing",
+            "statvalue": 2.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "2636",
+            "playername": null,
+            "curvalue": 19.2,
+            "teamid": null,
+            "teamname": "Racing Bulls",
+            "statvalue": 1.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "23",
+            "playername": null,
+            "curvalue": 18.8,
+            "teamid": null,
+            "teamname": "Alpine",
+            "statvalue": 0.0,
+            "rnk": 6
+          },
+          {
+            "playerid": "24",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Aston Martin",
+            "statvalue": 0.0,
+            "rnk": 6
+          },
+          {
+            "playerid": "2640",
+            "playername": null,
+            "curvalue": 13.4,
+            "teamid": null,
+            "teamname": "Audi",
+            "statvalue": 0.0,
+            "rnk": 6
+          },
+          {
+            "playerid": "2641",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Cadillac",
+            "statvalue": 0.0,
+            "rnk": 6
+          },
+          {
+            "playerid": "26",
+            "playername": null,
+            "curvalue": 11.8,
+            "teamid": null,
+            "teamname": "Haas F1 Team",
+            "statvalue": 0.0,
+            "rnk": 6
+          },
+          {
+            "playerid": "210",
+            "playername": null,
+            "curvalue": 13.2,
+            "teamid": null,
+            "teamname": "Williams",
+            "statvalue": 0.0,
+            "rnk": 6
+          }
+        ]
+      },
+      {
+        "config": {
+          "category_id": 2,
+          "order": 11,
+          "key": "fastestPitstopstats",
+          "title": "constructor_statistics_title_fastestPitstopstats",
+          "columns": [
+            {
+              "title": "statistics_constructors_fastestPitstopstats_column_1",
+              "showOnMobile": true,
+              "key": "teamname",
+              "type": "text"
+            },
+            {
+              "title": "statistics_constructors_fastestPitstopstats_column_2",
+              "showOnMobile": true,
+              "key": "curvalue",
+              "type": "price"
+            },
+            {
+              "title": "statistics_constructors_fastestPitstopstats_column_3",
+              "showOnMobile": true,
+              "key": "statvalue",
+              "type": "text"
+            }
+          ]
+        },
+        "participants": [
+          {
+            "playerid": "2636",
+            "playername": null,
+            "curvalue": 19.2,
+            "teamid": null,
+            "teamname": "Racing Bulls",
+            "statvalue": 133.0,
+            "rnk": 1
+          },
+          {
+            "playerid": "28",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Mercedes",
+            "statvalue": 123.0,
+            "rnk": 2
+          },
+          {
+            "playerid": "2640",
+            "playername": null,
+            "curvalue": 13.4,
+            "teamid": null,
+            "teamname": "Audi",
+            "statvalue": 100.0,
+            "rnk": 3
+          },
+          {
+            "playerid": "29",
+            "playername": null,
+            "curvalue": 34.0,
+            "teamid": null,
+            "teamname": "Red Bull Racing",
+            "statvalue": 99.0,
+            "rnk": 4
+          },
+          {
+            "playerid": "25",
+            "playername": null,
+            "curvalue": 29.7,
+            "teamid": null,
+            "teamname": "Ferrari",
+            "statvalue": 88.0,
+            "rnk": 5
+          },
+          {
+            "playerid": "27",
+            "playername": null,
+            "curvalue": 33.9,
+            "teamid": null,
+            "teamname": "McLaren",
+            "statvalue": 78.0,
+            "rnk": 6
+          },
+          {
+            "playerid": "210",
+            "playername": null,
+            "curvalue": 13.2,
+            "teamid": null,
+            "teamname": "Williams",
+            "statvalue": 75.0,
+            "rnk": 7
+          },
+          {
+            "playerid": "24",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Aston Martin",
+            "statvalue": 59.0,
+            "rnk": 8
+          },
+          {
+            "playerid": "23",
+            "playername": null,
+            "curvalue": 18.8,
+            "teamid": null,
+            "teamname": "Alpine",
+            "statvalue": 50.0,
+            "rnk": 9
+          },
+          {
+            "playerid": "26",
+            "playername": null,
+            "curvalue": 11.8,
+            "teamid": null,
+            "teamname": "Haas F1 Team",
+            "statvalue": 22.0,
+            "rnk": 10
+          },
+          {
+            "playerid": "2641",
+            "playername": null,
+            "curvalue": 3.0,
+            "teamid": null,
+            "teamname": "Cadillac",
+            "statvalue": 18.0,
+            "rnk": 11
+          }
+        ]
+      }
+    ]
+  },
+  "Meta": {
+    "Message": "Success",
+    "RetVal": 1,
+    "Success": true,
+    "Timestamp": {
+      "UTCTime": "12/1/2026 12:10:02 PM",
+      "ISTTime": "12/1/2026 5:40:02 PM",
+      "CESTTime": "12/1/2026 1:10:02 PM"
+    },
+    "StatusCode": 200,
+    "Maintenance": ""
+  }
+}

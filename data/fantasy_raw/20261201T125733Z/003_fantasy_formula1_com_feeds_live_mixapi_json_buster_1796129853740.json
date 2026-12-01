@@ -1,0 +1,39 @@
+{
+  "Value": {
+    "infoflag": 1,
+    "ov": "20261201121035",
+    "hv": "20261201104317",
+    "lv": "20261201121032",
+    "conf": {
+      "bv": "1.3",
+      "ipe": true,
+      "teamkillswitch": {
+        "web": 1,
+        "ios": 1,
+        "android": 1
+      },
+      "leaguekillswitch": {
+        "web": 1,
+        "ios": 1,
+        "android": 1
+      },
+      "eosoff": 0
+    },
+    "Maintenance": "0",
+    "isLive": 0,
+    "feedBuster": {
+      "config": "20261201121033",
+      "statistics": "20261201121002",
+      "translation": "20261111083718",
+      "staticPage": "20261111083718",
+      "fixtures": "20261201121035",
+      "announcement": "20261111083718",
+      "genericCard": "20261201104317"
+    }
+  },
+  "FeedTime": {
+    "UTCTime": "12/1/2026 12:10:35 PM",
+    "ISTTime": "12/1/2026 5:40:35 PM",
+    "CESTTime": "12/1/2026 1:10:35 PM"
+  }
+}

@@ -1,0 +1,579 @@
+{
+  "responses": [
+    {
+      "phase": "driver:load",
+      "url": "https://consent.formula1.com/wrapper/v2/meta-data?hasCsp=true&accountId=1831&env=prod&metadata=%7B%22gdpr%22%3A%7B%7D%7D&propertyId=31416&scriptVersion=4.41.0&scriptType=unified",
+      "method": "GET",
+      "status": 200,
+      "bytes": 252,
+      "post_data": null,
+      "file": "001_consent_formula1_com_wrapper_v2_meta_data_hasCsp_true_accountId_1831_env_prod_metadata_7B_.json"
+    },
+    {
+      "phase": "driver:load",
+      "url": "https://fantasy.formula1.com/feeds/v2/schedule/raceday_en.json",
+      "method": "GET",
+      "status": 200,
+      "bytes": 176343,
+      "post_data": null,
+      "file": "002_fantasy_formula1_com_feeds_v2_schedule_raceday_en_json.json"
+    },
+    {
+      "phase": "driver:load",
+      "url": "https://fantasy.formula1.com/feeds/live/mixapi.json?buster=1796129853740",
+      "method": "GET",
+      "status": 200,
+      "bytes": 855,
+      "post_data": null,
+      "file": "003_fantasy_formula1_com_feeds_live_mixapi_json_buster_1796129853740.json"
+    },
+    {
+      "phase": "driver:load",
+      "url": "https://consent.formula1.com/wrapper/v2/messages?hasCsp=true&env=prod&body=%7B%22accountId%22%3A%221831%22%2C%22campaignEnv%22%3A%22prod%22%2C%22campaigns%22%3A%7B%22gdpr%22%3A%7B%22consentStatus%22%3A%7B%7D%2C%22targetingParams%22%3A%7B%7D%7D%7D%2C%22clientMMSOrigin%22%3A%22https%3A%2F%2Fconsent.formula1.com%22%2C%22hasCSP%22%3Atrue%2C%22includeData%22%3A%7B%22localState%22%3A%7B%22type%22%3A%22string%22%7D%2C%22actions%22%3A%7B%22type%22%3A%22RecordString%22%7D%2C%22cookies%22%3A%7B%22type%22%3A%22RecordString%22%7D%7D%2C%22propertyHref%22%3A%22https%3A%2F%2Fformula1.com%22%7D&localState=null&metadata=%7B%22gdpr%22%3A%7B%22applies%22%3Atrue%7D%7D&nonKeyedLocalState=null&ch=511353446512048387c86f&scriptVersion=4.41.0&scriptType=unified",
+      "method": "GET",
+      "status": 200,
+      "bytes": 59912,
+      "post_data": null,
+      "file": "004_consent_formula1_com_wrapper_v2_messages_hasCsp_true_env_prod_body_7B_22accountId_22_3A_22.json"
+    },
+    {
+      "phase": "driver:load",
+      "url": "https://fantasy.formula1.com/whereami",
+      "method": "GET",
+      "status": 200,
+      "bytes": 40,
+      "post_data": null,
+      "file": "005_fantasy_formula1_com_whereami.json"
+    },
+    {
+      "phase": "driver:load",
+      "url": "https://consent.formula1.com/consent/tcfv2/vendor-list/categories?siteId=31416",
+      "method": "GET",
+      "status": 200,
+      "bytes": 1643,
+      "post_data": null,
+      "file": "006_consent_formula1_com_consent_tcfv2_vendor_list_categories_siteId_31416.json"
+    },
+    {
+      "phase": "driver:load",
+      "url": "https://fantasy.formula1.com/feeds/footer/partners.json",
+      "method": "GET",
+      "status": 200,
+      "bytes": 41351,
+      "post_data": null,
+      "file": "007_fantasy_formula1_com_feeds_footer_partners_json.json"
+    },
+    {
+      "phase": "driver:load",
+      "url": "https://fantasy.formula1.com/feeds/v2/apps/web_config.json?buster=20261201121033",
+      "method": "GET",
+      "status": 200,
+      "bytes": 124391,
+      "post_data": null,
+      "file": "008_fantasy_formula1_com_feeds_v2_apps_web_config_json_buster_20261201121033.json"
+    },
+    {
+      "phase": "driver:load",
+      "url": "https://fantasy.formula1.com/feeds/v2/apps/web_config.json?buster=20261201121033",
+      "method": "GET",
+      "status": 200,
+      "bytes": 124391,
+      "post_data": null,
+      "file": "009_fantasy_formula1_com_feeds_v2_apps_web_config_json_buster_20261201121033.json"
+    },
+    {
+      "phase": "driver:load",
+      "url": "https://consent.formula1.com/wrapper/v2/pv-data?hasCsp=true&env=prod&ch=511353446512048387c86f&scriptVersion=4.41.0&scriptType=unified",
+      "method": "POST",
+      "status": 200,
+      "bytes": 194,
+      "post_data": "{\"gdpr\":{\"applies\":true,\"categoryId\":1,\"consentStatus\":{\"rejectedAny\":false,\"rejectedLI\":false,\"consentedAll\":false,\"granularStatus\":{\"vendorConsent\":\"NONE\",\"vendorLegInt\":\"EMPTY_VL\",\"purposeConsent\":\"NONE\",\"purposeLegInt\":\"EMPTY_VL\",\"previousOptInAll\":false,\"defaultConsent\":true},\"hasConsentData\":false,\"consentedToAny\":false},\"euconsent\":\"CQujIwAQujIwAAGABCENC7FgAAAAAAAAACiQAAAAAAAA.IIzIB8C5USSFCADJ1IJsEIIAUQBAAQkAgAgAAAAAACBIAYAQEEAAAAAAAICACAAAAIAABAAAICAAAAAAAIIABIABgAAAAAAEAIAAAAAABAAAAAAAAAAAAAAAAAAAGAABAiQAAABIASEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABA.YAAAAAAAAAAA\",\"msgId\":1406948,\"subCategoryId\":5,\"prtnUUID\":\"753b614f-2787-49ee-bf1e-58791d1c46eb\",\"uuid\":null,\"accountId\":\"1831\",\"siteId\":31416,\"propertyId\":31416,\"pubData\":{},\"withSiteActions\":\"true\",\"sampleRate\":1}}",
+      "file": "010_consent_formula1_com_wrapper_v2_pv_data_hasCsp_true_env_prod_ch_511353446512048387c86f_scr.json"
+    },
+    {
+      "phase": "driver:load",
+      "url": "https://fantasy.formula1.com/feeds/v2/gamecontrol/announcementconfig_4.json?buster=20261111083718",
+      "method": "GET",
+      "status": 200,
+      "bytes": 7388,
+      "post_data": null,
+      "file": "011_fantasy_formula1_com_feeds_v2_gamecontrol_announcementconfig_4_json_buster_20261111083718.json"
+    },
+    {
+      "phase": "driver:load",
+      "url": "https://fantasy.formula1.com/feeds/translations/web/en.json?buster=20261111083718",
+      "method": "GET",
+      "status": 200,
+      "bytes": 302945,
+      "post_data": null,
+      "file": "012_fantasy_formula1_com_feeds_translations_web_en_json_buster_20261111083718.json"
+    },
+    {
+      "phase": "driver:load",
+      "url": "https://fantasy.formula1.com/feeds/v2/schedule/raceday_en.json?buster=20261201121035",
+      "method": "GET",
+      "status": 200,
+      "bytes": 176343,
+      "post_data": null,
+      "file": "013_fantasy_formula1_com_feeds_v2_schedule_raceday_en_json_buster_20261201121035.json"
+    },
+    {
+      "phase": "driver:load",
+      "url": "https://fantasy.formula1.com/feeds/drivers/23_en.json?buster=20261201121035",
+      "method": "GET",
+      "status": 200,
+      "bytes": 75079,
+      "post_data": null,
+      "file": "014_fantasy_formula1_com_feeds_drivers_23_en_json_buster_20261201121035.json"
+    },
+    {
+      "phase": "driver:load",
+      "url": "https://fantasy.formula1.com/feeds/v2/statistics/driverconstructors_4.json?buster=20261201121002",
+      "method": "GET",
+      "status": 200,
+      "bytes": 119387,
+      "post_data": null,
+      "file": "015_fantasy_formula1_com_feeds_v2_statistics_driverconstructors_4_json_buster_20261201121002.json"
+    },
+    {
+      "phase": "driver:value_for_money",
+      "url": "https://fantasy.formula1.com/feeds/live/mixapi.json?buster=1796129863740",
+      "method": "GET",
+      "status": 200,
+      "bytes": 855,
+      "post_data": null,
+      "file": "016_fantasy_formula1_com_feeds_live_mixapi_json_buster_1796129863740.json"
+    },
+    {
+      "phase": "driver:value_for_money",
+      "url": "https://fantasy.formula1.com/feeds/live/mixapi.json?buster=1796129873740",
+      "method": "GET",
+      "status": 200,
+      "bytes": 855,
+      "post_data": null,
+      "file": "017_fantasy_formula1_com_feeds_live_mixapi_json_buster_1796129873740.json"
+    },
+    {
+      "phase": "driver:click:Game Stats",
+      "url": "https://fantasy.formula1.com/feeds/live/mixapi.json?buster=1796129883740",
+      "method": "GET",
+      "status": 200,
+      "bytes": 855,
+      "post_data": null,
+      "file": "018_fantasy_formula1_com_feeds_live_mixapi_json_buster_1796129883740.json"
+    },
+    {
+      "phase": "driver:click:Average Fantasy Points Scored",
+      "url": "https://fantasy.formula1.com/feeds/live/mixapi.json?buster=1796129893740",
+      "method": "GET",
+      "status": 200,
+      "bytes": 855,
+      "post_data": null,
+      "file": "019_fantasy_formula1_com_feeds_live_mixapi_json_buster_1796129893740.json"
+    },
+    {
+      "phase": "driver:player_click:0",
+      "url": "https://fantasy.formula1.com/feeds/live/mixapi.json?buster=1796129903740",
+      "method": "GET",
+      "status": 200,
+      "bytes": 855,
+      "post_data": null,
+      "file": "020_fantasy_formula1_com_feeds_live_mixapi_json_buster_1796129903740.json"
+    },
+    {
+      "phase": "driver:player_click:1",
+      "url": "https://fantasy.formula1.com/feeds/live/mixapi.json?buster=1796129913740",
+      "method": "GET",
+      "status": 200,
+      "bytes": 855,
+      "post_data": null,
+      "file": "021_fantasy_formula1_com_feeds_live_mixapi_json_buster_1796129913740.json"
+    },
+    {
+      "phase": "constructor:load",
+      "url": "https://consent.formula1.com/wrapper/v2/meta-data?hasCsp=true&accountId=1831&env=prod&metadata=%7B%22gdpr%22%3A%7B%7D%7D&propertyId=31416&scriptVersion=4.41.0&scriptType=unified",
+      "method": "GET",
+      "status": 200,
+      "bytes": 252,
+      "post_data": null,
+      "file": "022_consent_formula1_com_wrapper_v2_meta_data_hasCsp_true_accountId_1831_env_prod_metadata_7B_.json"
+    },
+    {
+      "phase": "constructor:load",
+      "url": "https://fantasy.formula1.com/feeds/v2/schedule/raceday_en.json?buster=20261201121035",
+      "method": "GET",
+      "status": 200,
+      "bytes": 176343,
+      "post_data": null,
+      "file": "023_fantasy_formula1_com_feeds_v2_schedule_raceday_en_json_buster_20261201121035.json"
+    },
+    {
+      "phase": "constructor:load",
+      "url": "https://fantasy.formula1.com/feeds/live/mixapi.json?buster=1796129917497",
+      "method": "GET",
+      "status": 200,
+      "bytes": 855,
+      "post_data": null,
+      "file": "024_fantasy_formula1_com_feeds_live_mixapi_json_buster_1796129917497.json"
+    },
+    {
+      "phase": "constructor:load",
+      "url": "https://fantasy.formula1.com/feeds/v2/apps/web_config.json?buster=20261201121033",
+      "method": "GET",
+      "status": 200,
+      "bytes": 124391,
+      "post_data": null,
+      "file": "025_fantasy_formula1_com_feeds_v2_apps_web_config_json_buster_20261201121033.json"
+    },
+    {
+      "phase": "constructor:load",
+      "url": "https://fantasy.formula1.com/feeds/v2/apps/web_config.json?buster=20261201121033",
+      "method": "GET",
+      "status": 200,
+      "bytes": 124391,
+      "post_data": null,
+      "file": "026_fantasy_formula1_com_feeds_v2_apps_web_config_json_buster_20261201121033.json"
+    },
+    {
+      "phase": "constructor:load",
+      "url": "https://fantasy.formula1.com/feeds/translations/web/en.json?buster=20261111083718",
+      "method": "GET",
+      "status": 200,
+      "bytes": 302945,
+      "post_data": null,
+      "file": "027_fantasy_formula1_com_feeds_translations_web_en_json_buster_20261111083718.json"
+    },
+    {
+      "phase": "constructor:load",
+      "url": "https://fantasy.formula1.com/feeds/v2/schedule/raceday_en.json?buster=20261201121035",
+      "method": "GET",
+      "status": 200,
+      "bytes": 176343,
+      "post_data": null,
+      "file": "028_fantasy_formula1_com_feeds_v2_schedule_raceday_en_json_buster_20261201121035.json"
+    },
+    {
+      "phase": "constructor:load",
+      "url": "https://fantasy.formula1.com/feeds/drivers/23_en.json?buster=20261201121035",
+      "method": "GET",
+      "status": 200,
+      "bytes": 75079,
+      "post_data": null,
+      "file": "029_fantasy_formula1_com_feeds_drivers_23_en_json_buster_20261201121035.json"
+    },
+    {
+      "phase": "constructor:load",
+      "url": "https://fantasy.formula1.com/feeds/v2/gamecontrol/announcementconfig_4.json?buster=20261111083718",
+      "method": "GET",
+      "status": 200,
+      "bytes": 7388,
+      "post_data": null,
+      "file": "030_fantasy_formula1_com_feeds_v2_gamecontrol_announcementconfig_4_json_buster_20261111083718.json"
+    },
+    {
+      "phase": "constructor:load",
+      "url": "https://fantasy.formula1.com/feeds/v2/statistics/driverconstructors_4.json?buster=20261201121002",
+      "method": "GET",
+      "status": 200,
+      "bytes": 119387,
+      "post_data": null,
+      "file": "031_fantasy_formula1_com_feeds_v2_statistics_driverconstructors_4_json_buster_20261201121002.json"
+    },
+    {
+      "phase": "constructor:load",
+      "url": "https://consent.formula1.com/wrapper/v2/messages?hasCsp=true&env=prod&body=%7B%22accountId%22%3A%221831%22%2C%22campaignEnv%22%3A%22prod%22%2C%22campaigns%22%3A%7B%22gdpr%22%3A%7B%22consentStatus%22%3A%7B%22hasConsentData%22%3Afalse%2C%22consentedToAll%22%3Afalse%2C%22consentedToAny%22%3Afalse%2C%22rejectedAny%22%3Afalse%7D%2C%22hasLocalData%22%3Afalse%2C%22targetingParams%22%3A%7B%7D%7D%7D%2C%22clientMMSOrigin%22%3A%22https%3A%2F%2Fconsent.formula1.com%22%2C%22hasCSP%22%3Atrue%2C%22includeData%22%3A%7B%22localState%22%3A%7B%22type%22%3A%22string%22%7D%2C%22actions%22%3A%7B%22type%22%3A%22RecordString%22%7D%2C%22cookies%22%3A%7B%22type%22%3A%22RecordString%22%7D%7D%2C%22propertyHref%22%3A%22https%3A%2F%2Fformula1.com%22%7D&localState=%7B%22gdpr%22%3A%7B%22mmsCookies%22%3A%5B%22_sp_v1_ss%3D1%3AH4sIAAAAAAAAAItWqo5RKimOUbLKK83J0YlRSkVil4AlqmtrlXTgyqKxMvJADIPaWFwGkC6hFAsAUx_0hZsAAAA%253D%22%5D%2C%22propertyId%22%3A31416%2C%22messageId%22%3A1406948%7D%7D&metadata=%7B%22gdpr%22%3A%7B%22applies%22%3Atrue%7D%7D&nonKeyedLocalState=%7B%22gdpr%22%3A%7B%22_sp_v1_data%22%3A%221211657%22%2C%22_sp_v1_p%22%3A%2232%22%7D%7D&ch=511353446512048387c86f&scriptVersion=4.41.0&scriptType=unified",
+      "method": "GET",
+      "status": 200,
+      "bytes": 59933,
+      "post_data": null,
+      "file": "032_consent_formula1_com_wrapper_v2_messages_hasCsp_true_env_prod_body_7B_22accountId_22_3A_22.json"
+    },
+    {
+      "phase": "constructor:load",
+      "url": "https://consent.formula1.com/consent/tcfv2/vendor-list/categories?siteId=31416",
+      "method": "GET",
+      "status": 200,
+      "bytes": 1643,
+      "post_data": null,
+      "file": "033_consent_formula1_com_consent_tcfv2_vendor_list_categories_siteId_31416.json"
+    },
+    {
+      "phase": "constructor:load",
+      "url": "https://consent.formula1.com/wrapper/v2/pv-data?hasCsp=true&env=prod&ch=511353446512048387c86f&scriptVersion=4.41.0&scriptType=unified",
+      "method": "POST",
+      "status": 200,
+      "bytes": 56,
+      "post_data": "{\"gdpr\":{\"applies\":true,\"categoryId\":1,\"consentStatus\":{\"rejectedAny\":false,\"rejectedLI\":false,\"consentedAll\":false,\"granularStatus\":{\"vendorConsent\":\"NONE\",\"vendorLegInt\":\"EMPTY_VL\",\"purposeConsent\":\"NONE\",\"purposeLegInt\":\"EMPTY_VL\",\"previousOptInAll\":false,\"defaultConsent\":true},\"hasConsentData\":false,\"consentedToAny\":false},\"euconsent\":\"CQujIwAQujIwAAGABCENC7FgAAAAAAAAACiQAAAAAAAA.IIzIB8C5USSFCADJ1IJsEIIAUQBAAQkAgAgAAAAAACBIAYAQEEAAAAAAAICACAAAAIAABAAAICAAAAAAAIIABIABgAAAAAAEAIAAAAAABAAAAAAAAAAAAAAAAAAAGAABAiQAAABIASEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABA.YAAAAAAAAAAA\",\"msgId\":1406948,\"subCategoryId\":5,\"prtnUUID\":\"753b614f-2787-49ee-bf1e-58791d1c46eb\",\"uuid\":\"637f9e1d-d863-4ff7-8de4-5cdd0a2979d6\",\"accountId\":\"1831\",\"siteId\":31416,\"propertyId\":31416,\"pubData\":{},\"withSiteActions\":\"true\",\"sampleRate\":1}}",
+      "file": "034_consent_formula1_com_wrapper_v2_pv_data_hasCsp_true_env_prod_ch_511353446512048387c86f_scr.json"
+    },
+    {
+      "phase": "constructor:value_for_money",
+      "url": "https://fantasy.formula1.com/feeds/live/mixapi.json?buster=1796129927498",
+      "method": "GET",
+      "status": 200,
+      "bytes": 855,
+      "post_data": null,
+      "file": "035_fantasy_formula1_com_feeds_live_mixapi_json_buster_1796129927498.json"
+    },
+    {
+      "phase": "constructor:value_for_money",
+      "url": "https://fantasy.formula1.com/feeds/live/mixapi.json?buster=1796129937498",
+      "method": "GET",
+      "status": 200,
+      "bytes": 855,
+      "post_data": null,
+      "file": "036_fantasy_formula1_com_feeds_live_mixapi_json_buster_1796129937498.json"
+    },
+    {
+      "phase": "constructor:click:Game Stats",
+      "url": "https://fantasy.formula1.com/feeds/live/mixapi.json?buster=1796129947498",
+      "method": "GET",
+      "status": 200,
+      "bytes": 855,
+      "post_data": null,
+      "file": "037_fantasy_formula1_com_feeds_live_mixapi_json_buster_1796129947498.json"
+    },
+    {
+      "phase": "constructor:click:Average Fantasy Points Scored",
+      "url": "https://fantasy.formula1.com/feeds/live/mixapi.json?buster=1796129957498",
+      "method": "GET",
+      "status": 200,
+      "bytes": 855,
+      "post_data": null,
+      "file": "038_fantasy_formula1_com_feeds_live_mixapi_json_buster_1796129957498.json"
+    },
+    {
+      "phase": "constructor:player_click:0",
+      "url": "https://fantasy.formula1.com/feeds/live/mixapi.json?buster=1796129967498",
+      "method": "GET",
+      "status": 200,
+      "bytes": 855,
+      "post_data": null,
+      "file": "039_fantasy_formula1_com_feeds_live_mixapi_json_buster_1796129967498.json"
+    },
+    {
+      "phase": "constructor:player_click:1",
+      "url": "https://fantasy.formula1.com/feeds/live/mixapi.json?buster=1796129977498",
+      "method": "GET",
+      "status": 200,
+      "bytes": 855,
+      "post_data": null,
+      "file": "040_fantasy_formula1_com_feeds_live_mixapi_json_buster_1796129977498.json"
+    }
+  ],
+  "discovered_labels": {
+    "driver": [
+      "1",
+      "10",
+      "12",
+      "14",
+      "16",
+      "17",
+      "18",
+      "19",
+      "2",
+      "20",
+      "21",
+      "23",
+      "24",
+      "25",
+      "26",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "AUTHENTICS",
+      "Accessibility Statement",
+      "Anti-Bribery",
+      "Average Fantasy Points Scored",
+      "Become an Affiliate",
+      "Beyond The Grid - the F1® podcast",
+      "CONSTRUCTOR",
+      "Code of Conduct",
+      "Cookie Preferences",
+      "Cookies Policy",
+      "DRIVER",
+      "Drivers",
+      "EXPERIENCES",
+      "F1 Betting Disclaimer",
+      "F1 Help Centre",
+      "F1 Members' Area",
+      "F1 Unlocked",
+      "F1® Corporate Site",
+      "F1® Fan Voice",
+      "FAQs",
+      "Fantasy & Gaming",
+      "Game rules",
+      "Gender Pay Report",
+      "Guidelines",
+      "HOSPITALITY",
+      "Home",
+      "How to play",
+      "Human Rights",
+      "Legal Notices",
+      "Live Timing",
+      "Modern Slavery Statement",
+      "News",
+      "Partners",
+      "Privacy Policy",
+      "Prizes",
+      "Results",
+      "STORE",
+      "Schedule",
+      "Selection %",
+      "Standings",
+      "Statistics",
+      "TICKETS",
+      "Teams",
+      "Terms of Use",
+      "Total Fantasy Points Scored",
+      "Valuation Changes",
+      "Value For Money",
+      "Video",
+      "What's New"
+    ],
+    "constructor": [
+      "1",
+      "10",
+      "11",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "AUTHENTICS",
+      "Accessibility Statement",
+      "Anti-Bribery",
+      "Average Fantasy Points Scored",
+      "Become an Affiliate",
+      "Beyond The Grid - the F1® podcast",
+      "CONSTRUCTOR",
+      "Code of Conduct",
+      "Constructor",
+      "Cookie Preferences",
+      "Cookies Policy",
+      "DRIVER",
+      "Drivers",
+      "EXPERIENCES",
+      "F1 Betting Disclaimer",
+      "F1 Help Centre",
+      "F1 Members' Area",
+      "F1 Unlocked",
+      "F1® Corporate Site",
+      "F1® Fan Voice",
+      "FAQs",
+      "Fantasy & Gaming",
+      "Game rules",
+      "Gender Pay Report",
+      "Guidelines",
+      "HOSPITALITY",
+      "Home",
+      "How to play",
+      "Human Rights",
+      "Legal Notices",
+      "Live Timing",
+      "Modern Slavery Statement",
+      "News",
+      "Partners",
+      "Privacy Policy",
+      "Prizes",
+      "Results",
+      "STORE",
+      "Schedule",
+      "Selection %",
+      "Standings",
+      "Statistics",
+      "TICKETS",
+      "Teams",
+      "Terms of Use",
+      "Total Fantasy Points Scored",
+      "Valuation Changes",
+      "Value For Money",
+      "Video",
+      "What's New"
+    ]
+  },
+  "clicks": [
+    {
+      "tab": "driver",
+      "label": "Race Stats",
+      "clicked": false
+    },
+    {
+      "tab": "driver",
+      "label": "Game Stats",
+      "clicked": false
+    },
+    {
+      "tab": "driver",
+      "label": "Total Fantasy Points Scored",
+      "clicked": false
+    },
+    {
+      "tab": "driver",
+      "label": "Average Fantasy Points Scored",
+      "clicked": false
+    },
+    {
+      "tab": "driver",
+      "label": "Value For Money",
+      "clicked": false
+    },
+    {
+      "tab": "driver",
+      "label": "player_image_0",
+      "clicked": true,
+      "url_after": "https://fantasy.formula1.com/en/statistics/details?tab=driver&filter=fPoints"
+    },
+    {
+      "tab": "driver",
+      "label": "player_image_1",
+      "clicked": true,
+      "url_after": "https://fantasy.formula1.com/en/statistics/details?tab=driver&filter=fPoints"
+    },
+    {
+      "tab": "constructor",
+      "label": "Race Stats",
+      "clicked": false
+    },
+    {
+      "tab": "constructor",
+      "label": "Game Stats",
+      "clicked": false
+    },
+    {
+      "tab": "constructor",
+      "label": "Total Fantasy Points Scored",
+      "clicked": false
+    },
+    {
+      "tab": "constructor",
+      "label": "Average Fantasy Points Scored",
+      "clicked": false
+    },
+    {
+      "tab": "constructor",
+      "label": "Value For Money",
+      "clicked": false
+    },
+    {
+      "tab": "constructor",
+      "label": "player_image_0",
+      "clicked": true,
+      "url_after": "https://fantasy.formula1.com/en/statistics/details?tab=constructor&filter=fPoints"
+    },
+    {
+      "tab": "constructor",
+      "label": "player_image_1",
+      "clicked": true,
+      "url_after": "https://fantasy.formula1.com/en/statistics/details?tab=constructor&filter=fPoints"
+    }
+  ],
+  "errors": []
+}
