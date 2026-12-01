@@ -207,6 +207,23 @@ def repair_missing_qualifying_times(rows):
     return rows, True
 
 
+def add_missing_qualifiers(qualifying, race_rows):
+    """A driver who is in the race results but has no qualifying row set no time in Q1.
+    The game gives -5 for that (no time set), and no position points. Returns (rows, driver_ids)."""
+    seen = {q["driver_id"] for q in qualifying}
+    added = []
+    for p in race_rows:
+        if p["driver_id"] not in seen:
+            qualifying.append({
+                "driver_id": p["driver_id"], "constructor_id": p["constructor_id"],
+                "position": None, "q1": None, "q2": None, "q3": None,
+                "reached_q2": False, "reached_q3": False, "no_time": True, "added": True,
+            })
+            seen.add(p["driver_id"])
+            added.append(p["driver_id"])
+    return qualifying, added
+
+
 def normalize_pit_stops(rows, driver_to_constructor):
     out = []
     for r in rows:
@@ -241,6 +258,9 @@ def rebuild_race(season, rnd, schedule_entry, raw_dir):
         qualifying, repaired = repair_missing_qualifying_times(qualifying)
         if repaired:
             notes.append("qualifying_times_missing_positions_used_q2_q3_estimated")
+        qualifying, added = add_missing_qualifiers(qualifying, race)
+        if added:
+            notes.append("no_qualifying_row_treated_as_no_time: " + ",".join(added))
 
     has_sprint = "Sprint" in schedule_entry
     sprint = None
