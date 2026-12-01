@@ -107,6 +107,27 @@ class NormalizeTests(unittest.TestCase):
         self.assertEqual(sum(r["reached_q3"] for r in fixed), 10)
         self.assertEqual(sum(r["reached_q2"] for r in fixed), 16)
 
+    def test_driver_without_qualifying_row_gets_no_time_penalty(self):
+        quali_rows = [
+            {"driver_id": "A", "constructor_id": "X", "position": 1, "q1": "1:20", "q2": "1:19",
+             "q3": "1:18", "reached_q2": True, "reached_q3": True, "no_time": False},
+        ]
+        race_rows = rh.normalize_classification([
+            {"Driver": {"driverId": "A"}, "Constructor": {"constructorId": "X"}, "number": "1",
+             "grid": "1", "position": "1", "positionText": "1", "status": "Finished"},
+            {"Driver": {"driverId": "B"}, "Constructor": {"constructorId": "X"}, "number": "2",
+             "grid": "2", "position": "2", "positionText": "2", "status": "Finished"},
+        ])
+        fixed, added = rh.add_missing_qualifiers(quali_rows, race_rows)
+        self.assertEqual(added, ["B"])
+        race = {"race_id": "t", "qualifying": fixed, "sprint": None, "race": race_rows,
+                "pit_stops": [], "overtakes": None, "driver_of_the_day": None}
+        scored = se.score_race_file(race, RULES)
+        self.assertEqual(scored["drivers"]["B"]["items"]["qualifying.no_time_nc_dsq"], -5)
+        self.assertEqual(scored["drivers"]["B"]["items"]["qualifying.position"], 0)
+        # team has one driver in Q3, so the constructor bonus is the one-in-Q3 tier
+        self.assertEqual(scored["constructors"]["X"]["items"]["qualifying.q2_q3_bonus"], 5)
+
     def test_no_repair_when_some_drivers_have_times(self):
         rows = [
             {"driver_id": "a", "position": 1, "no_time": False, "reached_q2": True, "reached_q3": True},
