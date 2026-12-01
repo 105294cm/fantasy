@@ -1,0 +1,65 @@
+{
+  "_readme": "Phase 0 draft. Manual overrides read by the prediction script before anything else. Use it for facts automatic data cannot see. Values below are illustrative, not real.",
+  "schema_version": 1,
+  "season": 2026,
+  "updated_at": "2026-01-01T00:00:00Z",
+
+  "entries": [
+    {
+      "id": "ov-001",
+      "race_id": "2026-05",
+      "type": "grid_penalty",
+      "driver_id": "driver_a",
+      "grid_places": 10,
+      "status": "confirmed",
+      "probability": 1.0,
+      "note": "power unit element change"
+    },
+    {
+      "id": "ov-002",
+      "race_id": "2026-05",
+      "type": "grid_penalty",
+      "driver_id": "driver_b",
+      "grid_places": 5,
+      "status": "possible",
+      "probability": 0.4,
+      "note": "new gearbox likely, not confirmed. Model weights this by probability"
+    },
+    {
+      "id": "ov-003",
+      "race_id": "2026-05",
+      "type": "pitlane_start",
+      "driver_id": "driver_c",
+      "status": "confirmed",
+      "probability": 1.0,
+      "note": "counts as starting behind the last car on the grid"
+    },
+    {
+      "id": "ov-004",
+      "race_id": "2026-05",
+      "type": "driver_availability",
+      "driver_id": "driver_d",
+      "status": "doubtful",
+      "probability_of_starting": 0.5,
+      "replacement_driver_id": null,
+      "note": "illness, decision expected before qualifying. Not starting means no-time (-5) and NC (-20) for owners"
+    },
+    {
+      "id": "ov-005",
+      "race_id": "2026-05",
+      "type": "team_upgrade",
+      "constructor_id": "team_x",
+      "expected_pace_change_pct": -0.3,
+      "reset_confidence": true,
+      "note": "big upgrade package, lower trust in older races and raise weight on this weekend's practice data"
+    }
+  ],
+
+  "_entry_types": {
+    "grid_penalty": "driver_id, grid_places, status (confirmed|possible), probability",
+    "pitlane_start": "driver_id, status, probability",
+    "driver_availability": "driver_id, status, probability_of_starting, replacement_driver_id",
+    "team_upgrade": "constructor_id, expected_pace_change_pct, reset_confidence",
+    "disqualification_or_other": "free text in note, reviewed by hand"
+  }
+}
