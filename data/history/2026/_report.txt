@@ -1,5 +1,5 @@
-2026-01 Australian Grand Prix        quali 19 race 22 classified 16 pitlane 0 sprint - stops  32
-    WARNING: 19 qualifying rows but 22 race rows
+2026-01 Australian Grand Prix        quali 22 race 22 classified 16 pitlane 0 sprint - stops  32
+    WARNING: no_qualifying_row_treated_as_no_time: max_verstappen,sainz,stroll
 2026-02 Chinese Grand Prix           quali 22 race 22 classified 15 pitlane 0 sprint Y stops  19
 2026-03 Japanese Grand Prix          quali 22 race 22 classified 20 pitlane 0 sprint - stops  29
 2026-04 Miami Grand Prix             quali 22 race 22 classified 18 pitlane 0 sprint Y stops  22
@@ -12,7 +12,8 @@
 2026-11 Hungarian Grand Prix         quali 22 race 22 classified 19 pitlane 0 sprint - stops  45
 2026-12 Dutch Grand Prix             quali 22 race 22 classified 17 pitlane 0 sprint Y stops  65
 2026-13 Italian Grand Prix           quali 22 race 22 classified 19 pitlane 0 sprint - stops  30
-2026-14 Spanish Grand Prix           quali 20 race 22 classified 18 pitlane 0 sprint - stops  25
+2026-14 Spanish Grand Prix           quali 22 race 22 classified 18 pitlane 0 sprint - stops  25
+    WARNING: no_qualifying_row_treated_as_no_time: stroll,bearman
 2026-15 Azerbaijan Grand Prix        quali 22 race 22 classified 16 pitlane 0 sprint - stops  36
 2026-16 Bahrain Grand Prix in Malays quali 22 race 22 classified 20 pitlane 0 sprint - stops  73
 2026-17 Singapore Grand Prix         quali 22 race 22 classified 19 pitlane 0 sprint Y stops  25
@@ -23,4 +24,4 @@
 2026-22 Qatar Grand Prix             quali 22 race 22 classified 19 pitlane 0 sprint - stops  41
     WARNING: qualifying_times_missing_positions_used_q2_q3_estimated
 
-22 races, 2 with warnings
+22 races, 3 with warnings
