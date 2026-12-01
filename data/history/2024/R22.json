@@ -1,0 +1,814 @@
+{
+ "season": 2024,
+ "round": 22,
+ "race_id": "2024-22",
+ "race_name": "Las Vegas Grand Prix",
+ "date": "2024-11-23",
+ "has_sprint": false,
+ "qualifying": [
+  {
+   "driver_id": "russell",
+   "constructor_id": "mercedes",
+   "position": 1,
+   "q1": "1:33.186",
+   "q2": "1:32.779",
+   "q3": "1:32.312",
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false
+  },
+  {
+   "driver_id": "sainz",
+   "constructor_id": "ferrari",
+   "position": 2,
+   "q1": "1:33.484",
+   "q2": "1:32.711",
+   "q3": "1:32.410",
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false
+  },
+  {
+   "driver_id": "gasly",
+   "constructor_id": "alpine",
+   "position": 3,
+   "q1": "1:33.691",
+   "q2": "1:32.879",
+   "q3": "1:32.664",
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false
+  },
+  {
+   "driver_id": "leclerc",
+   "constructor_id": "ferrari",
+   "position": 4,
+   "q1": "1:33.446",
+   "q2": "1:33.016",
+   "q3": "1:32.783",
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false
+  },
+  {
+   "driver_id": "max_verstappen",
+   "constructor_id": "red_bull",
+   "position": 5,
+   "q1": "1:33.299",
+   "q2": "1:33.085",
+   "q3": "1:32.797",
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false
+  },
+  {
+   "driver_id": "norris",
+   "constructor_id": "mclaren",
+   "position": 6,
+   "q1": "1:33.592",
+   "q2": "1:33.099",
+   "q3": "1:33.008",
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false
+  },
+  {
+   "driver_id": "tsunoda",
+   "constructor_id": "rb",
+   "position": 7,
+   "q1": "1:33.789",
+   "q2": "1:33.089",
+   "q3": "1:33.029",
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false
+  },
+  {
+   "driver_id": "piastri",
+   "constructor_id": "mclaren",
+   "position": 8,
+   "q1": "1:33.450",
+   "q2": "1:33.024",
+   "q3": "1:33.033",
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false
+  },
+  {
+   "driver_id": "hulkenberg",
+   "constructor_id": "haas",
+   "position": 9,
+   "q1": "1:33.920",
+   "q2": "1:33.114",
+   "q3": "1:33.062",
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false
+  },
+  {
+   "driver_id": "hamilton",
+   "constructor_id": "mercedes",
+   "position": 10,
+   "q1": "1:33.225",
+   "q2": "1:32.567",
+   "q3": "1:48.106",
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false
+  },
+  {
+   "driver_id": "ocon",
+   "constructor_id": "alpine",
+   "position": 11,
+   "q1": "1:33.968",
+   "q2": "1:33.221",
+   "q3": null,
+   "reached_q2": true,
+   "reached_q3": false,
+   "no_time": false
+  },
+  {
+   "driver_id": "kevin_magnussen",
+   "constructor_id": "haas",
+   "position": 12,
+   "q1": "1:33.991",
+   "q2": "1:33.297",
+   "q3": null,
+   "reached_q2": true,
+   "reached_q3": false,
+   "no_time": false
+  },
+  {
+   "driver_id": "zhou",
+   "constructor_id": "sauber",
+   "position": 13,
+   "q1": "1:34.079",
+   "q2": "1:33.566",
+   "q3": null,
+   "reached_q2": true,
+   "reached_q3": false,
+   "no_time": false
+  },
+  {
+   "driver_id": "colapinto",
+   "constructor_id": "williams",
+   "position": 14,
+   "q1": "1:33.746",
+   "q2": "1:33.749",
+   "q3": null,
+   "reached_q2": true,
+   "reached_q3": false,
+   "no_time": false
+  },
+  {
+   "driver_id": "lawson",
+   "constructor_id": "rb",
+   "position": 15,
+   "q1": "1:34.087",
+   "q2": "1:34.257",
+   "q3": null,
+   "reached_q2": true,
+   "reached_q3": false,
+   "no_time": false
+  },
+  {
+   "driver_id": "perez",
+   "constructor_id": "red_bull",
+   "position": 16,
+   "q1": "1:34.155",
+   "q2": null,
+   "q3": null,
+   "reached_q2": false,
+   "reached_q3": false,
+   "no_time": false
+  },
+  {
+   "driver_id": "alonso",
+   "constructor_id": "aston_martin",
+   "position": 17,
+   "q1": "1:34.258",
+   "q2": null,
+   "q3": null,
+   "reached_q2": false,
+   "reached_q3": false,
+   "no_time": false
+  },
+  {
+   "driver_id": "albon",
+   "constructor_id": "williams",
+   "position": 18,
+   "q1": "1:34.425",
+   "q2": null,
+   "q3": null,
+   "reached_q2": false,
+   "reached_q3": false,
+   "no_time": false
+  },
+  {
+   "driver_id": "bottas",
+   "constructor_id": "sauber",
+   "position": 19,
+   "q1": "1:34.430",
+   "q2": null,
+   "q3": null,
+   "reached_q2": false,
+   "reached_q3": false,
+   "no_time": false
+  },
+  {
+   "driver_id": "stroll",
+   "constructor_id": "aston_martin",
+   "position": 20,
+   "q1": "1:34.484",
+   "q2": null,
+   "q3": null,
+   "reached_q2": false,
+   "reached_q3": false,
+   "no_time": false
+  }
+ ],
+ "sprint": null,
+ "race": [
+  {
+   "driver_id": "russell",
+   "constructor_id": "mercedes",
+   "number": 63,
+   "grid_official": 1,
+   "finish_position": 1,
+   "classified": true,
+   "dsq": false,
+   "status": "Finished",
+   "fastest_lap": false,
+   "grid_effective": 1,
+   "pit_lane_start": false
+  },
+  {
+   "driver_id": "sainz",
+   "constructor_id": "ferrari",
+   "number": 55,
+   "grid_official": 2,
+   "finish_position": 3,
+   "classified": true,
+   "dsq": false,
+   "status": "Finished",
+   "fastest_lap": false,
+   "grid_effective": 2,
+   "pit_lane_start": false
+  },
+  {
+   "driver_id": "gasly",
+   "constructor_id": "alpine",
+   "number": 10,
+   "grid_official": 3,
+   "finish_position": null,
+   "classified": false,
+   "dsq": false,
+   "status": "Retired",
+   "fastest_lap": false,
+   "grid_effective": 3,
+   "pit_lane_start": false
+  },
+  {
+   "driver_id": "leclerc",
+   "constructor_id": "ferrari",
+   "number": 16,
+   "grid_official": 4,
+   "finish_position": 4,
+   "classified": true,
+   "dsq": false,
+   "status": "Finished",
+   "fastest_lap": false,
+   "grid_effective": 4,
+   "pit_lane_start": false
+  },
+  {
+   "driver_id": "max_verstappen",
+   "constructor_id": "red_bull",
+   "number": 1,
+   "grid_official": 5,
+   "finish_position": 5,
+   "classified": true,
+   "dsq": false,
+   "status": "Finished",
+   "fastest_lap": false,
+   "grid_effective": 5,
+   "pit_lane_start": false
+  },
+  {
+   "driver_id": "norris",
+   "constructor_id": "mclaren",
+   "number": 4,
+   "grid_official": 6,
+   "finish_position": 6,
+   "classified": true,
+   "dsq": false,
+   "status": "Finished",
+   "fastest_lap": true,
+   "grid_effective": 6,
+   "pit_lane_start": false
+  },
+  {
+   "driver_id": "tsunoda",
+   "constructor_id": "rb",
+   "number": 22,
+   "grid_official": 7,
+   "finish_position": 9,
+   "classified": true,
+   "dsq": false,
+   "status": "Finished",
+   "fastest_lap": false,
+   "grid_effective": 7,
+   "pit_lane_start": false
+  },
+  {
+   "driver_id": "piastri",
+   "constructor_id": "mclaren",
+   "number": 81,
+   "grid_official": 8,
+   "finish_position": 7,
+   "classified": true,
+   "dsq": false,
+   "status": "Finished",
+   "fastest_lap": false,
+   "grid_effective": 8,
+   "pit_lane_start": false
+  },
+  {
+   "driver_id": "hulkenberg",
+   "constructor_id": "haas",
+   "number": 27,
+   "grid_official": 9,
+   "finish_position": 8,
+   "classified": true,
+   "dsq": false,
+   "status": "Finished",
+   "fastest_lap": false,
+   "grid_effective": 9,
+   "pit_lane_start": false
+  },
+  {
+   "driver_id": "hamilton",
+   "constructor_id": "mercedes",
+   "number": 44,
+   "grid_official": 10,
+   "finish_position": 2,
+   "classified": true,
+   "dsq": false,
+   "status": "Finished",
+   "fastest_lap": false,
+   "grid_effective": 10,
+   "pit_lane_start": false
+  },
+  {
+   "driver_id": "ocon",
+   "constructor_id": "alpine",
+   "number": 31,
+   "grid_official": 11,
+   "finish_position": 17,
+   "classified": true,
+   "dsq": false,
+   "status": "Lapped",
+   "fastest_lap": false,
+   "grid_effective": 11,
+   "pit_lane_start": false
+  },
+  {
+   "driver_id": "kevin_magnussen",
+   "constructor_id": "haas",
+   "number": 20,
+   "grid_official": 12,
+   "finish_position": 12,
+   "classified": true,
+   "dsq": false,
+   "status": "Finished",
+   "fastest_lap": false,
+   "grid_effective": 12,
+   "pit_lane_start": false
+  },
+  {
+   "driver_id": "zhou",
+   "constructor_id": "sauber",
+   "number": 24,
+   "grid_official": 13,
+   "finish_position": 13,
+   "classified": true,
+   "dsq": false,
+   "status": "Finished",
+   "fastest_lap": false,
+   "grid_effective": 13,
+   "pit_lane_start": false
+  },
+  {
+   "driver_id": "lawson",
+   "constructor_id": "rb",
+   "number": 30,
+   "grid_official": 14,
+   "finish_position": 16,
+   "classified": true,
+   "dsq": false,
+   "status": "Finished",
+   "fastest_lap": false,
+   "grid_effective": 14,
+   "pit_lane_start": false
+  },
+  {
+   "driver_id": "perez",
+   "constructor_id": "red_bull",
+   "number": 11,
+   "grid_official": 15,
+   "finish_position": 10,
+   "classified": true,
+   "dsq": false,
+   "status": "Finished",
+   "fastest_lap": false,
+   "grid_effective": 15,
+   "pit_lane_start": false
+  },
+  {
+   "driver_id": "alonso",
+   "constructor_id": "aston_martin",
+   "number": 14,
+   "grid_official": 16,
+   "finish_position": 11,
+   "classified": true,
+   "dsq": false,
+   "status": "Finished",
+   "fastest_lap": false,
+   "grid_effective": 16,
+   "pit_lane_start": false
+  },
+  {
+   "driver_id": "albon",
+   "constructor_id": "williams",
+   "number": 23,
+   "grid_official": 17,
+   "finish_position": null,
+   "classified": false,
+   "dsq": false,
+   "status": "Retired",
+   "fastest_lap": false,
+   "grid_effective": 17,
+   "pit_lane_start": false
+  },
+  {
+   "driver_id": "stroll",
+   "constructor_id": "aston_martin",
+   "number": 18,
+   "grid_official": 18,
+   "finish_position": 15,
+   "classified": true,
+   "dsq": false,
+   "status": "Finished",
+   "fastest_lap": false,
+   "grid_effective": 18,
+   "pit_lane_start": false
+  },
+  {
+   "driver_id": "bottas",
+   "constructor_id": "sauber",
+   "number": 77,
+   "grid_official": 19,
+   "finish_position": 18,
+   "classified": true,
+   "dsq": false,
+   "status": "Lapped",
+   "fastest_lap": false,
+   "grid_effective": 19,
+   "pit_lane_start": false
+  },
+  {
+   "driver_id": "colapinto",
+   "constructor_id": "williams",
+   "number": 43,
+   "grid_official": 20,
+   "finish_position": 14,
+   "classified": true,
+   "dsq": false,
+   "status": "Finished",
+   "fastest_lap": false,
+   "grid_effective": 20,
+   "pit_lane_start": false
+  }
+ ],
+ "pit_stops": [
+  {
+   "driver_id": "alonso",
+   "constructor_id": "aston_martin",
+   "stop": 1,
+   "lap": 4,
+   "lane_duration_seconds": 21.407,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "leclerc",
+   "constructor_id": "ferrari",
+   "stop": 1,
+   "lap": 9,
+   "lane_duration_seconds": 21.329,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "norris",
+   "constructor_id": "mclaren",
+   "stop": 1,
+   "lap": 9,
+   "lane_duration_seconds": 21.194,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "albon",
+   "constructor_id": "williams",
+   "stop": 1,
+   "lap": 9,
+   "lane_duration_seconds": 22.012,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "stroll",
+   "constructor_id": "aston_martin",
+   "stop": 1,
+   "lap": 9,
+   "lane_duration_seconds": 34.863,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "sainz",
+   "constructor_id": "ferrari",
+   "stop": 1,
+   "lap": 10,
+   "lane_duration_seconds": 21.048,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "gasly",
+   "constructor_id": "alpine",
+   "stop": 1,
+   "lap": 10,
+   "lane_duration_seconds": 22.179,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "tsunoda",
+   "constructor_id": "rb",
+   "stop": 1,
+   "lap": 10,
+   "lane_duration_seconds": 21.168,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "piastri",
+   "constructor_id": "mclaren",
+   "stop": 1,
+   "lap": 10,
+   "lane_duration_seconds": 27.732,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "max_verstappen",
+   "constructor_id": "red_bull",
+   "stop": 1,
+   "lap": 11,
+   "lane_duration_seconds": 20.697,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "ocon",
+   "constructor_id": "alpine",
+   "stop": 1,
+   "lap": 11,
+   "lane_duration_seconds": 15.79,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "zhou",
+   "constructor_id": "sauber",
+   "stop": 1,
+   "lap": 11,
+   "lane_duration_seconds": 22.96,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "lawson",
+   "constructor_id": "rb",
+   "stop": 1,
+   "lap": 11,
+   "lane_duration_seconds": 21.049,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "russell",
+   "constructor_id": "mercedes",
+   "stop": 1,
+   "lap": 12,
+   "lane_duration_seconds": 21.072,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "ocon",
+   "constructor_id": "alpine",
+   "stop": 2,
+   "lap": 12,
+   "lane_duration_seconds": 21.142,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "hamilton",
+   "constructor_id": "mercedes",
+   "stop": 1,
+   "lap": 13,
+   "lane_duration_seconds": 21.067,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "hulkenberg",
+   "constructor_id": "haas",
+   "stop": 1,
+   "lap": 14,
+   "lane_duration_seconds": 21.511,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "colapinto",
+   "constructor_id": "williams",
+   "stop": 1,
+   "lap": 16,
+   "lane_duration_seconds": 21.17,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "perez",
+   "constructor_id": "red_bull",
+   "stop": 1,
+   "lap": 17,
+   "lane_duration_seconds": 21.294,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "kevin_magnussen",
+   "constructor_id": "haas",
+   "stop": 1,
+   "lap": 17,
+   "lane_duration_seconds": 21.963,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "bottas",
+   "constructor_id": "sauber",
+   "stop": 1,
+   "lap": 17,
+   "lane_duration_seconds": 21.623,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "alonso",
+   "constructor_id": "aston_martin",
+   "stop": 2,
+   "lap": 24,
+   "lane_duration_seconds": 21.407,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "piastri",
+   "constructor_id": "mclaren",
+   "stop": 2,
+   "lap": 25,
+   "lane_duration_seconds": 21.082,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "colapinto",
+   "constructor_id": "williams",
+   "stop": 2,
+   "lap": 26,
+   "lane_duration_seconds": 21.221,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "max_verstappen",
+   "constructor_id": "red_bull",
+   "stop": 2,
+   "lap": 27,
+   "lane_duration_seconds": 22.254,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "hamilton",
+   "constructor_id": "mercedes",
+   "stop": 2,
+   "lap": 27,
+   "lane_duration_seconds": 21.355,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "sainz",
+   "constructor_id": "ferrari",
+   "stop": 2,
+   "lap": 28,
+   "lane_duration_seconds": 20.879,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "stroll",
+   "constructor_id": "aston_martin",
+   "stop": 2,
+   "lap": 28,
+   "lane_duration_seconds": 21.588,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "tsunoda",
+   "constructor_id": "rb",
+   "stop": 2,
+   "lap": 29,
+   "lane_duration_seconds": 21.208,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "norris",
+   "constructor_id": "mclaren",
+   "stop": 2,
+   "lap": 30,
+   "lane_duration_seconds": 20.668,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "leclerc",
+   "constructor_id": "ferrari",
+   "stop": 2,
+   "lap": 31,
+   "lane_duration_seconds": 21.585,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "russell",
+   "constructor_id": "mercedes",
+   "stop": 2,
+   "lap": 32,
+   "lane_duration_seconds": 20.975,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "perez",
+   "constructor_id": "red_bull",
+   "stop": 2,
+   "lap": 32,
+   "lane_duration_seconds": 21.034,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "hulkenberg",
+   "constructor_id": "haas",
+   "stop": 2,
+   "lap": 33,
+   "lane_duration_seconds": 21.702,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "zhou",
+   "constructor_id": "sauber",
+   "stop": 2,
+   "lap": 34,
+   "lane_duration_seconds": 21.761,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "bottas",
+   "constructor_id": "sauber",
+   "stop": 2,
+   "lap": 35,
+   "lane_duration_seconds": 22.821,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "lawson",
+   "constructor_id": "rb",
+   "stop": 2,
+   "lap": 38,
+   "lane_duration_seconds": 20.642,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "ocon",
+   "constructor_id": "alpine",
+   "stop": 3,
+   "lap": 45,
+   "lane_duration_seconds": 21.858,
+   "stop_duration_seconds": null
+  },
+  {
+   "driver_id": "norris",
+   "constructor_id": "mclaren",
+   "stop": 3,
+   "lap": 48,
+   "lane_duration_seconds": 21.059,
+   "stop_duration_seconds": null
+  }
+ ],
+ "overtakes": null,
+ "driver_of_the_day": null,
+ "sources": {
+  "results": "jolpica-f1",
+  "pit_stops": "jolpica-f1 (pit lane time only)"
+ },
+ "notes": []
+}
