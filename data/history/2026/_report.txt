@@ -1,0 +1,26 @@
+2026-01 Australian Grand Prix        quali 19 race 22 classified 16 pitlane 0 sprint - stops  32
+    WARNING: 19 qualifying rows but 22 race rows
+2026-02 Chinese Grand Prix           quali 22 race 22 classified 15 pitlane 0 sprint Y stops  19
+2026-03 Japanese Grand Prix          quali 22 race 22 classified 20 pitlane 0 sprint - stops  29
+2026-04 Miami Grand Prix             quali 22 race 22 classified 18 pitlane 0 sprint Y stops  22
+2026-05 Canadian Grand Prix          quali 22 race 22 classified 16 pitlane 0 sprint Y stops  34
+2026-06 Monaco Grand Prix            quali 22 race 22 classified 16 pitlane 0 sprint - stops  86
+2026-07 Barcelona Grand Prix         quali 22 race 22 classified 17 pitlane 0 sprint - stops  48
+2026-08 Austrian Grand Prix          quali 22 race 22 classified 18 pitlane 0 sprint - stops  41
+2026-09 British Grand Prix           quali 22 race 22 classified 20 pitlane 0 sprint Y stops  51
+2026-10 Belgian Grand Prix           quali 22 race 22 classified 19 pitlane 0 sprint - stops  28
+2026-11 Hungarian Grand Prix         quali 22 race 22 classified 19 pitlane 0 sprint - stops  45
+2026-12 Dutch Grand Prix             quali 22 race 22 classified 17 pitlane 0 sprint Y stops  65
+2026-13 Italian Grand Prix           quali 22 race 22 classified 19 pitlane 0 sprint - stops  30
+2026-14 Spanish Grand Prix           quali 20 race 22 classified 18 pitlane 0 sprint - stops  25
+2026-15 Azerbaijan Grand Prix        quali 22 race 22 classified 16 pitlane 0 sprint - stops  36
+2026-16 Bahrain Grand Prix in Malays quali 22 race 22 classified 20 pitlane 0 sprint - stops  73
+2026-17 Singapore Grand Prix         quali 22 race 22 classified 19 pitlane 0 sprint Y stops  25
+2026-18 United States Grand Prix     quali 22 race 22 classified 19 pitlane 0 sprint - stops  32
+2026-19 Mexico City Grand Prix       quali 22 race 22 classified 17 pitlane 0 sprint - stops  58
+2026-20 Brazilian Grand Prix         quali 22 race 22 classified 20 pitlane 0 sprint - stops  58
+2026-21 Las Vegas Grand Prix         quali 22 race 22 classified 19 pitlane 0 sprint - stops  23
+2026-22 Qatar Grand Prix             quali 22 race 22 classified 19 pitlane 0 sprint - stops  41
+    WARNING: qualifying_times_missing_positions_used_q2_q3_estimated
+
+22 races, 2 with warnings
