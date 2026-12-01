@@ -1,0 +1,1101 @@
+{
+  "name": "Footer Partners",
+  "identifier": "footer-partners",
+  "partnersPageLink": {
+    "title": "Our partners",
+    "imageFile": [
+      {
+        "img": "https://media.formula1.com/image/upload/content/dam/fom-website/subscribe-to-f1/f1_logo_fallback.png",
+        "url": "https://media.formula1.com/image/upload/content/dam/fom-website/subscribe-to-f1/f1_logo_fallback.png",
+        "mobileURL": "https://media.formula1.com/image/upload/content/dam/fom-website/subscribe-to-f1/f1_logo_fallback.png",
+        "path": "/content/dam/fom-website/subscribe-to-f1/f1_logo_fallback.png",
+        "public_id": "content/dam/fom-website/subscribe-to-f1/f1_logo_fallback",
+        "alt": "f1_logo_fallback.png",
+        "raw_transformation": "f_auto/q_auto"
+      }
+    ],
+    "altText": "f1_logo_fallback.png",
+    "caption": "f1_logo_fallback.png",
+    "webUrl": "https://formula1.com/en/toolbar/partners.html",
+    "contentType": "atomImage"
+  },
+  "globalPartners": [
+    {
+      "name": "LVMH",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314666/common/f1/logo/lvmh/logolvmhlight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314666/common/f1/logo/lvmh/logolvmhlight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314666/common/f1/logo/lvmh/logolvmhlight.png",
+          "path": "/common/f1/2025/logo/lvmh/2025logolvmhlight.png.png",
+          "public_id": "common/f1/2025/logo/lvmh/2025logolvmhlight.png",
+          "alt": "pirelli.png",
+          "raw_transformation": "f_auto/q_auto"
+        }
+      ],
+      "logoImageAlt": "LVMH",
+      "partnerUrl": "https://www.lvmh.com/en",
+      "excludedCountries": [
+        {
+          "name": "Afghanistan",
+          "iso2": "AF",
+          "contentType": "country"
+        },
+        {
+          "name": "Algeria",
+          "iso2": "DZ",
+          "contentType": "country"
+        },
+        {
+          "name": "Bahrain",
+          "iso2": "BH",
+          "contentType": "country"
+        },
+        {
+          "name": "Bangladesh",
+          "iso2": "BD",
+          "contentType": "country"
+        },
+        {
+          "name": "Belarus",
+          "iso2": "BY",
+          "contentType": "country"
+        },
+        {
+          "name": "Brunei",
+          "iso2": "BN",
+          "contentType": "country"
+        },
+        {
+          "name": "Egypt",
+          "iso2": "EG",
+          "contentType": "country"
+        },
+        {
+          "name": "Eritrea",
+          "iso2": "ER",
+          "contentType": "country"
+        },
+        {
+          "name": "Gambia",
+          "iso2": "GM",
+          "contentType": "country"
+        },
+        {
+          "name": "Indonesia",
+          "iso2": "ID",
+          "contentType": "country"
+        },
+        {
+          "name": "Kazakhstan",
+          "iso2": "KZ",
+          "contentType": "country"
+        },
+        {
+          "name": "Kuwait",
+          "iso2": "KW",
+          "contentType": "country"
+        },
+        {
+          "name": "Lebanon",
+          "iso2": "LB",
+          "contentType": "country"
+        },
+        {
+          "name": "Libya",
+          "iso2": "LY",
+          "contentType": "country"
+        },
+        {
+          "name": "Lithuania",
+          "iso2": "LT",
+          "contentType": "country"
+        },
+        {
+          "name": "Malaysia",
+          "iso2": "MY",
+          "contentType": "country"
+        },
+        {
+          "name": "Mauritania",
+          "iso2": "MR",
+          "contentType": "country"
+        },
+        {
+          "name": "Morocco",
+          "iso2": "MA",
+          "contentType": "country"
+        },
+        {
+          "name": "Norway",
+          "iso2": "NO",
+          "contentType": "country"
+        },
+        {
+          "name": "Oman",
+          "iso2": "OM",
+          "contentType": "country"
+        },
+        {
+          "name": "Pakistan",
+          "iso2": "PK",
+          "contentType": "country"
+        },
+        {
+          "name": "Qatar",
+          "iso2": "QA",
+          "contentType": "country"
+        },
+        {
+          "name": "Russia",
+          "iso2": "RU",
+          "contentType": "country"
+        },
+        {
+          "name": "Saudi Arabia",
+          "iso2": "SA",
+          "contentType": "country"
+        },
+        {
+          "name": "Somalia",
+          "iso2": "SO",
+          "contentType": "country"
+        },
+        {
+          "name": "South Africa",
+          "iso2": "ZA",
+          "contentType": "country"
+        },
+        {
+          "name": "Sri Lanka",
+          "iso2": "LK",
+          "contentType": "country"
+        },
+        {
+          "name": "Thailand",
+          "iso2": "TH",
+          "contentType": "country"
+        },
+        {
+          "name": "Turkey",
+          "iso2": "TR",
+          "contentType": "country"
+        },
+        {
+          "name": "United Arab Emirates",
+          "iso2": "AE",
+          "contentType": "country"
+        },
+        {
+          "name": "Uzbekistan",
+          "iso2": "UZ",
+          "contentType": "country"
+        }
+      ],
+      "title": "LVMH",
+      "contentType": "partner"
+    },
+    {
+      "name": "Pirelli",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314659/common/f1/logo/pirelli/logopirellilight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314659/common/f1/logo/pirelli/logopirellilight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314659/common/f1/logo/pirelli/logopirellilight.png",
+          "path": "/common/f1/2025/logo/pirelli/2025logopirellilightmiddle.png.png",
+          "public_id": "common/f1/2025/logo/pirelli/2025logopirellilightmiddle.png",
+          "alt": "pirelli.png",
+          "raw_transformation": "f_auto/q_auto"
+        }
+      ],
+      "logoImageAlt": "Pirelli",
+      "partnerUrl": "http://bit.ly/2IjWDjE",
+      "title": "Pirelli",
+      "contentType": "partner"
+    },
+    {
+      "name": "Aramco",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314670/common/f1/logo/aramco/logoaramcolight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314670/common/f1/logo/aramco/logoaramcolight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314670/common/f1/logo/aramco/logoaramcolight.png",
+          "path": "/common/f1/2025/logo/aramco/2025logoaramcolight.png",
+          "public_id": "common/f1/2025/logo/aramco/2025logoaramcolight",
+          "alt": "aramco.png",
+          "raw_transformation": "f_auto/q_auto"
+        }
+      ],
+      "logoImageAlt": "Aramco",
+      "partnerUrl": "https://www.saudiaramco.com/",
+      "title": "Aramco",
+      "contentType": "partner"
+    },
+    {
+      "name": "Heineken",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314664/common/f1/logo/heineken/logoheinekenlight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314664/common/f1/logo/heineken/logoheinekenlight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314664/common/f1/logo/heineken/logoheinekenlight.png",
+          "path": "/common/f1/2025/logo/heineken/2025logoheinekenlight.png",
+          "public_id": "common/f1/2025/logo/heineken/2025logoheinekenlight",
+          "alt": "2025logoheinekenlight.png",
+          "raw_transformation": "f_auto/q_auto"
+        }
+      ],
+      "logoImageAlt": "Heineken",
+      "partnerUrl": "https://www.heineken.com/",
+      "excludedCountries": [
+        {
+          "name": "Afghanistan",
+          "iso2": "AF",
+          "contentType": "country"
+        },
+        {
+          "name": "Algeria",
+          "iso2": "DZ",
+          "contentType": "country"
+        },
+        {
+          "name": "Bahrain",
+          "iso2": "BH",
+          "contentType": "country"
+        },
+        {
+          "name": "Bangladesh",
+          "iso2": "BD",
+          "contentType": "country"
+        },
+        {
+          "name": "Belarus",
+          "iso2": "BY",
+          "contentType": "country"
+        },
+        {
+          "name": "Brunei",
+          "iso2": "BN",
+          "contentType": "country"
+        },
+        {
+          "name": "Egypt",
+          "iso2": "EG",
+          "contentType": "country"
+        },
+        {
+          "name": "Eritrea",
+          "iso2": "ER",
+          "contentType": "country"
+        },
+        {
+          "name": "Gambia",
+          "iso2": "GM",
+          "contentType": "country"
+        },
+        {
+          "name": "Indonesia",
+          "iso2": "ID",
+          "contentType": "country"
+        },
+        {
+          "name": "Kazakhstan",
+          "iso2": "KZ",
+          "contentType": "country"
+        },
+        {
+          "name": "Kuwait",
+          "iso2": "KW",
+          "contentType": "country"
+        },
+        {
+          "name": "Lebanon",
+          "iso2": "LB",
+          "contentType": "country"
+        },
+        {
+          "name": "Libya",
+          "iso2": "LY",
+          "contentType": "country"
+        },
+        {
+          "name": "Lithuania",
+          "iso2": "LT",
+          "contentType": "country"
+        },
+        {
+          "name": "Malaysia",
+          "iso2": "MY",
+          "contentType": "country"
+        },
+        {
+          "name": "Mauritania",
+          "iso2": "MR",
+          "contentType": "country"
+        },
+        {
+          "name": "Morocco",
+          "iso2": "MA",
+          "contentType": "country"
+        },
+        {
+          "name": "Norway",
+          "iso2": "NO",
+          "contentType": "country"
+        },
+        {
+          "name": "Oman",
+          "iso2": "OM",
+          "contentType": "country"
+        },
+        {
+          "name": "Pakistan",
+          "iso2": "PK",
+          "contentType": "country"
+        },
+        {
+          "name": "Qatar",
+          "iso2": "QA",
+          "contentType": "country"
+        },
+        {
+          "name": "Russia",
+          "iso2": "RU",
+          "contentType": "country"
+        },
+        {
+          "name": "Saudi Arabia",
+          "iso2": "SA",
+          "contentType": "country"
+        },
+        {
+          "name": "Somalia",
+          "iso2": "SO",
+          "contentType": "country"
+        },
+        {
+          "name": "South Africa",
+          "iso2": "ZA",
+          "contentType": "country"
+        },
+        {
+          "name": "Sri Lanka",
+          "iso2": "LK",
+          "contentType": "country"
+        },
+        {
+          "name": "Thailand",
+          "iso2": "TH",
+          "contentType": "country"
+        },
+        {
+          "name": "Turkey",
+          "iso2": "TR",
+          "contentType": "country"
+        },
+        {
+          "name": "United Arab Emirates",
+          "iso2": "AE",
+          "contentType": "country"
+        },
+        {
+          "name": "Uzbekistan",
+          "iso2": "UZ",
+          "contentType": "country"
+        }
+      ],
+      "title": "Heineken",
+      "contentType": "partner"
+    },
+    {
+      "name": "AWS",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314676/common/f1/logo/aws/logoawslight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314676/common/f1/logo/aws/logoawslight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314676/common/f1/logo/aws/logoawslight.png",
+          "path": "/common/f1/2025/logo/aws/2025logoawsgloballight.png",
+          "public_id": "common/f1/2025/logo/aws/2025logoawsgloballight",
+          "alt": "2025logoawsgloballight.png",
+          "raw_transformation": "f_auto/q_auto"
+        }
+      ],
+      "logoImageAlt": "AWS",
+      "partnerUrl": "https://aws.amazon.com/f1/",
+      "title": "AWS",
+      "contentType": "partner"
+    },
+    {
+      "name": "Lenovo",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314654/common/f1/logo/lenovo/logolenovolight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314654/common/f1/logo/lenovo/logolenovolight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314654/common/f1/logo/lenovo/logolenovolight.png",
+          "path": "/common/f1/2025/logo/lenovo/2025logolenovolight.png",
+          "public_id": "common/f1/2025/logo/lenovo/2025logolenovolight",
+          "alt": "lenovo.png",
+          "raw_transformation": "f_auto/q_auto"
+        }
+      ],
+      "logoImageAlt": "Lenovo",
+      "partnerUrl": "https://www.lenovo.com/",
+      "title": "Lenovo",
+      "contentType": "partner"
+    },
+    {
+      "name": "DHL",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314676/common/f1/logo/dhl/logodhllight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314676/common/f1/logo/dhl/logodhllight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314676/common/f1/logo/dhl/logodhllight.png",
+          "path": "/common/f1/2025/logo/dhl/2025logodhlbottomlight.png",
+          "public_id": "common/f1/2025/logo/dhl/2025logodhlbottomlight",
+          "alt": "dhl.png",
+          "raw_transformation": "f_auto/q_auto"
+        }
+      ],
+      "logoImageAlt": "DHL",
+      "partnerUrl": "https://inmotion.dhl/en/formula-1/?utm_content=DHL-F1&utm_source=f1&utm_medium=website&utm_campaign=DHL-F1",
+      "title": "DHL",
+      "contentType": "partner"
+    },
+    {
+      "name": "Qatar Airways",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314671/common/f1/logo/qatarairways/logoqatarairwayslight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314671/common/f1/logo/qatarairways/logoqatarairwayslight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314671/common/f1/logo/qatarairways/logoqatarairwayslight.png",
+          "path": "/common/f1/2025/logo/qatarairways/2025logoqatarairwayslight.png",
+          "public_id": "common/f1/2025/logo/qatarairways/2025logoqatarairwayslight",
+          "alt": "qatar.png",
+          "raw_transformation": "f_auto/q_auto"
+        }
+      ],
+      "logoImageAlt": "Qatar Airways",
+      "partnerUrl": "https://www.qatarairways.com/",
+      "title": "Qatar Airways",
+      "contentType": "partner"
+    },
+    {
+      "name": "MSC",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314668/common/f1/logo/msccruises/logomsccruiseslight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314668/common/f1/logo/msccruises/logomsccruiseslight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314668/common/f1/logo/msccruises/logomsccruiseslight.png",
+          "path": "/common/f1/2025/logo/msccruises/2025logomsccruiseslight.png",
+          "public_id": "common/f1/2025/logo/msccruises/2025logomsccruiseslight",
+          "alt": "msc.png",
+          "raw_transformation": "f_auto/q_auto"
+        }
+      ],
+      "logoImageAlt": "MSC",
+      "partnerUrl": "http://www.msccruises.com",
+      "title": "MSC",
+      "contentType": "partner"
+    },
+    {
+      "name": "Salesforce",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314674/common/f1/logo/salesforce/logosalesforcelight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314674/common/f1/logo/salesforce/logosalesforcelight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314674/common/f1/logo/salesforce/logosalesforcelight.png",
+          "path": "/common/f1/2025/logo/salesforce/2025logosalesforcelight.png",
+          "public_id": "common/f1/2025/logo/salesforce/2025logosalesforcelight",
+          "alt": "salesforce.png",
+          "raw_transformation": "f_auto/q_auto",
+          "width": 258,
+          "height": 145
+        }
+      ],
+      "logoImageAlt": "Salesforce",
+      "partnerUrl": "https://www.salesforce.com/campaign/formula1/?d=7013y000002RO1gAAG&utm_source=formula1&utm_medium=referral&utm_campaign=us_c360aw&utm_content=formula1-salesforce-logo_7013y000002RO1gAAG",
+      "title": "Salesforce",
+      "contentType": "partner"
+    }
+  ],
+  "officialPartners": [
+    {
+      "name": "Louis Vuitton",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314661/common/f1/logo/louisvuitton/logolouisvuittonlight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314661/common/f1/logo/louisvuitton/logolouisvuittonlight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314661/common/f1/logo/louisvuitton/logolouisvuittonlight.png",
+          "path": "/common/f1/2025/logo/louisvuitton/2025logolouisvuittonlight.png",
+          "public_id": "common/f1/2025/logo/louisvuitton/2025logolouisvuittonlight",
+          "alt": "2025logolouisvuittonlight.png",
+          "raw_transformation": "f_auto/q_auto",
+          "width": 125,
+          "height": 70
+        }
+      ],
+      "logoImageAlt": "Louis Vuitton",
+      "title": "Louis Vuitton",
+      "contentType": "partner"
+    },
+    {
+      "name": "Tag Heuer",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314663/common/f1/logo/tagheuer/logotagheuerlight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314663/common/f1/logo/tagheuer/logotagheuerlight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314663/common/f1/logo/tagheuer/logotagheuerlight.png",
+          "path": "/common/f1/2025/logo/tagheuer/2025logotagheuershieldlight.png",
+          "public_id": "common/f1/2025/logo/tagheuer/2025logotagheuershieldlight",
+          "alt": "2025logotagheuershieldlight.png",
+          "raw_transformation": "f_auto/q_auto",
+          "width": 125,
+          "height": 70
+        }
+      ],
+      "logoImageAlt": "Tag Heuer",
+      "title": "Tag Heuer",
+      "contentType": "partner"
+    },
+    {
+      "name": "Moet Hennessy",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314672/common/f1/logo/moethennessy/logomoethennessylight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314672/common/f1/logo/moethennessy/logomoethennessylight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314672/common/f1/logo/moethennessy/logomoethennessylight.png",
+          "path": "/common/f1/2025/logo/moethennessy/2025logomoethennessylight.png",
+          "public_id": "common/f1/2025/logo/moethennessy/2025logomoethennessylight",
+          "alt": "2025logomoethennessylight.png",
+          "raw_transformation": "f_auto/q_auto",
+          "width": 125,
+          "height": 70
+        }
+      ],
+      "logoImageAlt": "Moet Hennessy",
+      "title": "Moet Hennessy",
+      "excludedCountries": [
+        {
+          "name": "Afghanistan",
+          "iso2": "AF",
+          "contentType": "country"
+        },
+        {
+          "name": "Algeria",
+          "iso2": "DZ",
+          "contentType": "country"
+        },
+        {
+          "name": "Bahrain",
+          "iso2": "BH",
+          "contentType": "country"
+        },
+        {
+          "name": "Bangladesh",
+          "iso2": "BD",
+          "contentType": "country"
+        },
+        {
+          "name": "Belarus",
+          "iso2": "BY",
+          "contentType": "country"
+        },
+        {
+          "name": "Brunei",
+          "iso2": "BN",
+          "contentType": "country"
+        },
+        {
+          "name": "Egypt",
+          "iso2": "EG",
+          "contentType": "country"
+        },
+        {
+          "name": "Eritrea",
+          "iso2": "ER",
+          "contentType": "country"
+        },
+        {
+          "name": "Gambia",
+          "iso2": "GM",
+          "contentType": "country"
+        },
+        {
+          "name": "Indonesia",
+          "iso2": "ID",
+          "contentType": "country"
+        },
+        {
+          "name": "Kazakhstan",
+          "iso2": "KZ",
+          "contentType": "country"
+        },
+        {
+          "name": "Kuwait",
+          "iso2": "KW",
+          "contentType": "country"
+        },
+        {
+          "name": "Lebanon",
+          "iso2": "LB",
+          "contentType": "country"
+        },
+        {
+          "name": "Libya",
+          "iso2": "LY",
+          "contentType": "country"
+        },
+        {
+          "name": "Lithuania",
+          "iso2": "LT",
+          "contentType": "country"
+        },
+        {
+          "name": "Malaysia",
+          "iso2": "MY",
+          "contentType": "country"
+        },
+        {
+          "name": "Mauritania",
+          "iso2": "MR",
+          "contentType": "country"
+        },
+        {
+          "name": "Morocco",
+          "iso2": "MA",
+          "contentType": "country"
+        },
+        {
+          "name": "Norway",
+          "iso2": "NO",
+          "contentType": "country"
+        },
+        {
+          "name": "Oman",
+          "iso2": "OM",
+          "contentType": "country"
+        },
+        {
+          "name": "Pakistan",
+          "iso2": "PK",
+          "contentType": "country"
+        },
+        {
+          "name": "Qatar",
+          "iso2": "QA",
+          "contentType": "country"
+        },
+        {
+          "name": "Russia",
+          "iso2": "RU",
+          "contentType": "country"
+        },
+        {
+          "name": "Saudi Arabia",
+          "iso2": "SA",
+          "contentType": "country"
+        },
+        {
+          "name": "Somalia",
+          "iso2": "SO",
+          "contentType": "country"
+        },
+        {
+          "name": "South Africa",
+          "iso2": "ZA",
+          "contentType": "country"
+        },
+        {
+          "name": "Sri Lanka",
+          "iso2": "LK",
+          "contentType": "country"
+        },
+        {
+          "name": "Thailand",
+          "iso2": "TH",
+          "contentType": "country"
+        },
+        {
+          "name": "Turkey",
+          "iso2": "TR",
+          "contentType": "country"
+        },
+        {
+          "name": "United Arab Emirates",
+          "iso2": "AE",
+          "contentType": "country"
+        },
+        {
+          "name": "Uzbekistan",
+          "iso2": "UZ",
+          "contentType": "country"
+        }
+      ],
+      "contentType": "partner"
+    },
+    {
+      "name": "American Express",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314681/common/f1/logo/amex/logoamexlight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314681/common/f1/logo/amex/logoamexlight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314681/common/f1/logo/amex/logoamexlight.png",
+          "path": "/common/f1/2025/logo/amex/2025logoamexgplight.png",
+          "public_id": "common/f1/2025/logo/amex/2025logoamexgplight",
+          "alt": "2025logoamexgplight.png",
+          "raw_transformation": "f_auto/q_auto",
+          "width": 125,
+          "height": 70
+        }
+      ],
+      "logoImageAlt": "American Express",
+      "title": "American Express",
+      "contentType": "partner"
+    },
+    {
+      "name": "Pepsico",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314682/common/f1/logo/pepsico/pepsico.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314682/common/f1/logo/pepsico/pepsico.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314682/common/f1/logo/pepsico/pepsico.png",
+          "path": "/common/f1/2025/logo/pepsico/2025logopepsicolight.png",
+          "public_id": "common/f1/2025/logo/pepsico/2025logopepsicolight",
+          "alt": "2025logopepsicolight.png",
+          "raw_transformation": "f_auto/q_auto"
+        }
+      ],
+      "logoImageAlt": "Pepsico",
+      "title": "Pepsico",
+      "contentType": "partner"
+    },
+    {
+      "name": "Crypto.com",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314655/common/f1/logo/cryptocom/logocryptocomlight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314655/common/f1/logo/cryptocom/logocryptocomlight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314655/common/f1/logo/cryptocom/logocryptocomlight.png",
+          "path": "/common/f1/2025/logo/cryptocom/2025logocryptocomlight.png",
+          "public_id": "common/f1/2025/logo/cryptocom/2025logocryptocomlight",
+          "alt": "crypto.com.png",
+          "raw_transformation": "f_auto/q_auto"
+        }
+      ],
+      "logoImageAlt": "Crypto.com",
+      "partnerUrl": "https://www.crypto.com",
+      "title": "Crypto.com",
+      "contentType": "partner"
+    },
+    {
+      "name": "Standard Chartered",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1768488083/common/f1/logo/standardchartered/standardchartered.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1768488083/common/f1/logo/standardchartered/standardchartered.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1768488083/common/f1/logo/standardchartered/standardchartered.png",
+          "path": "/common/f1/logo/standardchartered/standardchartered.png",
+          "public_id": "common/f1/logo/standardchartered/standardchartered",
+          "alt": "standardchartered.png",
+          "raw_transformation": "f_auto/q_auto",
+          "width": 125,
+          "height": 70
+        }
+      ],
+      "logoImageAlt": "Standard Chartered",
+      "title": "Standard Chartered",
+      "contentType": "partner"
+    },
+    {
+      "name": "Santander",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314674/common/f1/logo/santander/logosantanderlight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314674/common/f1/logo/santander/logosantanderlight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314674/common/f1/logo/santander/logosantanderlight.png",
+          "path": "/common/f1/2025/logo/santander/2025logosantanderlight.png",
+          "public_id": "common/f1/2025/logo/santander/2025logosantanderlight",
+          "alt": "2025logosantanderlight.png",
+          "raw_transformation": "f_auto/q_auto",
+          "width": 125,
+          "height": 70
+        }
+      ],
+      "logoImageAlt": "Santander",
+      "title": "Santander",
+      "contentType": "partner"
+    },
+    {
+      "name": "Marsh",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1777044229/common/f1/logo/marsh/logomarshlight.svg",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1777044229/common/f1/logo/marsh/logomarshlight.svg",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1777044229/common/f1/logo/marsh/logomarshlight.svg",
+          "path": "/common/f1/logo/marsh/logomarshlight.svg",
+          "public_id": "common/f1/logo/marsh/logomarshlight",
+          "alt": "logomarshlight.svg",
+          "raw_transformation": "f_auto/q_auto",
+          "width": 125,
+          "height": 70
+        }
+      ],
+      "logoImageAlt": "Marsh",
+      "title": "Marsh",
+      "contentType": "partner"
+    },
+    {
+      "name": "Globant",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314683/common/f1/logo/globant/logoglobantlight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314683/common/f1/logo/globant/logoglobantlight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314683/common/f1/logo/globant/logoglobantlight.png",
+          "path": "/common/f1/2025/logo/globant/2025logoglobantlight.png",
+          "public_id": "common/f1/2025/logo/globant/2025logoglobantlight",
+          "alt": "2025logoglobantlight.png",
+          "raw_transformation": "f_auto/q_auto",
+          "width": 125,
+          "height": 70
+        }
+      ],
+      "logoImageAlt": "Globant",
+      "title": "Globant",
+      "contentType": "partner"
+    },
+    {
+      "name": "Allwyn",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314669/common/f1/logo/Allwyn/logoallwynlight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314669/common/f1/logo/Allwyn/logoallwynlight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314669/common/f1/logo/Allwyn/logoallwynlight.png",
+          "path": "/common/f1/2025/logo/Allwyn/2025logoallwynlight.png",
+          "public_id": "common/f1/2025/logo/Allwyn/2025logoallwynlight",
+          "alt": "2025logoallwynlight.png",
+          "raw_transformation": "f_auto/q_auto",
+          "width": 125,
+          "height": 70
+        }
+      ],
+      "logoImageAlt": "Allwyn",
+      "title": "Allwyn",
+      "contentType": "partner"
+    },
+    {
+      "name": "PWC",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314682/common/f1/logo/pwc/pwc.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314682/common/f1/logo/pwc/pwc.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314682/common/f1/logo/pwc/pwc.png",
+          "path": "/common/f1/2025/logo/pwc/2025logopwclight.png",
+          "public_id": "common/f1/2025/logo/pwc/2025logopwclight",
+          "alt": "2025logopwclight.png",
+          "raw_transformation": "f_auto/q_auto"
+        }
+      ],
+      "logoImageAlt": "PWC",
+      "title": "PWC",
+      "contentType": "partner"
+    },
+    {
+      "name": "Nestle",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314682/common/f1/logo/nestle/logonestlelight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314682/common/f1/logo/nestle/logonestlelight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314682/common/f1/logo/nestle/logonestlelight.png",
+          "path": "/common/f1/2025/logo/nestle/2025logonestlelight.png",
+          "public_id": "common/f1/2025/logo/nestle/2025logonestlelight",
+          "alt": "2025logonestlelight.png",
+          "raw_transformation": "f_auto/q_auto"
+        }
+      ],
+      "logoImageAlt": "Nestle",
+      "title": "Nestle",
+      "contentType": "partner"
+    },
+    {
+      "name": "Barilla",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/v1745585752/common/f1/logo/barilla/logobarillawhite.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/v1745585752/common/f1/logo/barilla/logobarillawhite.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/v1745585752/common/f1/logo/barilla/logobarillawhite.png",
+          "path": "/common/f1/logo/barilla/logobarillawhite.png",
+          "public_id": "/common/f1/logo/barilla/logobarillawhite.png",
+          "alt": "logobarillawhite",
+          "raw_transformation": "f_auto/q_auto",
+          "width": 125,
+          "height": 70
+        }
+      ],
+      "logoImageAlt": "Barilla",
+      "title": "Barilla",
+      "contentType": "partner"
+    },
+    {
+      "name": "Las Vegas",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314680/common/f1/logo/lasvegas/logolasvegaslight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314680/common/f1/logo/lasvegas/logolasvegaslight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314680/common/f1/logo/lasvegas/logolasvegaslight.png",
+          "path": "/common/f1/2025/logo/lasvegas/2025logolasvegaslight.png",
+          "public_id": "common/f1/2025/logo/lasvegas/2025logolasvegaslight",
+          "alt": "2025logolasvegaslight.png",
+          "raw_transformation": "f_auto/q_auto",
+          "width": 125,
+          "height": 70
+        }
+      ],
+      "logoImageAlt": "Las Vegas",
+      "title": "Las Vegas",
+      "contentType": "partner"
+    },
+    {
+      "name": "Liqui Moly",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1741185722/common/f1/logo/liquimoly/logoliquimolylight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1741185722/common/f1/logo/liquimoly/logoliquimolylight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1741185722/common/f1/logo/liquimoly/logoliquimolylight.png",
+          "path": "/common/f1/2025/logo/liquimoly/2025logoliquimolylight.png",
+          "public_id": "common/f1/2025/logo/liquimoly/2025logoliquimolylight",
+          "alt": "2025logoliquimolylight.png",
+          "raw_transformation": "f_auto/q_auto"
+        }
+      ],
+      "logoImageAlt": "Liqui Moly",
+      "title": "Liqui Moly",
+      "contentType": "partner"
+    },
+    {
+      "name": "Paramount+",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1741185551/common/f1/logo/paramount%2B/logoparamoun%2Blight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1741185551/common/f1/logo/paramount%2B/logoparamoun%2Blight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1741185551/common/f1/logo/paramount%2B/logoparamoun%2Blight.png",
+          "path": "/common/f1/2025/logo/paramount%2B/2025logoparamoun%2Blight.png",
+          "public_id": "common/f1/2025/logo/paramount%2B/2025logoparamoun%2Blight",
+          "alt": "2025logoparamoun%2Blight",
+          "raw_transformation": "f_auto/q_auto",
+          "width": 125,
+          "height": 70
+        }
+      ],
+      "logoImageAlt": "Paramount+",
+      "title": "Paramount+",
+      "contentType": "partner"
+    }
+  ],
+  "regionalPartners": [
+    {
+      "name": "Puma",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314658/common/f1/logo/puma/logopumalight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314658/common/f1/logo/puma/logopumalight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314658/common/f1/logo/puma/logopumalight.png",
+          "path": "/common/f1/2025/logo/puma/2025logopumalight.png",
+          "public_id": "common/f1/2025/logo/puma/2025logopumalight",
+          "alt": "2025logopumalight.png",
+          "raw_transformation": "f_auto/q_auto",
+          "width": 125,
+          "height": 70
+        }
+      ],
+      "logoImageAlt": "Puma",
+      "title": "Puma",
+      "contentType": "partner"
+    },
+    {
+      "name": "Tata Communications",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314660/common/f1/logo/tata/logotatalight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314660/common/f1/logo/tata/logotatalight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314660/common/f1/logo/tata/logotatalight.png",
+          "path": "/common/f1/2025/logo/tata/2025logotatalight.png",
+          "public_id": "common/f1/2025/logo/tata/2025logotatalight",
+          "alt": "2025logotatalight.png",
+          "raw_transformation": "f_auto/q_auto"
+        }
+      ],
+      "logoImageAlt": "Tata Communications",
+      "title": "Tata Communications",
+      "contentType": "partner"
+    },
+    {
+      "name": "Aggreko",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314666/common/f1/logo/aggreko/logoaggrekolight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314666/common/f1/logo/aggreko/logoaggrekolight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314666/common/f1/logo/aggreko/logoaggrekolight.png",
+          "path": "/common/f1/2025/logo/aggreko/2025logoaggrekolight.png",
+          "public_id": "common/f1/2025/logo/aggreko/2025logoaggrekolight",
+          "alt": "2025logoaggrekolight.png",
+          "raw_transformation": "f_auto/q_auto"
+        }
+      ],
+      "logoImageAlt": "Aggreko",
+      "title": "Aggreko",
+      "contentType": "partner"
+    },
+    {
+      "name": "McDonalds",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314655/common/f1/logo/mcdonalds/logomcdonaldslight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314655/common/f1/logo/mcdonalds/logomcdonaldslight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1742314655/common/f1/logo/mcdonalds/logomcdonaldslight.png",
+          "path": "/common/f1/2025/logo/mcdonalds/2025logomcdonaldslight.png",
+          "public_id": "common/f1/2025/logo/mcdonalds/2025logomcdonaldslight",
+          "alt": "2025logomcdonaldslight.png",
+          "raw_transformation": "f_auto/q_auto"
+        }
+      ],
+      "logoImageAlt": "McDonalds",
+      "title": "McDonalds",
+      "contentType": "partner"
+    },
+    {
+      "name": "Flexjet",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1782812153/common/f1/logo/flexjet/2026logoflexjetlight.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1782812153/common/f1/logo/flexjet/2026logoflexjetlight.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1782812153/common/f1/logo/flexjet/2026logoflexjetlight.png",
+          "path": "/common/f1/logo/flexjet/2026logoflexjetlight.png",
+          "public_id": "common/f1/logo/flexjet/2026logoflexjetlight",
+          "alt": "2026logoflexjetlight.png",
+          "raw_transformation": "f_auto/q_auto"
+        }
+      ],
+      "logoImageAlt": "Flexjet",
+      "title": "Flexjet",
+      "contentType": "partner"
+    },
+    {
+      "name": "T Mobile",
+      "logo": [
+        {
+          "img": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1767950787/common/f1/logo/tmobile/tmobile.png",
+          "url": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1767950787/common/f1/logo/tmobile/tmobile.png",
+          "mobileURL": "https://media.formula1.com/image/upload/e_trim/c_fit,w_160,h_90/q_auto/v1767950787/common/f1/logo/tmobile/tmobile.png",
+          "path": "/common/f1/logo/tmobile/tmobile.png",
+          "public_id": "common/f1/logo/tmobile/tmobile",
+          "alt": "tmobile.png",
+          "raw_transformation": "f_auto/q_auto",
+          "width": 125,
+          "height": 70
+        }
+      ],
+      "logoImageAlt": "T Mobile",
+      "title": "T Mobile",
+      "contentType": "partner"
+    }
+  ]
+}
