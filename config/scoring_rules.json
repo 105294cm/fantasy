@@ -1,0 +1,211 @@
+{
+  "_readme": "Phase 0 draft. All rules live here, never in code, so next season only this file changes. Keys starting with _ are notes, not read by code.",
+  "schema_version": 1,
+  "season": 2026,
+
+  "game": {
+    "drivers_per_team": 5,
+    "constructors_per_team": 2,
+    "boost": { "applies_to": "driver", "multiplier": 2 },
+    "initial_budget_cap": 100.0,
+    "budget_unit": "million",
+    "budget_cap_grows_with_team_value": true,
+    "price_limits": { "min": 3.0, "max": 34.0 },
+    "sell_fee": 0,
+    "_note": "Roster size, 100M start, and driver-only Boost confirmed by the user."
+  },
+
+  "transfers": {
+    "free_per_race": 2,
+    "max_free_banked": 3,
+    "carry_over_rule": "any_unused_gives_max",
+    "penalty_per_extra_transfer": -10,
+    "_note": "If at least one free transfer is unused, next race has 3 free. Using all gives 2 next race. Chips can override."
+  },
+
+  "sessions": {
+    "qualifying": {
+      "driver": {
+        "position": {
+          "type": "table",
+          "points_by_position": { "1": 10, "2": 9, "3": 8, "4": 7, "5": 6, "6": 5, "7": 4, "8": 3, "9": 2, "10": 1 },
+          "default": 0,
+          "no_time_nc_dsq": -5
+        }
+      },
+      "constructor": {
+        "drivers_sum": true,
+        "q2_q3_bonus": {
+          "tier_mode": "highest_applicable",
+          "_note": "Assumption from the wording 'one of the following': only the highest tier reached counts, they do not add up. Please confirm.",
+          "neither_q2": -1,
+          "one_q2": 1,
+          "both_q2": 3,
+          "one_q3": 5,
+          "both_q3": 10
+        },
+        "dsq_per_driver": -5
+      }
+    },
+
+    "sprint": {
+      "driver": {
+        "positions_gained": { "type": "per_unit", "points": 1 },
+        "positions_lost": { "type": "per_unit", "points": -1, "cap_units": 10 },
+        "overtakes": { "type": "per_unit", "points": 1 },
+        "fastest_lap": { "type": "flat", "points": 5 },
+        "result": {
+          "type": "table",
+          "points_by_position": { "1": 8, "2": 7, "3": 6, "4": 5, "5": 4, "6": 3, "7": 2, "8": 1 },
+          "default": 0,
+          "not_classified_dsq": -10
+        }
+      },
+      "constructor": {
+        "drivers_sum": true,
+        "dsq_per_driver": -10
+      }
+    },
+
+    "race": {
+      "driver": {
+        "positions_gained": { "type": "per_unit", "points": 1 },
+        "positions_lost": { "type": "per_unit", "points": -1, "cap_units": null },
+        "overtakes": { "type": "per_unit", "points": 1 },
+        "fastest_lap": { "type": "flat", "points": 10 },
+        "driver_of_the_day": { "type": "flat", "points": 10 },
+        "result": {
+          "type": "table",
+          "points_by_position": { "1": 25, "2": 18, "3": 15, "4": 12, "5": 10, "6": 8, "7": 6, "8": 4, "9": 2, "10": 1 },
+          "default": 0,
+          "not_classified_dsq": -20
+        }
+      },
+      "constructor": {
+        "drivers_sum": true,
+        "drivers_sum_excludes": ["driver_of_the_day"],
+        "pitstop": {
+          "thresholds_seconds": [
+            { "max_exclusive": 2.0, "points": 20 },
+            { "max_exclusive": 2.2, "points": 10 },
+            { "max_exclusive": 2.5, "points": 5 },
+            { "max_exclusive": 3.0, "points": 2 },
+            { "max_exclusive": null, "points": 0 }
+          ],
+          "scored_per_stop": true,
+          "fastest_pitstop": 5,
+          "world_record_bonus": 15,
+          "world_record_seconds": 1.8
+        },
+        "dsq_per_driver": -20
+      }
+    }
+  },
+
+  "classification_notes": {
+    "positions_use": "official_fia_starting_grid_and_race_classification",
+    "not_classified_has_no_positions_lost": true,
+    "pitlane_start_counts_as": "behind_last_car_on_grid",
+    "sprint_qualifying_scored": false,
+    "overtake_valid_if": "legal on-track pass; passed driver not in or entering pit lane, no car failure, not unreasonably slow"
+  },
+
+  "chips": [
+    {
+      "id": "autopilot",
+      "uses_per_season": 1,
+      "earliest_race": 1,
+      "effect": { "type": "reassign_boost_to_top_scorer" },
+      "scope": "weekend"
+    },
+    {
+      "id": "x3_boost",
+      "uses_per_season": 1,
+      "earliest_race": 1,
+      "effect": {
+        "type": "boost_override",
+        "multiplier": 3,
+        "if_chosen_driver_has_regular_boost_give_regular_boost_to_another": true
+      },
+      "scope": "weekend"
+    },
+    {
+      "id": "no_negative",
+      "uses_per_season": 1,
+      "earliest_race": 1,
+      "effect": {
+        "type": "exempt_penalty_items",
+        "applies_to": ["driver", "constructor"],
+        "other_scoring_counts_normally": true,
+        "transfer_penalty_still_applies": true,
+        "exempt_items": {
+          "driver": [
+            "qualifying.position.no_time_nc_dsq",
+            "sprint.positions_lost",
+            "sprint.result.not_classified_dsq",
+            "race.positions_lost",
+            "race.result.not_classified_dsq"
+          ],
+          "constructor": [
+            "qualifying.q2_q3_bonus.neither_q2",
+            "qualifying.dsq_per_driver",
+            "sprint.dsq_per_driver",
+            "race.dsq_per_driver"
+          ]
+        },
+        "constructor_drivers_sum_uses_exempted_driver_items": true
+      },
+      "scope": "weekend",
+      "_note": "User confirmed: every deduction item that appears in the scoring rules is cancelled, everything else scores as usual. This includes the constructor neither_q2 (-1)."
+    },
+    {
+      "id": "wildcard",
+      "uses_per_season": 1,
+      "earliest_race": 2,
+      "effect": { "type": "unlimited_transfers", "cost_cap": "enforced" },
+      "active_until": "next_team_lock",
+      "restores_team_after_race": false
+    },
+    {
+      "id": "limitless",
+      "uses_per_season": 1,
+      "earliest_race": 2,
+      "effect": { "type": "unlimited_transfers", "cost_cap": "none" },
+      "restores_team_after_race": true,
+      "free_transfers_carried_to_next_race": false
+    },
+    {
+      "id": "final_fix",
+      "uses_per_season": 1,
+      "earliest_race": 2,
+      "effect": {
+        "type": "single_free_change",
+        "window": "after_qualifying_before_race_start",
+        "keeps_points_of_removed_driver": true,
+        "incoming_scores_from": "next_session",
+        "boost_slot_unchanged": true
+      },
+      "restores_team_after_race": true
+    }
+  ],
+
+  "chip_rules": {
+    "max_chips_per_race": 1,
+    "applies_to_sessions": ["qualifying", "sprint", "race"]
+  },
+
+  "planning": {
+    "objective": "maximize_expected_season_total_points",
+    "risk_preference": 0,
+    "_risk_note": "0 = risk neutral. Raise later only if a specific rank target needs higher variance.",
+    "chip_timing_priors": {
+      "limitless": { "type": "planned", "preferred_window": "early_season" },
+      "x3_boost": { "type": "planned", "preferred_window": "late_season", "prefer_sprint_weekends": true },
+      "autopilot": { "type": "planned", "preferred_window": "late_season", "prefer_sprint_weekends": true },
+      "no_negative": { "type": "opportunistic" },
+      "final_fix": { "type": "opportunistic" },
+      "wildcard": { "type": "opportunistic" }
+    },
+    "opportunistic_threshold_decay": "lower the required expected gain as remaining races shrink, so no chip expires unused"
+  }
+}
