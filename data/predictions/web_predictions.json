@@ -1,0 +1,442 @@
+{
+ "generated_at": "2026-12-02T07:24:16Z",
+ "models": [
+  "form",
+  "season_mean",
+  "last5",
+  "blend"
+ ],
+ "note": "Prediction for the next race. Expected points have a typical error of about 10 points per driver weekend.",
+ "players": [
+  {
+   "name": "Mercedes",
+   "type": "constructor",
+   "price": 34.0,
+   "races": 22,
+   "ep": {
+    "form": 72.81,
+    "season_mean": 73.86,
+    "last5": 70.2,
+    "blend": 73.34
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Red Bull Racing",
+   "type": "constructor",
+   "price": 34.0,
+   "races": 22,
+   "ep": {
+    "form": 63.35,
+    "season_mean": 54.55,
+    "last5": 69.6,
+    "blend": 58.95
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Ferrari",
+   "type": "constructor",
+   "price": 29.7,
+   "races": 22,
+   "ep": {
+    "form": 58.21,
+    "season_mean": 59.18,
+    "last5": 62.2,
+    "blend": 58.7
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "McLaren",
+   "type": "constructor",
+   "price": 33.9,
+   "races": 22,
+   "ep": {
+    "form": 56.57,
+    "season_mean": 49.59,
+    "last5": 65.4,
+    "blend": 53.08
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Racing Bulls",
+   "type": "constructor",
+   "price": 19.2,
+   "races": 22,
+   "ep": {
+    "form": 29.1,
+    "season_mean": 28.82,
+    "last5": 29.2,
+    "blend": 28.96
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Audi",
+   "type": "constructor",
+   "price": 13.4,
+   "races": 22,
+   "ep": {
+    "form": 23.45,
+    "season_mean": 18.77,
+    "last5": 28.8,
+    "blend": 21.11
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Alpine",
+   "type": "constructor",
+   "price": 18.8,
+   "races": 22,
+   "ep": {
+    "form": 17.33,
+    "season_mean": 19.77,
+    "last5": 16.4,
+    "blend": 18.55
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Haas F1 Team",
+   "type": "constructor",
+   "price": 11.8,
+   "races": 22,
+   "ep": {
+    "form": 9.81,
+    "season_mean": 11.73,
+    "last5": 6.0,
+    "blend": 10.77
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Williams",
+   "type": "constructor",
+   "price": 13.2,
+   "races": 22,
+   "ep": {
+    "form": 10.39,
+    "season_mean": 9.41,
+    "last5": 14.4,
+    "blend": 9.9
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Cadillac",
+   "type": "constructor",
+   "price": 3.0,
+   "races": 22,
+   "ep": {
+    "form": -3.83,
+    "season_mean": -4.55,
+    "last5": -3.8,
+    "blend": -4.19
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Aston Martin",
+   "type": "constructor",
+   "price": 3.0,
+   "races": 22,
+   "ep": {
+    "form": -4.68,
+    "season_mean": -6.68,
+    "last5": -4.0,
+    "blend": -5.68
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Kimi Antonelli",
+   "type": "driver",
+   "price": 28.0,
+   "races": 22,
+   "ep": {
+    "form": 35.86,
+    "season_mean": 36.59,
+    "last5": 35.2,
+    "blend": 36.23
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Max Verstappen",
+   "type": "driver",
+   "price": 29.7,
+   "races": 22,
+   "ep": {
+    "form": 37.47,
+    "season_mean": 30.55,
+    "last5": 44.6,
+    "blend": 34.01
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Lewis Hamilton",
+   "type": "driver",
+   "price": 25.5,
+   "races": 22,
+   "ep": {
+    "form": 23.77,
+    "season_mean": 24.82,
+    "last5": 27.0,
+    "blend": 24.3
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Charles Leclerc",
+   "type": "driver",
+   "price": 24.8,
+   "races": 22,
+   "ep": {
+    "form": 23.14,
+    "season_mean": 22.5,
+    "last5": 25.2,
+    "blend": 22.82
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "George Russell",
+   "type": "driver",
+   "price": 27.2,
+   "races": 22,
+   "ep": {
+    "form": 22.19,
+    "season_mean": 22.14,
+    "last5": 21.2,
+    "blend": 22.16
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Lando Norris",
+   "type": "driver",
+   "price": 26.6,
+   "races": 22,
+   "ep": {
+    "form": 23.71,
+    "season_mean": 20.5,
+    "last5": 27.6,
+    "blend": 22.11
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Oscar Piastri",
+   "type": "driver",
+   "price": 23.1,
+   "races": 22,
+   "ep": {
+    "form": 21.53,
+    "season_mean": 16.91,
+    "last5": 26.4,
+    "blend": 19.22
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Isack Hadjar",
+   "type": "driver",
+   "price": 16.9,
+   "races": 19,
+   "ep": {
+    "form": 17.22,
+    "season_mean": 15.32,
+    "last5": 16.0,
+    "blend": 16.27
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Liam Lawson",
+   "type": "driver",
+   "price": 12.1,
+   "races": 19,
+   "ep": {
+    "form": 10.59,
+    "season_mean": 9.74,
+    "last5": 11.8,
+    "blend": 10.16
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Pierre Gasly",
+   "type": "driver",
+   "price": 9.6,
+   "races": 21,
+   "ep": {
+    "form": 6.8,
+    "season_mean": 7.38,
+    "last5": 7.2,
+    "blend": 7.09
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Gabriel Bortoleto",
+   "type": "driver",
+   "price": 7.6,
+   "races": 21,
+   "ep": {
+    "form": 7.39,
+    "season_mean": 6.38,
+    "last5": 11.6,
+    "blend": 6.88
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Carlos Sainz",
+   "type": "driver",
+   "price": 8.6,
+   "races": 22,
+   "ep": {
+    "form": 6.15,
+    "season_mean": 5.77,
+    "last5": 7.8,
+    "blend": 5.96
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Franco Colapinto",
+   "type": "driver",
+   "price": 8.2,
+   "races": 21,
+   "ep": {
+    "form": 4.35,
+    "season_mean": 6.0,
+    "last5": 3.4,
+    "blend": 5.17
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Nico Hulkenberg",
+   "type": "driver",
+   "price": 7.2,
+   "races": 22,
+   "ep": {
+    "form": 6.43,
+    "season_mean": 3.73,
+    "last5": 6.0,
+    "blend": 5.08
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Arvid Lindblad",
+   "type": "driver",
+   "price": 8.2,
+   "races": 22,
+   "ep": {
+    "form": 3.42,
+    "season_mean": 5.91,
+    "last5": -1.6,
+    "blend": 4.67
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Oliver Bearman",
+   "type": "driver",
+   "price": 5.0,
+   "races": 21,
+   "ep": {
+    "form": 1.23,
+    "season_mean": 2.29,
+    "last5": -1.6,
+    "blend": 1.76
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Sergio Perez",
+   "type": "driver",
+   "price": 3.0,
+   "races": 20,
+   "ep": {
+    "form": 1.59,
+    "season_mean": 1.35,
+    "last5": 4.4,
+    "blend": 1.47
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Rafael Câmara",
+   "type": "driver",
+   "price": 4.2,
+   "races": 3,
+   "ep": {
+    "form": 1.57,
+    "season_mean": 1.0,
+    "last5": 1.0,
+    "blend": 1.29
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Fernando Alonso",
+   "type": "driver",
+   "price": 3.6,
+   "races": 22,
+   "ep": {
+    "form": -0.32,
+    "season_mean": -0.14,
+    "last5": -3.4,
+    "blend": -0.23
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Alexander Albon",
+   "type": "driver",
+   "price": 3.2,
+   "races": 22,
+   "ep": {
+    "form": -1.43,
+    "season_mean": -1.36,
+    "last5": 0.0,
+    "blend": -1.4
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Valtteri Bottas",
+   "type": "driver",
+   "price": 3.0,
+   "races": 22,
+   "ep": {
+    "form": -5.12,
+    "season_mean": -5.59,
+    "last5": -6.6,
+    "blend": -5.36
+   },
+   "adjustment": 0.0
+  },
+  {
+   "name": "Lance Stroll",
+   "type": "driver",
+   "price": 3.0,
+   "races": 22,
+   "ep": {
+    "form": -7.47,
+    "season_mean": -8.86,
+    "last5": -4.4,
+    "blend": -8.16
+   },
+   "adjustment": 0.0
+  }
+ ],
+ "adjustments": []
+}
