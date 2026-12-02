@@ -262,6 +262,30 @@ def run(baseline_rows, lineup, events_csv, players_json, adjustments, n=20000, t
     return report
 
 
+def export_risk(h, baseline_rows, n_calibrate=3000):
+    """The error data the web page needs to run the same simulation in the browser.
+    Small (a few hundred numbers) and public: it contains no lineup or any personal data."""
+    teams = teams_from_baseline(baseline_rows)
+    driver_teams = [t for t in ([p for p in team[1:] if p in h.sd] for team in teams if len(team) > 1) if t]
+    lam, target, _ = calibrate_lam(h, driver_teams, n=n_calibrate)
+    by_pid = {r["player_id"]: r for r in baseline_rows}
+    players = {}
+    for pid, r in by_pid.items():
+        if pid not in h.w_by_player:
+            continue
+        players[r["name"]] = {
+            "type": r["type"], "sd": round(h.sd[pid], 4), "wmean": round(h.wmean[pid], 4),
+            "w": [round(h.w[(pid, g)], 4) if (pid, g) in h.w else None for g in h.weekends],
+        }
+    names = lambda team: [[by_pid[p]["name"], by_pid[p]["type"]] for p in team if p in by_pid]
+    return {
+        "lam": lam, "field_ratio_observed": round(target, 3), "weekends": h.weekends,
+        "c": [round(h.c[g], 4) for g in h.weekends], "players": players,
+        "teams": [names(t) for t in teams if len(names(t)) > 0],
+        "type_sd": {"driver": round(h.type_sd.get(1, 10.0), 4), "constructor": round(h.type_sd.get(2, 15.0), 4)},
+    }
+
+
 def markdown(report):
     """A short readable table for the run summary page."""
     lines = ["## 風險評估（蒙地卡羅）", "",
