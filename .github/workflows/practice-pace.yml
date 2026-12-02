@@ -2,6 +2,9 @@ name: practice-pace
 
 # Manual run, start it after a practice session has ended (practice 2 and practice 3).
 # Pulls laps and stints from the OpenF1 API and writes data/practice/driver_pace.csv and team_pace.csv.
+# Every run leaves something in the repo, even a failed one:
+#   list_only = true  -> data/practice_sessions.txt
+#   normal run        -> data/practice_log.txt, data/practice/*.csv, or data/practice/status.json when nothing was found
 on:
   workflow_dispatch:
     inputs:
@@ -10,11 +13,11 @@ on:
         required: true
         default: "2026"
       meeting:
-        description: "Text matched against location, country and circuit (example: Abu Dhabi, Yas)"
+        description: "Text matched against location, country and circuit (example: Abu Dhabi, Qatar)"
         required: true
         default: "Abu Dhabi"
       list_only:
-        description: "true = only list the matching sessions and their times, nothing is written"
+        description: "true = only list the matching sessions and their times"
         required: false
         default: "false"
 
@@ -41,21 +44,27 @@ jobs:
 
       - name: List sessions
         if: ${{ env.LIST_ONLY == 'true' }}
-        run: python tools/practice_pace.py --year "$YEAR" --meeting "$MEETING" --list
+        run: |
+          mkdir -p data
+          python tools/practice_pace.py --year "$YEAR" --meeting "$MEETING" --list 2>&1 | tee data/practice_sessions.txt
+          exit ${PIPESTATUS[0]}
 
       - name: Practice pace
         if: ${{ env.LIST_ONLY != 'true' }}
         run: |
+          mkdir -p data/practice
           BASELINE=""
           if [ -f data/predictions/baseline_gameday23.csv ]; then BASELINE="--baseline data/predictions/baseline_gameday23.csv"; fi
-          python tools/practice_pace.py --year "$YEAR" --meeting "$MEETING" $BASELINE --out data/practice | tee data/practice_log.txt
+          python tools/practice_pace.py --year "$YEAR" --meeting "$MEETING" $BASELINE --out data/practice 2>&1 | tee data/practice_log.txt
+          exit ${PIPESTATUS[0]}
 
       - name: Commit results
-        if: ${{ env.LIST_ONLY != 'true' }}
+        if: ${{ always() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/practice data/practice_log.txt
+          mkdir -p data/practice
+          git add data/practice data/practice_log.txt data/practice_sessions.txt 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "no changes"
           else
