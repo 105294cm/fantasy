@@ -151,5 +151,33 @@ class EndToEndTests(unittest.TestCase):
         self.assertIn("TEAMS", buf.getvalue())
 
 
+class NoSessionTests(unittest.TestCase):
+    def test_status_file_when_nothing_matches(self):
+        import io
+        import json as jsonmod
+        import tempfile
+        from contextlib import redirect_stdout
+
+        def fake_get(path, params=None, **_):
+            if path == "sessions":
+                return [{"session_key": 1, "session_name": "Race", "meeting_key": 1, "location": "Lusail",
+                         "country_name": "Qatar", "circuit_short_name": "Lusail"}]
+            return []
+
+        original = pp.get
+        pp.get = fake_get
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                with redirect_stdout(io.StringIO()):
+                    code = pp.main(["--year", "2026", "--meeting", "Qatar", "--out", tmp])
+                with open(os.path.join(tmp, "status.json"), encoding="utf-8") as f:
+                    status = jsonmod.load(f)
+        finally:
+            pp.get = original
+        self.assertEqual(code, 1)
+        self.assertEqual(status["sessions_returned_for_year"], 1)
+        self.assertIn("Lusail / Qatar / Lusail", status["available_places"])
+
+
 if __name__ == "__main__":
     unittest.main()
