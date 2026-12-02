@@ -64,11 +64,43 @@ class History:
         self.wmean = {}          # player_id -> mean of w, removed so the simulated mean is exactly the expected points
         self.neg = {}            # (player_id, gameday) -> sum of the deduction items of that weekend (qualifying + race), <= 0
         self.race = {}           # player_id -> {gameday: race session points}
-        self.sprint_ratio = 0.0  # sprint points / (qualifying + race points) of the drivers on sprint weekends
+        self.sprint_ratio = 0.0  # sprint session points as a share of the expected qualifying + race points (sprint_uplift)
+
+
+RELEVANT_EXPECTED_POINTS = 12.0
+
+
+def sprint_uplift(series, skill):
+    """How much the sprint session adds, as a share of the expected qualifying + race points, for the drivers a team
+    really holds (expected 12 points or more, expectation from the earlier weekends only, as everywhere else).
+    The sprint session is extra points on top of the weekend, that part is measured. In 2026 the qualifying and
+    race points of the sprint weekends were also lower than expected (by -3.9 +- 3.0 points for these drivers,
+    not significant, and three of the six sprint weekends are among the first five races, when the strong teams
+    were still below their later level), that part is NOT included, so this is the optimistic end: if the dip is
+    real the net uplift is nearer 0.1."""
+    sprint_weekends = {g for by_g in series["Sprint Qualifying"].values() for g in by_g}
+    num = den = 0.0
+    for pid, race in series["Race"].items():
+        if skill.get(pid) != 1:
+            continue
+        qr = {g: v + series["Qualifying"].get(pid, {}).get(g, 0.0) for g, v in race.items()}
+        for g in sprint_weekends:
+            if g not in qr:
+                continue
+            earlier = {k: v for k, v in qr.items() if k < g}
+            if len(earlier) < MIN_HISTORY:
+                continue
+            st_ = bf.form_stats(earlier)
+            expected = (st_["form"] + st_["season_mean"]) / 2
+            if expected < RELEVANT_EXPECTED_POINTS:
+                continue
+            num += series["Sprint Qualifying"].get(pid, {}).get(g, 0.0)
+            den += expected
+    return num / den if den else 0.0
 
 
 def read_sessions(events_csv):
-    """Per session totals, the deduction items of qualifying and race, and the sprint ratio of the drivers."""
+    """Per session totals, the deduction items of qualifying and race, and the sprint uplift."""
     series = {"Qualifying": {}, "Race": {}, "Sprint Qualifying": {}}
     neg, skill = {}, {}
     with open(events_csv, encoding="utf-8") as f:
@@ -82,14 +114,7 @@ def read_sessions(events_csv):
                 series[sess].setdefault(pid, {})[g] = v
             elif v < 0 and sess in ("Qualifying", "Race"):
                 neg[(pid, g)] = neg.get((pid, g), 0.0) + v
-    num = den = 0.0
-    for pid, by_g in series["Sprint Qualifying"].items():
-        if skill.get(pid) != 1:
-            continue
-        for g, v in by_g.items():
-            num += v
-            den += series["Qualifying"].get(pid, {}).get(g, 0.0) + series["Race"].get(pid, {}).get(g, 0.0)
-    return series, neg, (num / den if den else 0.0)
+    return series, neg, sprint_uplift(series, skill)
 
 
 def build_history(events_csv, players_json=None, start=8):

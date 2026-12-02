@@ -19,19 +19,19 @@ Gain of a chip = extra points over playing the same race without it:
                about the race part (correlation -0.01) and drivers without a qualifying time scored more in the
                race, not less, so no value could be found: it is treated as insurance worth about 0
 
-On a sprint weekend the three simulated chips are scaled by (1 + sprint ratio), the sprint points of the
-drivers were 43% of qualifying + race points in 2026.
+On a sprint weekend the three simulated chips are scaled by (1 + sprint ratio). The ratio is the sprint session's
+points as a share of the expected qualifying + race points of the drivers a team holds (about 0.23 in 2026, measured
+over six weekends, so it is noisy and on the optimistic side; see montecarlo.sprint_uplift).
 
-Plan for the rest of the season, built from YOUR lineup: only one chip per race, some chips need race 2 or later,
-three of them are worth about 43% more on a sprint weekend, and Limitless is worth less as the budget grows. For the
-races that are left, the gain of x3 Boost, Autopilot and No Negative is the simulated gain of the lineup you have now
-(assuming you keep it, you can still adjust it with the free transfers), scaled for sprint weekends. Limitless is
-recomputed for the budget of each race (the budget grows by the expected price change of your lineup per race, from
-the game's price rule): unlimited lineup minus the best lineup the budget can buy. Wildcard uses its typical gain
-from the weekends already played, Final Fix about 0. The gain of the current race is the real one. The best
-assignment of the chips still available to distinct races is found exactly, and a chip assigned to the current
-race is the one to use now. The plan is only as good as the assumption that the lineup stays roughly the same:
-change the lineup and the plan changes.
+Plan for the rest of the season: only one chip per race, some chips need race 2 or later, three of them are worth
+somewhat more on a sprint weekend (about 20%), and Limitless is worth less as the budget grows. The gain of the current race is
+the real one, for the lineup you have now. For the races after it the lineup is not assumed to stay the same (it changes
+every race): the gain of x3 Boost, Autopilot and No Negative is the gain of the best lineup the budget of that race can
+buy (simulated for a grid of budgets and interpolated), and Limitless is recomputed for that budget too (unlimited
+lineup minus the best lineup the budget buys). The budget grows after every race: from race 4 on by the team's own
+average so far, before that by the profile of a well managed team. Wildcard uses its typical gain from the weekends
+already played, Final Fix about 0. The best assignment of the chips still available to distinct races is found exactly,
+and a chip assigned to the current race is the one to use now.
 Standard library only.
 """
 import argparse
@@ -45,6 +45,8 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import backtest as bt  # noqa: E402
 import baseline_form as bf  # noqa: E402
+import budget_model as bm  # noqa: E402
+from budget_model import default_growth  # noqa: E402,F401
 import lineup_optimizer as lo  # noqa: E402
 import montecarlo as mc  # noqa: E402
 
@@ -134,13 +136,6 @@ def deterministic_gains(drivers, constructors, cur_d, cur_c, budget, free=2):
         "wildcard": max(0.0, wild[0] - normal) if wild else 0.0,
         "limitless": max(0.0, unlimited_score(drivers, constructors) - normal),
     }
-
-
-def default_growth(budget, race_number):
-    """Average budget growth per race so far (start 100M), kept in a sensible range."""
-    if race_number < 4:
-        return 1.5
-    return min(3.0, max(0.5, (budget - 100.0) / (race_number - 1)))
 
 
 def stats(values):
@@ -290,9 +285,9 @@ def history_gains(events_csv, players_json, start=9, budget=100.0, prices=None, 
 
 
 def chip_report(baseline_rows, lineup, events_csv, players_json, adjustments=None, n=10000, history=None,
-                sprint_flags=(False,), used=(), race_number=2, growth=None, lam=None):
+                sprint_flags=(False,), used=(), race_number=2, growth=None, lam=None, profile=None, table_n=3000):
     """Everything the page shows for the lineup in `lineup`. sprint_flags: one flag per race left, the first is the
-    current race. growth: budget growth per race (M), default the average growth of this season so far."""
+    current race. growth: budget growth after each race (a number, or a list), default see budget_model.growth_path."""
     est, _ = lo.build_estimates(baseline_rows, adjustments)
     pid_of = {r["name"]: r["player_id"] for r in baseline_rows}
     drivers = {r["name"]: (float(r["price"]), est[r["name"]]["blend"]) for r in baseline_rows
@@ -304,8 +299,9 @@ def chip_report(baseline_rows, lineup, events_csv, players_json, adjustments=Non
     h = mc.build_history(events_csv, players_json)
     ep = {pid_of[nm]: est[nm]["blend"] for nm in est}
     teams = mc.teams_from_baseline(baseline_rows)
+    lam_value = lam if lam is not None else _lam(h, baseline_rows)
     sim = simulate_gains(h, ep, teams, [pid_of[x] for x in lineup["constructors"]],
-                         [pid_of[x] for x in lineup["drivers"]], n=n, lam=lam if lam is not None else _lam(h, baseline_rows))
+                         [pid_of[x] for x in lineup["drivers"]], n=n, lam=lam_value)
     ratio = h.sprint_ratio
     flags = list(sprint_flags)
     mult_now = 1.0 + (ratio if flags[0] else 0.0)
@@ -319,17 +315,42 @@ def chip_report(baseline_rows, lineup, events_csv, players_json, adjustments=Non
             now[chip] = unscaled[chip] * mult_now
         else:
             now[chip] = det.get(chip, 0.0)
+
     if growth is None:
-        growth = default_growth(budget, race_number)
+        path = bm.growth_path(profile, race_number, len(flags), budget)
+    elif isinstance(growth, (list, tuple)):
+        path = list(growth)
+    else:
+        path = [growth] * len(flags)
+
+    def budget_at(i):
+        return budget + sum(path[:i])
 
     top_unlimited = unlimited_score(drivers, cons)
 
     def limitless_future(i):
-        best = bt.best_lineup(drivers, cons, budget + growth * i)
+        best = bt.best_lineup(drivers, cons, budget_at(i))
         return max(0.0, top_unlimited - best[0]) if best else now["limitless"]
 
+    # the lineup changes every race: for later races use the best lineup that race's budget can buy
+    tables = {c: {} for c in SCALES_WITH_SPRINT}
+    needed = [budget_at(i) for i in range(1, len(flags))]
+    if needed:
+        low = int(min(needed) // 10 * 10)
+        high = max(low + 10, int(-(-max(needed) // 10) * 10))
+        for b in range(low, high + 1, 10):
+            best = bt.best_lineup(drivers, cons, b)
+            if not best:
+                continue
+            _, d, c_, _ = best
+            sim_b = simulate_gains(h, ep, teams, [pid_of[x] for x in c_], [pid_of[x] for x in d],
+                                   n=table_n, lam=lam_value, seed=100 + b)
+            for chip in SCALES_WITH_SPRINT:
+                tables[chip][b] = statistics.mean(sim_b[chip])
+
     wildcard_typical = statistics.mean(history["wildcard"]) if history and history.get("wildcard") else now["wildcard"]
-    future = {c: (lambda i, c=c: unscaled[c]) for c in SCALES_WITH_SPRINT}
+    future = {c: (lambda i, c=c: interpolate(tables[c], budget_at(i)) if tables[c] else unscaled[c])
+              for c in SCALES_WITH_SPRINT}
     future["limitless"] = limitless_future
     future["wildcard"] = lambda i: wildcard_typical
     future["final_fix"] = lambda i: 0.0
@@ -352,8 +373,8 @@ def chip_report(baseline_rows, lineup, events_csv, players_json, adjustments=Non
                     "no_negative": sorted(neg_mean, key=neg_mean.get, reverse=True)[:3]}
 
     report = {"sprint": flags[0], "sprint_ratio": round(ratio, 3), "races_left": len(flags),
-              "plan_total": round(total, 1), "growth": round(growth, 2), "chips": {}, "schedule": schedule,
-              "drivers": drivers_info}
+              "plan_total": round(total, 1), "growth_path": [round(x, 2) for x in path], "chips": {},
+              "schedule": schedule, "drivers": drivers_info}
     for chip in CHIPS:
         row = {"mean": round(now[chip], 1)}
         row.update(spread.get(chip, {}))

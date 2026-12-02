@@ -61,7 +61,7 @@ def lineup_scores(drivers, constructors, estimates, boost):
     return out
 
 
-def optimize(rows, lineup, adjustments=None):
+def optimize(rows, lineup, adjustments=None, price_change=None, growth_value=0.0):
     estimates, meta = build_estimates(rows, adjustments)
     cur_d, cur_c = list(lineup["drivers"]), list(lineup["constructors"])
     budget = float(lineup["budget"])
@@ -85,6 +85,13 @@ def optimize(rows, lineup, adjustments=None):
 
     base, base_boost = evaluate(cur_d, cur_c)
     cur_all = cur_d + cur_c
+    # budget growth: a price that rises after the race stays in the budget, so the expected price change of the
+    # players you hold is worth (growth_value points per million) in the races after this one
+    price_change = price_change or {}
+
+    def growth_gain(players):
+        return (sum(price_change.get(x, 0.0) for x in players) - sum(price_change.get(x, 0.0) for x in cur_all)) * growth_value
+
     options = []
     for k in range(0, max_t + 1):
         for removed in itertools.combinations(cur_all, k):
@@ -102,11 +109,14 @@ def optimize(rows, lineup, adjustments=None):
                     pen = penalty * max(0, k - free)
                     gains = {m: scores[m] - base[m] - pen for m in MODELS}
                     vals = list(gains.values())
+                    extra = growth_gain(d + c)
                     options.append({
                         "transfers": k, "out": list(removed), "in": list(add_d) + list(add_c),
                         "cost": round(cost, 1), "cash_left": round(budget - cost, 1), "boost": boost,
                         "gain_by_model": {m: round(g, 1) for m, g in gains.items()},
-                        "mean_gain": round(statistics.mean(vals), 2), "min_gain": round(min(vals), 2),
+                        "ep_mean_gain": round(statistics.mean(vals), 2), "ep_min_gain": round(min(vals), 2),
+                        "growth_gain": round(extra, 2),
+                        "mean_gain": round(statistics.mean(vals) + extra, 2), "min_gain": round(min(vals) + extra, 2),
                     })
     current_cost = sum(meta[x]["price"] for x in cur_all)
     return {
@@ -159,9 +169,34 @@ def write_summary(path, result, adjustments, lineup, top=5):
     else:
         lines.append("- 沒有")
     lines += ["", "增益是相對於目前陣容、依四種預期得分估法計算；單站誤差約 10 分，增益小於 5 分不必看得太重。"]
+    if result.get("growth_value"):
+        lines.append(f"增益已包含預算增值（權重 0.5，證據偏弱）：預期價格變動 × 每 1M 團隊總值約值 {result['growth_value']:.1f} 分。整季模擬顯示它會穩定增加預算，但得分改善在誤差範圍內。")
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
+
+
+def growth_inputs(price_json, rows, adjustments, lineup):
+    """(expected price change by player name, points one extra million of team value is worth now), from the last
+    exported prediction file (it has the expected price changes and the season information). Without them: no
+    growth value."""
+    if not price_json or not os.path.exists(price_json):
+        return {}, 0.0
+    with open(price_json, encoding="utf-8") as f:
+        data = json.load(f)
+    change = {p["name"]: p["price_next"]["expected_change"] for p in data.get("players", []) if p.get("price_next")}
+    season = data.get("season")
+    if not change or not season:
+        return {}, 0.0
+    import budget_model as bm
+    est, meta = build_estimates(rows, adjustments)
+    drivers = {n: (meta[n]["price"], est[n]["blend"]) for n in meta if meta[n]["type"] == "driver" and meta[n]["races"] >= 8}
+    cons = {n: (meta[n]["price"], est[n]["blend"]) for n in meta if meta[n]["type"] == "constructor"}
+    curve = bm.value_curve(drivers, cons)
+    profile = {int(k): v for k, v in (data.get("budget") or {}).get("profile", {}).items()}
+    budget = float(lineup["budget"])
+    path = bm.growth_path(profile, season["current"], season["remaining"], budget)
+    return change, bm.DEFAULT_WEIGHT * bm.growth_multiplier(curve, budget, season["remaining"], path)
 
 
 def main(argv=None):
@@ -172,13 +207,17 @@ def main(argv=None):
                     help="adjustments file, can be given several times (manual, practice, penalties)")
     ap.add_argument("--summary", help="also write a readable markdown summary to this path")
     ap.add_argument("--top", type=int, default=6)
+    ap.add_argument("--price-json", help="last web_predictions.json: adds the value of the expected price changes")
     ap.add_argument("--out", default="data/predictions/lineup_options.json")
     args = ap.parse_args(argv)
 
     with open(args.lineup, encoding="utf-8") as f:
         lineup = json.load(f)
     adjustments = load_adjustments(args.adjustments)
-    result = optimize(load_baseline(args.baseline), lineup, adjustments)
+    rows = load_baseline(args.baseline)
+    price_change, growth_value = growth_inputs(args.price_json, rows, adjustments, lineup)
+    result = optimize(rows, lineup, adjustments, price_change, growth_value)
+    result["growth_value"] = round(growth_value, 2)
     if args.summary:
         write_summary(args.summary, result, adjustments, lineup, args.top)
     full_options = result["options"]
