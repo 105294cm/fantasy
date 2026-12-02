@@ -1,0 +1,73 @@
+== estimators: mean absolute error of the expected points of a driver weekend (weekends 8 and later)
+  drivers
+    estimator                      2023     2024     2025     2026  average
+    blend half-life 3              9.04     8.17     8.84     8.89     8.74
+    blend half-life 4              9.00     8.18     8.83     8.90     8.73
+    blend half-life 6              8.98     8.18     8.83     8.91     8.72
+    blend half-life 8              8.98     8.18     8.83     8.92     8.73
+    blend half-life 12             8.98     8.19     8.83     8.94     8.74
+    form only, half-life 6         9.02     8.19     8.86     8.90     8.74
+    season mean                    9.01     8.23     8.84     8.97     8.76
+    last five                      9.45     8.61     9.25     9.47     9.20
+  constructors
+    estimator                      2023     2024     2025     2026  average
+    blend half-life 3             13.82    13.45    15.35    13.08    13.92
+    blend half-life 4             13.78    13.49    15.32    13.11    13.93
+    blend half-life 6             13.75    13.55    15.29    13.18    13.94
+    blend half-life 8             13.74    13.58    15.28    13.22    13.95
+    blend half-life 12            13.74    13.60    15.29    13.28    13.98
+    form only, half-life 6        13.80    13.46    15.38    13.03    13.92
+    season mean                   13.80    13.68    15.31    13.44    14.06
+    last five                     14.39    13.64    16.13    13.92    14.52
+
+== calibration: standardised errors z = (actual - expected) / predicted spread, spread known from earlier weekends only
+  season  type              n  mean z   sd z within 1.28 within 1.64
+  2023    drivers         288   -0.10   1.29         74%         77%
+  2023    constructors    150   -0.10   1.28         67%         81%
+  2024    drivers         322   -0.05   1.17         81%         86%
+  2024    constructors    170   -0.05   1.17         79%         88%
+  2025    drivers         334    0.02   1.06         80%         87%
+  2025    constructors    170    0.05   1.11         83%         90%
+  2026    drivers         323    0.02   0.87         86%         93%
+  2026    constructors    165    0.04   0.95         82%         92%
+  (a calibrated spread has sd z = 1, 80% within 1.28 and 90% within 1.64)
+
+== sprint weekends, drivers expected 12 points or more
+  season   sprint weekends  sprint session / expected    q+r vs expected on sprint weekends  on normal weekends
+  2023                   6                      0.178                          -3.98 (+-2.6, n=28)         -4.15
+  2024                   6                      0.261                          -2.11 (+-2.3, n=40)         +0.03
+  2025                   6                      0.185                          +0.59 (+-1.7, n=26)         -2.46
+  2026                   6                      0.242                          -2.42 (+-2.9, n=25)         -0.24
+
+== deduction items per weekend (negative points, what No Negative returns)
+  season      relevant drivers         all drivers        constructors
+  2023                   -2.33               -3.40               -7.10
+  2024                   -2.05               -2.95               -6.16
+  2025                   -2.22               -3.25               -7.10
+  2026                   -2.75               -4.44               -8.79
+
+== start of a season: last season as a prior (mean absolute error of the points of a weekend)
+  2023 -> 2024, 31 players in both seasons
+    estimator                            races 1-3     races 4-7
+    prior only (last season)             9.92 (n= 88)     8.43 (n=120)
+    blend prior weight 2                 9.92 (n= 88)     7.45 (n=120)
+    blend prior weight 4                 9.92 (n= 88)     7.26 (n=120)
+    blend prior weight 8                 9.92 (n= 88)     7.38 (n=120)
+    blend prior weight 16                9.92 (n= 88)     7.66 (n=120)
+    in-season only (from race 4)          nan (n=  0)     8.63 (n=118)
+  2024 -> 2025, 28 players in both seasons
+    estimator                            races 1-3     races 4-7
+    prior only (last season)            12.90 (n= 75)    10.46 (n=101)
+    blend prior weight 2                12.90 (n= 75)     9.72 (n=101)
+    blend prior weight 4                12.90 (n= 75)     9.32 (n=101)
+    blend prior weight 8                12.90 (n= 75)     9.23 (n=101)
+    blend prior weight 16               12.90 (n= 75)     9.53 (n=101)
+    in-season only (from race 4)          nan (n=  0)    11.11 (n=100)
+  2025 -> 2026, 30 players in both seasons
+    estimator                            races 1-3     races 4-7
+    prior only (last season)            15.76 (n= 87)    14.07 (n=116)
+    blend prior weight 2                15.76 (n= 87)    13.13 (n=116)
+    blend prior weight 4                15.76 (n= 87)    12.93 (n=116)
+    blend prior weight 8                15.76 (n= 87)    12.99 (n=116)
+    blend prior weight 16               15.76 (n= 87)    13.18 (n=116)
+    in-season only (from race 4)          nan (n=  0)    14.24 (n=116)

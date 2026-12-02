@@ -1,0 +1,3711 @@
+player_id,skill,gameday_id,session_type,event,value
+norris,1,1,Qualifying,position,10
+norris,1,1,Qualifying,Total,10
+norris,1,1,Race,result,25
+norris,1,1,Race,fastest_lap,10
+norris,1,1,Race,Total,35
+piastri,1,1,Qualifying,position,9
+piastri,1,1,Qualifying,Total,9
+piastri,1,1,Race,result,2
+piastri,1,1,Race,positions_lost,-7
+piastri,1,1,Race,Total,-5
+verstappen,1,1,Qualifying,position,8
+verstappen,1,1,Qualifying,Total,8
+verstappen,1,1,Race,result,18
+verstappen,1,1,Race,positions_gained,1
+verstappen,1,1,Race,Total,19
+russell,1,1,Qualifying,position,7
+russell,1,1,Qualifying,Total,7
+russell,1,1,Race,result,15
+russell,1,1,Race,positions_gained,1
+russell,1,1,Race,Total,16
+tsunoda,1,1,Qualifying,position,6
+tsunoda,1,1,Qualifying,Total,6
+tsunoda,1,1,Race,positions_lost,-7
+tsunoda,1,1,Race,Total,-7
+albon,1,1,Qualifying,position,5
+albon,1,1,Qualifying,Total,5
+albon,1,1,Race,result,10
+albon,1,1,Race,positions_gained,1
+albon,1,1,Race,Total,11
+leclerc,1,1,Qualifying,position,4
+leclerc,1,1,Qualifying,Total,4
+leclerc,1,1,Race,result,4
+leclerc,1,1,Race,positions_lost,-1
+leclerc,1,1,Race,Total,3
+hamilton,1,1,Qualifying,position,3
+hamilton,1,1,Qualifying,Total,3
+hamilton,1,1,Race,result,1
+hamilton,1,1,Race,positions_lost,-2
+hamilton,1,1,Race,Total,-1
+gasly,1,1,Qualifying,position,2
+gasly,1,1,Qualifying,Total,2
+gasly,1,1,Race,positions_lost,-2
+gasly,1,1,Race,Total,-2
+sainz,1,1,Qualifying,position,1
+sainz,1,1,Qualifying,Total,1
+sainz,1,1,Race,not_classified_dsq,-20
+sainz,1,1,Race,Total,-20
+hadjar,1,1,Qualifying,Total,0
+hadjar,1,1,Race,not_classified_dsq,-20
+hadjar,1,1,Race,Total,-20
+alonso,1,1,Qualifying,Total,0
+alonso,1,1,Race,not_classified_dsq,-20
+alonso,1,1,Race,Total,-20
+stroll,1,1,Qualifying,Total,0
+stroll,1,1,Race,result,8
+stroll,1,1,Race,positions_gained,7
+stroll,1,1,Race,Total,15
+doohan,1,1,Qualifying,Total,0
+doohan,1,1,Race,not_classified_dsq,-20
+doohan,1,1,Race,Total,-20
+bortoleto,1,1,Qualifying,Total,0
+bortoleto,1,1,Race,not_classified_dsq,-20
+bortoleto,1,1,Race,Total,-20
+antonelli,1,1,Qualifying,Total,0
+antonelli,1,1,Race,result,12
+antonelli,1,1,Race,positions_gained,12
+antonelli,1,1,Race,Total,24
+hulkenberg,1,1,Qualifying,Total,0
+hulkenberg,1,1,Race,result,6
+hulkenberg,1,1,Race,positions_gained,10
+hulkenberg,1,1,Race,Total,16
+lawson,1,1,Qualifying,Total,0
+lawson,1,1,Race,not_classified_dsq,-20
+lawson,1,1,Race,Total,-20
+ocon,1,1,Qualifying,Total,0
+ocon,1,1,Race,positions_gained,6
+ocon,1,1,Race,Total,6
+bearman,1,1,Qualifying,no_time_nc_dsq,-5
+bearman,1,1,Qualifying,Total,-5
+bearman,1,1,Race,positions_gained,6
+bearman,1,1,Race,Total,6
+mclaren,2,1,Qualifying,q2_q3_bonus,10
+mclaren,2,1,Qualifying,drivers.position,19
+mclaren,2,1,Qualifying,Total,29
+mclaren,2,1,Race,drivers.result,27
+mclaren,2,1,Race,drivers.positions_lost,-7
+mclaren,2,1,Race,drivers.fastest_lap,10
+mclaren,2,1,Race,Total,30
+redbull,2,1,Qualifying,q2_q3_bonus,5
+redbull,2,1,Qualifying,drivers.position,8
+redbull,2,1,Qualifying,Total,13
+redbull,2,1,Race,drivers.result,18
+redbull,2,1,Race,drivers.not_classified_dsq,-20
+redbull,2,1,Race,drivers.positions_gained,1
+redbull,2,1,Race,Total,-1
+mercedes,2,1,Qualifying,q2_q3_bonus,5
+mercedes,2,1,Qualifying,drivers.position,7
+mercedes,2,1,Qualifying,Total,12
+mercedes,2,1,Race,drivers.result,27
+mercedes,2,1,Race,drivers.positions_gained,13
+mercedes,2,1,Race,Total,40
+bulls,2,1,Qualifying,q2_q3_bonus,5
+bulls,2,1,Qualifying,drivers.position,6
+bulls,2,1,Qualifying,Total,11
+bulls,2,1,Race,drivers.not_classified_dsq,-20
+bulls,2,1,Race,drivers.positions_lost,-7
+bulls,2,1,Race,Total,-27
+williams,2,1,Qualifying,q2_q3_bonus,10
+williams,2,1,Qualifying,drivers.position,6
+williams,2,1,Qualifying,Total,16
+williams,2,1,Race,drivers.result,10
+williams,2,1,Race,drivers.not_classified_dsq,-20
+williams,2,1,Race,drivers.positions_gained,1
+williams,2,1,Race,Total,-9
+ferrari,2,1,Qualifying,q2_q3_bonus,10
+ferrari,2,1,Qualifying,drivers.position,7
+ferrari,2,1,Qualifying,Total,17
+ferrari,2,1,Race,drivers.result,5
+ferrari,2,1,Race,drivers.positions_lost,-3
+ferrari,2,1,Race,Total,2
+alpine,2,1,Qualifying,q2_q3_bonus,5
+alpine,2,1,Qualifying,drivers.position,2
+alpine,2,1,Qualifying,Total,7
+alpine,2,1,Race,drivers.not_classified_dsq,-20
+alpine,2,1,Race,drivers.positions_lost,-2
+alpine,2,1,Race,Total,-22
+astonmartin,2,1,Qualifying,q2_q3_bonus,3
+astonmartin,2,1,Qualifying,Total,3
+astonmartin,2,1,Race,drivers.result,8
+astonmartin,2,1,Race,drivers.not_classified_dsq,-20
+astonmartin,2,1,Race,drivers.positions_gained,7
+astonmartin,2,1,Race,Total,-5
+audi,2,1,Qualifying,q2_q3_bonus,1
+audi,2,1,Qualifying,Total,1
+audi,2,1,Race,drivers.result,6
+audi,2,1,Race,drivers.not_classified_dsq,-20
+audi,2,1,Race,drivers.positions_gained,10
+audi,2,1,Race,Total,-4
+haas,2,1,Qualifying,neither_q2,-1
+haas,2,1,Qualifying,drivers.no_time_nc_dsq,-5
+haas,2,1,Qualifying,Total,-6
+haas,2,1,Race,drivers.positions_gained,12
+haas,2,1,Race,Total,12
+piastri,1,2,Qualifying,position,10
+piastri,1,2,Qualifying,Total,10
+piastri,1,2,Sprint Qualifying,result,7
+piastri,1,2,Sprint Qualifying,positions_gained,1
+piastri,1,2,Sprint Qualifying,Total,8
+piastri,1,2,Race,result,25
+piastri,1,2,Race,Total,25
+russell,1,2,Qualifying,position,9
+russell,1,2,Qualifying,Total,9
+russell,1,2,Sprint Qualifying,result,5
+russell,1,2,Sprint Qualifying,positions_gained,1
+russell,1,2,Sprint Qualifying,Total,6
+russell,1,2,Race,result,15
+russell,1,2,Race,positions_lost,-1
+russell,1,2,Race,Total,14
+norris,1,2,Qualifying,position,8
+norris,1,2,Qualifying,Total,8
+norris,1,2,Sprint Qualifying,result,1
+norris,1,2,Sprint Qualifying,positions_lost,-2
+norris,1,2,Sprint Qualifying,Total,-1
+norris,1,2,Race,result,18
+norris,1,2,Race,positions_gained,1
+norris,1,2,Race,fastest_lap,10
+norris,1,2,Race,Total,29
+verstappen,1,2,Qualifying,position,7
+verstappen,1,2,Qualifying,Total,7
+verstappen,1,2,Sprint Qualifying,result,6
+verstappen,1,2,Sprint Qualifying,positions_lost,-1
+verstappen,1,2,Sprint Qualifying,Total,5
+verstappen,1,2,Race,result,12
+verstappen,1,2,Race,Total,12
+hamilton,1,2,Qualifying,position,6
+hamilton,1,2,Qualifying,Total,6
+hamilton,1,2,Sprint Qualifying,result,8
+hamilton,1,2,Sprint Qualifying,fastest_lap,5
+hamilton,1,2,Sprint Qualifying,Total,13
+hamilton,1,2,Race,not_classified_dsq,-20
+hamilton,1,2,Race,Total,-20
+leclerc,1,2,Qualifying,position,5
+leclerc,1,2,Qualifying,Total,5
+leclerc,1,2,Sprint Qualifying,result,4
+leclerc,1,2,Sprint Qualifying,positions_lost,-1
+leclerc,1,2,Sprint Qualifying,Total,3
+leclerc,1,2,Race,not_classified_dsq,-20
+leclerc,1,2,Race,Total,-20
+hadjar,1,2,Qualifying,position,4
+hadjar,1,2,Qualifying,Total,4
+hadjar,1,2,Sprint Qualifying,positions_gained,2
+hadjar,1,2,Sprint Qualifying,Total,2
+hadjar,1,2,Race,positions_lost,-4
+hadjar,1,2,Race,Total,-4
+antonelli,1,2,Qualifying,position,3
+antonelli,1,2,Qualifying,Total,3
+antonelli,1,2,Sprint Qualifying,result,2
+antonelli,1,2,Sprint Qualifying,Total,2
+antonelli,1,2,Race,result,8
+antonelli,1,2,Race,positions_gained,2
+antonelli,1,2,Race,Total,10
+tsunoda,1,2,Qualifying,position,2
+tsunoda,1,2,Qualifying,Total,2
+tsunoda,1,2,Sprint Qualifying,result,3
+tsunoda,1,2,Sprint Qualifying,positions_gained,2
+tsunoda,1,2,Sprint Qualifying,Total,5
+tsunoda,1,2,Race,positions_lost,-7
+tsunoda,1,2,Race,Total,-7
+albon,1,2,Qualifying,position,1
+albon,1,2,Qualifying,Total,1
+albon,1,2,Sprint Qualifying,positions_lost,-2
+albon,1,2,Sprint Qualifying,Total,-2
+albon,1,2,Race,result,6
+albon,1,2,Race,positions_gained,3
+albon,1,2,Race,Total,9
+ocon,1,2,Qualifying,Total,0
+ocon,1,2,Sprint Qualifying,positions_gained,2
+ocon,1,2,Sprint Qualifying,Total,2
+ocon,1,2,Race,result,10
+ocon,1,2,Race,positions_gained,6
+ocon,1,2,Race,Total,16
+hulkenberg,1,2,Qualifying,Total,0
+hulkenberg,1,2,Sprint Qualifying,positions_gained,1
+hulkenberg,1,2,Sprint Qualifying,Total,1
+hulkenberg,1,2,Race,positions_lost,-3
+hulkenberg,1,2,Race,Total,-3
+alonso,1,2,Qualifying,Total,0
+alonso,1,2,Sprint Qualifying,positions_gained,1
+alonso,1,2,Sprint Qualifying,Total,1
+alonso,1,2,Race,not_classified_dsq,-20
+alonso,1,2,Race,Total,-20
+stroll,1,2,Qualifying,Total,0
+stroll,1,2,Sprint Qualifying,positions_gained,1
+stroll,1,2,Sprint Qualifying,Total,1
+stroll,1,2,Race,result,2
+stroll,1,2,Race,positions_gained,5
+stroll,1,2,Race,Total,7
+sainz,1,2,Qualifying,Total,0
+sainz,1,2,Sprint Qualifying,positions_lost,-4
+sainz,1,2,Sprint Qualifying,Total,-4
+sainz,1,2,Race,result,1
+sainz,1,2,Race,positions_gained,5
+sainz,1,2,Race,Total,6
+gasly,1,2,Qualifying,Total,0
+gasly,1,2,Sprint Qualifying,positions_gained,5
+gasly,1,2,Sprint Qualifying,Total,5
+gasly,1,2,Race,not_classified_dsq,-20
+gasly,1,2,Race,Total,-20
+bearman,1,2,Qualifying,Total,0
+bearman,1,2,Sprint Qualifying,positions_lost,-3
+bearman,1,2,Sprint Qualifying,Total,-3
+bearman,1,2,Race,result,4
+bearman,1,2,Race,positions_gained,9
+bearman,1,2,Race,Total,13
+doohan,1,2,Qualifying,Total,0
+doohan,1,2,Sprint Qualifying,positions_lost,-4
+doohan,1,2,Sprint Qualifying,Total,-4
+doohan,1,2,Race,positions_gained,5
+doohan,1,2,Race,Total,5
+bortoleto,1,2,Qualifying,Total,0
+bortoleto,1,2,Sprint Qualifying,positions_lost,-4
+bortoleto,1,2,Sprint Qualifying,Total,-4
+bortoleto,1,2,Race,positions_gained,5
+bortoleto,1,2,Race,Total,5
+lawson,1,2,Qualifying,Total,0
+lawson,1,2,Sprint Qualifying,positions_gained,5
+lawson,1,2,Sprint Qualifying,Total,5
+lawson,1,2,Race,positions_gained,8
+lawson,1,2,Race,Total,8
+mclaren,2,2,Qualifying,q2_q3_bonus,10
+mclaren,2,2,Qualifying,drivers.position,18
+mclaren,2,2,Qualifying,Total,28
+mclaren,2,2,Sprint Qualifying,drivers.result,8
+mclaren,2,2,Sprint Qualifying,drivers.positions_gained,1
+mclaren,2,2,Sprint Qualifying,drivers.positions_lost,-2
+mclaren,2,2,Sprint Qualifying,Total,7
+mclaren,2,2,Race,drivers.result,43
+mclaren,2,2,Race,drivers.positions_gained,1
+mclaren,2,2,Race,drivers.fastest_lap,10
+mclaren,2,2,Race,Total,54
+mercedes,2,2,Qualifying,q2_q3_bonus,10
+mercedes,2,2,Qualifying,drivers.position,12
+mercedes,2,2,Qualifying,Total,22
+mercedes,2,2,Sprint Qualifying,drivers.result,7
+mercedes,2,2,Sprint Qualifying,drivers.positions_gained,1
+mercedes,2,2,Sprint Qualifying,Total,8
+mercedes,2,2,Race,drivers.result,23
+mercedes,2,2,Race,drivers.positions_gained,2
+mercedes,2,2,Race,drivers.positions_lost,-1
+mercedes,2,2,Race,Total,24
+redbull,2,2,Qualifying,q2_q3_bonus,5
+redbull,2,2,Qualifying,drivers.position,7
+redbull,2,2,Qualifying,Total,12
+redbull,2,2,Sprint Qualifying,drivers.result,6
+redbull,2,2,Sprint Qualifying,drivers.positions_gained,5
+redbull,2,2,Sprint Qualifying,drivers.positions_lost,-1
+redbull,2,2,Sprint Qualifying,Total,10
+redbull,2,2,Race,drivers.result,12
+redbull,2,2,Race,drivers.positions_gained,8
+redbull,2,2,Race,Total,20
+ferrari,2,2,Qualifying,q2_q3_bonus,10
+ferrari,2,2,Qualifying,drivers.position,11
+ferrari,2,2,Qualifying,Total,21
+ferrari,2,2,Race,dsq_per_driver,-40
+ferrari,2,2,Race,drivers.not_classified_dsq,-40
+ferrari,2,2,Race,Total,-80
+ferrari,2,2,Sprint Qualifying,drivers.result,12
+ferrari,2,2,Sprint Qualifying,drivers.positions_lost,-1
+ferrari,2,2,Sprint Qualifying,drivers.fastest_lap,5
+ferrari,2,2,Sprint Qualifying,Total,16
+bulls,2,2,Qualifying,q2_q3_bonus,10
+bulls,2,2,Qualifying,drivers.position,6
+bulls,2,2,Qualifying,Total,16
+bulls,2,2,Sprint Qualifying,drivers.result,3
+bulls,2,2,Sprint Qualifying,drivers.positions_gained,4
+bulls,2,2,Sprint Qualifying,Total,7
+bulls,2,2,Race,drivers.positions_lost,-11
+bulls,2,2,Race,Total,-11
+williams,2,2,Qualifying,q2_q3_bonus,5
+williams,2,2,Qualifying,drivers.position,1
+williams,2,2,Qualifying,Total,6
+williams,2,2,Sprint Qualifying,drivers.positions_lost,-6
+williams,2,2,Sprint Qualifying,Total,-6
+williams,2,2,Race,drivers.result,7
+williams,2,2,Race,drivers.positions_gained,8
+williams,2,2,Race,Total,15
+haas,2,2,Qualifying,q2_q3_bonus,1
+haas,2,2,Qualifying,Total,1
+haas,2,2,Sprint Qualifying,drivers.positions_gained,2
+haas,2,2,Sprint Qualifying,drivers.positions_lost,-3
+haas,2,2,Sprint Qualifying,Total,-1
+haas,2,2,Race,drivers.result,14
+haas,2,2,Race,drivers.positions_gained,15
+haas,2,2,Race,Total,29
+audi,2,2,Qualifying,q2_q3_bonus,1
+audi,2,2,Qualifying,Total,1
+audi,2,2,Sprint Qualifying,drivers.positions_gained,1
+audi,2,2,Sprint Qualifying,drivers.positions_lost,-4
+audi,2,2,Sprint Qualifying,Total,-3
+audi,2,2,Race,drivers.positions_gained,5
+audi,2,2,Race,drivers.positions_lost,-3
+audi,2,2,Race,Total,2
+astonmartin,2,2,Qualifying,q2_q3_bonus,3
+astonmartin,2,2,Qualifying,Total,3
+astonmartin,2,2,Sprint Qualifying,drivers.positions_gained,2
+astonmartin,2,2,Sprint Qualifying,Total,2
+astonmartin,2,2,Race,drivers.result,2
+astonmartin,2,2,Race,drivers.not_classified_dsq,-20
+astonmartin,2,2,Race,drivers.positions_gained,5
+astonmartin,2,2,Race,Total,-13
+alpine,2,2,Qualifying,neither_q2,-1
+alpine,2,2,Qualifying,Total,-1
+alpine,2,2,Race,dsq_per_driver,-20
+alpine,2,2,Race,drivers.not_classified_dsq,-20
+alpine,2,2,Race,drivers.positions_gained,5
+alpine,2,2,Race,Total,-35
+alpine,2,2,Sprint Qualifying,drivers.positions_gained,5
+alpine,2,2,Sprint Qualifying,drivers.positions_lost,-4
+alpine,2,2,Sprint Qualifying,Total,1
+verstappen,1,3,Qualifying,position,10
+verstappen,1,3,Qualifying,Total,10
+verstappen,1,3,Race,result,25
+verstappen,1,3,Race,Total,25
+norris,1,3,Qualifying,position,9
+norris,1,3,Qualifying,Total,9
+norris,1,3,Race,result,18
+norris,1,3,Race,Total,18
+piastri,1,3,Qualifying,position,8
+piastri,1,3,Qualifying,Total,8
+piastri,1,3,Race,result,15
+piastri,1,3,Race,Total,15
+leclerc,1,3,Qualifying,position,7
+leclerc,1,3,Qualifying,Total,7
+leclerc,1,3,Race,result,12
+leclerc,1,3,Race,Total,12
+russell,1,3,Qualifying,position,6
+russell,1,3,Qualifying,Total,6
+russell,1,3,Race,result,10
+russell,1,3,Race,Total,10
+antonelli,1,3,Qualifying,position,5
+antonelli,1,3,Qualifying,Total,5
+antonelli,1,3,Race,result,8
+antonelli,1,3,Race,fastest_lap,10
+antonelli,1,3,Race,Total,18
+hadjar,1,3,Qualifying,position,4
+hadjar,1,3,Qualifying,Total,4
+hadjar,1,3,Race,result,4
+hadjar,1,3,Race,positions_lost,-1
+hadjar,1,3,Race,Total,3
+hamilton,1,3,Qualifying,position,3
+hamilton,1,3,Qualifying,Total,3
+hamilton,1,3,Race,result,6
+hamilton,1,3,Race,positions_gained,1
+hamilton,1,3,Race,Total,7
+albon,1,3,Qualifying,position,2
+albon,1,3,Qualifying,Total,2
+albon,1,3,Race,result,2
+albon,1,3,Race,Total,2
+bearman,1,3,Qualifying,position,1
+bearman,1,3,Qualifying,Total,1
+bearman,1,3,Race,result,1
+bearman,1,3,Race,Total,1
+gasly,1,3,Qualifying,Total,0
+gasly,1,3,Race,positions_lost,-2
+gasly,1,3,Race,Total,-2
+sainz,1,3,Qualifying,Total,0
+sainz,1,3,Race,positions_gained,1
+sainz,1,3,Race,Total,1
+alonso,1,3,Qualifying,Total,0
+alonso,1,3,Race,positions_gained,1
+alonso,1,3,Race,Total,1
+lawson,1,3,Qualifying,Total,0
+lawson,1,3,Race,positions_lost,-4
+lawson,1,3,Race,Total,-4
+tsunoda,1,3,Qualifying,Total,0
+tsunoda,1,3,Race,positions_gained,2
+tsunoda,1,3,Race,Total,2
+hulkenberg,1,3,Qualifying,Total,0
+hulkenberg,1,3,Race,Total,0
+bortoleto,1,3,Qualifying,Total,0
+bortoleto,1,3,Race,positions_lost,-2
+bortoleto,1,3,Race,Total,-2
+ocon,1,3,Qualifying,Total,0
+ocon,1,3,Race,Total,0
+doohan,1,3,Qualifying,Total,0
+doohan,1,3,Race,positions_gained,4
+doohan,1,3,Race,Total,4
+stroll,1,3,Qualifying,Total,0
+stroll,1,3,Race,Total,0
+redbull,2,3,Qualifying,q2_q3_bonus,5
+redbull,2,3,Qualifying,drivers.position,10
+redbull,2,3,Qualifying,Total,15
+redbull,2,3,Race,drivers.result,25
+redbull,2,3,Race,drivers.positions_gained,2
+redbull,2,3,Race,Total,27
+mclaren,2,3,Qualifying,q2_q3_bonus,10
+mclaren,2,3,Qualifying,drivers.position,17
+mclaren,2,3,Qualifying,Total,27
+mclaren,2,3,Race,drivers.result,33
+mclaren,2,3,Race,Total,33
+ferrari,2,3,Qualifying,q2_q3_bonus,10
+ferrari,2,3,Qualifying,drivers.position,10
+ferrari,2,3,Qualifying,Total,20
+ferrari,2,3,Race,drivers.result,18
+ferrari,2,3,Race,drivers.positions_gained,1
+ferrari,2,3,Race,Total,19
+mercedes,2,3,Qualifying,q2_q3_bonus,10
+mercedes,2,3,Qualifying,drivers.position,11
+mercedes,2,3,Qualifying,Total,21
+mercedes,2,3,Race,drivers.result,18
+mercedes,2,3,Race,drivers.fastest_lap,10
+mercedes,2,3,Race,Total,28
+bulls,2,3,Qualifying,q2_q3_bonus,5
+bulls,2,3,Qualifying,drivers.position,4
+bulls,2,3,Qualifying,Total,9
+bulls,2,3,Race,drivers.result,4
+bulls,2,3,Race,drivers.positions_lost,-5
+bulls,2,3,Race,Total,-1
+williams,2,3,Qualifying,q2_q3_bonus,5
+williams,2,3,Qualifying,drivers.position,2
+williams,2,3,Qualifying,Total,7
+williams,2,3,Race,drivers.result,2
+williams,2,3,Race,drivers.positions_gained,1
+williams,2,3,Race,Total,3
+haas,2,3,Qualifying,q2_q3_bonus,5
+haas,2,3,Qualifying,drivers.position,1
+haas,2,3,Qualifying,Total,6
+haas,2,3,Race,drivers.result,1
+haas,2,3,Race,Total,1
+alpine,2,3,Qualifying,q2_q3_bonus,1
+alpine,2,3,Qualifying,Total,1
+alpine,2,3,Race,drivers.positions_gained,4
+alpine,2,3,Race,drivers.positions_lost,-2
+alpine,2,3,Race,Total,2
+astonmartin,2,3,Qualifying,q2_q3_bonus,1
+astonmartin,2,3,Qualifying,Total,1
+astonmartin,2,3,Race,drivers.positions_gained,1
+astonmartin,2,3,Race,Total,1
+audi,2,3,Qualifying,neither_q2,-1
+audi,2,3,Qualifying,Total,-1
+audi,2,3,Race,drivers.positions_lost,-2
+audi,2,3,Race,Total,-2
+piastri,1,4,Qualifying,position,10
+piastri,1,4,Qualifying,Total,10
+piastri,1,4,Race,result,25
+piastri,1,4,Race,fastest_lap,10
+piastri,1,4,Race,Total,35
+russell,1,4,Qualifying,position,9
+russell,1,4,Qualifying,Total,9
+russell,1,4,Race,result,18
+russell,1,4,Race,positions_gained,1
+russell,1,4,Race,Total,19
+leclerc,1,4,Qualifying,position,8
+leclerc,1,4,Qualifying,Total,8
+leclerc,1,4,Race,result,12
+leclerc,1,4,Race,positions_lost,-2
+leclerc,1,4,Race,Total,10
+antonelli,1,4,Qualifying,position,7
+antonelli,1,4,Qualifying,Total,7
+antonelli,1,4,Race,positions_lost,-6
+antonelli,1,4,Race,Total,-6
+gasly,1,4,Qualifying,position,6
+gasly,1,4,Qualifying,Total,6
+gasly,1,4,Race,result,6
+gasly,1,4,Race,positions_lost,-3
+gasly,1,4,Race,Total,3
+norris,1,4,Qualifying,position,5
+norris,1,4,Qualifying,Total,5
+norris,1,4,Race,result,15
+norris,1,4,Race,positions_gained,3
+norris,1,4,Race,Total,18
+verstappen,1,4,Qualifying,position,4
+verstappen,1,4,Qualifying,Total,4
+verstappen,1,4,Race,result,8
+verstappen,1,4,Race,positions_gained,1
+verstappen,1,4,Race,Total,9
+sainz,1,4,Qualifying,position,3
+sainz,1,4,Qualifying,Total,3
+sainz,1,4,Race,not_classified_dsq,-20
+sainz,1,4,Race,Total,-20
+hamilton,1,4,Qualifying,position,2
+hamilton,1,4,Qualifying,Total,2
+hamilton,1,4,Race,result,10
+hamilton,1,4,Race,positions_gained,4
+hamilton,1,4,Race,Total,14
+tsunoda,1,4,Qualifying,position,1
+tsunoda,1,4,Qualifying,Total,1
+tsunoda,1,4,Race,result,2
+tsunoda,1,4,Race,positions_gained,1
+tsunoda,1,4,Race,Total,3
+doohan,1,4,Qualifying,Total,0
+doohan,1,4,Race,positions_lost,-3
+doohan,1,4,Race,Total,-3
+hadjar,1,4,Qualifying,Total,0
+hadjar,1,4,Race,positions_lost,-1
+hadjar,1,4,Race,Total,-1
+alonso,1,4,Qualifying,Total,0
+alonso,1,4,Race,positions_lost,-2
+alonso,1,4,Race,Total,-2
+ocon,1,4,Qualifying,Total,0
+ocon,1,4,Race,result,4
+ocon,1,4,Race,positions_gained,6
+ocon,1,4,Race,Total,10
+albon,1,4,Qualifying,Total,0
+albon,1,4,Race,positions_gained,3
+albon,1,4,Race,Total,3
+hulkenberg,1,4,Qualifying,Total,0
+hulkenberg,1,4,Race,not_classified_dsq,-20
+hulkenberg,1,4,Race,Total,-20
+lawson,1,4,Qualifying,Total,0
+lawson,1,4,Race,positions_gained,1
+lawson,1,4,Race,Total,1
+bortoleto,1,4,Qualifying,Total,0
+bortoleto,1,4,Race,Total,0
+stroll,1,4,Qualifying,Total,0
+stroll,1,4,Race,positions_gained,2
+stroll,1,4,Race,Total,2
+bearman,1,4,Qualifying,Total,0
+bearman,1,4,Race,result,1
+bearman,1,4,Race,positions_gained,10
+bearman,1,4,Race,Total,11
+mclaren,2,4,Qualifying,q2_q3_bonus,10
+mclaren,2,4,Qualifying,drivers.position,15
+mclaren,2,4,Qualifying,Total,25
+mclaren,2,4,Race,drivers.result,40
+mclaren,2,4,Race,drivers.positions_gained,3
+mclaren,2,4,Race,drivers.fastest_lap,10
+mclaren,2,4,Race,Total,53
+mercedes,2,4,Qualifying,q2_q3_bonus,10
+mercedes,2,4,Qualifying,drivers.position,16
+mercedes,2,4,Qualifying,Total,26
+mercedes,2,4,Race,drivers.result,18
+mercedes,2,4,Race,drivers.positions_gained,1
+mercedes,2,4,Race,drivers.positions_lost,-6
+mercedes,2,4,Race,Total,13
+ferrari,2,4,Qualifying,q2_q3_bonus,10
+ferrari,2,4,Qualifying,drivers.position,10
+ferrari,2,4,Qualifying,Total,20
+ferrari,2,4,Race,drivers.result,22
+ferrari,2,4,Race,drivers.positions_gained,4
+ferrari,2,4,Race,drivers.positions_lost,-2
+ferrari,2,4,Race,Total,24
+alpine,2,4,Qualifying,q2_q3_bonus,5
+alpine,2,4,Qualifying,drivers.position,6
+alpine,2,4,Qualifying,Total,11
+alpine,2,4,Race,drivers.result,6
+alpine,2,4,Race,drivers.positions_lost,-6
+alpine,2,4,Race,Total,0
+redbull,2,4,Qualifying,q2_q3_bonus,10
+redbull,2,4,Qualifying,drivers.position,5
+redbull,2,4,Qualifying,Total,15
+redbull,2,4,Race,drivers.result,10
+redbull,2,4,Race,drivers.positions_gained,2
+redbull,2,4,Race,Total,12
+williams,2,4,Qualifying,q2_q3_bonus,5
+williams,2,4,Qualifying,drivers.position,3
+williams,2,4,Qualifying,Total,8
+williams,2,4,Race,drivers.not_classified_dsq,-20
+williams,2,4,Race,drivers.positions_gained,3
+williams,2,4,Race,Total,-17
+bulls,2,4,Qualifying,q2_q3_bonus,1
+bulls,2,4,Qualifying,Total,1
+bulls,2,4,Race,drivers.positions_gained,1
+bulls,2,4,Race,drivers.positions_lost,-1
+bulls,2,4,Race,Total,0
+astonmartin,2,4,Qualifying,q2_q3_bonus,1
+astonmartin,2,4,Qualifying,Total,1
+astonmartin,2,4,Race,drivers.positions_gained,2
+astonmartin,2,4,Race,drivers.positions_lost,-2
+astonmartin,2,4,Race,Total,0
+haas,2,4,Qualifying,neither_q2,-1
+haas,2,4,Qualifying,Total,-1
+haas,2,4,Race,drivers.result,5
+haas,2,4,Race,drivers.positions_gained,16
+haas,2,4,Race,Total,21
+audi,2,4,Qualifying,neither_q2,-1
+audi,2,4,Qualifying,Total,-1
+audi,2,4,Race,dsq_per_driver,-20
+audi,2,4,Race,drivers.not_classified_dsq,-20
+audi,2,4,Race,Total,-40
+verstappen,1,5,Qualifying,position,10
+verstappen,1,5,Qualifying,Total,10
+verstappen,1,5,Race,result,18
+verstappen,1,5,Race,positions_lost,-1
+verstappen,1,5,Race,Total,17
+piastri,1,5,Qualifying,position,9
+piastri,1,5,Qualifying,Total,9
+piastri,1,5,Race,result,25
+piastri,1,5,Race,positions_gained,1
+piastri,1,5,Race,Total,26
+russell,1,5,Qualifying,position,8
+russell,1,5,Qualifying,Total,8
+russell,1,5,Race,result,10
+russell,1,5,Race,positions_lost,-2
+russell,1,5,Race,Total,8
+leclerc,1,5,Qualifying,position,7
+leclerc,1,5,Qualifying,Total,7
+leclerc,1,5,Race,result,15
+leclerc,1,5,Race,positions_gained,1
+leclerc,1,5,Race,Total,16
+antonelli,1,5,Qualifying,position,6
+antonelli,1,5,Qualifying,Total,6
+antonelli,1,5,Race,result,8
+antonelli,1,5,Race,positions_lost,-1
+antonelli,1,5,Race,Total,7
+sainz,1,5,Qualifying,position,5
+sainz,1,5,Qualifying,Total,5
+sainz,1,5,Race,result,4
+sainz,1,5,Race,positions_lost,-2
+sainz,1,5,Race,Total,2
+hamilton,1,5,Qualifying,position,4
+hamilton,1,5,Qualifying,Total,4
+hamilton,1,5,Race,result,6
+hamilton,1,5,Race,Total,6
+tsunoda,1,5,Qualifying,position,3
+tsunoda,1,5,Qualifying,Total,3
+tsunoda,1,5,Race,not_classified_dsq,-20
+tsunoda,1,5,Race,Total,-20
+gasly,1,5,Qualifying,position,2
+gasly,1,5,Qualifying,Total,2
+gasly,1,5,Race,not_classified_dsq,-20
+gasly,1,5,Race,Total,-20
+norris,1,5,Qualifying,position,1
+norris,1,5,Qualifying,Total,1
+norris,1,5,Race,result,12
+norris,1,5,Race,positions_gained,6
+norris,1,5,Race,fastest_lap,10
+norris,1,5,Race,Total,28
+albon,1,5,Qualifying,Total,0
+albon,1,5,Race,result,2
+albon,1,5,Race,positions_gained,2
+albon,1,5,Race,Total,4
+lawson,1,5,Qualifying,Total,0
+lawson,1,5,Race,Total,0
+alonso,1,5,Qualifying,Total,0
+alonso,1,5,Race,positions_gained,2
+alonso,1,5,Race,Total,2
+hadjar,1,5,Qualifying,Total,0
+hadjar,1,5,Race,result,1
+hadjar,1,5,Race,positions_gained,4
+hadjar,1,5,Race,Total,5
+bearman,1,5,Qualifying,Total,0
+bearman,1,5,Race,positions_gained,2
+bearman,1,5,Race,Total,2
+stroll,1,5,Qualifying,Total,0
+stroll,1,5,Race,Total,0
+doohan,1,5,Qualifying,Total,0
+doohan,1,5,Race,Total,0
+hulkenberg,1,5,Qualifying,Total,0
+hulkenberg,1,5,Race,positions_gained,3
+hulkenberg,1,5,Race,Total,3
+ocon,1,5,Qualifying,Total,0
+ocon,1,5,Race,positions_gained,5
+ocon,1,5,Race,Total,5
+bortoleto,1,5,Qualifying,Total,0
+bortoleto,1,5,Race,positions_gained,2
+bortoleto,1,5,Race,Total,2
+redbull,2,5,Qualifying,q2_q3_bonus,10
+redbull,2,5,Qualifying,drivers.position,13
+redbull,2,5,Qualifying,Total,23
+redbull,2,5,Race,drivers.result,18
+redbull,2,5,Race,drivers.not_classified_dsq,-20
+redbull,2,5,Race,drivers.positions_lost,-1
+redbull,2,5,Race,Total,-3
+mclaren,2,5,Qualifying,q2_q3_bonus,5
+mclaren,2,5,Qualifying,drivers.position,10
+mclaren,2,5,Qualifying,Total,15
+mclaren,2,5,Race,drivers.result,37
+mclaren,2,5,Race,drivers.positions_gained,7
+mclaren,2,5,Race,drivers.fastest_lap,10
+mclaren,2,5,Race,Total,54
+mercedes,2,5,Qualifying,q2_q3_bonus,10
+mercedes,2,5,Qualifying,drivers.position,14
+mercedes,2,5,Qualifying,Total,24
+mercedes,2,5,Race,drivers.result,18
+mercedes,2,5,Race,drivers.positions_lost,-3
+mercedes,2,5,Race,Total,15
+ferrari,2,5,Qualifying,q2_q3_bonus,10
+ferrari,2,5,Qualifying,drivers.position,11
+ferrari,2,5,Qualifying,Total,21
+ferrari,2,5,Race,drivers.result,21
+ferrari,2,5,Race,drivers.positions_gained,1
+ferrari,2,5,Race,Total,22
+williams,2,5,Qualifying,q2_q3_bonus,5
+williams,2,5,Qualifying,drivers.position,5
+williams,2,5,Qualifying,Total,10
+williams,2,5,Race,drivers.result,6
+williams,2,5,Race,drivers.positions_gained,2
+williams,2,5,Race,drivers.positions_lost,-2
+williams,2,5,Race,Total,6
+alpine,2,5,Qualifying,q2_q3_bonus,5
+alpine,2,5,Qualifying,drivers.position,2
+alpine,2,5,Qualifying,Total,7
+alpine,2,5,Race,drivers.not_classified_dsq,-20
+alpine,2,5,Race,Total,-20
+bulls,2,5,Qualifying,q2_q3_bonus,3
+bulls,2,5,Qualifying,Total,3
+bulls,2,5,Race,drivers.result,1
+bulls,2,5,Race,drivers.positions_gained,4
+bulls,2,5,Race,Total,5
+astonmartin,2,5,Qualifying,q2_q3_bonus,1
+astonmartin,2,5,Qualifying,Total,1
+astonmartin,2,5,Race,drivers.positions_gained,2
+astonmartin,2,5,Race,Total,2
+haas,2,5,Qualifying,q2_q3_bonus,1
+haas,2,5,Qualifying,Total,1
+haas,2,5,Race,drivers.positions_gained,7
+haas,2,5,Race,Total,7
+audi,2,5,Qualifying,neither_q2,-1
+audi,2,5,Qualifying,Total,-1
+audi,2,5,Race,drivers.positions_gained,5
+audi,2,5,Race,Total,5
+verstappen,1,6,Qualifying,position,10
+verstappen,1,6,Qualifying,Total,10
+verstappen,1,6,Sprint Qualifying,positions_lost,-10
+verstappen,1,6,Sprint Qualifying,Total,-10
+verstappen,1,6,Race,result,12
+verstappen,1,6,Race,positions_lost,-3
+verstappen,1,6,Race,Total,9
+norris,1,6,Qualifying,position,9
+norris,1,6,Qualifying,Total,9
+norris,1,6,Sprint Qualifying,result,8
+norris,1,6,Sprint Qualifying,positions_gained,2
+norris,1,6,Sprint Qualifying,Total,10
+norris,1,6,Race,result,18
+norris,1,6,Race,fastest_lap,10
+norris,1,6,Race,Total,28
+antonelli,1,6,Qualifying,position,8
+antonelli,1,6,Qualifying,Total,8
+antonelli,1,6,Sprint Qualifying,result,2
+antonelli,1,6,Sprint Qualifying,positions_lost,-6
+antonelli,1,6,Sprint Qualifying,Total,-4
+antonelli,1,6,Race,result,8
+antonelli,1,6,Race,positions_lost,-3
+antonelli,1,6,Race,Total,5
+piastri,1,6,Qualifying,position,7
+piastri,1,6,Qualifying,Total,7
+piastri,1,6,Sprint Qualifying,result,7
+piastri,1,6,Sprint Qualifying,Total,7
+piastri,1,6,Race,result,25
+piastri,1,6,Race,positions_gained,3
+piastri,1,6,Race,Total,28
+russell,1,6,Qualifying,position,6
+russell,1,6,Qualifying,Total,6
+russell,1,6,Sprint Qualifying,result,5
+russell,1,6,Sprint Qualifying,positions_gained,1
+russell,1,6,Sprint Qualifying,Total,6
+russell,1,6,Race,result,15
+russell,1,6,Race,positions_gained,2
+russell,1,6,Race,Total,17
+sainz,1,6,Qualifying,position,5
+sainz,1,6,Qualifying,Total,5
+sainz,1,6,Sprint Qualifying,not_classified_dsq,-10
+sainz,1,6,Sprint Qualifying,Total,-10
+sainz,1,6,Race,result,2
+sainz,1,6,Race,positions_lost,-3
+sainz,1,6,Race,Total,-1
+albon,1,6,Qualifying,position,4
+albon,1,6,Qualifying,Total,4
+albon,1,6,Sprint Qualifying,positions_lost,-3
+albon,1,6,Sprint Qualifying,Total,-3
+albon,1,6,Race,result,10
+albon,1,6,Race,positions_gained,2
+albon,1,6,Race,Total,12
+leclerc,1,6,Qualifying,position,3
+leclerc,1,6,Qualifying,Total,3
+leclerc,1,6,Sprint Qualifying,not_classified_dsq,-10
+leclerc,1,6,Sprint Qualifying,Total,-10
+leclerc,1,6,Race,result,6
+leclerc,1,6,Race,positions_gained,1
+leclerc,1,6,Race,Total,7
+ocon,1,6,Qualifying,position,2
+ocon,1,6,Qualifying,Total,2
+ocon,1,6,Sprint Qualifying,Total,0
+ocon,1,6,Race,positions_lost,-3
+ocon,1,6,Race,Total,-3
+tsunoda,1,6,Qualifying,position,1
+tsunoda,1,6,Qualifying,Total,1
+tsunoda,1,6,Sprint Qualifying,result,3
+tsunoda,1,6,Sprint Qualifying,positions_gained,14
+tsunoda,1,6,Sprint Qualifying,Total,17
+tsunoda,1,6,Race,result,1
+tsunoda,1,6,Race,Total,1
+hadjar,1,6,Qualifying,Total,0
+hadjar,1,6,Sprint Qualifying,positions_lost,-1
+hadjar,1,6,Sprint Qualifying,Total,-1
+hadjar,1,6,Race,Total,0
+hamilton,1,6,Qualifying,Total,0
+hamilton,1,6,Sprint Qualifying,result,6
+hamilton,1,6,Sprint Qualifying,positions_gained,4
+hamilton,1,6,Sprint Qualifying,fastest_lap,5
+hamilton,1,6,Sprint Qualifying,Total,15
+hamilton,1,6,Race,result,4
+hamilton,1,6,Race,positions_gained,4
+hamilton,1,6,Race,Total,8
+bortoleto,1,6,Qualifying,Total,0
+bortoleto,1,6,Sprint Qualifying,positions_gained,3
+bortoleto,1,6,Sprint Qualifying,Total,3
+bortoleto,1,6,Race,not_classified_dsq,-20
+bortoleto,1,6,Race,Total,-20
+doohan,1,6,Qualifying,Total,0
+doohan,1,6,Sprint Qualifying,positions_gained,1
+doohan,1,6,Sprint Qualifying,Total,1
+doohan,1,6,Race,not_classified_dsq,-20
+doohan,1,6,Race,Total,-20
+lawson,1,6,Qualifying,Total,0
+lawson,1,6,Sprint Qualifying,positions_gained,1
+lawson,1,6,Sprint Qualifying,Total,1
+lawson,1,6,Race,not_classified_dsq,-20
+lawson,1,6,Race,Total,-20
+hulkenberg,1,6,Qualifying,Total,0
+hulkenberg,1,6,Sprint Qualifying,positions_gained,2
+hulkenberg,1,6,Sprint Qualifying,Total,2
+hulkenberg,1,6,Race,positions_gained,2
+hulkenberg,1,6,Race,Total,2
+alonso,1,6,Qualifying,Total,0
+alonso,1,6,Sprint Qualifying,not_classified_dsq,-10
+alonso,1,6,Sprint Qualifying,Total,-10
+alonso,1,6,Race,positions_gained,2
+alonso,1,6,Race,Total,2
+gasly,1,6,Qualifying,Total,0
+gasly,1,6,Sprint Qualifying,result,1
+gasly,1,6,Sprint Qualifying,positions_gained,5
+gasly,1,6,Sprint Qualifying,Total,6
+gasly,1,6,Race,positions_gained,7
+gasly,1,6,Race,Total,7
+stroll,1,6,Qualifying,Total,0
+stroll,1,6,Sprint Qualifying,result,4
+stroll,1,6,Sprint Qualifying,positions_gained,11
+stroll,1,6,Sprint Qualifying,Total,15
+stroll,1,6,Race,positions_gained,2
+stroll,1,6,Race,Total,2
+bearman,1,6,Qualifying,Total,0
+bearman,1,6,Sprint Qualifying,positions_gained,5
+bearman,1,6,Sprint Qualifying,Total,5
+bearman,1,6,Race,not_classified_dsq,-20
+bearman,1,6,Race,Total,-20
+redbull,2,6,Qualifying,q2_q3_bonus,10
+redbull,2,6,Qualifying,drivers.position,11
+redbull,2,6,Qualifying,Total,21
+redbull,2,6,Sprint Qualifying,drivers.result,3
+redbull,2,6,Sprint Qualifying,drivers.positions_gained,14
+redbull,2,6,Sprint Qualifying,drivers.positions_lost,-10
+redbull,2,6,Sprint Qualifying,Total,7
+redbull,2,6,Race,drivers.result,13
+redbull,2,6,Race,drivers.positions_lost,-3
+redbull,2,6,Race,Total,10
+mclaren,2,6,Qualifying,q2_q3_bonus,10
+mclaren,2,6,Qualifying,drivers.position,16
+mclaren,2,6,Qualifying,Total,26
+mclaren,2,6,Sprint Qualifying,drivers.result,15
+mclaren,2,6,Sprint Qualifying,drivers.positions_gained,2
+mclaren,2,6,Sprint Qualifying,Total,17
+mclaren,2,6,Race,drivers.result,43
+mclaren,2,6,Race,drivers.positions_gained,3
+mclaren,2,6,Race,drivers.fastest_lap,10
+mclaren,2,6,Race,Total,56
+mercedes,2,6,Qualifying,q2_q3_bonus,10
+mercedes,2,6,Qualifying,drivers.position,14
+mercedes,2,6,Qualifying,Total,24
+mercedes,2,6,Sprint Qualifying,drivers.result,7
+mercedes,2,6,Sprint Qualifying,drivers.positions_gained,1
+mercedes,2,6,Sprint Qualifying,drivers.positions_lost,-6
+mercedes,2,6,Sprint Qualifying,Total,2
+mercedes,2,6,Race,drivers.result,23
+mercedes,2,6,Race,drivers.positions_gained,2
+mercedes,2,6,Race,drivers.positions_lost,-3
+mercedes,2,6,Race,Total,22
+williams,2,6,Qualifying,q2_q3_bonus,10
+williams,2,6,Qualifying,drivers.position,9
+williams,2,6,Qualifying,Total,19
+williams,2,6,Sprint Qualifying,drivers.not_classified_dsq,-10
+williams,2,6,Sprint Qualifying,drivers.positions_lost,-3
+williams,2,6,Sprint Qualifying,Total,-13
+williams,2,6,Race,drivers.result,12
+williams,2,6,Race,drivers.positions_gained,2
+williams,2,6,Race,drivers.positions_lost,-3
+williams,2,6,Race,Total,11
+ferrari,2,6,Qualifying,q2_q3_bonus,5
+ferrari,2,6,Qualifying,drivers.position,3
+ferrari,2,6,Qualifying,Total,8
+ferrari,2,6,Sprint Qualifying,drivers.result,6
+ferrari,2,6,Sprint Qualifying,drivers.not_classified_dsq,-10
+ferrari,2,6,Sprint Qualifying,drivers.positions_gained,4
+ferrari,2,6,Sprint Qualifying,drivers.fastest_lap,5
+ferrari,2,6,Sprint Qualifying,Total,5
+ferrari,2,6,Race,drivers.result,10
+ferrari,2,6,Race,drivers.positions_gained,5
+ferrari,2,6,Race,Total,15
+haas,2,6,Qualifying,q2_q3_bonus,5
+haas,2,6,Qualifying,drivers.position,2
+haas,2,6,Qualifying,Total,7
+haas,2,6,Sprint Qualifying,drivers.positions_gained,5
+haas,2,6,Sprint Qualifying,Total,5
+haas,2,6,Race,drivers.not_classified_dsq,-20
+haas,2,6,Race,drivers.positions_lost,-3
+haas,2,6,Race,Total,-23
+bulls,2,6,Qualifying,q2_q3_bonus,3
+bulls,2,6,Qualifying,Total,3
+bulls,2,6,Sprint Qualifying,drivers.positions_gained,1
+bulls,2,6,Sprint Qualifying,drivers.positions_lost,-1
+bulls,2,6,Sprint Qualifying,Total,0
+bulls,2,6,Race,drivers.not_classified_dsq,-20
+bulls,2,6,Race,Total,-20
+audi,2,6,Qualifying,q2_q3_bonus,1
+audi,2,6,Qualifying,Total,1
+audi,2,6,Sprint Qualifying,drivers.positions_gained,5
+audi,2,6,Sprint Qualifying,Total,5
+audi,2,6,Race,drivers.not_classified_dsq,-20
+audi,2,6,Race,drivers.positions_gained,2
+audi,2,6,Race,Total,-18
+alpine,2,6,Qualifying,q2_q3_bonus,1
+alpine,2,6,Qualifying,Total,1
+alpine,2,6,Sprint Qualifying,drivers.result,1
+alpine,2,6,Sprint Qualifying,drivers.positions_gained,6
+alpine,2,6,Sprint Qualifying,Total,7
+alpine,2,6,Race,drivers.not_classified_dsq,-20
+alpine,2,6,Race,drivers.positions_gained,7
+alpine,2,6,Race,Total,-13
+astonmartin,2,6,Qualifying,neither_q2,-1
+astonmartin,2,6,Qualifying,Total,-1
+astonmartin,2,6,Sprint Qualifying,drivers.result,4
+astonmartin,2,6,Sprint Qualifying,drivers.not_classified_dsq,-10
+astonmartin,2,6,Sprint Qualifying,drivers.positions_gained,11
+astonmartin,2,6,Sprint Qualifying,Total,5
+astonmartin,2,6,Race,drivers.positions_gained,4
+astonmartin,2,6,Race,Total,4
+piastri,1,7,Qualifying,position,10
+piastri,1,7,Qualifying,Total,10
+piastri,1,7,Race,result,15
+piastri,1,7,Race,positions_lost,-2
+piastri,1,7,Race,Total,13
+verstappen,1,7,Qualifying,position,9
+verstappen,1,7,Qualifying,Total,9
+verstappen,1,7,Race,result,25
+verstappen,1,7,Race,positions_gained,1
+verstappen,1,7,Race,fastest_lap,10
+verstappen,1,7,Race,Total,36
+russell,1,7,Qualifying,position,8
+russell,1,7,Qualifying,Total,8
+russell,1,7,Race,result,6
+russell,1,7,Race,positions_lost,-4
+russell,1,7,Race,Total,2
+norris,1,7,Qualifying,position,7
+norris,1,7,Qualifying,Total,7
+norris,1,7,Race,result,18
+norris,1,7,Race,positions_gained,2
+norris,1,7,Race,Total,20
+alonso,1,7,Qualifying,position,6
+alonso,1,7,Qualifying,Total,6
+alonso,1,7,Race,positions_lost,-6
+alonso,1,7,Race,Total,-6
+sainz,1,7,Qualifying,position,5
+sainz,1,7,Qualifying,Total,5
+sainz,1,7,Race,result,4
+sainz,1,7,Race,positions_lost,-2
+sainz,1,7,Race,Total,2
+albon,1,7,Qualifying,position,4
+albon,1,7,Qualifying,Total,4
+albon,1,7,Race,result,10
+albon,1,7,Race,positions_gained,2
+albon,1,7,Race,Total,12
+stroll,1,7,Qualifying,position,3
+stroll,1,7,Qualifying,Total,3
+stroll,1,7,Race,positions_lost,-7
+stroll,1,7,Race,Total,-7
+hadjar,1,7,Qualifying,position,2
+hadjar,1,7,Qualifying,Total,2
+hadjar,1,7,Race,result,2
+hadjar,1,7,Race,Total,2
+gasly,1,7,Qualifying,position,1
+gasly,1,7,Qualifying,Total,1
+gasly,1,7,Race,positions_lost,-3
+gasly,1,7,Race,Total,-3
+leclerc,1,7,Qualifying,Total,0
+leclerc,1,7,Race,result,8
+leclerc,1,7,Race,positions_gained,5
+leclerc,1,7,Race,Total,13
+hamilton,1,7,Qualifying,Total,0
+hamilton,1,7,Race,result,12
+hamilton,1,7,Race,positions_gained,8
+hamilton,1,7,Race,Total,20
+antonelli,1,7,Qualifying,Total,0
+antonelli,1,7,Race,not_classified_dsq,-20
+antonelli,1,7,Race,Total,-20
+bortoleto,1,7,Qualifying,Total,0
+bortoleto,1,7,Race,positions_lost,-4
+bortoleto,1,7,Race,Total,-4
+colapinto,1,7,Qualifying,Total,0
+colapinto,1,7,Race,Total,0
+bearman,1,7,Qualifying,Total,0
+bearman,1,7,Race,positions_gained,2
+bearman,1,7,Race,Total,2
+lawson,1,7,Qualifying,Total,0
+lawson,1,7,Race,positions_gained,1
+lawson,1,7,Race,Total,1
+hulkenberg,1,7,Qualifying,Total,0
+hulkenberg,1,7,Race,positions_gained,5
+hulkenberg,1,7,Race,Total,5
+ocon,1,7,Qualifying,Total,0
+ocon,1,7,Race,not_classified_dsq,-20
+ocon,1,7,Race,Total,-20
+tsunoda,1,7,Qualifying,no_time_nc_dsq,-5
+tsunoda,1,7,Qualifying,Total,-5
+tsunoda,1,7,Race,result,1
+tsunoda,1,7,Race,positions_gained,10
+tsunoda,1,7,Race,Total,11
+mclaren,2,7,Qualifying,q2_q3_bonus,10
+mclaren,2,7,Qualifying,drivers.position,17
+mclaren,2,7,Qualifying,Total,27
+mclaren,2,7,Race,drivers.result,33
+mclaren,2,7,Race,drivers.positions_gained,2
+mclaren,2,7,Race,drivers.positions_lost,-2
+mclaren,2,7,Race,Total,33
+redbull,2,7,Qualifying,q2_q3_bonus,5
+redbull,2,7,Qualifying,drivers.position,9
+redbull,2,7,Qualifying,drivers.no_time_nc_dsq,-5
+redbull,2,7,Qualifying,Total,9
+redbull,2,7,Race,drivers.result,26
+redbull,2,7,Race,drivers.positions_gained,11
+redbull,2,7,Race,drivers.fastest_lap,10
+redbull,2,7,Race,Total,47
+mercedes,2,7,Qualifying,q2_q3_bonus,5
+mercedes,2,7,Qualifying,drivers.position,8
+mercedes,2,7,Qualifying,Total,13
+mercedes,2,7,Race,drivers.result,6
+mercedes,2,7,Race,drivers.not_classified_dsq,-20
+mercedes,2,7,Race,drivers.positions_lost,-4
+mercedes,2,7,Race,Total,-18
+astonmartin,2,7,Qualifying,q2_q3_bonus,10
+astonmartin,2,7,Qualifying,drivers.position,9
+astonmartin,2,7,Qualifying,Total,19
+astonmartin,2,7,Race,drivers.positions_lost,-13
+astonmartin,2,7,Race,Total,-13
+williams,2,7,Qualifying,q2_q3_bonus,10
+williams,2,7,Qualifying,drivers.position,9
+williams,2,7,Qualifying,Total,19
+williams,2,7,Race,drivers.result,14
+williams,2,7,Race,drivers.positions_gained,2
+williams,2,7,Race,drivers.positions_lost,-2
+williams,2,7,Race,Total,14
+bulls,2,7,Qualifying,q2_q3_bonus,5
+bulls,2,7,Qualifying,drivers.position,2
+bulls,2,7,Qualifying,Total,7
+bulls,2,7,Race,drivers.result,2
+bulls,2,7,Race,drivers.positions_gained,1
+bulls,2,7,Race,Total,3
+alpine,2,7,Qualifying,q2_q3_bonus,5
+alpine,2,7,Qualifying,drivers.position,1
+alpine,2,7,Qualifying,Total,6
+alpine,2,7,Race,drivers.positions_lost,-3
+alpine,2,7,Race,Total,-3
+ferrari,2,7,Qualifying,q2_q3_bonus,3
+ferrari,2,7,Qualifying,Total,3
+ferrari,2,7,Race,drivers.result,20
+ferrari,2,7,Race,drivers.positions_gained,13
+ferrari,2,7,Race,Total,33
+audi,2,7,Qualifying,q2_q3_bonus,1
+audi,2,7,Qualifying,Total,1
+audi,2,7,Race,drivers.positions_gained,5
+audi,2,7,Race,drivers.positions_lost,-4
+audi,2,7,Race,Total,1
+haas,2,7,Qualifying,neither_q2,-1
+haas,2,7,Qualifying,Total,-1
+haas,2,7,Race,drivers.not_classified_dsq,-20
+haas,2,7,Race,drivers.positions_gained,2
+haas,2,7,Race,Total,-18
+norris,1,8,Qualifying,position,10
+norris,1,8,Qualifying,Total,10
+norris,1,8,Race,result,25
+norris,1,8,Race,fastest_lap,10
+norris,1,8,Race,Total,35
+leclerc,1,8,Qualifying,position,9
+leclerc,1,8,Qualifying,Total,9
+leclerc,1,8,Race,result,18
+leclerc,1,8,Race,Total,18
+piastri,1,8,Qualifying,position,8
+piastri,1,8,Qualifying,Total,8
+piastri,1,8,Race,result,15
+piastri,1,8,Race,Total,15
+hamilton,1,8,Qualifying,position,7
+hamilton,1,8,Qualifying,Total,7
+hamilton,1,8,Race,result,10
+hamilton,1,8,Race,positions_gained,2
+hamilton,1,8,Race,Total,12
+verstappen,1,8,Qualifying,position,6
+verstappen,1,8,Qualifying,Total,6
+verstappen,1,8,Race,result,12
+verstappen,1,8,Race,Total,12
+hadjar,1,8,Qualifying,position,5
+hadjar,1,8,Qualifying,Total,5
+hadjar,1,8,Race,result,8
+hadjar,1,8,Race,positions_lost,-1
+hadjar,1,8,Race,Total,7
+alonso,1,8,Qualifying,position,4
+alonso,1,8,Qualifying,Total,4
+alonso,1,8,Race,not_classified_dsq,-20
+alonso,1,8,Race,Total,-20
+ocon,1,8,Qualifying,position,3
+ocon,1,8,Qualifying,Total,3
+ocon,1,8,Race,result,6
+ocon,1,8,Race,positions_gained,1
+ocon,1,8,Race,Total,7
+lawson,1,8,Qualifying,position,2
+lawson,1,8,Qualifying,Total,2
+lawson,1,8,Race,result,4
+lawson,1,8,Race,positions_gained,1
+lawson,1,8,Race,Total,5
+albon,1,8,Qualifying,position,1
+albon,1,8,Qualifying,Total,1
+albon,1,8,Race,result,2
+albon,1,8,Race,positions_gained,1
+albon,1,8,Race,Total,3
+sainz,1,8,Qualifying,Total,0
+sainz,1,8,Race,result,1
+sainz,1,8,Race,positions_gained,1
+sainz,1,8,Race,Total,2
+tsunoda,1,8,Qualifying,Total,0
+tsunoda,1,8,Race,positions_lost,-5
+tsunoda,1,8,Race,Total,-5
+hulkenberg,1,8,Qualifying,Total,0
+hulkenberg,1,8,Race,positions_lost,-3
+hulkenberg,1,8,Race,Total,-3
+russell,1,8,Qualifying,Total,0
+russell,1,8,Race,positions_gained,3
+russell,1,8,Race,Total,3
+antonelli,1,8,Qualifying,Total,0
+antonelli,1,8,Race,positions_lost,-3
+antonelli,1,8,Race,Total,-3
+bortoleto,1,8,Qualifying,Total,0
+bortoleto,1,8,Race,positions_gained,2
+bortoleto,1,8,Race,Total,2
+bearman,1,8,Qualifying,Total,0
+bearman,1,8,Race,positions_gained,8
+bearman,1,8,Race,Total,8
+gasly,1,8,Qualifying,Total,0
+gasly,1,8,Race,not_classified_dsq,-20
+gasly,1,8,Race,Total,-20
+stroll,1,8,Qualifying,Total,0
+stroll,1,8,Race,positions_gained,4
+stroll,1,8,Race,Total,4
+colapinto,1,8,Qualifying,Total,0
+colapinto,1,8,Race,positions_gained,5
+colapinto,1,8,Race,Total,5
+mclaren,2,8,Qualifying,q2_q3_bonus,10
+mclaren,2,8,Qualifying,drivers.position,18
+mclaren,2,8,Qualifying,Total,28
+mclaren,2,8,Race,drivers.result,40
+mclaren,2,8,Race,drivers.fastest_lap,10
+mclaren,2,8,Race,Total,50
+ferrari,2,8,Qualifying,q2_q3_bonus,10
+ferrari,2,8,Qualifying,drivers.position,16
+ferrari,2,8,Qualifying,Total,26
+ferrari,2,8,Race,drivers.result,28
+ferrari,2,8,Race,drivers.positions_gained,2
+ferrari,2,8,Race,Total,30
+redbull,2,8,Qualifying,q2_q3_bonus,5
+redbull,2,8,Qualifying,drivers.position,6
+redbull,2,8,Qualifying,Total,11
+redbull,2,8,Race,drivers.result,12
+redbull,2,8,Race,drivers.positions_lost,-5
+redbull,2,8,Race,Total,7
+bulls,2,8,Qualifying,q2_q3_bonus,10
+bulls,2,8,Qualifying,drivers.position,7
+bulls,2,8,Qualifying,Total,17
+bulls,2,8,Race,drivers.result,12
+bulls,2,8,Race,drivers.positions_gained,1
+bulls,2,8,Race,drivers.positions_lost,-1
+bulls,2,8,Race,Total,12
+astonmartin,2,8,Qualifying,q2_q3_bonus,5
+astonmartin,2,8,Qualifying,drivers.position,4
+astonmartin,2,8,Qualifying,Total,9
+astonmartin,2,8,Race,drivers.not_classified_dsq,-20
+astonmartin,2,8,Race,drivers.positions_gained,4
+astonmartin,2,8,Race,Total,-16
+haas,2,8,Qualifying,q2_q3_bonus,5
+haas,2,8,Qualifying,drivers.position,3
+haas,2,8,Qualifying,Total,8
+haas,2,8,Race,drivers.result,6
+haas,2,8,Race,drivers.positions_gained,9
+haas,2,8,Race,Total,15
+williams,2,8,Qualifying,q2_q3_bonus,5
+williams,2,8,Qualifying,drivers.position,1
+williams,2,8,Qualifying,Total,6
+williams,2,8,Race,drivers.result,3
+williams,2,8,Race,drivers.positions_gained,2
+williams,2,8,Race,Total,5
+audi,2,8,Qualifying,q2_q3_bonus,1
+audi,2,8,Qualifying,Total,1
+audi,2,8,Race,drivers.positions_gained,2
+audi,2,8,Race,drivers.positions_lost,-3
+audi,2,8,Race,Total,-1
+mercedes,2,8,Qualifying,neither_q2,-1
+mercedes,2,8,Qualifying,Total,-1
+mercedes,2,8,Race,drivers.positions_gained,3
+mercedes,2,8,Race,drivers.positions_lost,-3
+mercedes,2,8,Race,Total,0
+alpine,2,8,Qualifying,neither_q2,-1
+alpine,2,8,Qualifying,Total,-1
+alpine,2,8,Race,drivers.not_classified_dsq,-20
+alpine,2,8,Race,drivers.positions_gained,5
+alpine,2,8,Race,Total,-15
+piastri,1,9,Qualifying,position,10
+piastri,1,9,Qualifying,Total,10
+piastri,1,9,Race,result,25
+piastri,1,9,Race,fastest_lap,10
+piastri,1,9,Race,Total,35
+norris,1,9,Qualifying,position,9
+norris,1,9,Qualifying,Total,9
+norris,1,9,Race,result,18
+norris,1,9,Race,Total,18
+verstappen,1,9,Qualifying,position,8
+verstappen,1,9,Qualifying,Total,8
+verstappen,1,9,Race,result,1
+verstappen,1,9,Race,positions_lost,-7
+verstappen,1,9,Race,Total,-6
+russell,1,9,Qualifying,position,7
+russell,1,9,Qualifying,Total,7
+russell,1,9,Race,result,12
+russell,1,9,Race,Total,12
+hamilton,1,9,Qualifying,position,6
+hamilton,1,9,Qualifying,Total,6
+hamilton,1,9,Race,result,8
+hamilton,1,9,Race,positions_lost,-1
+hamilton,1,9,Race,Total,7
+antonelli,1,9,Qualifying,position,5
+antonelli,1,9,Qualifying,Total,5
+antonelli,1,9,Race,not_classified_dsq,-20
+antonelli,1,9,Race,Total,-20
+leclerc,1,9,Qualifying,position,4
+leclerc,1,9,Qualifying,Total,4
+leclerc,1,9,Race,result,15
+leclerc,1,9,Race,positions_gained,4
+leclerc,1,9,Race,Total,19
+gasly,1,9,Qualifying,position,3
+gasly,1,9,Qualifying,Total,3
+gasly,1,9,Race,result,4
+gasly,1,9,Race,Total,4
+hadjar,1,9,Qualifying,position,2
+hadjar,1,9,Qualifying,Total,2
+hadjar,1,9,Race,result,6
+hadjar,1,9,Race,positions_gained,2
+hadjar,1,9,Race,Total,8
+alonso,1,9,Qualifying,position,1
+alonso,1,9,Qualifying,Total,1
+alonso,1,9,Race,result,2
+alonso,1,9,Race,positions_gained,1
+alonso,1,9,Race,Total,3
+albon,1,9,Qualifying,Total,0
+albon,1,9,Race,not_classified_dsq,-20
+albon,1,9,Race,Total,-20
+bortoleto,1,9,Qualifying,Total,0
+bortoleto,1,9,Race,Total,0
+lawson,1,9,Qualifying,Total,0
+lawson,1,9,Race,positions_gained,2
+lawson,1,9,Race,Total,2
+stroll,1,9,Qualifying,Total,0
+bearman,1,9,Qualifying,Total,0
+bearman,1,9,Race,positions_lost,-3
+bearman,1,9,Race,Total,-3
+hulkenberg,1,9,Qualifying,Total,0
+hulkenberg,1,9,Race,result,10
+hulkenberg,1,9,Race,positions_gained,10
+hulkenberg,1,9,Race,Total,20
+ocon,1,9,Qualifying,Total,0
+ocon,1,9,Race,Total,0
+sainz,1,9,Qualifying,Total,0
+sainz,1,9,Race,positions_gained,3
+sainz,1,9,Race,Total,3
+colapinto,1,9,Qualifying,Total,0
+colapinto,1,9,Race,positions_gained,3
+colapinto,1,9,Race,Total,3
+tsunoda,1,9,Qualifying,Total,0
+tsunoda,1,9,Race,positions_gained,6
+tsunoda,1,9,Race,Total,6
+mclaren,2,9,Qualifying,q2_q3_bonus,10
+mclaren,2,9,Qualifying,drivers.position,19
+mclaren,2,9,Qualifying,Total,29
+mclaren,2,9,Race,drivers.result,43
+mclaren,2,9,Race,drivers.fastest_lap,10
+mclaren,2,9,Race,Total,53
+redbull,2,9,Qualifying,q2_q3_bonus,5
+redbull,2,9,Qualifying,drivers.position,8
+redbull,2,9,Qualifying,Total,13
+redbull,2,9,Race,drivers.result,1
+redbull,2,9,Race,drivers.positions_gained,6
+redbull,2,9,Race,drivers.positions_lost,-7
+redbull,2,9,Race,Total,0
+mercedes,2,9,Qualifying,q2_q3_bonus,10
+mercedes,2,9,Qualifying,drivers.position,12
+mercedes,2,9,Qualifying,Total,22
+mercedes,2,9,Race,drivers.result,12
+mercedes,2,9,Race,drivers.not_classified_dsq,-20
+mercedes,2,9,Race,Total,-8
+ferrari,2,9,Qualifying,q2_q3_bonus,10
+ferrari,2,9,Qualifying,drivers.position,10
+ferrari,2,9,Qualifying,Total,20
+ferrari,2,9,Race,drivers.result,23
+ferrari,2,9,Race,drivers.positions_gained,4
+ferrari,2,9,Race,drivers.positions_lost,-1
+ferrari,2,9,Race,Total,26
+alpine,2,9,Qualifying,q2_q3_bonus,5
+alpine,2,9,Qualifying,drivers.position,3
+alpine,2,9,Qualifying,Total,8
+alpine,2,9,Race,drivers.result,4
+alpine,2,9,Race,drivers.positions_gained,3
+alpine,2,9,Race,Total,7
+bulls,2,9,Qualifying,q2_q3_bonus,5
+bulls,2,9,Qualifying,drivers.position,2
+bulls,2,9,Qualifying,Total,7
+bulls,2,9,Race,drivers.result,6
+bulls,2,9,Race,drivers.positions_gained,4
+bulls,2,9,Race,Total,10
+astonmartin,2,9,Qualifying,q2_q3_bonus,5
+astonmartin,2,9,Qualifying,drivers.position,1
+astonmartin,2,9,Qualifying,Total,6
+astonmartin,2,9,Race,drivers.result,2
+astonmartin,2,9,Race,drivers.positions_gained,1
+astonmartin,2,9,Race,Total,3
+williams,2,9,Qualifying,q2_q3_bonus,1
+williams,2,9,Qualifying,Total,1
+williams,2,9,Race,drivers.not_classified_dsq,-20
+williams,2,9,Race,drivers.positions_gained,3
+williams,2,9,Race,Total,-17
+audi,2,9,Qualifying,q2_q3_bonus,1
+audi,2,9,Qualifying,Total,1
+audi,2,9,Race,drivers.result,10
+audi,2,9,Race,drivers.positions_gained,10
+audi,2,9,Race,Total,20
+haas,2,9,Qualifying,q2_q3_bonus,1
+haas,2,9,Qualifying,Total,1
+haas,2,9,Race,drivers.positions_lost,-3
+haas,2,9,Race,Total,-3
+russell,1,10,Qualifying,position,10
+russell,1,10,Qualifying,Total,10
+russell,1,10,Race,result,25
+russell,1,10,Race,fastest_lap,10
+russell,1,10,Race,Total,35
+verstappen,1,10,Qualifying,position,9
+verstappen,1,10,Qualifying,Total,9
+verstappen,1,10,Race,result,18
+verstappen,1,10,Race,Total,18
+piastri,1,10,Qualifying,position,8
+piastri,1,10,Qualifying,Total,8
+piastri,1,10,Race,result,12
+piastri,1,10,Race,positions_lost,-1
+piastri,1,10,Race,Total,11
+antonelli,1,10,Qualifying,position,7
+antonelli,1,10,Qualifying,Total,7
+antonelli,1,10,Race,result,15
+antonelli,1,10,Race,positions_gained,1
+antonelli,1,10,Race,Total,16
+hamilton,1,10,Qualifying,position,6
+hamilton,1,10,Qualifying,Total,6
+hamilton,1,10,Race,result,8
+hamilton,1,10,Race,positions_lost,-1
+hamilton,1,10,Race,Total,7
+alonso,1,10,Qualifying,position,5
+alonso,1,10,Qualifying,Total,5
+alonso,1,10,Race,result,6
+alonso,1,10,Race,positions_lost,-1
+alonso,1,10,Race,Total,5
+norris,1,10,Qualifying,position,4
+norris,1,10,Qualifying,Total,4
+norris,1,10,Race,positions_lost,-11
+norris,1,10,Race,Total,-11
+leclerc,1,10,Qualifying,position,3
+leclerc,1,10,Qualifying,Total,3
+leclerc,1,10,Race,result,10
+leclerc,1,10,Race,positions_gained,3
+leclerc,1,10,Race,Total,13
+hadjar,1,10,Qualifying,position,2
+hadjar,1,10,Qualifying,Total,2
+hadjar,1,10,Race,positions_lost,-4
+hadjar,1,10,Race,Total,-4
+albon,1,10,Qualifying,position,1
+albon,1,10,Qualifying,Total,1
+albon,1,10,Race,not_classified_dsq,-20
+albon,1,10,Race,Total,-20
+tsunoda,1,10,Qualifying,Total,0
+tsunoda,1,10,Race,positions_gained,6
+tsunoda,1,10,Race,Total,6
+colapinto,1,10,Qualifying,Total,0
+colapinto,1,10,Race,positions_lost,-3
+colapinto,1,10,Race,Total,-3
+hulkenberg,1,10,Qualifying,Total,0
+hulkenberg,1,10,Race,result,4
+hulkenberg,1,10,Race,positions_gained,3
+hulkenberg,1,10,Race,Total,7
+bearman,1,10,Qualifying,Total,0
+bearman,1,10,Race,positions_gained,2
+bearman,1,10,Race,Total,2
+ocon,1,10,Qualifying,Total,0
+ocon,1,10,Race,result,2
+ocon,1,10,Race,positions_gained,5
+ocon,1,10,Race,Total,7
+bortoleto,1,10,Qualifying,Total,0
+bortoleto,1,10,Race,positions_gained,1
+bortoleto,1,10,Race,Total,1
+sainz,1,10,Qualifying,Total,0
+sainz,1,10,Race,result,1
+sainz,1,10,Race,positions_gained,6
+sainz,1,10,Race,Total,7
+stroll,1,10,Qualifying,Total,0
+stroll,1,10,Race,Total,0
+lawson,1,10,Qualifying,Total,0
+lawson,1,10,Race,not_classified_dsq,-20
+lawson,1,10,Race,Total,-20
+gasly,1,10,Qualifying,Total,0
+gasly,1,10,Race,positions_gained,5
+gasly,1,10,Race,Total,5
+mercedes,2,10,Qualifying,q2_q3_bonus,10
+mercedes,2,10,Qualifying,drivers.position,17
+mercedes,2,10,Qualifying,Total,27
+mercedes,2,10,Race,drivers.result,40
+mercedes,2,10,Race,drivers.positions_gained,1
+mercedes,2,10,Race,drivers.fastest_lap,10
+mercedes,2,10,Race,Total,51
+redbull,2,10,Qualifying,q2_q3_bonus,5
+redbull,2,10,Qualifying,drivers.position,9
+redbull,2,10,Qualifying,Total,14
+redbull,2,10,Race,drivers.result,18
+redbull,2,10,Race,drivers.positions_gained,6
+redbull,2,10,Race,Total,24
+mclaren,2,10,Qualifying,q2_q3_bonus,10
+mclaren,2,10,Qualifying,drivers.position,12
+mclaren,2,10,Qualifying,Total,22
+mclaren,2,10,Race,drivers.result,12
+mclaren,2,10,Race,drivers.positions_lost,-12
+mclaren,2,10,Race,Total,0
+ferrari,2,10,Qualifying,q2_q3_bonus,10
+ferrari,2,10,Qualifying,drivers.position,9
+ferrari,2,10,Qualifying,Total,19
+ferrari,2,10,Race,drivers.result,18
+ferrari,2,10,Race,drivers.positions_gained,3
+ferrari,2,10,Race,drivers.positions_lost,-1
+ferrari,2,10,Race,Total,20
+astonmartin,2,10,Qualifying,q2_q3_bonus,5
+astonmartin,2,10,Qualifying,drivers.position,5
+astonmartin,2,10,Qualifying,Total,10
+astonmartin,2,10,Race,drivers.result,6
+astonmartin,2,10,Race,drivers.positions_lost,-1
+astonmartin,2,10,Race,Total,5
+bulls,2,10,Qualifying,q2_q3_bonus,5
+bulls,2,10,Qualifying,drivers.position,2
+bulls,2,10,Qualifying,Total,7
+bulls,2,10,Race,drivers.not_classified_dsq,-20
+bulls,2,10,Race,drivers.positions_lost,-4
+bulls,2,10,Race,Total,-24
+williams,2,10,Qualifying,q2_q3_bonus,5
+williams,2,10,Qualifying,drivers.position,1
+williams,2,10,Qualifying,Total,6
+williams,2,10,Race,drivers.result,1
+williams,2,10,Race,drivers.not_classified_dsq,-20
+williams,2,10,Race,drivers.positions_gained,6
+williams,2,10,Race,Total,-13
+alpine,2,10,Qualifying,q2_q3_bonus,1
+alpine,2,10,Qualifying,Total,1
+alpine,2,10,Race,drivers.positions_gained,5
+alpine,2,10,Race,drivers.positions_lost,-3
+alpine,2,10,Race,Total,2
+audi,2,10,Qualifying,q2_q3_bonus,1
+audi,2,10,Qualifying,Total,1
+audi,2,10,Race,drivers.result,4
+audi,2,10,Race,drivers.positions_gained,4
+audi,2,10,Race,Total,8
+haas,2,10,Qualifying,q2_q3_bonus,3
+haas,2,10,Qualifying,Total,3
+haas,2,10,Race,drivers.result,2
+haas,2,10,Race,drivers.positions_gained,7
+haas,2,10,Race,Total,9
+norris,1,11,Qualifying,position,10
+norris,1,11,Qualifying,Total,10
+norris,1,11,Race,result,25
+norris,1,11,Race,Total,25
+leclerc,1,11,Qualifying,position,9
+leclerc,1,11,Qualifying,Total,9
+leclerc,1,11,Race,result,15
+leclerc,1,11,Race,positions_lost,-1
+leclerc,1,11,Race,Total,14
+piastri,1,11,Qualifying,position,8
+piastri,1,11,Qualifying,Total,8
+piastri,1,11,Race,result,18
+piastri,1,11,Race,positions_gained,1
+piastri,1,11,Race,fastest_lap,10
+piastri,1,11,Race,Total,29
+hamilton,1,11,Qualifying,position,7
+hamilton,1,11,Qualifying,Total,7
+hamilton,1,11,Race,result,12
+hamilton,1,11,Race,Total,12
+russell,1,11,Qualifying,position,6
+russell,1,11,Qualifying,Total,6
+russell,1,11,Race,result,10
+russell,1,11,Race,Total,10
+lawson,1,11,Qualifying,position,5
+lawson,1,11,Qualifying,Total,5
+lawson,1,11,Race,result,8
+lawson,1,11,Race,Total,8
+verstappen,1,11,Qualifying,position,4
+verstappen,1,11,Qualifying,Total,4
+verstappen,1,11,Race,not_classified_dsq,-20
+verstappen,1,11,Race,Total,-20
+bortoleto,1,11,Qualifying,position,3
+bortoleto,1,11,Qualifying,Total,3
+bortoleto,1,11,Race,result,4
+bortoleto,1,11,Race,Total,4
+antonelli,1,11,Qualifying,position,2
+antonelli,1,11,Qualifying,Total,2
+antonelli,1,11,Race,not_classified_dsq,-20
+antonelli,1,11,Race,Total,-20
+gasly,1,11,Qualifying,position,1
+gasly,1,11,Qualifying,Total,1
+gasly,1,11,Race,positions_lost,-3
+gasly,1,11,Race,Total,-3
+alonso,1,11,Qualifying,Total,0
+alonso,1,11,Race,result,6
+alonso,1,11,Race,positions_gained,4
+alonso,1,11,Race,Total,10
+albon,1,11,Qualifying,Total,0
+albon,1,11,Race,not_classified_dsq,-20
+albon,1,11,Race,Total,-20
+hadjar,1,11,Qualifying,Total,0
+hadjar,1,11,Race,positions_gained,1
+hadjar,1,11,Race,Total,1
+colapinto,1,11,Qualifying,Total,0
+colapinto,1,11,Race,positions_lost,-1
+colapinto,1,11,Race,Total,-1
+bearman,1,11,Qualifying,Total,0
+bearman,1,11,Race,positions_gained,4
+bearman,1,11,Race,Total,4
+stroll,1,11,Qualifying,Total,0
+stroll,1,11,Race,positions_gained,2
+stroll,1,11,Race,Total,2
+ocon,1,11,Qualifying,Total,0
+ocon,1,11,Race,result,1
+ocon,1,11,Race,positions_gained,7
+ocon,1,11,Race,Total,8
+tsunoda,1,11,Qualifying,Total,0
+tsunoda,1,11,Race,positions_gained,2
+tsunoda,1,11,Race,Total,2
+sainz,1,11,Qualifying,Total,0
+sainz,1,11,Race,not_classified_dsq,-20
+sainz,1,11,Race,Total,-20
+hulkenberg,1,11,Qualifying,Total,0
+hulkenberg,1,11,Race,result,2
+hulkenberg,1,11,Race,positions_gained,11
+hulkenberg,1,11,Race,Total,13
+mclaren,2,11,Qualifying,q2_q3_bonus,10
+mclaren,2,11,Qualifying,drivers.position,18
+mclaren,2,11,Qualifying,Total,28
+mclaren,2,11,Race,drivers.result,43
+mclaren,2,11,Race,drivers.positions_gained,1
+mclaren,2,11,Race,drivers.fastest_lap,10
+mclaren,2,11,Race,Total,54
+ferrari,2,11,Qualifying,q2_q3_bonus,10
+ferrari,2,11,Qualifying,drivers.position,16
+ferrari,2,11,Qualifying,Total,26
+ferrari,2,11,Race,drivers.result,27
+ferrari,2,11,Race,drivers.positions_lost,-1
+ferrari,2,11,Race,Total,26
+mercedes,2,11,Qualifying,q2_q3_bonus,10
+mercedes,2,11,Qualifying,drivers.position,8
+mercedes,2,11,Qualifying,Total,18
+mercedes,2,11,Race,drivers.result,10
+mercedes,2,11,Race,drivers.not_classified_dsq,-20
+mercedes,2,11,Race,Total,-10
+bulls,2,11,Qualifying,q2_q3_bonus,5
+bulls,2,11,Qualifying,drivers.position,5
+bulls,2,11,Qualifying,Total,10
+bulls,2,11,Race,drivers.result,8
+bulls,2,11,Race,drivers.positions_gained,1
+bulls,2,11,Race,Total,9
+redbull,2,11,Qualifying,q2_q3_bonus,5
+redbull,2,11,Qualifying,drivers.position,4
+redbull,2,11,Qualifying,Total,9
+redbull,2,11,Race,drivers.not_classified_dsq,-20
+redbull,2,11,Race,drivers.positions_gained,2
+redbull,2,11,Race,Total,-18
+audi,2,11,Qualifying,q2_q3_bonus,5
+audi,2,11,Qualifying,drivers.position,3
+audi,2,11,Qualifying,Total,8
+audi,2,11,Race,drivers.result,6
+audi,2,11,Race,drivers.positions_gained,11
+audi,2,11,Race,Total,17
+alpine,2,11,Qualifying,q2_q3_bonus,5
+alpine,2,11,Qualifying,drivers.position,1
+alpine,2,11,Qualifying,Total,6
+alpine,2,11,Race,drivers.positions_lost,-4
+alpine,2,11,Race,Total,-4
+astonmartin,2,11,Qualifying,q2_q3_bonus,1
+astonmartin,2,11,Qualifying,Total,1
+astonmartin,2,11,Race,drivers.result,6
+astonmartin,2,11,Race,drivers.positions_gained,6
+astonmartin,2,11,Race,Total,12
+williams,2,11,Qualifying,q2_q3_bonus,1
+williams,2,11,Qualifying,Total,1
+williams,2,11,Race,drivers.not_classified_dsq,-40
+williams,2,11,Race,Total,-40
+haas,2,11,Qualifying,q2_q3_bonus,1
+haas,2,11,Qualifying,Total,1
+haas,2,11,Race,drivers.result,1
+haas,2,11,Race,drivers.positions_gained,11
+haas,2,11,Race,Total,12
+verstappen,1,12,Qualifying,position,10
+verstappen,1,12,Qualifying,Total,10
+verstappen,1,12,Race,result,10
+verstappen,1,12,Race,positions_lost,-4
+verstappen,1,12,Race,Total,6
+piastri,1,12,Qualifying,position,9
+piastri,1,12,Qualifying,Total,9
+piastri,1,12,Race,result,18
+piastri,1,12,Race,fastest_lap,10
+piastri,1,12,Race,Total,28
+norris,1,12,Qualifying,position,8
+norris,1,12,Qualifying,Total,8
+norris,1,12,Race,result,25
+norris,1,12,Race,positions_gained,2
+norris,1,12,Race,Total,27
+russell,1,12,Qualifying,position,7
+russell,1,12,Qualifying,Total,7
+russell,1,12,Race,result,1
+russell,1,12,Race,positions_lost,-6
+russell,1,12,Race,Total,-5
+hamilton,1,12,Qualifying,position,6
+hamilton,1,12,Qualifying,Total,6
+hamilton,1,12,Race,result,12
+hamilton,1,12,Race,positions_gained,1
+hamilton,1,12,Race,Total,13
+leclerc,1,12,Qualifying,position,5
+leclerc,1,12,Qualifying,Total,5
+leclerc,1,12,Race,positions_lost,-8
+leclerc,1,12,Race,Total,-8
+antonelli,1,12,Qualifying,position,4
+antonelli,1,12,Qualifying,Total,4
+antonelli,1,12,Race,not_classified_dsq,-20
+antonelli,1,12,Race,Total,-20
+bearman,1,12,Qualifying,position,3
+bearman,1,12,Qualifying,Total,3
+bearman,1,12,Race,positions_gained,7
+bearman,1,12,Race,Total,7
+alonso,1,12,Qualifying,position,2
+alonso,1,12,Qualifying,Total,2
+alonso,1,12,Race,result,2
+alonso,1,12,Race,positions_lost,-2
+alonso,1,12,Race,Total,0
+gasly,1,12,Qualifying,position,1
+gasly,1,12,Qualifying,Total,1
+gasly,1,12,Race,result,8
+gasly,1,12,Race,positions_gained,2
+gasly,1,12,Race,Total,10
+sainz,1,12,Qualifying,Total,0
+sainz,1,12,Race,positions_lost,-3
+sainz,1,12,Race,Total,-3
+tsunoda,1,12,Qualifying,Total,0
+tsunoda,1,12,Race,positions_lost,-4
+tsunoda,1,12,Race,Total,-4
+hadjar,1,12,Qualifying,Total,0
+hadjar,1,12,Race,not_classified_dsq,-20
+hadjar,1,12,Race,Total,-20
+albon,1,12,Qualifying,Total,0
+albon,1,12,Race,result,4
+albon,1,12,Race,positions_gained,5
+albon,1,12,Race,Total,9
+ocon,1,12,Qualifying,Total,0
+ocon,1,12,Race,positions_gained,1
+ocon,1,12,Race,Total,1
+lawson,1,12,Qualifying,Total,0
+lawson,1,12,Race,not_classified_dsq,-20
+lawson,1,12,Race,Total,-20
+bortoleto,1,12,Qualifying,Total,0
+bortoleto,1,12,Race,not_classified_dsq,-20
+bortoleto,1,12,Race,Total,-20
+stroll,1,12,Qualifying,Total,0
+stroll,1,12,Race,result,6
+stroll,1,12,Race,positions_gained,10
+stroll,1,12,Race,Total,16
+hulkenberg,1,12,Qualifying,Total,0
+hulkenberg,1,12,Race,result,15
+hulkenberg,1,12,Race,positions_gained,16
+hulkenberg,1,12,Race,Total,31
+colapinto,1,12,Qualifying,Total,0
+colapinto,1,12,Race,not_classified_dsq,-20
+colapinto,1,12,Race,Total,-20
+redbull,2,12,Qualifying,q2_q3_bonus,5
+redbull,2,12,Qualifying,drivers.position,10
+redbull,2,12,Qualifying,Total,15
+redbull,2,12,Race,drivers.result,10
+redbull,2,12,Race,drivers.positions_lost,-8
+redbull,2,12,Race,Total,2
+mclaren,2,12,Qualifying,q2_q3_bonus,10
+mclaren,2,12,Qualifying,drivers.position,17
+mclaren,2,12,Qualifying,Total,27
+mclaren,2,12,Race,drivers.result,43
+mclaren,2,12,Race,drivers.positions_gained,2
+mclaren,2,12,Race,drivers.fastest_lap,10
+mclaren,2,12,Race,Total,55
+mercedes,2,12,Qualifying,q2_q3_bonus,10
+mercedes,2,12,Qualifying,drivers.position,11
+mercedes,2,12,Qualifying,Total,21
+mercedes,2,12,Race,drivers.result,1
+mercedes,2,12,Race,drivers.not_classified_dsq,-20
+mercedes,2,12,Race,drivers.positions_lost,-6
+mercedes,2,12,Race,Total,-25
+ferrari,2,12,Qualifying,q2_q3_bonus,10
+ferrari,2,12,Qualifying,drivers.position,11
+ferrari,2,12,Qualifying,Total,21
+ferrari,2,12,Race,drivers.result,12
+ferrari,2,12,Race,drivers.positions_gained,1
+ferrari,2,12,Race,drivers.positions_lost,-8
+ferrari,2,12,Race,Total,5
+haas,2,12,Qualifying,q2_q3_bonus,5
+haas,2,12,Qualifying,drivers.position,3
+haas,2,12,Qualifying,Total,8
+haas,2,12,Race,drivers.positions_gained,8
+haas,2,12,Race,Total,8
+astonmartin,2,12,Qualifying,q2_q3_bonus,5
+astonmartin,2,12,Qualifying,drivers.position,2
+astonmartin,2,12,Qualifying,Total,7
+astonmartin,2,12,Race,drivers.result,8
+astonmartin,2,12,Race,drivers.positions_gained,10
+astonmartin,2,12,Race,drivers.positions_lost,-2
+astonmartin,2,12,Race,Total,16
+alpine,2,12,Qualifying,q2_q3_bonus,5
+alpine,2,12,Qualifying,drivers.position,1
+alpine,2,12,Qualifying,Total,6
+alpine,2,12,Race,drivers.result,8
+alpine,2,12,Race,drivers.not_classified_dsq,-20
+alpine,2,12,Race,drivers.positions_gained,2
+alpine,2,12,Race,Total,-10
+williams,2,12,Qualifying,q2_q3_bonus,3
+williams,2,12,Qualifying,Total,3
+williams,2,12,Race,drivers.result,4
+williams,2,12,Race,drivers.positions_gained,5
+williams,2,12,Race,drivers.positions_lost,-3
+williams,2,12,Race,Total,6
+bulls,2,12,Qualifying,q2_q3_bonus,1
+bulls,2,12,Qualifying,Total,1
+bulls,2,12,Race,drivers.not_classified_dsq,-40
+bulls,2,12,Race,Total,-40
+audi,2,12,Qualifying,neither_q2,-1
+audi,2,12,Qualifying,Total,-1
+audi,2,12,Race,drivers.result,15
+audi,2,12,Race,drivers.not_classified_dsq,-20
+audi,2,12,Race,drivers.positions_gained,16
+audi,2,12,Race,Total,11
+norris,1,13,Qualifying,position,10
+norris,1,13,Qualifying,Total,10
+norris,1,13,Sprint Qualifying,result,6
+norris,1,13,Sprint Qualifying,fastest_lap,5
+norris,1,13,Sprint Qualifying,Total,11
+norris,1,13,Race,result,18
+norris,1,13,Race,positions_lost,-1
+norris,1,13,Race,Total,17
+piastri,1,13,Qualifying,position,9
+piastri,1,13,Qualifying,Total,9
+piastri,1,13,Sprint Qualifying,result,7
+piastri,1,13,Sprint Qualifying,positions_lost,-1
+piastri,1,13,Sprint Qualifying,Total,6
+piastri,1,13,Race,result,25
+piastri,1,13,Race,positions_gained,1
+piastri,1,13,Race,Total,26
+leclerc,1,13,Qualifying,position,8
+leclerc,1,13,Qualifying,Total,8
+leclerc,1,13,Sprint Qualifying,result,5
+leclerc,1,13,Sprint Qualifying,Total,5
+leclerc,1,13,Race,result,15
+leclerc,1,13,Race,Total,15
+verstappen,1,13,Qualifying,position,7
+verstappen,1,13,Qualifying,Total,7
+verstappen,1,13,Sprint Qualifying,result,8
+verstappen,1,13,Sprint Qualifying,positions_gained,1
+verstappen,1,13,Sprint Qualifying,Total,9
+verstappen,1,13,Race,result,12
+verstappen,1,13,Race,Total,12
+albon,1,13,Qualifying,position,6
+albon,1,13,Qualifying,Total,6
+albon,1,13,Sprint Qualifying,Total,0
+albon,1,13,Race,result,8
+albon,1,13,Race,positions_lost,-1
+albon,1,13,Race,Total,7
+russell,1,13,Qualifying,position,5
+russell,1,13,Qualifying,Total,5
+russell,1,13,Sprint Qualifying,positions_gained,1
+russell,1,13,Sprint Qualifying,Total,1
+russell,1,13,Race,result,10
+russell,1,13,Race,positions_gained,1
+russell,1,13,Race,Total,11
+tsunoda,1,13,Qualifying,position,4
+tsunoda,1,13,Qualifying,Total,4
+tsunoda,1,13,Sprint Qualifying,positions_gained,1
+tsunoda,1,13,Sprint Qualifying,Total,1
+tsunoda,1,13,Race,positions_lost,-6
+tsunoda,1,13,Race,Total,-6
+hadjar,1,13,Qualifying,position,3
+hadjar,1,13,Qualifying,Total,3
+hadjar,1,13,Sprint Qualifying,result,1
+hadjar,1,13,Sprint Qualifying,positions_gained,1
+hadjar,1,13,Sprint Qualifying,Total,2
+hadjar,1,13,Race,positions_lost,-12
+hadjar,1,13,Race,Total,-12
+lawson,1,13,Qualifying,position,2
+lawson,1,13,Qualifying,Total,2
+lawson,1,13,Sprint Qualifying,positions_gained,1
+lawson,1,13,Sprint Qualifying,Total,1
+lawson,1,13,Race,result,4
+lawson,1,13,Race,positions_gained,1
+lawson,1,13,Race,Total,5
+bortoleto,1,13,Qualifying,position,1
+bortoleto,1,13,Qualifying,Total,1
+bortoleto,1,13,Sprint Qualifying,positions_gained,1
+bortoleto,1,13,Sprint Qualifying,Total,1
+bortoleto,1,13,Race,result,2
+bortoleto,1,13,Race,positions_gained,1
+bortoleto,1,13,Race,Total,3
+ocon,1,13,Qualifying,Total,0
+ocon,1,13,Sprint Qualifying,result,4
+ocon,1,13,Sprint Qualifying,Total,4
+ocon,1,13,Race,positions_lost,-4
+ocon,1,13,Race,Total,-4
+bearman,1,13,Qualifying,Total,0
+bearman,1,13,Sprint Qualifying,result,2
+bearman,1,13,Sprint Qualifying,Total,2
+bearman,1,13,Race,positions_gained,1
+bearman,1,13,Race,Total,1
+gasly,1,13,Qualifying,Total,0
+gasly,1,13,Sprint Qualifying,not_classified_dsq,-10
+gasly,1,13,Sprint Qualifying,Total,-10
+gasly,1,13,Race,result,1
+gasly,1,13,Race,positions_gained,3
+gasly,1,13,Race,Total,4
+hulkenberg,1,13,Qualifying,Total,0
+hulkenberg,1,13,Sprint Qualifying,positions_lost,-1
+hulkenberg,1,13,Sprint Qualifying,Total,-1
+hulkenberg,1,13,Race,positions_gained,2
+hulkenberg,1,13,Race,Total,2
+sainz,1,13,Qualifying,Total,0
+sainz,1,13,Sprint Qualifying,result,3
+sainz,1,13,Sprint Qualifying,Total,3
+sainz,1,13,Race,positions_lost,-1
+sainz,1,13,Race,Total,-1
+hamilton,1,13,Qualifying,Total,0
+hamilton,1,13,Sprint Qualifying,positions_gained,3
+hamilton,1,13,Sprint Qualifying,Total,3
+hamilton,1,13,Race,result,6
+hamilton,1,13,Race,positions_gained,11
+hamilton,1,13,Race,Total,17
+colapinto,1,13,Qualifying,Total,0
+colapinto,1,13,Sprint Qualifying,positions_gained,1
+colapinto,1,13,Sprint Qualifying,Total,1
+colapinto,1,13,Race,positions_lost,-4
+colapinto,1,13,Race,Total,-4
+antonelli,1,13,Qualifying,Total,0
+antonelli,1,13,Sprint Qualifying,positions_gained,2
+antonelli,1,13,Sprint Qualifying,Total,2
+antonelli,1,13,Race,positions_gained,3
+antonelli,1,13,Race,fastest_lap,10
+antonelli,1,13,Race,Total,13
+alonso,1,13,Qualifying,Total,0
+alonso,1,13,Sprint Qualifying,Total,0
+alonso,1,13,Race,positions_gained,3
+alonso,1,13,Race,Total,3
+stroll,1,13,Qualifying,Total,0
+stroll,1,13,Sprint Qualifying,positions_gained,2
+stroll,1,13,Sprint Qualifying,Total,2
+stroll,1,13,Race,positions_gained,2
+stroll,1,13,Race,Total,2
+mclaren,2,13,Qualifying,q2_q3_bonus,10
+mclaren,2,13,Qualifying,drivers.position,19
+mclaren,2,13,Qualifying,Total,29
+mclaren,2,13,Sprint Qualifying,drivers.result,13
+mclaren,2,13,Sprint Qualifying,drivers.positions_lost,-1
+mclaren,2,13,Sprint Qualifying,drivers.fastest_lap,5
+mclaren,2,13,Sprint Qualifying,Total,17
+mclaren,2,13,Race,drivers.result,43
+mclaren,2,13,Race,drivers.positions_gained,1
+mclaren,2,13,Race,drivers.positions_lost,-1
+mclaren,2,13,Race,Total,43
+ferrari,2,13,Qualifying,q2_q3_bonus,5
+ferrari,2,13,Qualifying,drivers.position,8
+ferrari,2,13,Qualifying,Total,13
+ferrari,2,13,Sprint Qualifying,drivers.result,5
+ferrari,2,13,Sprint Qualifying,drivers.positions_gained,3
+ferrari,2,13,Sprint Qualifying,Total,8
+ferrari,2,13,Race,drivers.result,21
+ferrari,2,13,Race,drivers.positions_gained,11
+ferrari,2,13,Race,Total,32
+redbull,2,13,Qualifying,q2_q3_bonus,10
+redbull,2,13,Qualifying,drivers.position,11
+redbull,2,13,Qualifying,Total,21
+redbull,2,13,Sprint Qualifying,drivers.result,8
+redbull,2,13,Sprint Qualifying,drivers.positions_gained,2
+redbull,2,13,Sprint Qualifying,Total,10
+redbull,2,13,Race,drivers.result,12
+redbull,2,13,Race,drivers.positions_lost,-6
+redbull,2,13,Race,Total,6
+williams,2,13,Qualifying,q2_q3_bonus,5
+williams,2,13,Qualifying,drivers.position,6
+williams,2,13,Qualifying,Total,11
+williams,2,13,Sprint Qualifying,drivers.result,3
+williams,2,13,Sprint Qualifying,Total,3
+williams,2,13,Race,drivers.result,8
+williams,2,13,Race,drivers.positions_lost,-2
+williams,2,13,Race,Total,6
+mercedes,2,13,Qualifying,q2_q3_bonus,5
+mercedes,2,13,Qualifying,drivers.position,5
+mercedes,2,13,Qualifying,Total,10
+mercedes,2,13,Sprint Qualifying,drivers.positions_gained,3
+mercedes,2,13,Sprint Qualifying,Total,3
+mercedes,2,13,Race,drivers.result,10
+mercedes,2,13,Race,drivers.positions_gained,4
+mercedes,2,13,Race,drivers.fastest_lap,10
+mercedes,2,13,Race,Total,24
+bulls,2,13,Qualifying,q2_q3_bonus,10
+bulls,2,13,Qualifying,drivers.position,5
+bulls,2,13,Qualifying,Total,15
+bulls,2,13,Sprint Qualifying,drivers.result,1
+bulls,2,13,Sprint Qualifying,drivers.positions_gained,2
+bulls,2,13,Sprint Qualifying,Total,3
+bulls,2,13,Race,drivers.result,4
+bulls,2,13,Race,drivers.positions_gained,1
+bulls,2,13,Race,drivers.positions_lost,-12
+bulls,2,13,Race,Total,-7
+audi,2,13,Qualifying,q2_q3_bonus,5
+audi,2,13,Qualifying,drivers.position,1
+audi,2,13,Qualifying,Total,6
+audi,2,13,Sprint Qualifying,drivers.positions_gained,1
+audi,2,13,Sprint Qualifying,drivers.positions_lost,-1
+audi,2,13,Sprint Qualifying,Total,0
+audi,2,13,Race,drivers.result,2
+audi,2,13,Race,drivers.positions_gained,3
+audi,2,13,Race,Total,5
+haas,2,13,Qualifying,q2_q3_bonus,3
+haas,2,13,Qualifying,Total,3
+haas,2,13,Sprint Qualifying,drivers.result,6
+haas,2,13,Sprint Qualifying,Total,6
+haas,2,13,Race,drivers.positions_gained,1
+haas,2,13,Race,drivers.positions_lost,-4
+haas,2,13,Race,Total,-3
+alpine,2,13,Qualifying,q2_q3_bonus,1
+alpine,2,13,Qualifying,Total,1
+alpine,2,13,Sprint Qualifying,drivers.not_classified_dsq,-10
+alpine,2,13,Sprint Qualifying,drivers.positions_gained,1
+alpine,2,13,Sprint Qualifying,Total,-9
+alpine,2,13,Race,drivers.result,1
+alpine,2,13,Race,drivers.positions_gained,3
+alpine,2,13,Race,drivers.positions_lost,-4
+alpine,2,13,Race,Total,0
+astonmartin,2,13,Qualifying,neither_q2,-1
+astonmartin,2,13,Qualifying,Total,-1
+astonmartin,2,13,Sprint Qualifying,drivers.positions_gained,2
+astonmartin,2,13,Sprint Qualifying,Total,2
+astonmartin,2,13,Race,drivers.positions_gained,5
+astonmartin,2,13,Race,Total,5
+leclerc,1,14,Qualifying,position,10
+leclerc,1,14,Qualifying,Total,10
+leclerc,1,14,Race,result,12
+leclerc,1,14,Race,positions_lost,-3
+leclerc,1,14,Race,Total,9
+piastri,1,14,Qualifying,position,9
+piastri,1,14,Qualifying,Total,9
+piastri,1,14,Race,result,18
+piastri,1,14,Race,Total,18
+norris,1,14,Qualifying,position,8
+norris,1,14,Qualifying,Total,8
+norris,1,14,Race,result,25
+norris,1,14,Race,positions_gained,2
+norris,1,14,Race,Total,27
+russell,1,14,Qualifying,position,7
+russell,1,14,Qualifying,Total,7
+russell,1,14,Race,result,15
+russell,1,14,Race,positions_gained,1
+russell,1,14,Race,fastest_lap,10
+russell,1,14,Race,Total,26
+alonso,1,14,Qualifying,position,6
+alonso,1,14,Qualifying,Total,6
+alonso,1,14,Race,result,10
+alonso,1,14,Race,Total,10
+stroll,1,14,Qualifying,position,5
+stroll,1,14,Qualifying,Total,5
+stroll,1,14,Race,result,6
+stroll,1,14,Race,positions_lost,-1
+stroll,1,14,Race,Total,5
+bortoleto,1,14,Qualifying,position,4
+bortoleto,1,14,Qualifying,Total,4
+bortoleto,1,14,Race,result,8
+bortoleto,1,14,Race,positions_gained,1
+bortoleto,1,14,Race,Total,9
+verstappen,1,14,Qualifying,position,3
+verstappen,1,14,Qualifying,Total,3
+verstappen,1,14,Race,result,2
+verstappen,1,14,Race,positions_lost,-1
+verstappen,1,14,Race,Total,1
+lawson,1,14,Qualifying,position,2
+lawson,1,14,Qualifying,Total,2
+lawson,1,14,Race,result,4
+lawson,1,14,Race,positions_gained,1
+lawson,1,14,Race,Total,5
+hadjar,1,14,Qualifying,position,1
+hadjar,1,14,Qualifying,Total,1
+hadjar,1,14,Race,positions_lost,-1
+hadjar,1,14,Race,Total,-1
+bearman,1,14,Qualifying,Total,0
+bearman,1,14,Race,not_classified_dsq,-20
+bearman,1,14,Race,Total,-20
+hamilton,1,14,Qualifying,Total,0
+hamilton,1,14,Race,Total,0
+sainz,1,14,Qualifying,Total,0
+sainz,1,14,Race,positions_lost,-1
+sainz,1,14,Race,Total,-1
+colapinto,1,14,Qualifying,Total,0
+colapinto,1,14,Race,positions_lost,-4
+colapinto,1,14,Race,Total,-4
+antonelli,1,14,Qualifying,Total,0
+antonelli,1,14,Race,result,1
+antonelli,1,14,Race,positions_gained,5
+antonelli,1,14,Race,Total,6
+tsunoda,1,14,Qualifying,Total,0
+tsunoda,1,14,Race,positions_gained,3
+tsunoda,1,14,Race,Total,3
+gasly,1,14,Qualifying,Total,0
+gasly,1,14,Race,positions_lost,-3
+gasly,1,14,Race,Total,-3
+ocon,1,14,Qualifying,Total,0
+ocon,1,14,Race,positions_gained,1
+ocon,1,14,Race,Total,1
+hulkenberg,1,14,Qualifying,Total,0
+hulkenberg,1,14,Race,positions_gained,5
+hulkenberg,1,14,Race,Total,5
+albon,1,14,Qualifying,Total,0
+albon,1,14,Race,positions_gained,4
+albon,1,14,Race,Total,4
+ferrari,2,14,Qualifying,q2_q3_bonus,5
+ferrari,2,14,Qualifying,drivers.position,10
+ferrari,2,14,Qualifying,Total,15
+ferrari,2,14,Race,drivers.result,12
+ferrari,2,14,Race,drivers.positions_lost,-3
+ferrari,2,14,Race,Total,9
+mclaren,2,14,Qualifying,q2_q3_bonus,10
+mclaren,2,14,Qualifying,drivers.position,17
+mclaren,2,14,Qualifying,Total,27
+mclaren,2,14,Race,drivers.result,43
+mclaren,2,14,Race,drivers.positions_gained,2
+mclaren,2,14,Race,Total,45
+mercedes,2,14,Qualifying,q2_q3_bonus,5
+mercedes,2,14,Qualifying,drivers.position,7
+mercedes,2,14,Qualifying,Total,12
+mercedes,2,14,Race,drivers.result,16
+mercedes,2,14,Race,drivers.positions_gained,6
+mercedes,2,14,Race,drivers.fastest_lap,10
+mercedes,2,14,Race,Total,32
+astonmartin,2,14,Qualifying,q2_q3_bonus,10
+astonmartin,2,14,Qualifying,drivers.position,11
+astonmartin,2,14,Qualifying,Total,21
+astonmartin,2,14,Race,drivers.result,16
+astonmartin,2,14,Race,drivers.positions_lost,-1
+astonmartin,2,14,Race,Total,15
+audi,2,14,Qualifying,q2_q3_bonus,5
+audi,2,14,Qualifying,drivers.position,4
+audi,2,14,Qualifying,Total,9
+audi,2,14,Race,drivers.result,8
+audi,2,14,Race,drivers.positions_gained,6
+audi,2,14,Race,Total,14
+redbull,2,14,Qualifying,q2_q3_bonus,5
+redbull,2,14,Qualifying,drivers.position,3
+redbull,2,14,Qualifying,Total,8
+redbull,2,14,Race,drivers.result,2
+redbull,2,14,Race,drivers.positions_gained,3
+redbull,2,14,Race,drivers.positions_lost,-1
+redbull,2,14,Race,Total,4
+bulls,2,14,Qualifying,q2_q3_bonus,10
+bulls,2,14,Qualifying,drivers.position,3
+bulls,2,14,Qualifying,Total,13
+bulls,2,14,Race,drivers.result,4
+bulls,2,14,Race,drivers.positions_gained,1
+bulls,2,14,Race,drivers.positions_lost,-1
+bulls,2,14,Race,Total,4
+haas,2,14,Qualifying,q2_q3_bonus,1
+haas,2,14,Qualifying,Total,1
+haas,2,14,Race,drivers.not_classified_dsq,-20
+haas,2,14,Race,drivers.positions_gained,1
+haas,2,14,Race,Total,-19
+williams,2,14,Qualifying,q2_q3_bonus,1
+williams,2,14,Qualifying,Total,1
+williams,2,14,Race,drivers.positions_gained,4
+williams,2,14,Race,drivers.positions_lost,-1
+williams,2,14,Race,Total,3
+alpine,2,14,Qualifying,q2_q3_bonus,1
+alpine,2,14,Qualifying,Total,1
+alpine,2,14,Race,drivers.positions_lost,-7
+alpine,2,14,Race,Total,-7
+piastri,1,15,Qualifying,position,10
+piastri,1,15,Qualifying,Total,10
+piastri,1,15,Race,result,25
+piastri,1,15,Race,fastest_lap,10
+piastri,1,15,Race,Total,35
+norris,1,15,Qualifying,position,9
+norris,1,15,Qualifying,Total,9
+norris,1,15,Race,positions_lost,-16
+norris,1,15,Race,Total,-16
+verstappen,1,15,Qualifying,position,8
+verstappen,1,15,Qualifying,Total,8
+verstappen,1,15,Race,result,18
+verstappen,1,15,Race,positions_gained,1
+verstappen,1,15,Race,Total,19
+hadjar,1,15,Qualifying,position,7
+hadjar,1,15,Qualifying,Total,7
+hadjar,1,15,Race,result,15
+hadjar,1,15,Race,positions_gained,1
+hadjar,1,15,Race,Total,16
+russell,1,15,Qualifying,position,6
+russell,1,15,Qualifying,Total,6
+russell,1,15,Race,result,12
+russell,1,15,Race,positions_gained,1
+russell,1,15,Race,Total,13
+leclerc,1,15,Qualifying,position,5
+leclerc,1,15,Qualifying,Total,5
+leclerc,1,15,Race,not_classified_dsq,-20
+leclerc,1,15,Race,Total,-20
+hamilton,1,15,Qualifying,position,4
+hamilton,1,15,Qualifying,Total,4
+hamilton,1,15,Race,not_classified_dsq,-20
+hamilton,1,15,Race,Total,-20
+lawson,1,15,Qualifying,position,3
+lawson,1,15,Qualifying,Total,3
+lawson,1,15,Race,positions_lost,-4
+lawson,1,15,Race,Total,-4
+sainz,1,15,Qualifying,position,2
+sainz,1,15,Qualifying,Total,2
+sainz,1,15,Race,positions_lost,-4
+sainz,1,15,Race,Total,-4
+alonso,1,15,Qualifying,position,1
+alonso,1,15,Qualifying,Total,1
+alonso,1,15,Race,result,4
+alonso,1,15,Race,positions_gained,2
+alonso,1,15,Race,Total,6
+antonelli,1,15,Qualifying,Total,0
+antonelli,1,15,Race,positions_lost,-5
+antonelli,1,15,Race,Total,-5
+tsunoda,1,15,Qualifying,Total,0
+tsunoda,1,15,Race,result,2
+tsunoda,1,15,Race,positions_gained,3
+tsunoda,1,15,Race,Total,5
+bortoleto,1,15,Qualifying,Total,0
+bortoleto,1,15,Race,positions_lost,-2
+bortoleto,1,15,Race,Total,-2
+gasly,1,15,Qualifying,Total,0
+gasly,1,15,Race,positions_lost,-3
+gasly,1,15,Race,Total,-3
+albon,1,15,Qualifying,Total,0
+albon,1,15,Race,result,10
+albon,1,15,Race,positions_gained,10
+albon,1,15,Race,Total,20
+colapinto,1,15,Qualifying,Total,0
+colapinto,1,15,Race,positions_gained,5
+colapinto,1,15,Race,Total,5
+hulkenberg,1,15,Qualifying,Total,0
+hulkenberg,1,15,Race,positions_gained,3
+hulkenberg,1,15,Race,Total,3
+ocon,1,15,Qualifying,Total,0
+ocon,1,15,Race,result,1
+ocon,1,15,Race,positions_gained,8
+ocon,1,15,Race,Total,9
+bearman,1,15,Qualifying,Total,0
+bearman,1,15,Race,result,8
+bearman,1,15,Race,positions_gained,14
+bearman,1,15,Race,Total,22
+stroll,1,15,Qualifying,no_time_nc_dsq,-5
+stroll,1,15,Qualifying,Total,-5
+stroll,1,15,Race,result,6
+stroll,1,15,Race,positions_gained,12
+stroll,1,15,Race,Total,18
+mclaren,2,15,Qualifying,q2_q3_bonus,10
+mclaren,2,15,Qualifying,drivers.position,19
+mclaren,2,15,Qualifying,Total,29
+mclaren,2,15,Race,drivers.result,25
+mclaren,2,15,Race,drivers.positions_lost,-16
+mclaren,2,15,Race,drivers.fastest_lap,10
+mclaren,2,15,Race,Total,19
+redbull,2,15,Qualifying,q2_q3_bonus,5
+redbull,2,15,Qualifying,drivers.position,8
+redbull,2,15,Qualifying,Total,13
+redbull,2,15,Race,drivers.result,20
+redbull,2,15,Race,drivers.positions_gained,4
+redbull,2,15,Race,Total,24
+bulls,2,15,Qualifying,q2_q3_bonus,10
+bulls,2,15,Qualifying,drivers.position,10
+bulls,2,15,Qualifying,Total,20
+bulls,2,15,Race,drivers.result,15
+bulls,2,15,Race,drivers.positions_gained,1
+bulls,2,15,Race,drivers.positions_lost,-4
+bulls,2,15,Race,Total,12
+mercedes,2,15,Qualifying,q2_q3_bonus,5
+mercedes,2,15,Qualifying,drivers.position,6
+mercedes,2,15,Qualifying,Total,11
+mercedes,2,15,Race,drivers.result,12
+mercedes,2,15,Race,drivers.positions_gained,1
+mercedes,2,15,Race,drivers.positions_lost,-5
+mercedes,2,15,Race,Total,8
+ferrari,2,15,Qualifying,q2_q3_bonus,10
+ferrari,2,15,Qualifying,drivers.position,9
+ferrari,2,15,Qualifying,Total,19
+ferrari,2,15,Race,drivers.not_classified_dsq,-40
+ferrari,2,15,Race,Total,-40
+williams,2,15,Qualifying,q2_q3_bonus,5
+williams,2,15,Qualifying,drivers.position,2
+williams,2,15,Qualifying,Total,7
+williams,2,15,Race,drivers.result,10
+williams,2,15,Race,drivers.positions_gained,10
+williams,2,15,Race,drivers.positions_lost,-4
+williams,2,15,Race,Total,16
+astonmartin,2,15,Qualifying,q2_q3_bonus,5
+astonmartin,2,15,Qualifying,drivers.position,1
+astonmartin,2,15,Qualifying,drivers.no_time_nc_dsq,-5
+astonmartin,2,15,Qualifying,Total,1
+astonmartin,2,15,Race,drivers.result,10
+astonmartin,2,15,Race,drivers.positions_gained,14
+astonmartin,2,15,Race,Total,24
+audi,2,15,Qualifying,q2_q3_bonus,1
+audi,2,15,Qualifying,Total,1
+audi,2,15,Race,drivers.positions_gained,3
+audi,2,15,Race,drivers.positions_lost,-2
+audi,2,15,Race,Total,1
+alpine,2,15,Qualifying,q2_q3_bonus,1
+alpine,2,15,Qualifying,Total,1
+alpine,2,15,Race,drivers.positions_gained,5
+alpine,2,15,Race,drivers.positions_lost,-3
+alpine,2,15,Race,Total,2
+haas,2,15,Qualifying,neither_q2,-1
+haas,2,15,Qualifying,Total,-1
+haas,2,15,Race,drivers.result,9
+haas,2,15,Race,drivers.positions_gained,22
+haas,2,15,Race,Total,31
+verstappen,1,16,Qualifying,position,10
+verstappen,1,16,Qualifying,Total,10
+verstappen,1,16,Race,result,25
+verstappen,1,16,Race,Total,25
+norris,1,16,Qualifying,position,9
+norris,1,16,Qualifying,Total,9
+norris,1,16,Race,result,18
+norris,1,16,Race,fastest_lap,10
+norris,1,16,Race,Total,28
+piastri,1,16,Qualifying,position,8
+piastri,1,16,Qualifying,Total,8
+piastri,1,16,Race,result,15
+piastri,1,16,Race,Total,15
+leclerc,1,16,Qualifying,position,7
+leclerc,1,16,Qualifying,Total,7
+leclerc,1,16,Race,result,12
+leclerc,1,16,Race,Total,12
+hamilton,1,16,Qualifying,position,6
+hamilton,1,16,Qualifying,Total,6
+hamilton,1,16,Race,result,8
+hamilton,1,16,Race,positions_gained,4
+hamilton,1,16,Race,Total,12
+russell,1,16,Qualifying,position,5
+russell,1,16,Qualifying,Total,5
+russell,1,16,Race,result,10
+russell,1,16,Race,Total,10
+antonelli,1,16,Qualifying,position,4
+antonelli,1,16,Qualifying,Total,4
+antonelli,1,16,Race,result,2
+antonelli,1,16,Race,positions_lost,-3
+antonelli,1,16,Race,Total,-1
+bortoleto,1,16,Qualifying,position,3
+bortoleto,1,16,Qualifying,Total,3
+bortoleto,1,16,Race,result,4
+bortoleto,1,16,Race,positions_lost,-1
+bortoleto,1,16,Race,Total,3
+alonso,1,16,Qualifying,position,2
+alonso,1,16,Qualifying,Total,2
+alonso,1,16,Race,not_classified_dsq,-20
+alonso,1,16,Race,Total,-20
+tsunoda,1,16,Qualifying,position,1
+tsunoda,1,16,Qualifying,Total,1
+tsunoda,1,16,Race,positions_lost,-4
+tsunoda,1,16,Race,Total,-4
+bearman,1,16,Qualifying,Total,0
+bearman,1,16,Race,positions_lost,-1
+bearman,1,16,Race,Total,-1
+hulkenberg,1,16,Qualifying,Total,0
+hulkenberg,1,16,Race,not_classified_dsq,-20
+hulkenberg,1,16,Race,Total,-20
+sainz,1,16,Qualifying,Total,0
+sainz,1,16,Race,positions_gained,2
+sainz,1,16,Race,Total,2
+albon,1,16,Qualifying,Total,0
+albon,1,16,Race,result,6
+albon,1,16,Race,positions_gained,7
+albon,1,16,Race,Total,13
+ocon,1,16,Qualifying,Total,0
+ocon,1,16,Race,Total,0
+hadjar,1,16,Qualifying,Total,0
+hadjar,1,16,Race,result,1
+hadjar,1,16,Race,positions_gained,9
+hadjar,1,16,Race,Total,10
+stroll,1,16,Qualifying,Total,0
+stroll,1,16,Race,positions_lost,-2
+stroll,1,16,Race,Total,-2
+colapinto,1,16,Qualifying,Total,0
+colapinto,1,16,Race,Total,0
+gasly,1,16,Qualifying,Total,0
+gasly,1,16,Race,positions_gained,4
+gasly,1,16,Race,Total,4
+lawson,1,16,Qualifying,Total,0
+lawson,1,16,Race,positions_gained,4
+lawson,1,16,Race,Total,4
+redbull,2,16,Qualifying,q2_q3_bonus,10
+redbull,2,16,Qualifying,drivers.position,11
+redbull,2,16,Qualifying,Total,21
+redbull,2,16,Race,drivers.result,25
+redbull,2,16,Race,drivers.positions_lost,-4
+redbull,2,16,Race,Total,21
+mclaren,2,16,Qualifying,q2_q3_bonus,10
+mclaren,2,16,Qualifying,drivers.position,17
+mclaren,2,16,Qualifying,Total,27
+mclaren,2,16,Race,drivers.result,33
+mclaren,2,16,Race,drivers.fastest_lap,10
+mclaren,2,16,Race,Total,43
+ferrari,2,16,Qualifying,q2_q3_bonus,10
+ferrari,2,16,Qualifying,drivers.position,13
+ferrari,2,16,Qualifying,Total,23
+ferrari,2,16,Race,drivers.result,20
+ferrari,2,16,Race,drivers.positions_gained,4
+ferrari,2,16,Race,Total,24
+mercedes,2,16,Qualifying,q2_q3_bonus,10
+mercedes,2,16,Qualifying,drivers.position,9
+mercedes,2,16,Qualifying,Total,19
+mercedes,2,16,Race,drivers.result,12
+mercedes,2,16,Race,drivers.positions_lost,-3
+mercedes,2,16,Race,Total,9
+audi,2,16,Qualifying,q2_q3_bonus,5
+audi,2,16,Qualifying,drivers.position,3
+audi,2,16,Qualifying,Total,8
+audi,2,16,Race,drivers.result,4
+audi,2,16,Race,drivers.not_classified_dsq,-20
+audi,2,16,Race,drivers.positions_lost,-1
+audi,2,16,Race,Total,-17
+astonmartin,2,16,Qualifying,q2_q3_bonus,5
+astonmartin,2,16,Qualifying,drivers.position,2
+astonmartin,2,16,Qualifying,Total,7
+astonmartin,2,16,Race,drivers.not_classified_dsq,-20
+astonmartin,2,16,Race,drivers.positions_lost,-2
+astonmartin,2,16,Race,Total,-22
+haas,2,16,Qualifying,q2_q3_bonus,3
+haas,2,16,Qualifying,Total,3
+haas,2,16,Race,drivers.positions_lost,-1
+haas,2,16,Race,Total,-1
+williams,2,16,Qualifying,q2_q3_bonus,3
+williams,2,16,Qualifying,Total,3
+williams,2,16,Race,drivers.result,6
+williams,2,16,Race,drivers.positions_gained,9
+williams,2,16,Race,Total,15
+bulls,2,16,Qualifying,neither_q2,-1
+bulls,2,16,Qualifying,Total,-1
+bulls,2,16,Race,drivers.result,1
+bulls,2,16,Race,drivers.positions_gained,13
+bulls,2,16,Race,Total,14
+alpine,2,16,Qualifying,neither_q2,-1
+alpine,2,16,Qualifying,Total,-1
+alpine,2,16,Race,drivers.positions_gained,4
+alpine,2,16,Race,Total,4
+verstappen,1,17,Qualifying,position,10
+verstappen,1,17,Qualifying,Total,10
+verstappen,1,17,Race,result,25
+verstappen,1,17,Race,fastest_lap,10
+verstappen,1,17,Race,Total,35
+sainz,1,17,Qualifying,position,9
+sainz,1,17,Qualifying,Total,9
+sainz,1,17,Race,result,15
+sainz,1,17,Race,positions_lost,-1
+sainz,1,17,Race,Total,14
+lawson,1,17,Qualifying,position,8
+lawson,1,17,Qualifying,Total,8
+lawson,1,17,Race,result,10
+lawson,1,17,Race,positions_lost,-2
+lawson,1,17,Race,Total,8
+antonelli,1,17,Qualifying,position,7
+antonelli,1,17,Qualifying,Total,7
+antonelli,1,17,Race,result,12
+antonelli,1,17,Race,Total,12
+russell,1,17,Qualifying,position,6
+russell,1,17,Qualifying,Total,6
+russell,1,17,Race,result,18
+russell,1,17,Race,positions_gained,3
+russell,1,17,Race,Total,21
+tsunoda,1,17,Qualifying,position,5
+tsunoda,1,17,Qualifying,Total,5
+tsunoda,1,17,Race,result,8
+tsunoda,1,17,Race,Total,8
+norris,1,17,Qualifying,position,4
+norris,1,17,Qualifying,Total,4
+norris,1,17,Race,result,6
+norris,1,17,Race,Total,6
+hadjar,1,17,Qualifying,position,3
+hadjar,1,17,Qualifying,Total,3
+hadjar,1,17,Race,result,1
+hadjar,1,17,Race,positions_lost,-2
+hadjar,1,17,Race,Total,-1
+piastri,1,17,Qualifying,position,2
+piastri,1,17,Qualifying,Total,2
+piastri,1,17,Race,not_classified_dsq,-20
+piastri,1,17,Race,Total,-20
+leclerc,1,17,Qualifying,position,1
+leclerc,1,17,Qualifying,Total,1
+leclerc,1,17,Race,result,2
+leclerc,1,17,Race,positions_gained,1
+leclerc,1,17,Race,Total,3
+alonso,1,17,Qualifying,Total,0
+alonso,1,17,Race,positions_lost,-4
+alonso,1,17,Race,Total,-4
+hamilton,1,17,Qualifying,Total,0
+hamilton,1,17,Race,result,4
+hamilton,1,17,Race,positions_gained,4
+hamilton,1,17,Race,Total,8
+bortoleto,1,17,Qualifying,Total,0
+bortoleto,1,17,Race,positions_gained,2
+bortoleto,1,17,Race,Total,2
+stroll,1,17,Qualifying,Total,0
+stroll,1,17,Race,positions_lost,-3
+stroll,1,17,Race,Total,-3
+bearman,1,17,Qualifying,Total,0
+bearman,1,17,Race,positions_gained,3
+bearman,1,17,Race,Total,3
+colapinto,1,17,Qualifying,Total,0
+colapinto,1,17,Race,positions_lost,-3
+colapinto,1,17,Race,Total,-3
+hulkenberg,1,17,Qualifying,Total,0
+hulkenberg,1,17,Race,positions_gained,1
+hulkenberg,1,17,Race,Total,1
+gasly,1,17,Qualifying,Total,0
+gasly,1,17,Race,Total,0
+albon,1,17,Qualifying,Total,0
+albon,1,17,Race,positions_gained,6
+albon,1,17,Race,Total,6
+ocon,1,17,Qualifying,no_time_nc_dsq,-5
+ocon,1,17,Qualifying,Total,-5
+ocon,1,17,Race,positions_gained,6
+ocon,1,17,Race,Total,6
+redbull,2,17,Qualifying,q2_q3_bonus,10
+redbull,2,17,Qualifying,drivers.position,15
+redbull,2,17,Qualifying,Total,25
+redbull,2,17,Race,drivers.result,33
+redbull,2,17,Race,drivers.fastest_lap,10
+redbull,2,17,Race,Total,43
+williams,2,17,Qualifying,q2_q3_bonus,5
+williams,2,17,Qualifying,drivers.position,9
+williams,2,17,Qualifying,Total,14
+williams,2,17,Race,drivers.result,15
+williams,2,17,Race,drivers.positions_gained,6
+williams,2,17,Race,drivers.positions_lost,-1
+williams,2,17,Race,Total,20
+bulls,2,17,Qualifying,q2_q3_bonus,10
+bulls,2,17,Qualifying,drivers.position,11
+bulls,2,17,Qualifying,Total,21
+bulls,2,17,Race,drivers.result,11
+bulls,2,17,Race,drivers.positions_lost,-4
+bulls,2,17,Race,Total,7
+mercedes,2,17,Qualifying,q2_q3_bonus,10
+mercedes,2,17,Qualifying,drivers.position,13
+mercedes,2,17,Qualifying,Total,23
+mercedes,2,17,Race,drivers.result,30
+mercedes,2,17,Race,drivers.positions_gained,3
+mercedes,2,17,Race,Total,33
+mclaren,2,17,Qualifying,q2_q3_bonus,5
+mclaren,2,17,Qualifying,drivers.position,6
+mclaren,2,17,Qualifying,Total,11
+mclaren,2,17,Race,drivers.result,6
+mclaren,2,17,Race,drivers.not_classified_dsq,-20
+mclaren,2,17,Race,Total,-14
+ferrari,2,17,Qualifying,q2_q3_bonus,3
+ferrari,2,17,Qualifying,drivers.position,1
+ferrari,2,17,Qualifying,Total,4
+ferrari,2,17,Race,drivers.result,6
+ferrari,2,17,Race,drivers.positions_gained,5
+ferrari,2,17,Race,Total,11
+astonmartin,2,17,Qualifying,q2_q3_bonus,3
+astonmartin,2,17,Qualifying,Total,3
+astonmartin,2,17,Race,drivers.positions_lost,-7
+astonmartin,2,17,Race,Total,-7
+audi,2,17,Qualifying,q2_q3_bonus,1
+audi,2,17,Qualifying,Total,1
+audi,2,17,Race,drivers.positions_gained,3
+audi,2,17,Race,Total,3
+haas,2,17,Qualifying,neither_q2,-1
+haas,2,17,Qualifying,drivers.no_time_nc_dsq,-5
+haas,2,17,Qualifying,Total,-6
+haas,2,17,Race,drivers.positions_gained,9
+haas,2,17,Race,Total,9
+alpine,2,17,Qualifying,neither_q2,-1
+alpine,2,17,Qualifying,Total,-1
+alpine,2,17,Race,drivers.positions_lost,-3
+alpine,2,17,Race,Total,-3
+russell,1,18,Qualifying,position,10
+russell,1,18,Qualifying,Total,10
+russell,1,18,Race,result,25
+russell,1,18,Race,Total,25
+verstappen,1,18,Qualifying,position,9
+verstappen,1,18,Qualifying,Total,9
+verstappen,1,18,Race,result,18
+verstappen,1,18,Race,Total,18
+piastri,1,18,Qualifying,position,8
+piastri,1,18,Qualifying,Total,8
+piastri,1,18,Race,result,12
+piastri,1,18,Race,positions_lost,-1
+piastri,1,18,Race,Total,11
+antonelli,1,18,Qualifying,position,7
+antonelli,1,18,Qualifying,Total,7
+antonelli,1,18,Race,result,10
+antonelli,1,18,Race,positions_lost,-1
+antonelli,1,18,Race,Total,9
+norris,1,18,Qualifying,position,6
+norris,1,18,Qualifying,Total,6
+norris,1,18,Race,result,15
+norris,1,18,Race,positions_gained,2
+norris,1,18,Race,Total,17
+hamilton,1,18,Qualifying,position,5
+hamilton,1,18,Qualifying,Total,5
+hamilton,1,18,Race,result,4
+hamilton,1,18,Race,positions_lost,-2
+hamilton,1,18,Race,fastest_lap,10
+hamilton,1,18,Race,Total,12
+leclerc,1,18,Qualifying,position,4
+leclerc,1,18,Qualifying,Total,4
+leclerc,1,18,Race,result,8
+leclerc,1,18,Race,positions_gained,1
+leclerc,1,18,Race,Total,9
+hadjar,1,18,Qualifying,position,3
+hadjar,1,18,Qualifying,Total,3
+hadjar,1,18,Race,positions_lost,-3
+hadjar,1,18,Race,Total,-3
+bearman,1,18,Qualifying,position,2
+bearman,1,18,Qualifying,Total,2
+bearman,1,18,Race,result,2
+bearman,1,18,Race,Total,2
+alonso,1,18,Qualifying,position,1
+alonso,1,18,Qualifying,Total,1
+alonso,1,18,Race,result,6
+alonso,1,18,Race,positions_gained,3
+alonso,1,18,Race,Total,9
+hulkenberg,1,18,Qualifying,Total,0
+hulkenberg,1,18,Race,positions_lost,-9
+hulkenberg,1,18,Race,Total,-9
+lawson,1,18,Qualifying,Total,0
+lawson,1,18,Race,positions_lost,-3
+lawson,1,18,Race,Total,-3
+tsunoda,1,18,Qualifying,Total,0
+tsunoda,1,18,Race,positions_gained,1
+tsunoda,1,18,Race,Total,1
+bortoleto,1,18,Qualifying,Total,0
+bortoleto,1,18,Race,positions_lost,-3
+bortoleto,1,18,Race,Total,-3
+stroll,1,18,Qualifying,Total,0
+stroll,1,18,Race,positions_gained,2
+stroll,1,18,Race,Total,2
+colapinto,1,18,Qualifying,Total,0
+colapinto,1,18,Race,Total,0
+ocon,1,18,Qualifying,Total,0
+ocon,1,18,Race,positions_lost,-1
+ocon,1,18,Race,Total,-1
+gasly,1,18,Qualifying,Total,0
+gasly,1,18,Race,Total,0
+albon,1,18,Qualifying,no_time_nc_dsq,-5
+albon,1,18,Qualifying,Total,-5
+albon,1,18,Race,positions_gained,6
+albon,1,18,Race,Total,6
+sainz,1,18,Qualifying,no_time_nc_dsq,-5
+sainz,1,18,Qualifying,Total,-5
+sainz,1,18,Race,result,1
+sainz,1,18,Race,positions_gained,8
+sainz,1,18,Race,Total,9
+mercedes,2,18,Qualifying,q2_q3_bonus,10
+mercedes,2,18,Qualifying,drivers.position,17
+mercedes,2,18,Qualifying,Total,27
+mercedes,2,18,Race,drivers.result,35
+mercedes,2,18,Race,drivers.positions_lost,-1
+mercedes,2,18,Race,Total,34
+redbull,2,18,Qualifying,q2_q3_bonus,5
+redbull,2,18,Qualifying,drivers.position,9
+redbull,2,18,Qualifying,Total,14
+redbull,2,18,Race,drivers.result,18
+redbull,2,18,Race,drivers.positions_gained,1
+redbull,2,18,Race,Total,19
+mclaren,2,18,Qualifying,q2_q3_bonus,10
+mclaren,2,18,Qualifying,drivers.position,14
+mclaren,2,18,Qualifying,Total,24
+mclaren,2,18,Race,drivers.result,27
+mclaren,2,18,Race,drivers.positions_gained,2
+mclaren,2,18,Race,drivers.positions_lost,-1
+mclaren,2,18,Race,Total,28
+ferrari,2,18,Qualifying,q2_q3_bonus,10
+ferrari,2,18,Qualifying,drivers.position,9
+ferrari,2,18,Qualifying,Total,19
+ferrari,2,18,Race,drivers.result,12
+ferrari,2,18,Race,drivers.positions_gained,1
+ferrari,2,18,Race,drivers.positions_lost,-2
+ferrari,2,18,Race,drivers.fastest_lap,10
+ferrari,2,18,Race,Total,21
+bulls,2,18,Qualifying,q2_q3_bonus,5
+bulls,2,18,Qualifying,drivers.position,3
+bulls,2,18,Qualifying,Total,8
+bulls,2,18,Race,drivers.positions_lost,-6
+bulls,2,18,Race,Total,-6
+haas,2,18,Qualifying,q2_q3_bonus,5
+haas,2,18,Qualifying,drivers.position,2
+haas,2,18,Qualifying,Total,7
+haas,2,18,Race,drivers.result,2
+haas,2,18,Race,drivers.positions_lost,-1
+haas,2,18,Race,Total,1
+astonmartin,2,18,Qualifying,q2_q3_bonus,5
+astonmartin,2,18,Qualifying,drivers.position,1
+astonmartin,2,18,Qualifying,Total,6
+astonmartin,2,18,Race,drivers.result,6
+astonmartin,2,18,Race,drivers.positions_gained,5
+astonmartin,2,18,Race,Total,11
+audi,2,18,Qualifying,q2_q3_bonus,1
+audi,2,18,Qualifying,Total,1
+audi,2,18,Race,drivers.positions_lost,-12
+audi,2,18,Race,Total,-12
+alpine,2,18,Qualifying,neither_q2,-1
+alpine,2,18,Qualifying,Total,-1
+alpine,2,18,Race,Total,0
+williams,2,18,Qualifying,neither_q2,-1
+williams,2,18,Qualifying,drivers.no_time_nc_dsq,-10
+williams,2,18,Qualifying,Total,-11
+williams,2,18,Race,drivers.result,1
+williams,2,18,Race,drivers.positions_gained,14
+williams,2,18,Race,Total,15
+verstappen,1,19,Qualifying,position,10
+verstappen,1,19,Qualifying,Total,10
+verstappen,1,19,Sprint Qualifying,result,8
+verstappen,1,19,Sprint Qualifying,fastest_lap,5
+verstappen,1,19,Sprint Qualifying,Total,13
+verstappen,1,19,Race,result,25
+verstappen,1,19,Race,Total,25
+norris,1,19,Qualifying,position,9
+norris,1,19,Qualifying,Total,9
+norris,1,19,Sprint Qualifying,not_classified_dsq,-10
+norris,1,19,Sprint Qualifying,Total,-10
+norris,1,19,Race,result,18
+norris,1,19,Race,Total,18
+leclerc,1,19,Qualifying,position,8
+leclerc,1,19,Qualifying,Total,8
+leclerc,1,19,Sprint Qualifying,result,4
+leclerc,1,19,Sprint Qualifying,positions_gained,5
+leclerc,1,19,Sprint Qualifying,Total,9
+leclerc,1,19,Race,result,15
+leclerc,1,19,Race,Total,15
+russell,1,19,Qualifying,position,7
+russell,1,19,Qualifying,Total,7
+russell,1,19,Sprint Qualifying,result,7
+russell,1,19,Sprint Qualifying,positions_gained,3
+russell,1,19,Sprint Qualifying,Total,10
+russell,1,19,Race,result,8
+russell,1,19,Race,positions_lost,-2
+russell,1,19,Race,Total,6
+hamilton,1,19,Qualifying,position,6
+hamilton,1,19,Qualifying,Total,6
+hamilton,1,19,Sprint Qualifying,result,5
+hamilton,1,19,Sprint Qualifying,positions_gained,4
+hamilton,1,19,Sprint Qualifying,Total,9
+hamilton,1,19,Race,result,12
+hamilton,1,19,Race,positions_gained,1
+hamilton,1,19,Race,Total,13
+piastri,1,19,Qualifying,position,5
+piastri,1,19,Qualifying,Total,5
+piastri,1,19,Sprint Qualifying,not_classified_dsq,-10
+piastri,1,19,Sprint Qualifying,Total,-10
+piastri,1,19,Race,result,10
+piastri,1,19,Race,positions_gained,1
+piastri,1,19,Race,Total,11
+antonelli,1,19,Qualifying,position,4
+antonelli,1,19,Qualifying,Total,4
+antonelli,1,19,Sprint Qualifying,result,1
+antonelli,1,19,Sprint Qualifying,positions_gained,3
+antonelli,1,19,Sprint Qualifying,Total,4
+antonelli,1,19,Race,positions_lost,-6
+antonelli,1,19,Race,fastest_lap,10
+antonelli,1,19,Race,Total,4
+bearman,1,19,Qualifying,position,3
+bearman,1,19,Qualifying,Total,3
+bearman,1,19,Sprint Qualifying,positions_gained,1
+bearman,1,19,Sprint Qualifying,Total,1
+bearman,1,19,Race,result,2
+bearman,1,19,Race,positions_lost,-1
+bearman,1,19,Race,Total,1
+sainz,1,19,Qualifying,position,2
+sainz,1,19,Qualifying,Total,2
+sainz,1,19,Sprint Qualifying,result,6
+sainz,1,19,Sprint Qualifying,positions_gained,4
+sainz,1,19,Sprint Qualifying,Total,10
+sainz,1,19,Race,not_classified_dsq,-20
+sainz,1,19,Race,Total,-20
+alonso,1,19,Qualifying,position,1
+alonso,1,19,Qualifying,Total,1
+alonso,1,19,Sprint Qualifying,not_classified_dsq,-10
+alonso,1,19,Sprint Qualifying,Total,-10
+alonso,1,19,Race,result,1
+alonso,1,19,Race,Total,1
+hulkenberg,1,19,Qualifying,Total,0
+hulkenberg,1,19,Sprint Qualifying,positions_lost,-9
+hulkenberg,1,19,Sprint Qualifying,Total,-9
+hulkenberg,1,19,Race,result,4
+hulkenberg,1,19,Race,positions_gained,3
+hulkenberg,1,19,Race,Total,7
+lawson,1,19,Qualifying,Total,0
+lawson,1,19,Sprint Qualifying,positions_gained,6
+lawson,1,19,Sprint Qualifying,Total,6
+lawson,1,19,Race,positions_gained,1
+lawson,1,19,Race,Total,1
+tsunoda,1,19,Qualifying,Total,0
+tsunoda,1,19,Sprint Qualifying,result,2
+tsunoda,1,19,Sprint Qualifying,positions_gained,11
+tsunoda,1,19,Sprint Qualifying,Total,13
+tsunoda,1,19,Race,result,6
+tsunoda,1,19,Race,positions_gained,6
+tsunoda,1,19,Race,Total,12
+gasly,1,19,Qualifying,Total,0
+gasly,1,19,Sprint Qualifying,positions_gained,3
+gasly,1,19,Sprint Qualifying,Total,3
+gasly,1,19,Race,positions_lost,-5
+gasly,1,19,Race,Total,-5
+colapinto,1,19,Qualifying,Total,0
+colapinto,1,19,Sprint Qualifying,positions_gained,3
+colapinto,1,19,Sprint Qualifying,Total,3
+colapinto,1,19,Race,positions_lost,-2
+colapinto,1,19,Race,Total,-2
+bortoleto,1,19,Qualifying,Total,0
+bortoleto,1,19,Sprint Qualifying,positions_gained,9
+bortoleto,1,19,Sprint Qualifying,Total,9
+bortoleto,1,19,Race,positions_lost,-2
+bortoleto,1,19,Race,Total,-2
+ocon,1,19,Qualifying,Total,0
+ocon,1,19,Sprint Qualifying,not_classified_dsq,-10
+ocon,1,19,Sprint Qualifying,Total,-10
+ocon,1,19,Race,positions_gained,2
+ocon,1,19,Race,Total,2
+stroll,1,19,Qualifying,Total,0
+stroll,1,19,Sprint Qualifying,not_classified_dsq,-10
+stroll,1,19,Sprint Qualifying,Total,-10
+stroll,1,19,Race,positions_gained,7
+stroll,1,19,Race,Total,7
+albon,1,19,Qualifying,Total,0
+albon,1,19,Sprint Qualifying,result,3
+albon,1,19,Sprint Qualifying,positions_gained,3
+albon,1,19,Sprint Qualifying,Total,6
+albon,1,19,Race,positions_gained,4
+albon,1,19,Race,Total,4
+hadjar,1,19,Qualifying,no_time_nc_dsq,-5
+hadjar,1,19,Qualifying,Total,-5
+hadjar,1,19,Sprint Qualifying,Total,0
+hadjar,1,19,Race,positions_gained,4
+hadjar,1,19,Race,Total,4
+redbull,2,19,Qualifying,q2_q3_bonus,5
+redbull,2,19,Qualifying,drivers.position,10
+redbull,2,19,Qualifying,Total,15
+redbull,2,19,Sprint Qualifying,drivers.result,10
+redbull,2,19,Sprint Qualifying,drivers.positions_gained,11
+redbull,2,19,Sprint Qualifying,drivers.fastest_lap,5
+redbull,2,19,Sprint Qualifying,Total,26
+redbull,2,19,Race,drivers.result,31
+redbull,2,19,Race,drivers.positions_gained,6
+redbull,2,19,Race,Total,37
+mclaren,2,19,Qualifying,q2_q3_bonus,10
+mclaren,2,19,Qualifying,drivers.position,14
+mclaren,2,19,Qualifying,Total,24
+mclaren,2,19,Sprint Qualifying,drivers.not_classified_dsq,-20
+mclaren,2,19,Sprint Qualifying,Total,-20
+mclaren,2,19,Race,drivers.result,28
+mclaren,2,19,Race,drivers.positions_gained,1
+mclaren,2,19,Race,Total,29
+ferrari,2,19,Qualifying,q2_q3_bonus,10
+ferrari,2,19,Qualifying,drivers.position,14
+ferrari,2,19,Qualifying,Total,24
+ferrari,2,19,Sprint Qualifying,drivers.result,9
+ferrari,2,19,Sprint Qualifying,drivers.positions_gained,9
+ferrari,2,19,Sprint Qualifying,Total,18
+ferrari,2,19,Race,drivers.result,27
+ferrari,2,19,Race,drivers.positions_gained,1
+ferrari,2,19,Race,Total,28
+mercedes,2,19,Qualifying,q2_q3_bonus,10
+mercedes,2,19,Qualifying,drivers.position,11
+mercedes,2,19,Qualifying,Total,21
+mercedes,2,19,Sprint Qualifying,drivers.result,8
+mercedes,2,19,Sprint Qualifying,drivers.positions_gained,6
+mercedes,2,19,Sprint Qualifying,Total,14
+mercedes,2,19,Race,drivers.result,8
+mercedes,2,19,Race,drivers.positions_lost,-8
+mercedes,2,19,Race,drivers.fastest_lap,10
+mercedes,2,19,Race,Total,10
+haas,2,19,Qualifying,q2_q3_bonus,5
+haas,2,19,Qualifying,drivers.position,3
+haas,2,19,Qualifying,Total,8
+haas,2,19,Sprint Qualifying,drivers.not_classified_dsq,-10
+haas,2,19,Sprint Qualifying,drivers.positions_gained,1
+haas,2,19,Sprint Qualifying,Total,-9
+haas,2,19,Race,drivers.result,2
+haas,2,19,Race,drivers.positions_gained,2
+haas,2,19,Race,drivers.positions_lost,-1
+haas,2,19,Race,Total,3
+williams,2,19,Qualifying,q2_q3_bonus,5
+williams,2,19,Qualifying,drivers.position,2
+williams,2,19,Qualifying,Total,7
+williams,2,19,Sprint Qualifying,drivers.result,9
+williams,2,19,Sprint Qualifying,drivers.positions_gained,7
+williams,2,19,Sprint Qualifying,Total,16
+williams,2,19,Race,drivers.not_classified_dsq,-20
+williams,2,19,Race,drivers.positions_gained,4
+williams,2,19,Race,Total,-16
+astonmartin,2,19,Qualifying,q2_q3_bonus,5
+astonmartin,2,19,Qualifying,drivers.position,1
+astonmartin,2,19,Qualifying,Total,6
+astonmartin,2,19,Sprint Qualifying,drivers.not_classified_dsq,-20
+astonmartin,2,19,Sprint Qualifying,Total,-20
+astonmartin,2,19,Race,drivers.result,1
+astonmartin,2,19,Race,drivers.positions_gained,7
+astonmartin,2,19,Race,Total,8
+audi,2,19,Qualifying,q2_q3_bonus,1
+audi,2,19,Qualifying,Total,1
+audi,2,19,Sprint Qualifying,drivers.positions_gained,9
+audi,2,19,Sprint Qualifying,drivers.positions_lost,-9
+audi,2,19,Sprint Qualifying,Total,0
+audi,2,19,Race,drivers.result,4
+audi,2,19,Race,drivers.positions_gained,3
+audi,2,19,Race,drivers.positions_lost,-2
+audi,2,19,Race,Total,5
+bulls,2,19,Qualifying,q2_q3_bonus,1
+bulls,2,19,Qualifying,drivers.no_time_nc_dsq,-5
+bulls,2,19,Qualifying,Total,-4
+bulls,2,19,Sprint Qualifying,drivers.positions_gained,6
+bulls,2,19,Sprint Qualifying,Total,6
+bulls,2,19,Race,drivers.positions_gained,5
+bulls,2,19,Race,Total,5
+alpine,2,19,Qualifying,q2_q3_bonus,3
+alpine,2,19,Qualifying,Total,3
+alpine,2,19,Sprint Qualifying,drivers.positions_gained,6
+alpine,2,19,Sprint Qualifying,Total,6
+alpine,2,19,Race,drivers.positions_lost,-7
+alpine,2,19,Race,Total,-7
+norris,1,20,Qualifying,position,10
+norris,1,20,Qualifying,Total,10
+norris,1,20,Race,result,25
+norris,1,20,Race,Total,25
+leclerc,1,20,Qualifying,position,9
+leclerc,1,20,Qualifying,Total,9
+leclerc,1,20,Race,result,18
+leclerc,1,20,Race,Total,18
+hamilton,1,20,Qualifying,position,8
+hamilton,1,20,Qualifying,Total,8
+hamilton,1,20,Race,result,4
+hamilton,1,20,Race,positions_lost,-5
+hamilton,1,20,Race,Total,-1
+russell,1,20,Qualifying,position,7
+russell,1,20,Qualifying,Total,7
+russell,1,20,Race,result,6
+russell,1,20,Race,positions_lost,-3
+russell,1,20,Race,fastest_lap,10
+russell,1,20,Race,Total,13
+verstappen,1,20,Qualifying,position,6
+verstappen,1,20,Qualifying,Total,6
+verstappen,1,20,Race,result,15
+verstappen,1,20,Race,positions_gained,2
+verstappen,1,20,Race,Total,17
+antonelli,1,20,Qualifying,position,5
+antonelli,1,20,Qualifying,Total,5
+antonelli,1,20,Race,result,8
+antonelli,1,20,Race,Total,8
+sainz,1,20,Qualifying,position,4
+sainz,1,20,Qualifying,Total,4
+sainz,1,20,Race,positions_lost,-5
+sainz,1,20,Race,Total,-5
+piastri,1,20,Qualifying,position,3
+piastri,1,20,Qualifying,Total,3
+piastri,1,20,Race,result,10
+piastri,1,20,Race,positions_gained,2
+piastri,1,20,Race,Total,12
+hadjar,1,20,Qualifying,position,2
+hadjar,1,20,Qualifying,Total,2
+hadjar,1,20,Race,positions_lost,-5
+hadjar,1,20,Race,Total,-5
+bearman,1,20,Qualifying,position,1
+bearman,1,20,Qualifying,Total,1
+bearman,1,20,Race,result,12
+bearman,1,20,Race,positions_gained,5
+bearman,1,20,Race,Total,17
+tsunoda,1,20,Qualifying,Total,0
+tsunoda,1,20,Race,positions_lost,-1
+tsunoda,1,20,Race,Total,-1
+ocon,1,20,Qualifying,Total,0
+ocon,1,20,Race,result,2
+ocon,1,20,Race,positions_gained,2
+ocon,1,20,Race,Total,4
+hulkenberg,1,20,Qualifying,Total,0
+hulkenberg,1,20,Race,not_classified_dsq,-20
+hulkenberg,1,20,Race,Total,-20
+alonso,1,20,Qualifying,Total,0
+alonso,1,20,Race,not_classified_dsq,-20
+alonso,1,20,Race,Total,-20
+lawson,1,20,Qualifying,Total,0
+lawson,1,20,Race,not_classified_dsq,-20
+lawson,1,20,Race,Total,-20
+bortoleto,1,20,Qualifying,Total,0
+bortoleto,1,20,Race,result,1
+bortoleto,1,20,Race,positions_gained,6
+bortoleto,1,20,Race,Total,7
+albon,1,20,Qualifying,Total,0
+albon,1,20,Race,positions_gained,5
+albon,1,20,Race,Total,5
+gasly,1,20,Qualifying,Total,0
+gasly,1,20,Race,positions_gained,3
+gasly,1,20,Race,Total,3
+stroll,1,20,Qualifying,Total,0
+stroll,1,20,Race,positions_gained,5
+stroll,1,20,Race,Total,5
+colapinto,1,20,Qualifying,Total,0
+colapinto,1,20,Race,positions_gained,4
+colapinto,1,20,Race,Total,4
+mclaren,2,20,Qualifying,q2_q3_bonus,10
+mclaren,2,20,Qualifying,drivers.position,13
+mclaren,2,20,Qualifying,Total,23
+mclaren,2,20,Race,drivers.result,35
+mclaren,2,20,Race,drivers.positions_gained,2
+mclaren,2,20,Race,Total,37
+ferrari,2,20,Qualifying,q2_q3_bonus,10
+ferrari,2,20,Qualifying,drivers.position,17
+ferrari,2,20,Qualifying,Total,27
+ferrari,2,20,Race,drivers.result,22
+ferrari,2,20,Race,drivers.positions_lost,-5
+ferrari,2,20,Race,Total,17
+mercedes,2,20,Qualifying,q2_q3_bonus,10
+mercedes,2,20,Qualifying,drivers.position,12
+mercedes,2,20,Qualifying,Total,22
+mercedes,2,20,Race,drivers.result,14
+mercedes,2,20,Race,drivers.positions_lost,-3
+mercedes,2,20,Race,drivers.fastest_lap,10
+mercedes,2,20,Race,Total,21
+redbull,2,20,Qualifying,q2_q3_bonus,5
+redbull,2,20,Qualifying,drivers.position,6
+redbull,2,20,Qualifying,Total,11
+redbull,2,20,Race,drivers.result,15
+redbull,2,20,Race,drivers.positions_gained,2
+redbull,2,20,Race,drivers.positions_lost,-1
+redbull,2,20,Race,Total,16
+williams,2,20,Qualifying,q2_q3_bonus,5
+williams,2,20,Qualifying,drivers.position,4
+williams,2,20,Qualifying,Total,9
+williams,2,20,Race,drivers.positions_gained,5
+williams,2,20,Race,drivers.positions_lost,-5
+williams,2,20,Race,Total,0
+bulls,2,20,Qualifying,q2_q3_bonus,5
+bulls,2,20,Qualifying,drivers.position,2
+bulls,2,20,Qualifying,Total,7
+bulls,2,20,Race,drivers.not_classified_dsq,-20
+bulls,2,20,Race,drivers.positions_lost,-5
+bulls,2,20,Race,Total,-25
+haas,2,20,Qualifying,q2_q3_bonus,5
+haas,2,20,Qualifying,drivers.position,1
+haas,2,20,Qualifying,Total,6
+haas,2,20,Race,drivers.result,14
+haas,2,20,Race,drivers.positions_gained,7
+haas,2,20,Race,Total,21
+audi,2,20,Qualifying,q2_q3_bonus,1
+audi,2,20,Qualifying,Total,1
+audi,2,20,Race,drivers.result,1
+audi,2,20,Race,drivers.not_classified_dsq,-20
+audi,2,20,Race,drivers.positions_gained,6
+audi,2,20,Race,Total,-13
+astonmartin,2,20,Qualifying,q2_q3_bonus,1
+astonmartin,2,20,Qualifying,Total,1
+astonmartin,2,20,Race,drivers.not_classified_dsq,-20
+astonmartin,2,20,Race,drivers.positions_gained,5
+astonmartin,2,20,Race,Total,-15
+alpine,2,20,Qualifying,neither_q2,-1
+alpine,2,20,Qualifying,Total,-1
+alpine,2,20,Race,drivers.positions_gained,7
+alpine,2,20,Race,Total,7
+norris,1,21,Qualifying,position,10
+norris,1,21,Qualifying,Total,10
+norris,1,21,Sprint Qualifying,result,8
+norris,1,21,Sprint Qualifying,fastest_lap,5
+norris,1,21,Sprint Qualifying,Total,13
+norris,1,21,Race,result,25
+norris,1,21,Race,Total,25
+antonelli,1,21,Qualifying,position,9
+antonelli,1,21,Qualifying,Total,9
+antonelli,1,21,Sprint Qualifying,result,7
+antonelli,1,21,Sprint Qualifying,Total,7
+antonelli,1,21,Race,result,18
+antonelli,1,21,Race,Total,18
+leclerc,1,21,Qualifying,position,8
+leclerc,1,21,Qualifying,Total,8
+leclerc,1,21,Sprint Qualifying,result,4
+leclerc,1,21,Sprint Qualifying,positions_gained,3
+leclerc,1,21,Sprint Qualifying,Total,7
+leclerc,1,21,Race,not_classified_dsq,-20
+leclerc,1,21,Race,Total,-20
+piastri,1,21,Qualifying,position,7
+piastri,1,21,Qualifying,Total,7
+piastri,1,21,Sprint Qualifying,not_classified_dsq,-10
+piastri,1,21,Sprint Qualifying,Total,-10
+piastri,1,21,Race,result,10
+piastri,1,21,Race,positions_lost,-1
+piastri,1,21,Race,Total,9
+hadjar,1,21,Qualifying,position,6
+hadjar,1,21,Qualifying,Total,6
+hadjar,1,21,Sprint Qualifying,positions_lost,-1
+hadjar,1,21,Sprint Qualifying,Total,-1
+hadjar,1,21,Race,result,4
+hadjar,1,21,Race,positions_lost,-3
+hadjar,1,21,Race,Total,1
+russell,1,21,Qualifying,position,5
+russell,1,21,Qualifying,Total,5
+russell,1,21,Sprint Qualifying,result,6
+russell,1,21,Sprint Qualifying,positions_gained,1
+russell,1,21,Sprint Qualifying,Total,7
+russell,1,21,Race,result,12
+russell,1,21,Race,positions_gained,2
+russell,1,21,Race,Total,14
+lawson,1,21,Qualifying,position,4
+lawson,1,21,Qualifying,Total,4
+lawson,1,21,Sprint Qualifying,positions_gained,1
+lawson,1,21,Sprint Qualifying,Total,1
+lawson,1,21,Race,result,6
+lawson,1,21,Race,Total,6
+bearman,1,21,Qualifying,position,3
+bearman,1,21,Qualifying,Total,3
+bearman,1,21,Sprint Qualifying,positions_gained,3
+bearman,1,21,Sprint Qualifying,Total,3
+bearman,1,21,Race,result,8
+bearman,1,21,Race,positions_gained,2
+bearman,1,21,Race,Total,10
+gasly,1,21,Qualifying,position,2
+gasly,1,21,Qualifying,Total,2
+gasly,1,21,Sprint Qualifying,result,1
+gasly,1,21,Sprint Qualifying,positions_gained,5
+gasly,1,21,Sprint Qualifying,Total,6
+gasly,1,21,Race,result,1
+gasly,1,21,Race,positions_lost,-1
+gasly,1,21,Race,Total,0
+hulkenberg,1,21,Qualifying,position,1
+hulkenberg,1,21,Qualifying,Total,1
+hulkenberg,1,21,Sprint Qualifying,positions_lost,-5
+hulkenberg,1,21,Sprint Qualifying,Total,-5
+hulkenberg,1,21,Race,result,2
+hulkenberg,1,21,Race,positions_gained,1
+hulkenberg,1,21,Race,Total,3
+alonso,1,21,Qualifying,Total,0
+alonso,1,21,Sprint Qualifying,result,3
+alonso,1,21,Sprint Qualifying,positions_lost,-1
+alonso,1,21,Sprint Qualifying,Total,2
+alonso,1,21,Race,positions_lost,-3
+alonso,1,21,Race,Total,-3
+albon,1,21,Qualifying,Total,0
+albon,1,21,Sprint Qualifying,positions_lost,-5
+albon,1,21,Sprint Qualifying,Total,-5
+albon,1,21,Race,positions_gained,1
+albon,1,21,Race,fastest_lap,10
+albon,1,21,Race,Total,11
+hamilton,1,21,Qualifying,Total,0
+hamilton,1,21,Sprint Qualifying,result,2
+hamilton,1,21,Sprint Qualifying,positions_gained,4
+hamilton,1,21,Sprint Qualifying,Total,6
+hamilton,1,21,Race,not_classified_dsq,-20
+hamilton,1,21,Race,Total,-20
+stroll,1,21,Qualifying,Total,0
+stroll,1,21,Sprint Qualifying,positions_lost,-2
+stroll,1,21,Sprint Qualifying,Total,-2
+stroll,1,21,Race,positions_lost,-2
+stroll,1,21,Race,Total,-2
+sainz,1,21,Qualifying,Total,0
+sainz,1,21,Sprint Qualifying,positions_gained,6
+sainz,1,21,Sprint Qualifying,Total,6
+sainz,1,21,Race,positions_gained,2
+sainz,1,21,Race,Total,2
+verstappen,1,21,Qualifying,Total,0
+verstappen,1,21,Sprint Qualifying,result,5
+verstappen,1,21,Sprint Qualifying,positions_gained,2
+verstappen,1,21,Sprint Qualifying,Total,7
+verstappen,1,21,Race,result,15
+verstappen,1,21,Race,positions_gained,16
+verstappen,1,21,Race,Total,31
+ocon,1,21,Qualifying,Total,0
+ocon,1,21,Sprint Qualifying,positions_gained,7
+ocon,1,21,Sprint Qualifying,Total,7
+ocon,1,21,Race,positions_gained,8
+ocon,1,21,Race,Total,8
+colapinto,1,21,Qualifying,Total,0
+colapinto,1,21,Sprint Qualifying,not_classified_dsq,-10
+colapinto,1,21,Sprint Qualifying,Total,-10
+colapinto,1,21,Race,positions_gained,1
+colapinto,1,21,Race,Total,1
+tsunoda,1,21,Qualifying,Total,0
+tsunoda,1,21,Sprint Qualifying,positions_gained,6
+tsunoda,1,21,Sprint Qualifying,Total,6
+tsunoda,1,21,Race,Total,0
+bortoleto,1,21,Qualifying,no_time_nc_dsq,-5
+bortoleto,1,21,Qualifying,Total,-5
+bortoleto,1,21,Sprint Qualifying,positions_lost,-4
+bortoleto,1,21,Sprint Qualifying,Total,-4
+bortoleto,1,21,Race,not_classified_dsq,-20
+bortoleto,1,21,Race,Total,-20
+mclaren,2,21,Qualifying,q2_q3_bonus,10
+mclaren,2,21,Qualifying,drivers.position,17
+mclaren,2,21,Qualifying,Total,27
+mclaren,2,21,Sprint Qualifying,drivers.result,8
+mclaren,2,21,Sprint Qualifying,drivers.not_classified_dsq,-10
+mclaren,2,21,Sprint Qualifying,drivers.fastest_lap,5
+mclaren,2,21,Sprint Qualifying,Total,3
+mclaren,2,21,Race,drivers.result,35
+mclaren,2,21,Race,drivers.positions_lost,-1
+mclaren,2,21,Race,Total,34
+mercedes,2,21,Qualifying,q2_q3_bonus,10
+mercedes,2,21,Qualifying,drivers.position,14
+mercedes,2,21,Qualifying,Total,24
+mercedes,2,21,Sprint Qualifying,drivers.result,13
+mercedes,2,21,Sprint Qualifying,drivers.positions_gained,1
+mercedes,2,21,Sprint Qualifying,Total,14
+mercedes,2,21,Race,drivers.result,30
+mercedes,2,21,Race,drivers.positions_gained,2
+mercedes,2,21,Race,Total,32
+ferrari,2,21,Qualifying,q2_q3_bonus,5
+ferrari,2,21,Qualifying,drivers.position,8
+ferrari,2,21,Qualifying,Total,13
+ferrari,2,21,Sprint Qualifying,drivers.result,6
+ferrari,2,21,Sprint Qualifying,drivers.positions_gained,7
+ferrari,2,21,Sprint Qualifying,Total,13
+ferrari,2,21,Race,drivers.not_classified_dsq,-40
+ferrari,2,21,Race,Total,-40
+bulls,2,21,Qualifying,q2_q3_bonus,10
+bulls,2,21,Qualifying,drivers.position,10
+bulls,2,21,Qualifying,Total,20
+bulls,2,21,Sprint Qualifying,drivers.positions_gained,1
+bulls,2,21,Sprint Qualifying,drivers.positions_lost,-1
+bulls,2,21,Sprint Qualifying,Total,0
+bulls,2,21,Race,drivers.result,10
+bulls,2,21,Race,drivers.positions_lost,-3
+bulls,2,21,Race,Total,7
+haas,2,21,Qualifying,q2_q3_bonus,5
+haas,2,21,Qualifying,drivers.position,3
+haas,2,21,Qualifying,Total,8
+haas,2,21,Sprint Qualifying,drivers.positions_gained,10
+haas,2,21,Sprint Qualifying,Total,10
+haas,2,21,Race,drivers.result,8
+haas,2,21,Race,drivers.positions_gained,10
+haas,2,21,Race,Total,18
+alpine,2,21,Qualifying,q2_q3_bonus,5
+alpine,2,21,Qualifying,drivers.position,2
+alpine,2,21,Qualifying,Total,7
+alpine,2,21,Sprint Qualifying,drivers.result,1
+alpine,2,21,Sprint Qualifying,drivers.not_classified_dsq,-10
+alpine,2,21,Sprint Qualifying,drivers.positions_gained,5
+alpine,2,21,Sprint Qualifying,Total,-4
+alpine,2,21,Race,drivers.result,1
+alpine,2,21,Race,drivers.positions_gained,1
+alpine,2,21,Race,drivers.positions_lost,-1
+alpine,2,21,Race,Total,1
+audi,2,21,Qualifying,q2_q3_bonus,5
+audi,2,21,Qualifying,drivers.position,1
+audi,2,21,Qualifying,drivers.no_time_nc_dsq,-5
+audi,2,21,Qualifying,Total,1
+audi,2,21,Sprint Qualifying,drivers.positions_lost,-9
+audi,2,21,Sprint Qualifying,Total,-9
+audi,2,21,Race,drivers.result,2
+audi,2,21,Race,drivers.not_classified_dsq,-20
+audi,2,21,Race,drivers.positions_gained,1
+audi,2,21,Race,Total,-17
+astonmartin,2,21,Qualifying,q2_q3_bonus,3
+astonmartin,2,21,Qualifying,Total,3
+astonmartin,2,21,Sprint Qualifying,drivers.result,3
+astonmartin,2,21,Sprint Qualifying,drivers.positions_lost,-3
+astonmartin,2,21,Sprint Qualifying,Total,0
+astonmartin,2,21,Race,drivers.positions_lost,-5
+astonmartin,2,21,Race,Total,-5
+williams,2,21,Qualifying,q2_q3_bonus,3
+williams,2,21,Qualifying,Total,3
+williams,2,21,Sprint Qualifying,drivers.positions_gained,6
+williams,2,21,Sprint Qualifying,drivers.positions_lost,-5
+williams,2,21,Sprint Qualifying,Total,1
+williams,2,21,Race,drivers.positions_gained,3
+williams,2,21,Race,drivers.fastest_lap,10
+williams,2,21,Race,Total,13
+redbull,2,21,Qualifying,neither_q2,-1
+redbull,2,21,Qualifying,Total,-1
+redbull,2,21,Sprint Qualifying,drivers.result,5
+redbull,2,21,Sprint Qualifying,drivers.positions_gained,8
+redbull,2,21,Sprint Qualifying,Total,13
+redbull,2,21,Race,drivers.result,15
+redbull,2,21,Race,drivers.positions_gained,16
+redbull,2,21,Race,Total,31
+norris,1,22,Qualifying,position,10
+norris,1,22,Qualifying,Total,10
+norris,1,22,Race,not_classified_dsq,-20
+norris,1,22,Race,Total,-20
+verstappen,1,22,Qualifying,position,9
+verstappen,1,22,Qualifying,Total,9
+verstappen,1,22,Race,result,25
+verstappen,1,22,Race,positions_gained,1
+verstappen,1,22,Race,fastest_lap,10
+verstappen,1,22,Race,Total,36
+sainz,1,22,Qualifying,position,8
+sainz,1,22,Qualifying,Total,8
+sainz,1,22,Race,result,10
+sainz,1,22,Race,positions_lost,-2
+sainz,1,22,Race,Total,8
+russell,1,22,Qualifying,position,7
+russell,1,22,Qualifying,Total,7
+russell,1,22,Race,result,18
+russell,1,22,Race,positions_gained,2
+russell,1,22,Race,Total,20
+piastri,1,22,Qualifying,position,6
+piastri,1,22,Qualifying,Total,6
+piastri,1,22,Race,not_classified_dsq,-20
+piastri,1,22,Race,Total,-20
+lawson,1,22,Qualifying,position,5
+lawson,1,22,Qualifying,Total,5
+lawson,1,22,Race,positions_lost,-8
+lawson,1,22,Race,Total,-8
+alonso,1,22,Qualifying,position,4
+alonso,1,22,Qualifying,Total,4
+alonso,1,22,Race,positions_lost,-4
+alonso,1,22,Race,Total,-4
+hadjar,1,22,Qualifying,position,3
+hadjar,1,22,Qualifying,Total,3
+hadjar,1,22,Race,result,8
+hadjar,1,22,Race,positions_gained,2
+hadjar,1,22,Race,Total,10
+leclerc,1,22,Qualifying,position,2
+leclerc,1,22,Qualifying,Total,2
+leclerc,1,22,Race,result,12
+leclerc,1,22,Race,positions_gained,5
+leclerc,1,22,Race,Total,17
+gasly,1,22,Qualifying,position,1
+gasly,1,22,Qualifying,Total,1
+gasly,1,22,Race,positions_lost,-3
+gasly,1,22,Race,Total,-3
+hulkenberg,1,22,Qualifying,Total,0
+hulkenberg,1,22,Race,result,6
+hulkenberg,1,22,Race,positions_gained,4
+hulkenberg,1,22,Race,Total,10
+stroll,1,22,Qualifying,Total,0
+stroll,1,22,Race,not_classified_dsq,-20
+stroll,1,22,Race,Total,-20
+ocon,1,22,Qualifying,Total,0
+ocon,1,22,Race,result,2
+ocon,1,22,Race,positions_gained,4
+ocon,1,22,Race,Total,6
+bearman,1,22,Qualifying,Total,0
+bearman,1,22,Race,result,1
+bearman,1,22,Race,positions_gained,4
+bearman,1,22,Race,Total,5
+colapinto,1,22,Qualifying,Total,0
+colapinto,1,22,Race,Total,0
+albon,1,22,Qualifying,Total,0
+albon,1,22,Race,not_classified_dsq,-20
+albon,1,22,Race,Total,-20
+antonelli,1,22,Qualifying,Total,0
+antonelli,1,22,Race,result,15
+antonelli,1,22,Race,positions_gained,14
+antonelli,1,22,Race,Total,29
+bortoleto,1,22,Qualifying,Total,0
+bortoleto,1,22,Race,not_classified_dsq,-20
+bortoleto,1,22,Race,Total,-20
+tsunoda,1,22,Qualifying,Total,0
+tsunoda,1,22,Race,positions_gained,8
+tsunoda,1,22,Race,Total,8
+hamilton,1,22,Qualifying,Total,0
+hamilton,1,22,Race,result,4
+hamilton,1,22,Race,positions_gained,11
+hamilton,1,22,Race,Total,15
+mclaren,2,22,Qualifying,q2_q3_bonus,10
+mclaren,2,22,Qualifying,drivers.position,16
+mclaren,2,22,Qualifying,Total,26
+mclaren,2,22,Race,dsq_per_driver,-40
+mclaren,2,22,Race,drivers.not_classified_dsq,-40
+mclaren,2,22,Race,Total,-80
+redbull,2,22,Qualifying,q2_q3_bonus,5
+redbull,2,22,Qualifying,drivers.position,9
+redbull,2,22,Qualifying,Total,14
+redbull,2,22,Race,drivers.result,25
+redbull,2,22,Race,drivers.positions_gained,9
+redbull,2,22,Race,drivers.fastest_lap,10
+redbull,2,22,Race,Total,44
+williams,2,22,Qualifying,q2_q3_bonus,5
+williams,2,22,Qualifying,drivers.position,8
+williams,2,22,Qualifying,Total,13
+williams,2,22,Race,drivers.result,10
+williams,2,22,Race,drivers.not_classified_dsq,-20
+williams,2,22,Race,drivers.positions_lost,-2
+williams,2,22,Race,Total,-12
+mercedes,2,22,Qualifying,q2_q3_bonus,5
+mercedes,2,22,Qualifying,drivers.position,7
+mercedes,2,22,Qualifying,Total,12
+mercedes,2,22,Race,drivers.result,33
+mercedes,2,22,Race,drivers.positions_gained,16
+mercedes,2,22,Race,Total,49
+bulls,2,22,Qualifying,q2_q3_bonus,10
+bulls,2,22,Qualifying,drivers.position,8
+bulls,2,22,Qualifying,Total,18
+bulls,2,22,Race,drivers.result,8
+bulls,2,22,Race,drivers.positions_gained,2
+bulls,2,22,Race,drivers.positions_lost,-8
+bulls,2,22,Race,Total,2
+astonmartin,2,22,Qualifying,q2_q3_bonus,5
+astonmartin,2,22,Qualifying,drivers.position,4
+astonmartin,2,22,Qualifying,Total,9
+astonmartin,2,22,Race,drivers.not_classified_dsq,-20
+astonmartin,2,22,Race,drivers.positions_lost,-4
+astonmartin,2,22,Race,Total,-24
+ferrari,2,22,Qualifying,q2_q3_bonus,5
+ferrari,2,22,Qualifying,drivers.position,2
+ferrari,2,22,Qualifying,Total,7
+ferrari,2,22,Race,drivers.result,16
+ferrari,2,22,Race,drivers.positions_gained,16
+ferrari,2,22,Race,Total,32
+alpine,2,22,Qualifying,q2_q3_bonus,5
+alpine,2,22,Qualifying,drivers.position,1
+alpine,2,22,Qualifying,Total,6
+alpine,2,22,Race,drivers.positions_lost,-3
+alpine,2,22,Race,Total,-3
+audi,2,22,Qualifying,q2_q3_bonus,1
+audi,2,22,Qualifying,Total,1
+audi,2,22,Race,drivers.result,6
+audi,2,22,Race,drivers.not_classified_dsq,-20
+audi,2,22,Race,drivers.positions_gained,4
+audi,2,22,Race,Total,-10
+haas,2,22,Qualifying,q2_q3_bonus,3
+haas,2,22,Qualifying,Total,3
+haas,2,22,Race,drivers.result,3
+haas,2,22,Race,drivers.positions_gained,8
+haas,2,22,Race,Total,11
+piastri,1,23,Qualifying,position,10
+piastri,1,23,Qualifying,Total,10
+piastri,1,23,Sprint Qualifying,result,8
+piastri,1,23,Sprint Qualifying,Total,8
+piastri,1,23,Race,result,18
+piastri,1,23,Race,positions_lost,-1
+piastri,1,23,Race,fastest_lap,10
+piastri,1,23,Race,Total,27
+norris,1,23,Qualifying,position,9
+norris,1,23,Qualifying,Total,9
+norris,1,23,Sprint Qualifying,result,6
+norris,1,23,Sprint Qualifying,Total,6
+norris,1,23,Race,result,12
+norris,1,23,Race,positions_lost,-2
+norris,1,23,Race,Total,10
+verstappen,1,23,Qualifying,position,8
+verstappen,1,23,Qualifying,Total,8
+verstappen,1,23,Sprint Qualifying,result,5
+verstappen,1,23,Sprint Qualifying,positions_gained,2
+verstappen,1,23,Sprint Qualifying,Total,7
+verstappen,1,23,Race,result,25
+verstappen,1,23,Race,positions_gained,2
+verstappen,1,23,Race,Total,27
+russell,1,23,Qualifying,position,7
+russell,1,23,Qualifying,Total,7
+russell,1,23,Sprint Qualifying,result,7
+russell,1,23,Sprint Qualifying,Total,7
+russell,1,23,Race,result,8
+russell,1,23,Race,positions_lost,-2
+russell,1,23,Race,Total,6
+antonelli,1,23,Qualifying,position,6
+antonelli,1,23,Qualifying,Total,6
+antonelli,1,23,Sprint Qualifying,result,3
+antonelli,1,23,Sprint Qualifying,positions_gained,1
+antonelli,1,23,Sprint Qualifying,Total,4
+antonelli,1,23,Race,result,10
+antonelli,1,23,Race,Total,10
+hadjar,1,23,Qualifying,position,5
+hadjar,1,23,Qualifying,Total,5
+hadjar,1,23,Sprint Qualifying,positions_gained,2
+hadjar,1,23,Sprint Qualifying,Total,2
+hadjar,1,23,Race,positions_lost,-12
+hadjar,1,23,Race,Total,-12
+sainz,1,23,Qualifying,position,4
+sainz,1,23,Qualifying,Total,4
+sainz,1,23,Sprint Qualifying,result,1
+sainz,1,23,Sprint Qualifying,Total,1
+sainz,1,23,Race,result,15
+sainz,1,23,Race,positions_gained,4
+sainz,1,23,Race,Total,19
+alonso,1,23,Qualifying,position,3
+alonso,1,23,Qualifying,Total,3
+alonso,1,23,Sprint Qualifying,result,2
+alonso,1,23,Sprint Qualifying,positions_lost,-3
+alonso,1,23,Sprint Qualifying,Total,-1
+alonso,1,23,Race,result,6
+alonso,1,23,Race,positions_gained,1
+alonso,1,23,Race,Total,7
+gasly,1,23,Qualifying,position,2
+gasly,1,23,Qualifying,Total,2
+gasly,1,23,Sprint Qualifying,positions_gained,1
+gasly,1,23,Sprint Qualifying,fastest_lap,5
+gasly,1,23,Sprint Qualifying,Total,6
+gasly,1,23,Race,positions_lost,-7
+gasly,1,23,Race,Total,-7
+leclerc,1,23,Qualifying,position,1
+leclerc,1,23,Qualifying,Total,1
+leclerc,1,23,Sprint Qualifying,positions_lost,-4
+leclerc,1,23,Sprint Qualifying,Total,-4
+leclerc,1,23,Race,result,4
+leclerc,1,23,Race,positions_gained,2
+leclerc,1,23,Race,Total,6
+hulkenberg,1,23,Qualifying,Total,0
+hulkenberg,1,23,Sprint Qualifying,positions_lost,-2
+hulkenberg,1,23,Sprint Qualifying,Total,-2
+hulkenberg,1,23,Race,not_classified_dsq,-20
+hulkenberg,1,23,Race,Total,-20
+lawson,1,23,Qualifying,Total,0
+lawson,1,23,Sprint Qualifying,positions_gained,2
+lawson,1,23,Sprint Qualifying,Total,2
+lawson,1,23,Race,result,2
+lawson,1,23,Race,positions_gained,3
+lawson,1,23,Race,Total,5
+bearman,1,23,Qualifying,Total,0
+bearman,1,23,Sprint Qualifying,Total,0
+bearman,1,23,Race,not_classified_dsq,-20
+bearman,1,23,Race,Total,-20
+bortoleto,1,23,Qualifying,Total,0
+bortoleto,1,23,Sprint Qualifying,positions_gained,2
+bortoleto,1,23,Sprint Qualifying,Total,2
+bortoleto,1,23,Race,positions_gained,6
+bortoleto,1,23,Race,Total,6
+albon,1,23,Qualifying,Total,0
+albon,1,23,Sprint Qualifying,Total,0
+albon,1,23,Race,positions_gained,3
+albon,1,23,Race,Total,3
+tsunoda,1,23,Qualifying,Total,0
+tsunoda,1,23,Sprint Qualifying,result,4
+tsunoda,1,23,Sprint Qualifying,Total,4
+tsunoda,1,23,Race,result,1
+tsunoda,1,23,Race,positions_gained,5
+tsunoda,1,23,Race,Total,6
+ocon,1,23,Qualifying,Total,0
+ocon,1,23,Sprint Qualifying,Total,0
+ocon,1,23,Race,positions_gained,1
+ocon,1,23,Race,Total,1
+hamilton,1,23,Qualifying,Total,0
+hamilton,1,23,Sprint Qualifying,positions_gained,1
+hamilton,1,23,Sprint Qualifying,Total,1
+hamilton,1,23,Race,positions_gained,5
+hamilton,1,23,Race,Total,5
+stroll,1,23,Qualifying,Total,0
+stroll,1,23,Sprint Qualifying,positions_lost,-2
+stroll,1,23,Sprint Qualifying,Total,-2
+stroll,1,23,Race,positions_gained,1
+stroll,1,23,Race,Total,1
+colapinto,1,23,Qualifying,Total,0
+colapinto,1,23,Sprint Qualifying,Total,0
+colapinto,1,23,Race,positions_gained,6
+colapinto,1,23,Race,Total,6
+mclaren,2,23,Qualifying,q2_q3_bonus,10
+mclaren,2,23,Qualifying,drivers.position,19
+mclaren,2,23,Qualifying,Total,29
+mclaren,2,23,Sprint Qualifying,drivers.result,14
+mclaren,2,23,Sprint Qualifying,Total,14
+mclaren,2,23,Race,drivers.result,30
+mclaren,2,23,Race,drivers.positions_lost,-3
+mclaren,2,23,Race,drivers.fastest_lap,10
+mclaren,2,23,Race,Total,37
+redbull,2,23,Qualifying,q2_q3_bonus,5
+redbull,2,23,Qualifying,drivers.position,8
+redbull,2,23,Qualifying,Total,13
+redbull,2,23,Sprint Qualifying,drivers.result,9
+redbull,2,23,Sprint Qualifying,drivers.positions_gained,2
+redbull,2,23,Sprint Qualifying,Total,11
+redbull,2,23,Race,drivers.result,26
+redbull,2,23,Race,drivers.positions_gained,7
+redbull,2,23,Race,Total,33
+mercedes,2,23,Qualifying,q2_q3_bonus,10
+mercedes,2,23,Qualifying,drivers.position,13
+mercedes,2,23,Qualifying,Total,23
+mercedes,2,23,Sprint Qualifying,drivers.result,10
+mercedes,2,23,Sprint Qualifying,drivers.positions_gained,1
+mercedes,2,23,Sprint Qualifying,Total,11
+mercedes,2,23,Race,drivers.result,18
+mercedes,2,23,Race,drivers.positions_lost,-2
+mercedes,2,23,Race,Total,16
+bulls,2,23,Qualifying,q2_q3_bonus,5
+bulls,2,23,Qualifying,drivers.position,5
+bulls,2,23,Qualifying,Total,10
+bulls,2,23,Sprint Qualifying,drivers.positions_gained,4
+bulls,2,23,Sprint Qualifying,Total,4
+bulls,2,23,Race,drivers.result,2
+bulls,2,23,Race,drivers.positions_gained,3
+bulls,2,23,Race,drivers.positions_lost,-12
+bulls,2,23,Race,Total,-7
+williams,2,23,Qualifying,q2_q3_bonus,5
+williams,2,23,Qualifying,drivers.position,4
+williams,2,23,Qualifying,Total,9
+williams,2,23,Sprint Qualifying,drivers.result,1
+williams,2,23,Sprint Qualifying,Total,1
+williams,2,23,Race,drivers.result,15
+williams,2,23,Race,drivers.positions_gained,7
+williams,2,23,Race,Total,22
+astonmartin,2,23,Qualifying,q2_q3_bonus,5
+astonmartin,2,23,Qualifying,drivers.position,3
+astonmartin,2,23,Qualifying,Total,8
+astonmartin,2,23,Sprint Qualifying,drivers.result,2
+astonmartin,2,23,Sprint Qualifying,drivers.positions_lost,-5
+astonmartin,2,23,Sprint Qualifying,Total,-3
+astonmartin,2,23,Race,drivers.result,6
+astonmartin,2,23,Race,drivers.positions_gained,2
+astonmartin,2,23,Race,Total,8
+alpine,2,23,Qualifying,q2_q3_bonus,5
+alpine,2,23,Qualifying,drivers.position,2
+alpine,2,23,Qualifying,Total,7
+alpine,2,23,Sprint Qualifying,drivers.positions_gained,1
+alpine,2,23,Sprint Qualifying,drivers.fastest_lap,5
+alpine,2,23,Sprint Qualifying,Total,6
+alpine,2,23,Race,drivers.positions_gained,6
+alpine,2,23,Race,drivers.positions_lost,-7
+alpine,2,23,Race,Total,-1
+ferrari,2,23,Qualifying,q2_q3_bonus,5
+ferrari,2,23,Qualifying,drivers.position,1
+ferrari,2,23,Qualifying,Total,6
+ferrari,2,23,Sprint Qualifying,drivers.positions_gained,1
+ferrari,2,23,Sprint Qualifying,drivers.positions_lost,-4
+ferrari,2,23,Sprint Qualifying,Total,-3
+ferrari,2,23,Race,drivers.result,4
+ferrari,2,23,Race,drivers.positions_gained,7
+ferrari,2,23,Race,Total,11
+audi,2,23,Qualifying,q2_q3_bonus,3
+audi,2,23,Qualifying,Total,3
+audi,2,23,Sprint Qualifying,drivers.positions_gained,2
+audi,2,23,Sprint Qualifying,drivers.positions_lost,-2
+audi,2,23,Sprint Qualifying,Total,0
+audi,2,23,Race,drivers.not_classified_dsq,-20
+audi,2,23,Race,drivers.positions_gained,6
+audi,2,23,Race,Total,-14
+haas,2,23,Qualifying,q2_q3_bonus,1
+haas,2,23,Qualifying,Total,1
+haas,2,23,Sprint Qualifying,Total,0
+haas,2,23,Race,drivers.not_classified_dsq,-20
+haas,2,23,Race,drivers.positions_gained,1
+haas,2,23,Race,Total,-19
+verstappen,1,24,Qualifying,position,10
+verstappen,1,24,Qualifying,Total,10
+verstappen,1,24,Race,result,25
+verstappen,1,24,Race,Total,25
+norris,1,24,Qualifying,position,9
+norris,1,24,Qualifying,Total,9
+norris,1,24,Race,result,15
+norris,1,24,Race,positions_lost,-1
+norris,1,24,Race,Total,14
+piastri,1,24,Qualifying,position,8
+piastri,1,24,Qualifying,Total,8
+piastri,1,24,Race,result,18
+piastri,1,24,Race,positions_gained,1
+piastri,1,24,Race,Total,19
+russell,1,24,Qualifying,position,7
+russell,1,24,Qualifying,Total,7
+russell,1,24,Race,result,10
+russell,1,24,Race,positions_lost,-1
+russell,1,24,Race,Total,9
+leclerc,1,24,Qualifying,position,6
+leclerc,1,24,Qualifying,Total,6
+leclerc,1,24,Race,result,12
+leclerc,1,24,Race,positions_gained,1
+leclerc,1,24,Race,fastest_lap,10
+leclerc,1,24,Race,Total,23
+alonso,1,24,Qualifying,position,5
+alonso,1,24,Qualifying,Total,5
+alonso,1,24,Race,result,8
+alonso,1,24,Race,Total,8
+bortoleto,1,24,Qualifying,position,4
+bortoleto,1,24,Qualifying,Total,4
+bortoleto,1,24,Race,positions_lost,-4
+bortoleto,1,24,Race,Total,-4
+ocon,1,24,Qualifying,position,3
+ocon,1,24,Qualifying,Total,3
+ocon,1,24,Race,result,6
+ocon,1,24,Race,positions_gained,1
+ocon,1,24,Race,Total,7
+hadjar,1,24,Qualifying,position,2
+hadjar,1,24,Qualifying,Total,2
+hadjar,1,24,Race,positions_lost,-8
+hadjar,1,24,Race,Total,-8
+tsunoda,1,24,Qualifying,position,1
+tsunoda,1,24,Qualifying,Total,1
+tsunoda,1,24,Race,positions_lost,-4
+tsunoda,1,24,Race,Total,-4
+bearman,1,24,Qualifying,Total,0
+bearman,1,24,Race,positions_lost,-1
+bearman,1,24,Race,Total,-1
+sainz,1,24,Qualifying,Total,0
+sainz,1,24,Race,positions_lost,-1
+sainz,1,24,Race,Total,-1
+lawson,1,24,Qualifying,Total,0
+lawson,1,24,Race,positions_lost,-5
+lawson,1,24,Race,Total,-5
+antonelli,1,24,Qualifying,Total,0
+antonelli,1,24,Race,positions_lost,-1
+antonelli,1,24,Race,Total,-1
+stroll,1,24,Qualifying,Total,0
+stroll,1,24,Race,result,1
+stroll,1,24,Race,positions_gained,5
+stroll,1,24,Race,Total,6
+hamilton,1,24,Qualifying,Total,0
+hamilton,1,24,Race,result,4
+hamilton,1,24,Race,positions_gained,8
+hamilton,1,24,Race,Total,12
+albon,1,24,Qualifying,Total,0
+albon,1,24,Race,positions_gained,1
+albon,1,24,Race,Total,1
+hulkenberg,1,24,Qualifying,Total,0
+hulkenberg,1,24,Race,result,2
+hulkenberg,1,24,Race,positions_gained,9
+hulkenberg,1,24,Race,Total,11
+gasly,1,24,Qualifying,Total,0
+gasly,1,24,Race,Total,0
+colapinto,1,24,Qualifying,Total,0
+colapinto,1,24,Race,Total,0
+redbull,2,24,Qualifying,q2_q3_bonus,5
+redbull,2,24,Qualifying,drivers.position,11
+redbull,2,24,Qualifying,Total,16
+redbull,2,24,Race,drivers.result,25
+redbull,2,24,Race,drivers.positions_lost,-4
+redbull,2,24,Race,Total,21
+mclaren,2,24,Qualifying,q2_q3_bonus,10
+mclaren,2,24,Qualifying,drivers.position,17
+mclaren,2,24,Qualifying,Total,27
+mclaren,2,24,Race,drivers.result,33
+mclaren,2,24,Race,drivers.positions_gained,1
+mclaren,2,24,Race,drivers.positions_lost,-1
+mclaren,2,24,Race,Total,33
+mercedes,2,24,Qualifying,q2_q3_bonus,5
+mercedes,2,24,Qualifying,drivers.position,7
+mercedes,2,24,Qualifying,Total,12
+mercedes,2,24,Race,drivers.result,10
+mercedes,2,24,Race,drivers.positions_lost,-2
+mercedes,2,24,Race,Total,8
+ferrari,2,24,Qualifying,q2_q3_bonus,5
+ferrari,2,24,Qualifying,drivers.position,6
+ferrari,2,24,Qualifying,Total,11
+ferrari,2,24,Race,drivers.result,16
+ferrari,2,24,Race,drivers.positions_gained,9
+ferrari,2,24,Race,drivers.fastest_lap,10
+ferrari,2,24,Race,Total,35
+astonmartin,2,24,Qualifying,q2_q3_bonus,5
+astonmartin,2,24,Qualifying,drivers.position,5
+astonmartin,2,24,Qualifying,Total,10
+astonmartin,2,24,Race,drivers.result,9
+astonmartin,2,24,Race,drivers.positions_gained,5
+astonmartin,2,24,Race,Total,14
+audi,2,24,Qualifying,q2_q3_bonus,5
+audi,2,24,Qualifying,drivers.position,4
+audi,2,24,Qualifying,Total,9
+audi,2,24,Race,drivers.result,2
+audi,2,24,Race,drivers.positions_gained,9
+audi,2,24,Race,drivers.positions_lost,-4
+audi,2,24,Race,Total,7
+haas,2,24,Qualifying,q2_q3_bonus,5
+haas,2,24,Qualifying,drivers.position,3
+haas,2,24,Qualifying,Total,8
+haas,2,24,Race,drivers.result,6
+haas,2,24,Race,drivers.positions_gained,1
+haas,2,24,Race,drivers.positions_lost,-1
+haas,2,24,Race,Total,6
+bulls,2,24,Qualifying,q2_q3_bonus,5
+bulls,2,24,Qualifying,drivers.position,2
+bulls,2,24,Qualifying,Total,7
+bulls,2,24,Race,drivers.positions_lost,-13
+bulls,2,24,Race,Total,-13
+williams,2,24,Qualifying,q2_q3_bonus,1
+williams,2,24,Qualifying,Total,1
+williams,2,24,Race,drivers.positions_gained,1
+williams,2,24,Race,drivers.positions_lost,-1
+williams,2,24,Race,Total,0
+alpine,2,24,Qualifying,neither_q2,-1
+alpine,2,24,Qualifying,Total,-1
+alpine,2,24,Race,Total,0

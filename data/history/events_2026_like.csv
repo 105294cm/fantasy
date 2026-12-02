@@ -1,0 +1,4393 @@
+player_id,skill,gameday_id,session_type,event,value
+albon,1,1,Qualifying,Qualifying Position,0
+albon,1,1,Race,Race Position,0
+albon,1,1,Race,Race position gained,3
+albon,1,2,Qualifying,Qualifying Position,0
+albon,1,2,Race,Race not classified,-20
+albon,1,2,Sprint Qualifying,Sprint position gained,6
+albon,1,2,Sprint Qualifying,Sprint Position,0
+albon,1,3,Qualifying,Qualifying Position,0
+albon,1,3,Race,Race Position,0
+albon,1,3,Race,Race Position lost,-3
+albon,1,4,Qualifying,Qualifying Position,0
+albon,1,4,Race,Race Position,1
+albon,1,4,Race,Race position gained,5
+albon,1,4,Sprint Qualifying,Sprint Position,0
+albon,1,5,Qualifying,Qualifying Position,0
+albon,1,5,Race,Race not classified,-20
+albon,1,5,Sprint Qualifying,Sprint position gained,3
+albon,1,5,Sprint Qualifying,Sprint Position,0
+albon,1,6,Qualifying,Qualifying Position,0
+albon,1,6,Race,Race Position,4
+albon,1,6,Race,Race position gained,3
+albon,1,7,Qualifying,Qualifying Position,0
+albon,1,7,Race,Race not classified,-20
+albon,1,8,Qualifying,Qualifying Position,0
+albon,1,8,Race,Race Position,0
+albon,1,8,Race,Race position gained,1
+albon,1,9,Qualifying,Qualifying Position,0
+albon,1,9,Race,Race not classified,-20
+albon,1,9,Sprint Qualifying,Sprint position gained,4
+albon,1,9,Sprint Qualifying,Sprint Position,0
+albon,1,10,Qualifying,Qualifying Position,0
+albon,1,10,Race,Race Position,0
+albon,1,11,Qualifying,Qualifying Position,0
+albon,1,11,Race,Race Position,0
+albon,1,11,Race,Race position gained,2
+albon,1,12,Qualifying,Qualifying Position,0
+albon,1,12,Race,Race Position,0
+albon,1,12,Race,Race Position lost,-1
+albon,1,12,Sprint Qualifying,Sprint Position,0
+albon,1,13,Qualifying,Qualifying Position,0
+albon,1,13,Race,Race Position,0
+albon,1,13,Race,Race position gained,3
+albon,1,14,Qualifying,Qualifying Position,0
+albon,1,14,Race,Race Position,0
+albon,1,14,Race,Race position gained,1
+albon,1,15,Qualifying,Qualifying Position,0
+albon,1,15,Race,Race not classified,-20
+albon,1,16,Qualifying,Qualifying Position,0
+albon,1,16,Race,Race not classified,-20
+albon,1,17,Qualifying,Qualifying Position,0
+albon,1,17,Race,Race Position,0
+albon,1,17,Race,Race Position lost,-2
+albon,1,17,Sprint Qualifying,Sprint Not Classified,-10
+albon,1,18,Qualifying,Qualifying Position,0
+albon,1,18,Race,Race Position,0
+albon,1,19,Qualifying,Qualifying Position,0
+albon,1,19,Race,Race Position,0
+albon,1,19,Race,Race position gained,5
+albon,1,20,Qualifying,Qualifying Position,1
+albon,1,20,Race,Race Position,0
+albon,1,20,Race,Race Position lost,-6
+albon,1,21,Qualifying,Qualifying Position,0
+albon,1,21,Race,Race not classified,-20
+albon,1,22,Qualifying,Qualifying Position,0
+albon,1,22,Race,Race Position,0
+alonso,1,1,Qualifying,Qualifying Position,0
+alonso,1,1,Race,Race not classified,-20
+alonso,1,2,Qualifying,Qualifying Position,0
+alonso,1,2,Race,Race not classified,-20
+alonso,1,2,Sprint Qualifying,Sprint position gained,1
+alonso,1,2,Sprint Qualifying,Sprint Position,0
+alonso,1,3,Qualifying,Qualifying Position,0
+alonso,1,3,Race,Race Position,0
+alonso,1,3,Race,Race position gained,3
+alonso,1,4,Qualifying,Qualifying Position,0
+alonso,1,4,Race,Race Position,0
+alonso,1,4,Race,Race position gained,2
+alonso,1,4,Sprint Qualifying,Sprint position gained,5
+alonso,1,4,Sprint Qualifying,Sprint Position,0
+alonso,1,5,Qualifying,Qualifying Position,0
+alonso,1,5,Race,Race not classified,-20
+alonso,1,5,Sprint Qualifying,Sprint Not Classified,-10
+alonso,1,6,Qualifying,Qualifying Position,0
+alonso,1,6,Race,Race Position,1
+alonso,1,6,Race,Race position gained,11
+alonso,1,7,Qualifying,Qualifying Position,0
+alonso,1,7,Race,Race not classified,-20
+alonso,1,8,Qualifying,Qualifying Position,0
+alonso,1,8,Race,Race Position,0
+alonso,1,8,Race,Race position gained,3
+alonso,1,9,Qualifying,Qualifying Position,0
+alonso,1,9,Race,Race Position,0
+alonso,1,9,Race,Race position gained,3
+alonso,1,9,Sprint Qualifying,Sprint Position,0
+alonso,1,10,Qualifying,Qualifying Position,0
+alonso,1,10,Race,Race Position,0
+alonso,1,10,Race,Race position gained,3
+alonso,1,11,Qualifying,Qualifying Position,0
+alonso,1,11,Race,Race Position,0
+alonso,1,11,Race,Race position gained,2
+alonso,1,12,Qualifying,Qualifying Position,0
+alonso,1,12,Race,Race Position,2
+alonso,1,12,Race,Race position gained,9
+alonso,1,12,Sprint Qualifying,Sprint position gained,4
+alonso,1,12,Sprint Qualifying,Sprint Position,0
+alonso,1,13,Qualifying,Qualifying Position,0
+alonso,1,13,Race,Race not classified,-20
+alonso,1,14,Qualifying,Qualifying Position,0
+alonso,1,14,Race,Race Position,0
+alonso,1,15,Qualifying,Qualifying Position,0
+alonso,1,15,Race,Race not classified,-20
+alonso,1,16,Qualifying,Qualifying Position,0
+alonso,1,16,Race,Race Position,4
+alonso,1,16,Race,Race position gained,4
+alonso,1,17,Qualifying,Qualifying Position,0
+alonso,1,17,Race,Race Position,0
+alonso,1,17,Race,Race position gained,4
+alonso,1,17,Sprint Qualifying,Sprint position gained,4
+alonso,1,17,Sprint Qualifying,Sprint Position,0
+alonso,1,18,Qualifying,Qualifying Position,0
+alonso,1,18,Race,Race Position,0
+alonso,1,18,Race,Race Position lost,-4
+alonso,1,19,Qualifying,Qualifying Position,0
+alonso,1,19,Race,Race not classified,-20
+alonso,1,20,Qualifying,Qualifying Position,2
+alonso,1,20,Race,Race Position,0
+alonso,1,20,Race,Race Position lost,-4
+alonso,1,21,Qualifying,Qualifying Position,0
+alonso,1,21,Race,Race Position,0
+alonso,1,21,Race,Race Position lost,-1
+alonso,1,22,Qualifying,Qualifying Position,0
+alonso,1,22,Race,Race not classified,-20
+bottas,1,1,Qualifying,Qualifying Position,0
+bottas,1,1,Race,Race not classified,-20
+bottas,1,2,Qualifying,Qualifying Position,0
+bottas,1,2,Race,Race Position,0
+bottas,1,2,Race,Race position gained,6
+bottas,1,2,Sprint Qualifying,Sprint Not Classified,-10
+bottas,1,3,Qualifying,Qualifying Position,0
+bottas,1,3,Race,Race Position,0
+bottas,1,3,Race,Race position gained,1
+bottas,1,4,Qualifying,Qualifying Position,0
+bottas,1,4,Race,Race Position,0
+bottas,1,4,Race,Race position gained,1
+bottas,1,4,Sprint Qualifying,Sprint Position,0
+bottas,1,5,Qualifying,Qualifying Position,0
+bottas,1,5,Race,Race Position,0
+bottas,1,5,Race,Race position gained,5
+bottas,1,5,Sprint Qualifying,Sprint position gained,4
+bottas,1,5,Sprint Qualifying,Sprint Position,0
+bottas,1,6,Qualifying,Qualifying Position,0
+bottas,1,6,Race,Race not classified,-20
+bottas,1,7,Qualifying,Qualifying Position,0
+bottas,1,7,Race,Race not classified,-20
+bottas,1,8,Qualifying,Qualifying Position,0
+bottas,1,8,Race,Race not classified,-20
+bottas,1,9,Qualifying,Qualifying Position,0
+bottas,1,9,Race,Race Position,0
+bottas,1,9,Race,Race position gained,2
+bottas,1,9,Sprint Qualifying,Sprint Position,0
+bottas,1,10,Qualifying,Qualifying Position,0
+bottas,1,10,Race,Race Position,0
+bottas,1,10,Race,Race Position lost,-1
+bottas,1,11,Qualifying,Qualifying Position,0
+bottas,1,11,Race,Race not classified,-20
+bottas,1,12,Qualifying,Qualifying Position,0
+bottas,1,12,Race,Race not classified,-20
+bottas,1,12,Sprint Qualifying,Sprint Position,0
+bottas,1,13,Qualifying,Qualifying Position,0
+bottas,1,13,Race,Race Position,0
+bottas,1,13,Race,Race Position lost,-3
+bottas,1,14,Qualifying,Qualifying Position,0
+bottas,1,14,Race,Race Position,0
+bottas,1,14,Race,Race position gained,1
+bottas,1,15,Qualifying,Qualifying Position,0
+bottas,1,15,Race,Race Position,0
+bottas,1,15,Race,Race position gained,3
+bottas,1,16,Qualifying,Qualifying Position,0
+bottas,1,16,Race,Race not classified,-20
+bottas,1,17,Qualifying,Qualifying Position,0
+bottas,1,17,Race,Race Position,0
+bottas,1,17,Race,Race Position lost,-1
+bottas,1,17,Sprint Qualifying,Sprint Not Classified,-10
+bottas,1,18,Qualifying,Qualifying Position,0
+bottas,1,18,Race,Race not classified,-20
+bottas,1,19,Qualifying,Qualifying Position,0
+bottas,1,19,Race,Race not classified,-20
+bottas,1,20,Qualifying,Qualifying Position,0
+bottas,1,20,Race,Race not classified,-20
+bottas,1,21,Qualifying,Qualifying Position,0
+bottas,1,21,Race,Race Position,0
+bottas,1,21,Race,Race position gained,1
+bottas,1,22,Qualifying,Qualifying Position,0
+bottas,1,22,Race,Race Position,0
+bottas,1,22,Race,Race position gained,2
+gasly,1,1,Qualifying,Qualifying Position,0
+gasly,1,1,Race,Race Position,1
+gasly,1,1,Race,Race position gained,4
+gasly,1,2,Qualifying,Qualifying Position,4
+gasly,1,2,Race,Race Position,8
+gasly,1,2,Race,Race position gained,1
+gasly,1,2,Sprint Qualifying,Sprint Position lost,-4
+gasly,1,2,Sprint Qualifying,Sprint Position,0
+gasly,1,3,Qualifying,Qualifying Position,4
+gasly,1,3,Race,Race Position,6
+gasly,1,4,Qualifying,Qualifying Position,2
+gasly,1,4,Race,Race not classified,-20
+gasly,1,4,Sprint Qualifying,Sprint position gained,2
+gasly,1,4,Sprint Qualifying,Sprint Position,1
+gasly,1,5,Qualifying,Qualifying Position,0
+gasly,1,5,Race,Race Position,4
+gasly,1,5,Race,Race position gained,6
+gasly,1,5,Sprint Qualifying,Sprint Position,0
+gasly,1,6,Qualifying,Qualifying Position,2
+gasly,1,6,Race,Race Position,6
+gasly,1,6,Race,Race position gained,2
+gasly,1,7,Qualifying,Qualifying Position,0
+gasly,1,7,Race,Race Position,6
+gasly,1,7,Race,Race position gained,7
+gasly,1,8,Qualifying,Qualifying Position,0
+gasly,1,8,Race,Race Position,0
+gasly,1,8,Race,Race Position lost,-2
+gasly,1,9,Qualifying,Qualifying Position,0
+gasly,1,9,Race,Race Position,1
+gasly,1,9,Race,Race position gained,5
+gasly,1,9,Sprint Qualifying,Sprint Position,0
+gasly,1,10,Qualifying,Qualifying Position,0
+gasly,1,10,Race,Race Position,0
+gasly,1,10,Race,Race Position lost,-1
+gasly,1,11,Qualifying,Qualifying Position,0
+gasly,1,11,Race,Race Position,0
+gasly,1,12,Qualifying,Qualifying Position,0
+gasly,1,12,Race,Race Position,1
+gasly,1,12,Race,Race position gained,1
+gasly,1,12,Sprint Qualifying,Sprint Position,1
+gasly,1,13,Qualifying,Qualifying Position,10
+gasly,1,13,Race,Race Position,6
+gasly,1,13,Race,Race Position lost,-6
+gasly,1,14,Qualifying,Qualifying Position,0
+gasly,1,14,Race,Race Position,0
+gasly,1,14,Race,Race position gained,2
+gasly,1,15,Qualifying,Qualifying Position,4
+gasly,1,15,Race,Race not classified,-20
+gasly,1,16,Qualifying,Qualifying Position,2
+gasly,1,16,Race,Race Position,0
+gasly,1,16,Race,Race Position lost,-7
+gasly,1,17,Qualifying,Qualifying Position,3
+gasly,1,17,Race,Race Position,0
+gasly,1,17,Race,Race Position lost,-4
+gasly,1,17,Sprint Qualifying,Sprint position gained,1
+gasly,1,17,Sprint Qualifying,Sprint Position,0
+gasly,1,18,Qualifying,Qualifying Position,0
+gasly,1,18,Race,Race Position,1
+gasly,1,19,Qualifying,Qualifying Position,2
+gasly,1,19,Race,Race Position,0
+gasly,1,19,Race,Race Position lost,-8
+gasly,1,20,Qualifying,Qualifying Position,0
+gasly,1,20,Race,Race Position,0
+gasly,1,20,Race,Race position gained,1
+gasly,1,21,Qualifying,Qualifying Position,2
+gasly,1,21,Race,Race Position,10
+gasly,1,21,Race,Race position gained,3
+gasly,1,22,Qualifying,Qualifying Position,0
+gasly,1,22,Race,Race Position,0
+gasly,1,22,Race,Race Position lost,-2
+alpine,2,1,Qualifying,Both Driver Q2,3
+alpine,2,1,Qualifying,Qualifying Position,0
+alpine,2,1,Race,Race Position,1
+alpine,2,1,Race,Race position gained,6
+alpine,2,2,Qualifying,Qualifying Position,4
+alpine,2,2,Qualifying,One Driver Q3,5
+alpine,2,2,Race,Race Position,9
+alpine,2,2,Race,Race position gained,3
+alpine,2,2,Sprint Qualifying,Sprint Position lost,-2
+alpine,2,2,Sprint Qualifying,Sprint Position,0
+alpine,2,3,Qualifying,Qualifying Position,4
+alpine,2,3,Qualifying,One Driver Q3,5
+alpine,2,3,Race,Race Position,6
+alpine,2,3,Race,Race Position lost,-1
+alpine,2,4,Qualifying,Qualifying Position,5
+alpine,2,4,Qualifying,Both Driver Q3,10
+alpine,2,4,Race,Race Position,6
+alpine,2,4,Race,Race not classified,-20
+alpine,2,4,Race,Race position gained,1
+alpine,2,4,Sprint Qualifying,Sprint Position,1
+alpine,2,5,Qualifying,Qualifying Position,1
+alpine,2,5,Qualifying,One Driver Q3,5
+alpine,2,5,Race,Race Position,12
+alpine,2,5,Race,Race position gained,10
+alpine,2,5,Sprint Qualifying,Sprint position gained,4
+alpine,2,5,Sprint Qualifying,Sprint Position,0
+alpine,2,6,Qualifying,Qualifying Position,2
+alpine,2,6,Qualifying,One Driver Q3,5
+alpine,2,6,Race,Race Position,6
+alpine,2,6,Race,Race position gained,2
+alpine,2,7,Qualifying,Both Driver Q2,3
+alpine,2,7,Qualifying,Qualifying Position,0
+alpine,2,7,Race,Race Position,7
+alpine,2,7,Race,Race position gained,10
+alpine,2,8,Qualifying,Both Driver Q2,3
+alpine,2,8,Qualifying,Qualifying Position,0
+alpine,2,8,Race,Race Position,0
+alpine,2,8,Race,Race Position lost,-1
+alpine,2,9,Qualifying,Qualifying Position,0
+alpine,2,9,Qualifying,One Driver Q2,1
+alpine,2,9,Race,Race Position,3
+alpine,2,9,Race,Race position gained,15
+alpine,2,9,Sprint Qualifying,Sprint position gained,2
+alpine,2,9,Sprint Qualifying,Sprint Position,0
+alpine,2,10,Qualifying,Both Driver Q2,3
+alpine,2,10,Qualifying,Qualifying Position,0
+alpine,2,10,Race,Race Position,1
+alpine,2,11,Qualifying,Both Driver Q2,3
+alpine,2,11,Qualifying,Qualifying Position,0
+alpine,2,11,Race,Race Position,0
+alpine,2,11,Race,Race Position lost,-2
+alpine,2,12,Qualifying,Both Driver Q2,3
+alpine,2,12,Qualifying,Qualifying Position,0
+alpine,2,12,Race,Race Position,1
+alpine,2,12,Race,Race position gained,1
+alpine,2,12,Sprint Qualifying,Sprint position gained,1
+alpine,2,12,Sprint Qualifying,Sprint Position,1
+alpine,2,13,Qualifying,Qualifying Position,13
+alpine,2,13,Qualifying,Both Driver Q3,10
+alpine,2,13,Race,Race Position,8
+alpine,2,13,Race,Race Position lost,-8
+alpine,2,14,Qualifying,Qualifying Position,2
+alpine,2,14,Qualifying,One Driver Q3,5
+alpine,2,14,Race,Race Position,6
+alpine,2,14,Race,Race position gained,4
+alpine,2,15,Qualifying,Qualifying Position,5
+alpine,2,15,Qualifying,Both Driver Q3,10
+alpine,2,15,Race,Race Position,0
+alpine,2,15,Race,Race not classified,-40
+alpine,2,16,Qualifying,Qualifying Position,2
+alpine,2,16,Qualifying,One Driver Q3,5
+alpine,2,16,Race,Race Position,0
+alpine,2,16,Race,Race position gained,1
+alpine,2,17,Qualifying,Qualifying Position,3
+alpine,2,17,Qualifying,One Driver Q3,5
+alpine,2,17,Race,Race Position,0
+alpine,2,17,Race,Race not classified,-20
+alpine,2,17,Race,Race Position lost,-4
+alpine,2,17,Sprint Qualifying,Sprint position gained,1
+alpine,2,17,Sprint Qualifying,Sprint Position,0
+alpine,2,17,Sprint Qualifying,Sprint Not Classified,-10
+alpine,2,18,Qualifying,Both Driver Q2,3
+alpine,2,18,Qualifying,Qualifying Position,0
+alpine,2,18,Race,Race Position,1
+alpine,2,18,Race,Race not classified,-20
+alpine,2,19,Qualifying,Qualifying Position,2
+alpine,2,19,Qualifying,One Driver Q3,5
+alpine,2,19,Race,Race Position,0
+alpine,2,19,Race,Race Position lost,-12
+alpine,2,20,Qualifying,Qualifying Position,0
+alpine,2,20,Qualifying,No Driver Q2,-1
+alpine,2,20,Race,Race Position,0
+alpine,2,20,Race,Race position gained,1
+alpine,2,21,Qualifying,Qualifying Position,3
+alpine,2,21,Qualifying,Both Driver Q3,10
+alpine,2,21,Race,Race Position,18
+alpine,2,21,Race,Race position gained,6
+alpine,2,22,Qualifying,Both Driver Q2,3
+alpine,2,22,Qualifying,Qualifying Position,0
+alpine,2,22,Race,Race Position,0
+alpine,2,22,Race,Race Position lost,-1
+astonmartin,2,1,Qualifying,Qualifying Position,0
+astonmartin,2,1,Qualifying,QF not classified,-5
+astonmartin,2,1,Qualifying,No Driver Q2,-1
+astonmartin,2,1,Race,Race Position,0
+astonmartin,2,1,Race,Race not classified,-40
+astonmartin,2,2,Qualifying,Qualifying Position,0
+astonmartin,2,2,Qualifying,No Driver Q2,-1
+astonmartin,2,2,Race,Race Position,0
+astonmartin,2,2,Race,Race not classified,-40
+astonmartin,2,2,Sprint Qualifying,Sprint position gained,2
+astonmartin,2,2,Sprint Qualifying,Sprint Position,0
+astonmartin,2,3,Qualifying,Qualifying Position,0
+astonmartin,2,3,Qualifying,No Driver Q2,-1
+astonmartin,2,3,Race,Race Position,0
+astonmartin,2,3,Race,Race not classified,-20
+astonmartin,2,3,Race,Race position gained,3
+astonmartin,2,4,Qualifying,Qualifying Position,0
+astonmartin,2,4,Qualifying,No Driver Q2,-1
+astonmartin,2,4,Race,Race Position,0
+astonmartin,2,4,Race,Race position gained,3
+astonmartin,2,4,Sprint Qualifying,Sprint position gained,9
+astonmartin,2,4,Sprint Qualifying,Sprint Position,0
+astonmartin,2,5,Qualifying,Qualifying Position,0
+astonmartin,2,5,Qualifying,No Driver Q2,-1
+astonmartin,2,5,Race,Race Position,0
+astonmartin,2,5,Race,Race not classified,-20
+astonmartin,2,5,Race,Race position gained,7
+astonmartin,2,5,Sprint Qualifying,Sprint position gained,1
+astonmartin,2,5,Sprint Qualifying,Sprint Position,0
+astonmartin,2,5,Sprint Qualifying,Sprint Not Classified,-10
+astonmartin,2,6,Qualifying,Qualifying Position,0
+astonmartin,2,6,Qualifying,No Driver Q2,-1
+astonmartin,2,6,Race,Race Position,1
+astonmartin,2,6,Race,Race not classified,-20
+astonmartin,2,6,Race,Race position gained,11
+astonmartin,2,7,Qualifying,Qualifying Position,0
+astonmartin,2,7,Qualifying,No Driver Q2,-1
+astonmartin,2,7,Race,Race Position,0
+astonmartin,2,7,Race,Race not classified,-40
+astonmartin,2,8,Qualifying,Qualifying Position,0
+astonmartin,2,8,Qualifying,No Driver Q2,-1
+astonmartin,2,8,Race,Race Position,0
+astonmartin,2,8,Race,Race not classified,-20
+astonmartin,2,8,Race,Race position gained,3
+astonmartin,2,9,Qualifying,Qualifying Position,0
+astonmartin,2,9,Qualifying,No Driver Q2,-1
+astonmartin,2,9,Race,Race Position,0
+astonmartin,2,9,Race,Race position gained,6
+astonmartin,2,9,Sprint Qualifying,Sprint Position,0
+astonmartin,2,10,Qualifying,Qualifying Position,0
+astonmartin,2,10,Qualifying,No Driver Q2,-1
+astonmartin,2,10,Race,Race Position,0
+astonmartin,2,10,Race,Race not classified,-20
+astonmartin,2,10,Race,Race position gained,3
+astonmartin,2,11,Qualifying,Qualifying Position,0
+astonmartin,2,11,Qualifying,One Driver Q2,1
+astonmartin,2,11,Race,Race Position,0
+astonmartin,2,11,Race,Race position gained,9
+astonmartin,2,12,Qualifying,Qualifying Position,0
+astonmartin,2,12,Qualifying,No Driver Q2,-1
+astonmartin,2,12,Race,Race Position,2
+astonmartin,2,12,Race,Race not classified,-20
+astonmartin,2,12,Race,Race position gained,9
+astonmartin,2,12,Sprint Qualifying,Sprint position gained,5
+astonmartin,2,12,Sprint Qualifying,Sprint Position,0
+astonmartin,2,13,Qualifying,Qualifying Position,0
+astonmartin,2,13,Qualifying,No Driver Q2,-1
+astonmartin,2,13,Race,Race Position,0
+astonmartin,2,13,Race,Race not classified,-40
+astonmartin,2,14,Qualifying,Qualifying Position,0
+astonmartin,2,14,Qualifying,QF not classified,-5
+astonmartin,2,14,Qualifying,No Driver Q2,-1
+astonmartin,2,14,Race,Race Position,0
+astonmartin,2,14,Race,Race not classified,-20
+astonmartin,2,15,Qualifying,Qualifying Position,0
+astonmartin,2,15,Qualifying,No Driver Q2,-1
+astonmartin,2,15,Race,Race Position,0
+astonmartin,2,15,Race,Race not classified,-40
+astonmartin,2,16,Qualifying,Both Driver Q2,3
+astonmartin,2,16,Qualifying,Qualifying Position,0
+astonmartin,2,16,Race,Race Position,4
+astonmartin,2,16,Race,Race position gained,6
+astonmartin,2,17,Qualifying,Qualifying Position,0
+astonmartin,2,17,Qualifying,No Driver Q2,-1
+astonmartin,2,17,Race,Race Position,0
+astonmartin,2,17,Race,Race not classified,-20
+astonmartin,2,17,Race,Race position gained,4
+astonmartin,2,17,Sprint Qualifying,Sprint position gained,4
+astonmartin,2,17,Sprint Qualifying,Sprint Position,0
+astonmartin,2,17,Sprint Qualifying,Sprint Not Classified,-10
+astonmartin,2,18,Qualifying,Qualifying Position,0
+astonmartin,2,18,Qualifying,One Driver Q2,1
+astonmartin,2,18,Race,Race Position,0
+astonmartin,2,18,Race,Race position gained,3
+astonmartin,2,19,Qualifying,Qualifying Position,0
+astonmartin,2,19,Qualifying,No Driver Q2,-1
+astonmartin,2,19,Race,Race Position,0
+astonmartin,2,19,Race,Race not classified,-40
+astonmartin,2,20,Qualifying,Qualifying Position,2
+astonmartin,2,20,Qualifying,One Driver Q3,5
+astonmartin,2,20,Race,Race Position,0
+astonmartin,2,20,Race,Race not classified,-20
+astonmartin,2,20,Race,Race Position lost,-4
+astonmartin,2,21,Qualifying,Qualifying Position,0
+astonmartin,2,21,Qualifying,No Driver Q2,-1
+astonmartin,2,21,Race,Race Position,0
+astonmartin,2,21,Race,Race position gained,3
+astonmartin,2,22,Qualifying,Qualifying Position,0
+astonmartin,2,22,Qualifying,No Driver Q2,-1
+astonmartin,2,22,Race,Race Position,0
+astonmartin,2,22,Race,Race not classified,-40
+ferrari,2,1,Qualifying,Qualifying Position,11
+ferrari,2,1,Qualifying,Both Driver Q3,10
+ferrari,2,1,Race,Race Position,27
+ferrari,2,1,Race,Race position gained,4
+ferrari,2,2,Qualifying,Qualifying Position,15
+ferrari,2,2,Qualifying,Both Driver Q3,10
+ferrari,2,2,Race,Race Position,27
+ferrari,2,2,Sprint Qualifying,Sprint Fastest lap,5
+ferrari,2,2,Sprint Qualifying,Sprint position gained,5
+ferrari,2,2,Sprint Qualifying,Sprint Position,13
+ferrari,2,3,Qualifying,Qualifying Position,12
+ferrari,2,3,Qualifying,Both Driver Q3,10
+ferrari,2,3,Race,Race Position,23
+ferrari,2,3,Race,Race position gained,1
+ferrari,2,4,Qualifying,Qualifying Position,13
+ferrari,2,4,Qualifying,Both Driver Q3,10
+ferrari,2,4,Race,Race Position,12
+ferrari,2,4,Race,Race Position lost,-5
+ferrari,2,4,Sprint Qualifying,Sprint position gained,1
+ferrari,2,4,Sprint Qualifying,Sprint Position,8
+ferrari,2,5,Qualifying,Qualifying Position,9
+ferrari,2,5,Qualifying,Both Driver Q3,10
+ferrari,2,5,Race,Race Position,30
+ferrari,2,5,Race,Race position gained,7
+ferrari,2,5,Sprint Qualifying,Sprint Position,7
+ferrari,2,6,Qualifying,Qualifying Position,15
+ferrari,2,6,Qualifying,Both Driver Q3,10
+ferrari,2,6,Race,Race Position,18
+ferrari,2,6,Race,Race not classified,-20
+ferrari,2,6,Race,Race position gained,1
+ferrari,2,7,Qualifying,Qualifying Position,10
+ferrari,2,7,Qualifying,Both Driver Q3,10
+ferrari,2,7,Race,Race Position,25
+ferrari,2,7,Race,Race Position lost,-4
+ferrari,2,7,Race,Race Fastest lap,10
+ferrari,2,8,Qualifying,Qualifying Position,17
+ferrari,2,8,Qualifying,Both Driver Q3,10
+ferrari,2,8,Race,Race Position,14
+ferrari,2,8,Race,Race Position lost,-8
+ferrari,2,9,Qualifying,Qualifying Position,17
+ferrari,2,9,Qualifying,Both Driver Q3,10
+ferrari,2,9,Race,Race Position,40
+ferrari,2,9,Race,Race position gained,1
+ferrari,2,9,Sprint Qualifying,Sprint Position lost,-2
+ferrari,2,9,Sprint Qualifying,Sprint Position,11
+ferrari,2,10,Qualifying,Qualifying Position,11
+ferrari,2,10,Qualifying,Both Driver Q3,10
+ferrari,2,10,Race,Race Position,30
+ferrari,2,10,Race,Race position gained,3
+ferrari,2,11,Qualifying,Qualifying Position,17
+ferrari,2,11,Qualifying,Both Driver Q3,10
+ferrari,2,11,Race,Race Position,22
+ferrari,2,11,Race,Race Position lost,-2
+ferrari,2,11,Race,Race Fastest lap,10
+ferrari,2,12,Qualifying,Qualifying Position,11
+ferrari,2,12,Qualifying,Both Driver Q3,10
+ferrari,2,12,Race,Race Position,22
+ferrari,2,12,Race,Race position gained,2
+ferrari,2,12,Race,Race Fastest lap,10
+ferrari,2,12,Sprint Qualifying,Sprint position gained,1
+ferrari,2,12,Sprint Qualifying,Sprint Position,9
+ferrari,2,13,Qualifying,Qualifying Position,13
+ferrari,2,13,Qualifying,Both Driver Q3,10
+ferrari,2,13,Race,Race Position,8
+ferrari,2,13,Race,Race not classified,-20
+ferrari,2,13,Race,Race Position lost,-2
+ferrari,2,14,Qualifying,Qualifying Position,13
+ferrari,2,14,Qualifying,Both Driver Q3,10
+ferrari,2,14,Race,Race Position,12
+ferrari,2,14,Race,Race not classified,-20
+ferrari,2,14,Race,Race position gained,1
+ferrari,2,15,Qualifying,Qualifying Position,14
+ferrari,2,15,Qualifying,Both Driver Q3,10
+ferrari,2,15,Race,Race Position,20
+ferrari,2,15,Race,Race Position lost,-2
+ferrari,2,16,Qualifying,Qualifying Position,15
+ferrari,2,16,Qualifying,Both Driver Q3,10
+ferrari,2,16,Race,Race Position,27
+ferrari,2,16,Race,Race Position lost,-1
+ferrari,2,17,Qualifying,Qualifying Position,17
+ferrari,2,17,Qualifying,Both Driver Q3,10
+ferrari,2,17,Race,Race Position,26
+ferrari,2,17,Race,Race Position lost,-3
+ferrari,2,17,Race,Race Fastest lap,10
+ferrari,2,17,Sprint Qualifying,Sprint Fastest lap,5
+ferrari,2,17,Sprint Qualifying,Sprint position gained,4
+ferrari,2,17,Sprint Qualifying,Sprint Position,13
+ferrari,2,18,Qualifying,Qualifying Position,13
+ferrari,2,18,Qualifying,Both Driver Q3,10
+ferrari,2,18,Race,Race Position,30
+ferrari,2,18,Race,Race position gained,3
+ferrari,2,18,Race,Race Fastest lap,10
+ferrari,2,19,Qualifying,Qualifying Position,18
+ferrari,2,19,Qualifying,Both Driver Q3,10
+ferrari,2,19,Race,Race Position,30
+ferrari,2,19,Race,Race Position lost,-2
+ferrari,2,19,Race,Race Fastest lap,10
+ferrari,2,20,Qualifying,Qualifying Position,7
+ferrari,2,20,Qualifying,One Driver Q3,5
+ferrari,2,20,Race,Race Position,6
+ferrari,2,20,Race,Race position gained,17
+ferrari,2,21,Qualifying,Both Driver Q2,3
+ferrari,2,21,Qualifying,Qualifying Position,0
+ferrari,2,21,Race,Race Position,7
+ferrari,2,21,Race,Race position gained,4
+ferrari,2,22,Qualifying,Qualifying Position,6
+ferrari,2,22,Qualifying,Both Driver Q3,10
+ferrari,2,22,Race,Race Position,14
+ferrari,2,22,Race,Race position gained,3
+haas,2,1,Qualifying,Both Driver Q2,3
+haas,2,1,Qualifying,Qualifying Position,0
+haas,2,1,Race,Race Position,6
+haas,2,1,Race,Race position gained,7
+haas,2,2,Qualifying,Qualifying Position,1
+haas,2,2,Qualifying,One Driver Q3,5
+haas,2,2,Race,Race Position,10
+haas,2,2,Race,Race position gained,4
+haas,2,2,Sprint Qualifying,Sprint position gained,3
+haas,2,2,Sprint Qualifying,Sprint Position,1
+haas,2,3,Qualifying,Qualifying Position,0
+haas,2,3,Qualifying,One Driver Q2,1
+haas,2,3,Race,Race Position,1
+haas,2,3,Race,Race not classified,-20
+haas,2,3,Race,Race position gained,2
+haas,2,4,Qualifying,Both Driver Q2,3
+haas,2,4,Qualifying,Qualifying Position,0
+haas,2,4,Race,Race Position,0
+haas,2,4,Race,Race position gained,2
+haas,2,4,Sprint Qualifying,Sprint position gained,6
+haas,2,4,Sprint Qualifying,Sprint Position,0
+haas,2,5,Qualifying,Qualifying Position,0
+haas,2,5,Qualifying,One Driver Q2,1
+haas,2,5,Race,Race Position,1
+haas,2,5,Race,Race position gained,9
+haas,2,5,Sprint Qualifying,Sprint position gained,2
+haas,2,5,Sprint Qualifying,Sprint Position,0
+haas,2,6,Qualifying,Qualifying Position,0
+haas,2,6,Qualifying,No Driver Q2,-1
+haas,2,6,Race,Race Position,2
+haas,2,6,Race,Race not classified,-20
+haas,2,6,Race,Race position gained,8
+haas,2,7,Qualifying,Qualifying Position,0
+haas,2,7,Qualifying,One Driver Q2,1
+haas,2,7,Race,Race Position,0
+haas,2,7,Race,Race position gained,2
+haas,2,8,Qualifying,Both Driver Q2,3
+haas,2,8,Qualifying,Qualifying Position,0
+haas,2,8,Race,Race Position,0
+haas,2,8,Race,Race Position lost,-2
+haas,2,9,Qualifying,Qualifying Position,0
+haas,2,9,Qualifying,One Driver Q2,1
+haas,2,9,Race,Race Position,0
+haas,2,9,Race,Race position gained,5
+haas,2,9,Sprint Qualifying,Sprint position gained,3
+haas,2,9,Sprint Qualifying,Sprint Position,0
+haas,2,10,Qualifying,Qualifying Position,0
+haas,2,10,Qualifying,One Driver Q2,1
+haas,2,10,Race,Race Position,0
+haas,2,10,Race,Race Position lost,-1
+haas,2,11,Qualifying,Qualifying Position,0
+haas,2,11,Qualifying,One Driver Q2,1
+haas,2,11,Race,Race Position,0
+haas,2,11,Race,Race Position lost,-3
+haas,2,12,Qualifying,Qualifying Position,0
+haas,2,12,Qualifying,One Driver Q2,1
+haas,2,12,Race,Race Position,0
+haas,2,12,Race,Race not classified,-40
+haas,2,12,Sprint Qualifying,Sprint position gained,3
+haas,2,12,Sprint Qualifying,Sprint Position,0
+haas,2,13,Qualifying,Both Driver Q2,3
+haas,2,13,Qualifying,Qualifying Position,0
+haas,2,13,Race,Race Position,0
+haas,2,13,Race,Race Position lost,-6
+haas,2,14,Qualifying,Qualifying Position,0
+haas,2,14,Qualifying,QF not classified,-5
+haas,2,14,Qualifying,One Driver Q2,1
+haas,2,14,Race,Race Position,0
+haas,2,14,Race,Race position gained,8
+haas,2,15,Qualifying,Both Driver Q2,3
+haas,2,15,Qualifying,Qualifying Position,0
+haas,2,15,Race,Race Position,6
+haas,2,15,Race,Race position gained,6
+haas,2,16,Qualifying,Qualifying Position,0
+haas,2,16,Qualifying,No Driver Q2,-1
+haas,2,16,Race,Race Position,0
+haas,2,16,Race,Race position gained,4
+haas,2,17,Qualifying,Both Driver Q2,3
+haas,2,17,Qualifying,Qualifying Position,0
+haas,2,17,Race,Race Position,0
+haas,2,17,Race,Race Position lost,-2
+haas,2,17,Sprint Qualifying,Sprint position gained,13
+haas,2,17,Sprint Qualifying,Sprint Position,3
+haas,2,18,Qualifying,Qualifying Position,0
+haas,2,18,Qualifying,One Driver Q2,1
+haas,2,18,Race,Race Position,0
+haas,2,18,Race,Race not classified,-20
+haas,2,18,Race,Race position gained,1
+haas,2,19,Qualifying,Qualifying Position,0
+haas,2,19,Qualifying,One Driver Q2,1
+haas,2,19,Race,Race Position,1
+haas,2,19,Race,Race not classified,-20
+haas,2,19,Race,Race position gained,8
+haas,2,20,Qualifying,Qualifying Position,3
+haas,2,20,Qualifying,One Driver Q3,5
+haas,2,20,Race,Race Position,0
+haas,2,20,Race,Race Position lost,-20
+haas,2,21,Qualifying,Qualifying Position,0
+haas,2,21,Qualifying,QF not classified,-5
+haas,2,21,Qualifying,No Driver Q2,-1
+haas,2,21,Race,Race Position,0
+haas,2,21,Race,Race position gained,8
+haas,2,22,Qualifying,Both Driver Q2,3
+haas,2,22,Qualifying,Qualifying Position,0
+haas,2,22,Race,Race Position,0
+haas,2,22,Race,Race position gained,2
+mclaren,2,1,Qualifying,Qualifying Position,11
+mclaren,2,1,Qualifying,Both Driver Q3,10
+mclaren,2,1,Race,Race Position,10
+mclaren,2,1,Race,Race not classified,-20
+mclaren,2,1,Race,Race position gained,1
+mclaren,2,2,Qualifying,Qualifying Position,11
+mclaren,2,2,Qualifying,Both Driver Q3,10
+mclaren,2,2,Race,Race Position,0
+mclaren,2,2,Race,Race not classified,-40
+mclaren,2,2,Sprint Qualifying,Sprint Position lost,-2
+mclaren,2,2,Sprint Qualifying,Sprint Position,8
+mclaren,2,3,Qualifying,Qualifying Position,14
+mclaren,2,3,Qualifying,Both Driver Q3,10
+mclaren,2,3,Race,Race Position,28
+mclaren,2,3,Race,Race position gained,1
+mclaren,2,4,Qualifying,Qualifying Position,11
+mclaren,2,4,Qualifying,Both Driver Q3,10
+mclaren,2,4,Race,Race Position,33
+mclaren,2,4,Race,Race position gained,6
+mclaren,2,4,Race,Race Fastest lap,10
+mclaren,2,4,Sprint Qualifying,Sprint Fastest lap,5
+mclaren,2,4,Sprint Qualifying,Sprint position gained,1
+mclaren,2,4,Sprint Qualifying,Sprint Position,15
+mclaren,2,5,Qualifying,Qualifying Position,15
+mclaren,2,5,Qualifying,Both Driver Q3,10
+mclaren,2,5,Race,Race Position,0
+mclaren,2,5,Race,Race not classified,-20
+mclaren,2,5,Race,Race Position lost,-7
+mclaren,2,5,Sprint Qualifying,Sprint position gained,1
+mclaren,2,5,Sprint Qualifying,Sprint Position,12
+mclaren,2,6,Qualifying,Qualifying Position,7
+mclaren,2,6,Qualifying,Both Driver Q3,10
+mclaren,2,6,Race,Race Position,12
+mclaren,2,6,Race,Race not classified,-20
+mclaren,2,6,Race,Race position gained,3
+mclaren,2,7,Qualifying,Qualifying Position,11
+mclaren,2,7,Qualifying,Both Driver Q3,10
+mclaren,2,7,Race,Race Position,25
+mclaren,2,7,Race,Race position gained,3
+mclaren,2,8,Qualifying,Qualifying Position,9
+mclaren,2,8,Qualifying,Both Driver Q3,10
+mclaren,2,8,Race,Race Position,18
+mclaren,2,8,Race,Race position gained,2
+mclaren,2,9,Qualifying,Qualifying Position,8
+mclaren,2,9,Qualifying,Both Driver Q3,10
+mclaren,2,9,Race,Race Position,12
+mclaren,2,9,Race,Race Position lost,-1
+mclaren,2,9,Sprint Qualifying,Sprint position gained,3
+mclaren,2,9,Sprint Qualifying,Sprint Position,8
+mclaren,2,10,Qualifying,Qualifying Position,12
+mclaren,2,10,Qualifying,Both Driver Q3,10
+mclaren,2,10,Race,Race Position,16
+mclaren,2,10,Race,Race position gained,7
+mclaren,2,10,Race,Race Fastest lap,10
+mclaren,2,11,Qualifying,Qualifying Position,16
+mclaren,2,11,Qualifying,Both Driver Q3,10
+mclaren,2,11,Race,Race Position,25
+mclaren,2,11,Race,Race not classified,-20
+mclaren,2,12,Qualifying,Qualifying Position,17
+mclaren,2,12,Qualifying,Both Driver Q3,10
+mclaren,2,12,Race,Race Position,33
+mclaren,2,12,Race,Race Position lost,-2
+mclaren,2,12,Sprint Qualifying,Sprint Fastest lap,5
+mclaren,2,12,Sprint Qualifying,Sprint Position lost,-2
+mclaren,2,12,Sprint Qualifying,Sprint Position,10
+mclaren,2,13,Qualifying,Qualifying Position,10
+mclaren,2,13,Qualifying,Both Driver Q3,10
+mclaren,2,13,Race,Race Position,22
+mclaren,2,13,Race,Race position gained,5
+mclaren,2,14,Qualifying,Qualifying Position,14
+mclaren,2,14,Qualifying,Both Driver Q3,10
+mclaren,2,14,Race,Race Position,19
+mclaren,2,14,Race,Race Position lost,-3
+mclaren,2,15,Qualifying,Qualifying Position,14
+mclaren,2,15,Qualifying,Both Driver Q3,10
+mclaren,2,15,Race,Race Position,0
+mclaren,2,15,Race,Race not classified,-20
+mclaren,2,15,Race,Race Position lost,-10
+mclaren,2,16,Qualifying,Qualifying Position,9
+mclaren,2,16,Qualifying,Both Driver Q3,10
+mclaren,2,16,Race,Race Position,10
+mclaren,2,16,Race,Race Position lost,-4
+mclaren,2,17,Qualifying,Qualifying Position,10
+mclaren,2,17,Qualifying,Both Driver Q3,10
+mclaren,2,17,Race,Race Position,22
+mclaren,2,17,Race,Race position gained,2
+mclaren,2,17,Sprint Qualifying,Sprint Position lost,-13
+mclaren,2,17,Sprint Qualifying,Sprint Position,1
+mclaren,2,18,Qualifying,Qualifying Position,7
+mclaren,2,18,Qualifying,Both Driver Q3,10
+mclaren,2,18,Race,Race Position,16
+mclaren,2,18,Race,Race position gained,3
+mclaren,2,19,Qualifying,Qualifying Position,5
+mclaren,2,19,Qualifying,One Driver Q3,5
+mclaren,2,19,Race,Race Position,10
+mclaren,2,20,Qualifying,Qualifying Position,10
+mclaren,2,20,Qualifying,One Driver Q3,5
+mclaren,2,20,Race,Race Position,33
+mclaren,2,20,Race,Race position gained,4
+mclaren,2,21,Qualifying,Qualifying Position,11
+mclaren,2,21,Qualifying,Both Driver Q3,10
+mclaren,2,21,Race,Race Position,33
+mclaren,2,21,Race,Race position gained,15
+mclaren,2,22,Qualifying,Qualifying Position,15
+mclaren,2,22,Qualifying,Both Driver Q3,10
+mclaren,2,22,Race,Race Position,25
+mclaren,2,22,Race,Race Position lost,-1
+mercedes,2,1,Qualifying,Qualifying Position,19
+mercedes,2,1,Qualifying,Both Driver Q3,10
+mercedes,2,1,Race,Race Position,43
+mercedes,2,2,Qualifying,Qualifying Position,19
+mercedes,2,2,Qualifying,Both Driver Q3,10
+mercedes,2,2,Race,Race Position,43
+mercedes,2,2,Race,Race Fastest lap,10
+mercedes,2,2,Sprint Qualifying,Sprint Position lost,-3
+mercedes,2,2,Sprint Qualifying,Sprint Position,12
+mercedes,2,3,Qualifying,Qualifying Position,19
+mercedes,2,3,Qualifying,Both Driver Q3,10
+mercedes,2,3,Race,Race Position,37
+mercedes,2,3,Race,Race Position lost,-2
+mercedes,2,3,Race,Race Fastest lap,10
+mercedes,2,4,Qualifying,Qualifying Position,16
+mercedes,2,4,Qualifying,Both Driver Q3,10
+mercedes,2,4,Race,Race Position,37
+mercedes,2,4,Race,Race position gained,1
+mercedes,2,4,Sprint Qualifying,Sprint Position lost,-2
+mercedes,2,4,Sprint Qualifying,Sprint Position,8
+mercedes,2,5,Qualifying,Qualifying Position,19
+mercedes,2,5,Qualifying,Both Driver Q3,10
+mercedes,2,5,Race,Race Position,25
+mercedes,2,5,Race,Race not classified,-20
+mercedes,2,5,Race,Race position gained,1
+mercedes,2,5,Race,Race Fastest lap,10
+mercedes,2,5,Sprint Qualifying,Sprint Fastest lap,5
+mercedes,2,5,Sprint Qualifying,Sprint Position lost,-1
+mercedes,2,5,Sprint Qualifying,Sprint Position,14
+mercedes,2,6,Qualifying,Qualifying Position,15
+mercedes,2,6,Qualifying,Both Driver Q3,10
+mercedes,2,6,Race,Race Position,25
+mercedes,2,6,Race,Race Position lost,-6
+mercedes,2,6,Race,Race Fastest lap,10
+mercedes,2,7,Qualifying,Qualifying Position,18
+mercedes,2,7,Qualifying,Both Driver Q3,10
+mercedes,2,7,Race,Race Position,18
+mercedes,2,7,Race,Race Position lost,-14
+mercedes,2,8,Qualifying,Qualifying Position,17
+mercedes,2,8,Qualifying,Both Driver Q3,10
+mercedes,2,8,Race,Race Position,40
+mercedes,2,8,Race,Race position gained,1
+mercedes,2,8,Race,Race Fastest lap,10
+mercedes,2,9,Qualifying,Qualifying Position,17
+mercedes,2,9,Qualifying,Both Driver Q3,10
+mercedes,2,9,Race,Race Position,18
+mercedes,2,9,Race,Race Position lost,-12
+mercedes,2,9,Race,Race Fastest lap,10
+mercedes,2,9,Sprint Qualifying,Sprint Fastest lap,5
+mercedes,2,9,Sprint Qualifying,Sprint position gained,2
+mercedes,2,9,Sprint Qualifying,Sprint Position,13
+mercedes,2,10,Qualifying,Qualifying Position,17
+mercedes,2,10,Qualifying,Both Driver Q3,10
+mercedes,2,10,Race,Race Position,25
+mercedes,2,10,Race,Race not classified,-20
+mercedes,2,11,Qualifying,Qualifying Position,11
+mercedes,2,11,Qualifying,Both Driver Q3,10
+mercedes,2,11,Race,Race Position,21
+mercedes,2,11,Race,Race position gained,3
+mercedes,2,12,Qualifying,Qualifying Position,17
+mercedes,2,12,Qualifying,Both Driver Q3,10
+mercedes,2,12,Race,Race Position,33
+mercedes,2,12,Sprint Qualifying,Sprint position gained,1
+mercedes,2,12,Sprint Qualifying,Sprint Position,13
+mercedes,2,13,Qualifying,Qualifying Position,13
+mercedes,2,13,Qualifying,Both Driver Q3,10
+mercedes,2,13,Race,Race Position,43
+mercedes,2,13,Race,Race position gained,18
+mercedes,2,13,Race,Race Fastest lap,10
+mercedes,2,14,Qualifying,Qualifying Position,14
+mercedes,2,14,Qualifying,Both Driver Q3,10
+mercedes,2,14,Race,Race Position,35
+mercedes,2,14,Race,Race position gained,2
+mercedes,2,14,Race,Race Fastest lap,10
+mercedes,2,15,Qualifying,Qualifying Position,10
+mercedes,2,15,Qualifying,One Driver Q3,5
+mercedes,2,15,Race,Race Position,35
+mercedes,2,15,Race,Race position gained,11
+mercedes,2,15,Race,Race Fastest lap,10
+mercedes,2,16,Qualifying,Qualifying Position,10
+mercedes,2,16,Qualifying,Both Driver Q3,10
+mercedes,2,16,Race,Race Position,18
+mercedes,2,16,Race,Race Position lost,-12
+mercedes,2,17,Qualifying,Qualifying Position,12
+mercedes,2,17,Qualifying,Both Driver Q3,10
+mercedes,2,17,Race,Race Position,17
+mercedes,2,17,Race,Race position gained,11
+mercedes,2,17,Sprint Qualifying,Sprint position gained,3
+mercedes,2,17,Sprint Qualifying,Sprint Position,5
+mercedes,2,17,Sprint Qualifying,Sprint Not Classified,-10
+mercedes,2,18,Qualifying,Qualifying Position,15
+mercedes,2,18,Qualifying,Both Driver Q3,10
+mercedes,2,18,Race,Race Position,29
+mercedes,2,18,Race,Race Position lost,-2
+mercedes,2,19,Qualifying,Qualifying Position,15
+mercedes,2,19,Qualifying,Both Driver Q3,10
+mercedes,2,19,Race,Race Position,23
+mercedes,2,19,Race,Race Position lost,-3
+mercedes,2,20,Qualifying,Qualifying Position,17
+mercedes,2,20,Qualifying,Both Driver Q3,10
+mercedes,2,20,Race,Race Position,22
+mercedes,2,20,Race,Race Fastest lap,10
+mercedes,2,21,Qualifying,Qualifying Position,18
+mercedes,2,21,Qualifying,Both Driver Q3,10
+mercedes,2,21,Race,Race Position,14
+mercedes,2,21,Race,Race Position lost,-5
+mercedes,2,22,Qualifying,Qualifying Position,19
+mercedes,2,22,Qualifying,Both Driver Q3,10
+mercedes,2,22,Race,Race Position,43
+mercedes,2,22,Race,Race Fastest lap,10
+redbull,2,1,Qualifying,Qualifying Position,8
+redbull,2,1,Qualifying,QF not classified,-5
+redbull,2,1,Qualifying,One Driver Q3,5
+redbull,2,1,Race,Race Position,8
+redbull,2,1,Race,Race not classified,-20
+redbull,2,1,Race,Race position gained,14
+redbull,2,1,Race,Race Fastest lap,10
+redbull,2,2,Qualifying,Qualifying Position,5
+redbull,2,2,Qualifying,Both Driver Q3,10
+redbull,2,2,Race,Race Position,4
+redbull,2,2,Race,Race not classified,-20
+redbull,2,2,Race,Race position gained,1
+redbull,2,2,Sprint Qualifying,Sprint Position lost,-6
+redbull,2,2,Sprint Qualifying,Sprint Position,0
+redbull,2,3,Qualifying,Qualifying Position,3
+redbull,2,3,Qualifying,One Driver Q3,5
+redbull,2,3,Race,Race Position,4
+redbull,2,3,Race,Race Position lost,-1
+redbull,2,4,Qualifying,Qualifying Position,9
+redbull,2,4,Qualifying,QF not classified,-10
+redbull,2,4,Qualifying,One Driver Q3,5
+redbull,2,4,Race,Race Position,10
+redbull,2,4,Race,Race not classified,-20
+redbull,2,4,Race,Race Position lost,-3
+redbull,2,4,Sprint Qualifying,Sprint Position,4
+redbull,2,5,Qualifying,Qualifying Position,9
+redbull,2,5,Qualifying,Both Driver Q3,10
+redbull,2,5,Race,Race Position,25
+redbull,2,5,Race,Race position gained,5
+redbull,2,5,Sprint Qualifying,Sprint Position lost,-10
+redbull,2,5,Sprint Qualifying,Sprint Position,2
+redbull,2,6,Qualifying,Qualifying Position,15
+redbull,2,6,Qualifying,Both Driver Q3,10
+redbull,2,6,Race,Race Position,15
+redbull,2,6,Race,Race not classified,-20
+redbull,2,6,Race,Race position gained,2
+redbull,2,7,Qualifying,Qualifying Position,11
+redbull,2,7,Qualifying,Both Driver Q3,10
+redbull,2,7,Race,Race Position,20
+redbull,2,7,Race,Race position gained,1
+redbull,2,8,Qualifying,Qualifying Position,9
+redbull,2,8,Qualifying,Both Driver Q3,10
+redbull,2,8,Race,Race Position,26
+redbull,2,8,Race,Race position gained,5
+redbull,2,9,Qualifying,Qualifying Position,10
+redbull,2,9,Qualifying,Both Driver Q3,10
+redbull,2,9,Race,Race Position,10
+redbull,2,9,Race,Race Position lost,-13
+redbull,2,9,Sprint Qualifying,Sprint Position lost,-4
+redbull,2,9,Sprint Qualifying,Sprint Position,3
+redbull,2,10,Qualifying,Qualifying Position,10
+redbull,2,10,Qualifying,Both Driver Q3,10
+redbull,2,10,Race,Race Position,23
+redbull,2,10,Race,Race position gained,14
+redbull,2,11,Qualifying,Qualifying Position,8
+redbull,2,11,Qualifying,Both Driver Q3,10
+redbull,2,11,Race,Race Position,26
+redbull,2,11,Race,Race position gained,4
+redbull,2,12,Qualifying,Qualifying Position,7
+redbull,2,12,Qualifying,Both Driver Q3,10
+redbull,2,12,Race,Race Position,6
+redbull,2,12,Race,Race not classified,-20
+redbull,2,12,Race,Race position gained,1
+redbull,2,12,Sprint Qualifying,Sprint Position,3
+redbull,2,13,Qualifying,Qualifying Position,5
+redbull,2,13,Qualifying,One Driver Q3,5
+redbull,2,13,Race,Race Position,15
+redbull,2,13,Race,Race position gained,10
+redbull,2,14,Qualifying,Qualifying Position,11
+redbull,2,14,Qualifying,Both Driver Q3,10
+redbull,2,14,Race,Race Position,26
+redbull,2,14,Race,Race position gained,3
+redbull,2,15,Qualifying,Qualifying Position,10
+redbull,2,15,Qualifying,Both Driver Q3,10
+redbull,2,15,Race,Race Position,33
+redbull,2,15,Race,Race position gained,7
+redbull,2,16,Qualifying,Qualifying Position,18
+redbull,2,16,Qualifying,Both Driver Q3,10
+redbull,2,16,Race,Race Position,35
+redbull,2,16,Race,Race position gained,3
+redbull,2,16,Race,Race Fastest lap,10
+redbull,2,17,Qualifying,Qualifying Position,10
+redbull,2,17,Qualifying,QF not classified,-5
+redbull,2,17,Qualifying,One Driver Q3,5
+redbull,2,17,Race,Race Position,26
+redbull,2,17,Race,Race position gained,12
+redbull,2,17,Sprint Qualifying,Sprint Position,8
+redbull,2,17,Sprint Qualifying,Sprint Not Classified,-10
+redbull,2,18,Qualifying,Qualifying Position,17
+redbull,2,18,Qualifying,Both Driver Q3,10
+redbull,2,18,Race,Race Position,23
+redbull,2,18,Race,Race Position lost,-4
+redbull,2,19,Qualifying,Qualifying Position,11
+redbull,2,19,Qualifying,Both Driver Q3,10
+redbull,2,19,Race,Race Position,27
+redbull,2,19,Race,Race position gained,2
+redbull,2,20,Qualifying,Qualifying Position,4
+redbull,2,20,Qualifying,One Driver Q3,5
+redbull,2,20,Race,Race Position,33
+redbull,2,20,Race,Race position gained,21
+redbull,2,21,Qualifying,Qualifying Position,15
+redbull,2,21,Qualifying,Both Driver Q3,10
+redbull,2,21,Race,Race Position,25
+redbull,2,21,Race,Race Position lost,-11
+redbull,2,22,Qualifying,Qualifying Position,11
+redbull,2,22,Qualifying,Both Driver Q3,10
+redbull,2,22,Race,Race Position,16
+redbull,2,22,Race,Race Position lost,-1
+hamilton,1,1,Qualifying,Qualifying Position,4
+hamilton,1,1,Race,Race Position,12
+hamilton,1,1,Race,Race position gained,3
+hamilton,1,2,Qualifying,Qualifying Position,8
+hamilton,1,2,Race,Race Position,15
+hamilton,1,2,Sprint Qualifying,Sprint position gained,1
+hamilton,1,2,Sprint Qualifying,Sprint Position,6
+hamilton,1,3,Qualifying,Qualifying Position,5
+hamilton,1,3,Race,Race Position,8
+hamilton,1,4,Qualifying,Qualifying Position,5
+hamilton,1,4,Race,Race Position,8
+hamilton,1,4,Sprint Qualifying,Sprint Position,2
+hamilton,1,5,Qualifying,Qualifying Position,6
+hamilton,1,5,Race,Race Position,18
+hamilton,1,5,Race,Race position gained,3
+hamilton,1,5,Sprint Qualifying,Sprint Position lost,-1
+hamilton,1,5,Sprint Qualifying,Sprint Position,3
+hamilton,1,6,Qualifying,Qualifying Position,8
+hamilton,1,6,Race,Race Position,18
+hamilton,1,6,Race,Race position gained,1
+hamilton,1,7,Qualifying,Qualifying Position,9
+hamilton,1,7,Race,Race Position,25
+hamilton,1,7,Race,Race position gained,1
+hamilton,1,7,Race,Race Fastest lap,10
+hamilton,1,8,Qualifying,Qualifying Position,8
+hamilton,1,8,Race,Race Position,10
+hamilton,1,8,Race,Race Position lost,-2
+hamilton,1,9,Qualifying,Qualifying Position,8
+hamilton,1,9,Race,Race Position,15
+hamilton,1,9,Sprint Qualifying,Sprint Position lost,-1
+hamilton,1,9,Sprint Qualifying,Sprint Position,7
+hamilton,1,10,Qualifying,Qualifying Position,5
+hamilton,1,10,Race,Race Position,12
+hamilton,1,10,Race,Race position gained,1
+hamilton,1,11,Qualifying,Qualifying Position,9
+hamilton,1,11,Race,Race Position,10
+hamilton,1,12,Qualifying,Qualifying Position,6
+hamilton,1,12,Race,Race Position,12
+hamilton,1,12,Race,Race position gained,1
+hamilton,1,12,Sprint Qualifying,Sprint Position,2
+hamilton,1,13,Qualifying,Qualifying Position,6
+hamilton,1,13,Race,Race Position,8
+hamilton,1,13,Race,Race Position lost,-2
+hamilton,1,14,Qualifying,Qualifying Position,7
+hamilton,1,14,Race,Race not classified,-20
+hamilton,1,15,Qualifying,Qualifying Position,5
+hamilton,1,15,Race,Race Position,8
+hamilton,1,16,Qualifying,Qualifying Position,9
+hamilton,1,16,Race,Race Position,15
+hamilton,1,16,Race,Race Position lost,-1
+hamilton,1,17,Qualifying,Qualifying Position,8
+hamilton,1,17,Race,Race Position,8
+hamilton,1,17,Race,Race Position lost,-3
+hamilton,1,17,Sprint Qualifying,Sprint Fastest lap,5
+hamilton,1,17,Sprint Qualifying,Sprint position gained,4
+hamilton,1,17,Sprint Qualifying,Sprint Position,7
+hamilton,1,18,Qualifying,Qualifying Position,6
+hamilton,1,18,Race,Race Position,12
+hamilton,1,18,Race,Race position gained,1
+hamilton,1,19,Qualifying,Qualifying Position,10
+hamilton,1,19,Race,Race Position,18
+hamilton,1,19,Race,Race Position lost,-1
+hamilton,1,19,Race,Race Fastest lap,10
+hamilton,1,20,Qualifying,Qualifying Position,0
+hamilton,1,20,Race,Race Position,2
+hamilton,1,20,Race,Race position gained,11
+hamilton,1,21,Qualifying,Qualifying Position,0
+hamilton,1,21,Race,Race Position,6
+hamilton,1,21,Race,Race position gained,4
+hamilton,1,22,Qualifying,Qualifying Position,2
+hamilton,1,22,Race,Race Position,8
+hamilton,1,22,Race,Race position gained,3
+hulkenberg,1,1,Qualifying,Qualifying Position,0
+hulkenberg,1,1,Race,Race not classified,-20
+hulkenberg,1,2,Qualifying,Qualifying Position,0
+hulkenberg,1,2,Race,Race Position,0
+hulkenberg,1,2,Sprint Qualifying,Sprint Not Classified,-10
+hulkenberg,1,3,Qualifying,Qualifying Position,0
+hulkenberg,1,3,Race,Race Position,0
+hulkenberg,1,3,Race,Race position gained,2
+hulkenberg,1,4,Qualifying,Qualifying Position,1
+hulkenberg,1,4,Race,Race not classified,-20
+hulkenberg,1,4,Sprint Qualifying,Sprint Not Classified,-10
+hulkenberg,1,5,Qualifying,Qualifying Position,0
+hulkenberg,1,5,Race,Race Position,0
+hulkenberg,1,5,Race,Race Position lost,-1
+hulkenberg,1,5,Sprint Qualifying,Sprint Position lost,-4
+hulkenberg,1,5,Sprint Qualifying,Sprint Position,0
+hulkenberg,1,6,Qualifying,Qualifying Position,0
+hulkenberg,1,6,Race,Race Position,0
+hulkenberg,1,7,Qualifying,Qualifying Position,2
+hulkenberg,1,7,Race,Race not classified,-20
+hulkenberg,1,8,Qualifying,Qualifying Position,0
+hulkenberg,1,8,Race,Race Position,0
+hulkenberg,1,8,Race,Race position gained,2
+hulkenberg,1,9,Qualifying,Qualifying Position,0
+hulkenberg,1,9,Race,Race not classified,-20
+hulkenberg,1,9,Sprint Qualifying,Sprint Position lost,-2
+hulkenberg,1,9,Sprint Qualifying,Sprint Position,0
+hulkenberg,1,10,Qualifying,Qualifying Position,0
+hulkenberg,1,10,Race,Race Position,0
+hulkenberg,1,10,Race,Race Position lost,-1
+hulkenberg,1,11,Qualifying,Qualifying Position,1
+hulkenberg,1,11,Race,Race Position,2
+hulkenberg,1,11,Race,Race position gained,1
+hulkenberg,1,12,Qualifying,Qualifying Position,0
+hulkenberg,1,12,Race,Race Position,4
+hulkenberg,1,12,Race,Race position gained,5
+hulkenberg,1,12,Sprint Qualifying,Sprint Not Classified,-10
+hulkenberg,1,13,Qualifying,Qualifying Position,0
+hulkenberg,1,13,Race,Race Position,0
+hulkenberg,1,14,Qualifying,Qualifying Position,0
+hulkenberg,1,14,Race,Race Position,1
+hulkenberg,1,14,Race,Race position gained,1
+hulkenberg,1,15,Qualifying,Qualifying Position,0
+hulkenberg,1,15,Race,Race Position,0
+hulkenberg,1,15,Race,Race position gained,7
+hulkenberg,1,16,Qualifying,Qualifying Position,0
+hulkenberg,1,16,Race,Race Position,0
+hulkenberg,1,16,Race,Race position gained,4
+hulkenberg,1,17,Qualifying,Qualifying Position,0
+hulkenberg,1,17,Race,Race Position,4
+hulkenberg,1,17,Race,Race position gained,2
+hulkenberg,1,17,Sprint Qualifying,Sprint position gained,5
+hulkenberg,1,17,Sprint Qualifying,Sprint Position,2
+hulkenberg,1,18,Qualifying,Qualifying Position,0
+hulkenberg,1,18,Race,Race Position,0
+hulkenberg,1,19,Qualifying,Qualifying Position,1
+hulkenberg,1,19,Race,Race Position,0
+hulkenberg,1,19,Race,Race Position lost,-4
+hulkenberg,1,20,Qualifying,Qualifying Position,5
+hulkenberg,1,20,Race,Race Position,1
+hulkenberg,1,20,Race,Race Position lost,-6
+hulkenberg,1,21,Qualifying,Qualifying Position,0
+hulkenberg,1,21,Race,Race Position,0
+hulkenberg,1,21,Race,Race position gained,1
+hulkenberg,1,22,Qualifying,Qualifying Position,0
+hulkenberg,1,22,Race,Race Position,0
+hulkenberg,1,22,Race,Race position gained,3
+lawson,1,1,Qualifying,Qualifying Position,3
+lawson,1,1,Race,Race Position,0
+lawson,1,1,Race,Race Position lost,-5
+lawson,1,2,Qualifying,Qualifying Position,0
+lawson,1,2,Race,Race Position,6
+lawson,1,2,Race,Race position gained,7
+lawson,1,2,Sprint Qualifying,Sprint position gained,6
+lawson,1,2,Sprint Qualifying,Sprint Position,2
+lawson,1,3,Qualifying,Qualifying Position,0
+lawson,1,3,Race,Race Position,2
+lawson,1,3,Race,Race position gained,5
+lawson,1,4,Qualifying,Qualifying Position,0
+lawson,1,4,Race,Race not classified,-20
+lawson,1,4,Sprint Qualifying,Sprint position gained,1
+lawson,1,4,Sprint Qualifying,Sprint Position,0
+lawson,1,5,Qualifying,Qualifying Position,0
+lawson,1,5,Race,Race Position,6
+lawson,1,5,Race,Race position gained,5
+lawson,1,5,Sprint Qualifying,Sprint position gained,7
+lawson,1,5,Sprint Qualifying,Sprint Position,0
+lawson,1,6,Qualifying,Qualifying Position,1
+lawson,1,6,Race,Race Position,10
+lawson,1,6,Race,Race position gained,5
+lawson,1,7,Qualifying,Qualifying Position,3
+lawson,1,7,Race,Race Position,4
+lawson,1,8,Qualifying,Qualifying Position,2
+lawson,1,8,Race,Race Position,2
+lawson,1,9,Qualifying,Qualifying Position,1
+lawson,1,9,Race,Race Position,8
+lawson,1,9,Race,Race position gained,4
+lawson,1,9,Sprint Qualifying,Sprint position gained,1
+lawson,1,9,Sprint Qualifying,Sprint Position,1
+lawson,1,10,Qualifying,Qualifying Position,0
+lawson,1,10,Race,Race Position,0
+lawson,1,10,Race,Race Position lost,-3
+lawson,1,11,Qualifying,Qualifying Position,0
+lawson,1,11,Race,Race Position,4
+lawson,1,11,Race,Race position gained,3
+lawson,1,15,Qualifying,Qualifying Position,0
+lawson,1,15,Race,Race Position,0
+lawson,1,15,Race,Race Position lost,-1
+lawson,1,16,Qualifying,Qualifying Position,0
+lawson,1,16,Race,Race Position,6
+lawson,1,16,Race,Race position gained,4
+lawson,1,17,Qualifying,Qualifying Position,2
+lawson,1,17,Race,Race Position,6
+lawson,1,17,Race,Race position gained,1
+lawson,1,17,Sprint Qualifying,Sprint position gained,3
+lawson,1,17,Sprint Qualifying,Sprint Position,4
+lawson,1,18,Qualifying,Qualifying Position,1
+lawson,1,18,Race,Race Position,2
+lawson,1,19,Qualifying,QF not classified,-5
+lawson,1,19,Race,Race Position,6
+lawson,1,19,Race,Race position gained,15
+lawson,1,20,Qualifying,Qualifying Position,6
+lawson,1,20,Race,Race Position,6
+lawson,1,20,Race,Race Position lost,-4
+lawson,1,21,Qualifying,Qualifying Position,3
+lawson,1,21,Race,Race Position,0
+lawson,1,21,Race,Race Position lost,-7
+lawson,1,21,Race,Race Fastest lap,10
+lawson,1,22,Qualifying,Qualifying Position,1
+lawson,1,22,Race,Race Position,2
+lawson,1,22,Race,Race position gained,1
+leclerc,1,1,Qualifying,Qualifying Position,7
+leclerc,1,1,Race,Race Position,15
+leclerc,1,1,Race,Race position gained,1
+leclerc,1,2,Qualifying,Qualifying Position,7
+leclerc,1,2,Race,Race Position,12
+leclerc,1,2,Sprint Qualifying,Sprint Fastest lap,5
+leclerc,1,2,Sprint Qualifying,Sprint position gained,4
+leclerc,1,2,Sprint Qualifying,Sprint Position,7
+leclerc,1,3,Qualifying,Qualifying Position,7
+leclerc,1,3,Race,Race Position,15
+leclerc,1,3,Race,Race position gained,1
+leclerc,1,4,Qualifying,Qualifying Position,8
+leclerc,1,4,Race,Race Position,4
+leclerc,1,4,Race,Race Position lost,-5
+leclerc,1,4,Sprint Qualifying,Sprint position gained,1
+leclerc,1,4,Sprint Qualifying,Sprint Position,6
+leclerc,1,5,Qualifying,Qualifying Position,3
+leclerc,1,5,Race,Race Position,12
+leclerc,1,5,Race,Race position gained,4
+leclerc,1,5,Sprint Qualifying,Sprint position gained,1
+leclerc,1,5,Sprint Qualifying,Sprint Position,4
+leclerc,1,6,Qualifying,Qualifying Position,7
+leclerc,1,6,Race,Race not classified,-20
+leclerc,1,7,Qualifying,Qualifying Position,1
+leclerc,1,7,Race,Race Position,0
+leclerc,1,7,Race,Race Position lost,-5
+leclerc,1,8,Qualifying,Qualifying Position,9
+leclerc,1,8,Race,Race Position,4
+leclerc,1,8,Race,Race Position lost,-6
+leclerc,1,9,Qualifying,Qualifying Position,9
+leclerc,1,9,Race,Race Position,25
+leclerc,1,9,Race,Race position gained,1
+leclerc,1,9,Sprint Qualifying,Sprint Position lost,-1
+leclerc,1,9,Sprint Qualifying,Sprint Position,4
+leclerc,1,10,Qualifying,Qualifying Position,6
+leclerc,1,10,Race,Race Position,18
+leclerc,1,10,Race,Race position gained,2
+leclerc,1,11,Qualifying,Qualifying Position,8
+leclerc,1,11,Race,Race Position,12
+leclerc,1,11,Race,Race Position lost,-2
+leclerc,1,11,Race,Race Fastest lap,10
+leclerc,1,12,Qualifying,Qualifying Position,5
+leclerc,1,12,Race,Race Position,10
+leclerc,1,12,Race,Race position gained,1
+leclerc,1,12,Race,Race Fastest lap,10
+leclerc,1,12,Sprint Qualifying,Sprint position gained,1
+leclerc,1,12,Sprint Qualifying,Sprint Position,7
+leclerc,1,13,Qualifying,Qualifying Position,7
+leclerc,1,13,Race,Race not classified,-20
+leclerc,1,14,Qualifying,Qualifying Position,6
+leclerc,1,14,Race,Race Position,12
+leclerc,1,14,Race,Race position gained,1
+leclerc,1,15,Qualifying,Qualifying Position,9
+leclerc,1,15,Race,Race Position,12
+leclerc,1,15,Race,Race Position lost,-2
+leclerc,1,16,Qualifying,Qualifying Position,6
+leclerc,1,16,Race,Race Position,12
+leclerc,1,17,Qualifying,Qualifying Position,9
+leclerc,1,17,Race,Race Position,18
+leclerc,1,17,Race,Race Fastest lap,10
+leclerc,1,17,Sprint Qualifying,Sprint Position,6
+leclerc,1,18,Qualifying,Qualifying Position,7
+leclerc,1,18,Race,Race Position,18
+leclerc,1,18,Race,Race position gained,2
+leclerc,1,18,Race,Race Fastest lap,10
+leclerc,1,19,Qualifying,Qualifying Position,8
+leclerc,1,19,Race,Race Position,12
+leclerc,1,19,Race,Race Position lost,-1
+leclerc,1,20,Qualifying,Qualifying Position,7
+leclerc,1,20,Race,Race Position,4
+leclerc,1,20,Race,Race position gained,6
+leclerc,1,21,Qualifying,Qualifying Position,0
+leclerc,1,21,Race,Race Position,1
+leclerc,1,22,Qualifying,Qualifying Position,4
+leclerc,1,22,Race,Race Position,6
+lawson,1,12,Qualifying,Qualifying Position,3
+lawson,1,12,Race,Race Position,6
+lawson,1,12,Race,Race position gained,1
+lawson,1,12,Sprint Qualifying,Sprint Position,0
+lawson,1,13,Qualifying,Qualifying Position,0
+lawson,1,13,Race,Race Position,0
+lawson,1,13,Race,Race position gained,8
+lawson,1,14,Qualifying,Qualifying Position,3
+lawson,1,14,Race,Race Position,8
+lawson,1,14,Race,Race position gained,2
+norris,1,1,Qualifying,Qualifying Position,5
+norris,1,1,Race,Race Position,10
+norris,1,1,Race,Race position gained,1
+norris,1,2,Qualifying,Qualifying Position,5
+norris,1,2,Race,Race not classified,-20
+norris,1,2,Sprint Qualifying,Sprint Position lost,-1
+norris,1,2,Sprint Qualifying,Sprint Position,5
+norris,1,3,Qualifying,Qualifying Position,6
+norris,1,3,Race,Race Position,10
+norris,1,4,Qualifying,Qualifying Position,7
+norris,1,4,Race,Race Position,18
+norris,1,4,Race,Race position gained,2
+norris,1,4,Race,Race Fastest lap,10
+norris,1,4,Sprint Qualifying,Sprint Fastest lap,5
+norris,1,4,Sprint Qualifying,Sprint Position,8
+norris,1,5,Qualifying,Qualifying Position,8
+norris,1,5,Race,Race not classified,-20
+norris,1,5,Sprint Qualifying,Sprint position gained,1
+norris,1,5,Sprint Qualifying,Sprint Position,7
+norris,1,6,Qualifying,Qualifying Position,3
+norris,1,6,Race,Race not classified,-20
+norris,1,7,Qualifying,Qualifying Position,7
+norris,1,7,Race,Race Position,15
+norris,1,7,Race,Race position gained,1
+norris,1,8,Qualifying,Qualifying Position,5
+norris,1,8,Race,Race Position,6
+norris,1,8,Race,Race Position lost,-1
+norris,1,9,Qualifying,Qualifying Position,5
+norris,1,9,Race,Race Position,12
+norris,1,9,Race,Race position gained,2
+norris,1,9,Sprint Qualifying,Sprint position gained,3
+norris,1,9,Sprint Qualifying,Sprint Position,6
+norris,1,10,Qualifying,Qualifying Position,8
+norris,1,10,Race,Race Position,6
+norris,1,10,Race,Race position gained,6
+norris,1,10,Race,Race Fastest lap,10
+norris,1,11,Qualifying,Qualifying Position,10
+norris,1,11,Race,Race Position,25
+norris,1,12,Qualifying,Qualifying Position,10
+norris,1,12,Race,Race Position,25
+norris,1,12,Sprint Qualifying,Sprint Fastest lap,5
+norris,1,12,Sprint Qualifying,Sprint Position lost,-1
+norris,1,12,Sprint Qualifying,Sprint Position,6
+norris,1,13,Qualifying,Qualifying Position,2
+norris,1,13,Race,Race Position,12
+norris,1,13,Race,Race position gained,4
+norris,1,14,Qualifying,Qualifying Position,10
+norris,1,14,Race,Race Position,15
+norris,1,14,Race,Race Position lost,-2
+norris,1,15,Qualifying,Qualifying Position,6
+norris,1,15,Race,Race not classified,-20
+norris,1,16,Qualifying,Qualifying Position,5
+norris,1,16,Race,Race Position,2
+norris,1,16,Race,Race Position lost,-4
+norris,1,17,Qualifying,Qualifying Position,6
+norris,1,17,Race,Race Position,12
+norris,1,17,Race,Race position gained,1
+norris,1,17,Sprint Qualifying,Sprint Position lost,-3
+norris,1,17,Sprint Qualifying,Sprint Position,1
+norris,1,18,Qualifying,Qualifying Position,3
+norris,1,18,Race,Race Position,10
+norris,1,18,Race,Race position gained,3
+norris,1,19,Qualifying,Qualifying Position,5
+norris,1,19,Race,Race Position,10
+norris,1,19,Race,Race position gained,1
+norris,1,20,Qualifying,Qualifying Position,10
+norris,1,20,Race,Race Position,25
+norris,1,21,Qualifying,Qualifying Position,7
+norris,1,21,Race,Race Position,18
+norris,1,21,Race,Race position gained,1
+norris,1,22,Qualifying,Qualifying Position,8
+norris,1,22,Race,Race Position,10
+norris,1,22,Race,Race Position lost,-2
+ocon,1,1,Qualifying,Qualifying Position,0
+ocon,1,1,Race,Race Position,0
+ocon,1,1,Race,Race position gained,2
+ocon,1,2,Qualifying,Qualifying Position,0
+ocon,1,2,Race,Race Position,0
+ocon,1,2,Race,Race Position lost,-1
+ocon,1,2,Sprint Qualifying,Sprint position gained,2
+ocon,1,2,Sprint Qualifying,Sprint Position,0
+ocon,1,3,Qualifying,Qualifying Position,0
+ocon,1,3,Race,Race Position,1
+ocon,1,3,Race,Race position gained,2
+ocon,1,4,Qualifying,Qualifying Position,0
+ocon,1,4,Race,Race Position,0
+ocon,1,4,Race,Race position gained,1
+ocon,1,4,Sprint Qualifying,Sprint position gained,5
+ocon,1,4,Sprint Qualifying,Sprint Position,0
+ocon,1,5,Qualifying,Qualifying Position,0
+ocon,1,5,Race,Race Position,0
+ocon,1,5,Race,Race position gained,3
+ocon,1,5,Sprint Qualifying,Sprint position gained,1
+ocon,1,5,Sprint Qualifying,Sprint Position,0
+ocon,1,6,Qualifying,Qualifying Position,0
+ocon,1,6,Race,Race Position,2
+ocon,1,6,Race,Race position gained,8
+ocon,1,7,Qualifying,Qualifying Position,0
+ocon,1,7,Race,Race Position,0
+ocon,1,7,Race,Race position gained,4
+ocon,1,8,Qualifying,Qualifying Position,0
+ocon,1,8,Race,Race Position,0
+ocon,1,8,Race,Race Position lost,-1
+ocon,1,9,Qualifying,Qualifying Position,0
+ocon,1,9,Race,Race Position,0
+ocon,1,9,Race,Race position gained,4
+ocon,1,9,Sprint Qualifying,Sprint position gained,1
+ocon,1,9,Sprint Qualifying,Sprint Position,0
+ocon,1,10,Qualifying,Qualifying Position,0
+ocon,1,10,Race,Race Position,0
+ocon,1,10,Race,Race Position lost,-1
+ocon,1,11,Qualifying,Qualifying Position,0
+ocon,1,11,Race,Race Position,0
+ocon,1,11,Race,Race Position lost,-1
+ocon,1,12,Qualifying,Qualifying Position,0
+ocon,1,12,Race,Race not classified,-20
+ocon,1,12,Sprint Qualifying,Sprint position gained,1
+ocon,1,12,Sprint Qualifying,Sprint Position,0
+ocon,1,13,Qualifying,Qualifying Position,0
+ocon,1,13,Race,Race Position,0
+ocon,1,13,Race,Race Position lost,-2
+ocon,1,14,Qualifying,Qualifying Position,0
+ocon,1,14,Race,Race Position,0
+ocon,1,14,Race,Race position gained,2
+ocon,1,15,Qualifying,Qualifying Position,0
+ocon,1,15,Race,Race Position,4
+ocon,1,15,Race,Race position gained,5
+ocon,1,16,Qualifying,Qualifying Position,0
+ocon,1,16,Race,Race Position,0
+ocon,1,16,Race,Race position gained,2
+ocon,1,17,Qualifying,Qualifying Position,0
+ocon,1,17,Race,Race Position,0
+ocon,1,17,Race,Race Position lost,-1
+ocon,1,17,Sprint Qualifying,Sprint position gained,6
+ocon,1,17,Sprint Qualifying,Sprint Position,0
+ocon,1,18,Qualifying,Qualifying Position,0
+ocon,1,18,Race,Race Position,0
+ocon,1,18,Race,Race position gained,1
+perez,1,1,Qualifying,Qualifying Position,0
+perez,1,1,Race,Race Position,0
+perez,1,1,Race,Race position gained,2
+perez,1,2,Qualifying,Qualifying Position,0
+perez,1,2,Race,Race Position,0
+perez,1,2,Race,Race position gained,6
+perez,1,2,Sprint Qualifying,Sprint position gained,2
+perez,1,2,Sprint Qualifying,Sprint Position,0
+perez,1,3,Qualifying,Qualifying Position,0
+perez,1,3,Race,Race Position,0
+perez,1,3,Race,Race position gained,2
+perez,1,4,Qualifying,Qualifying Position,0
+perez,1,4,Race,Race Position,0
+perez,1,4,Race,Race position gained,4
+perez,1,4,Sprint Qualifying,Sprint position gained,1
+perez,1,4,Sprint Qualifying,Sprint Position,0
+perez,1,5,Qualifying,Qualifying Position,0
+perez,1,5,Race,Race not classified,-20
+perez,1,5,Sprint Qualifying,Sprint position gained,2
+perez,1,5,Sprint Qualifying,Sprint Position,0
+perez,1,6,Qualifying,Qualifying Position,0
+perez,1,6,Race,Race Position,0
+perez,1,6,Race,Race position gained,3
+perez,1,7,Qualifying,Qualifying Position,0
+perez,1,7,Race,Race Position,0
+perez,1,7,Race,Race position gained,5
+perez,1,8,Qualifying,Qualifying Position,0
+perez,1,8,Race,Race not classified,-20
+perez,1,9,Qualifying,Qualifying Position,0
+perez,1,9,Race,Race Position,0
+perez,1,9,Race,Race position gained,6
+perez,1,9,Sprint Qualifying,Sprint Position lost,-4
+perez,1,9,Sprint Qualifying,Sprint Position,0
+perez,1,10,Qualifying,Qualifying Position,0
+perez,1,10,Race,Race not classified,-20
+perez,1,11,Qualifying,Qualifying Position,0
+perez,1,11,Race,Race not classified,-20
+perez,1,12,Qualifying,Qualifying Position,0
+perez,1,12,Race,Race Position,0
+perez,1,12,Race,Race position gained,7
+perez,1,12,Sprint Qualifying,Sprint Position lost,-1
+perez,1,12,Sprint Qualifying,Sprint Position,0
+perez,1,13,Qualifying,Qualifying Position,0
+perez,1,13,Race,Race Position,0
+perez,1,13,Race,Race Position lost,-1
+perez,1,14,Qualifying,Qualifying Position,0
+perez,1,14,Race,Race not classified,-20
+perez,1,15,Qualifying,Qualifying Position,0
+perez,1,15,Race,Race Position,0
+perez,1,15,Race,Race position gained,6
+perez,1,16,Qualifying,Qualifying Position,0
+perez,1,16,Race,Race Position,0
+perez,1,16,Race,Race position gained,1
+perez,1,17,Qualifying,Qualifying Position,0
+perez,1,17,Race,Race Position,0
+perez,1,17,Sprint Qualifying,Sprint Not Classified,-10
+perez,1,18,Qualifying,Qualifying Position,0
+perez,1,18,Race,Race Position,0
+perez,1,18,Race,Race Position lost,-1
+perez,1,19,Qualifying,Qualifying Position,0
+perez,1,19,Race,Race Position,0
+perez,1,19,Race,Race position gained,4
+perez,1,20,Qualifying,Qualifying Position,0
+perez,1,20,Race,Race Position,0
+perez,1,20,Race,Race position gained,4
+perez,1,21,Qualifying,Qualifying Position,0
+perez,1,21,Race,Race not classified,-20
+perez,1,22,Qualifying,Qualifying Position,0
+perez,1,22,Race,Race Position,0
+perez,1,22,Race,Race position gained,4
+russell,1,1,Qualifying,Qualifying Position,10
+russell,1,1,Race,Race Position,25
+russell,1,2,Qualifying,Qualifying Position,9
+russell,1,2,Race,Race Position,18
+russell,1,2,Sprint Qualifying,Sprint Position,8
+russell,1,3,Qualifying,Qualifying Position,9
+russell,1,3,Race,Race Position,12
+russell,1,3,Race,Race Position lost,-2
+russell,1,4,Qualifying,Qualifying Position,6
+russell,1,4,Race,Race Position,12
+russell,1,4,Race,Race position gained,1
+russell,1,4,Sprint Qualifying,Sprint position gained,2
+russell,1,4,Sprint Qualifying,Sprint Position,5
+russell,1,5,Qualifying,Qualifying Position,10
+russell,1,5,Race,Race not classified,-20
+russell,1,5,Sprint Qualifying,Sprint Position,8
+russell,1,6,Qualifying,Qualifying Position,5
+russell,1,6,Race,Race Position,0
+russell,1,6,Race,Race Position lost,-6
+russell,1,7,Qualifying,Qualifying Position,10
+russell,1,7,Race,Race Position,18
+russell,1,7,Race,Race Position lost,-1
+russell,1,8,Qualifying,Qualifying Position,10
+russell,1,8,Race,Race Position,25
+russell,1,9,Qualifying,Qualifying Position,7
+russell,1,9,Race,Race Position,18
+russell,1,9,Race,Race position gained,2
+russell,1,9,Sprint Qualifying,Sprint position gained,1
+russell,1,9,Sprint Qualifying,Sprint Position,5
+russell,1,10,Qualifying,Qualifying Position,7
+russell,1,10,Race,Race not classified,-20
+russell,1,11,Qualifying,Qualifying Position,4
+russell,1,11,Race,Race Position,6
+russell,1,11,Race,Race Position lost,-1
+russell,1,12,Qualifying,Qualifying Position,9
+russell,1,12,Race,Race Position,15
+russell,1,12,Race,Race Position lost,-1
+russell,1,12,Sprint Qualifying,Sprint Position,8
+russell,1,13,Qualifying,Qualifying Position,9
+russell,1,13,Race,Race Position,18
+russell,1,14,Qualifying,Qualifying Position,5
+russell,1,14,Race,Race Position,10
+russell,1,14,Race,Race position gained,1
+russell,1,14,Race,Race Fastest lap,10
+russell,1,15,Qualifying,Qualifying Position,10
+russell,1,15,Race,Race Position,25
+russell,1,15,Race,Race Fastest lap,10
+russell,1,16,Qualifying,Qualifying Position,3
+russell,1,16,Race,Race Position,0
+russell,1,16,Race,Race Position lost,-13
+russell,1,17,Qualifying,Qualifying Position,5
+russell,1,17,Race,Race Position,2
+russell,1,17,Race,Race position gained,10
+russell,1,17,Sprint Qualifying,Sprint Not Classified,-10
+russell,1,18,Qualifying,Qualifying Position,5
+russell,1,18,Race,Race Position,4
+russell,1,18,Race,Race Position lost,-2
+russell,1,19,Qualifying,Qualifying Position,9
+russell,1,19,Race,Race Position,8
+russell,1,19,Race,Race Position lost,-4
+russell,1,20,Qualifying,Qualifying Position,9
+russell,1,20,Race,Race Position,12
+russell,1,20,Race,Race position gained,3
+russell,1,21,Qualifying,Qualifying Position,8
+russell,1,21,Race,Race Position,2
+russell,1,21,Race,Race Position lost,-7
+russell,1,22,Qualifying,Qualifying Position,10
+russell,1,22,Race,Race Position,18
+russell,1,22,Race,Race Position lost,-1
+sainz,1,1,Qualifying,QF not classified,-5
+sainz,1,1,Race,Race Position,0
+sainz,1,1,Race,Race position gained,6
+sainz,1,2,Qualifying,Qualifying Position,0
+sainz,1,2,Race,Race Position,2
+sainz,1,2,Race,Race position gained,8
+sainz,1,2,Sprint Qualifying,Sprint position gained,5
+sainz,1,2,Sprint Qualifying,Sprint Position,0
+sainz,1,3,Qualifying,Qualifying Position,0
+sainz,1,3,Race,Race Position,0
+sainz,1,3,Race,Race position gained,1
+sainz,1,4,Qualifying,Qualifying Position,0
+sainz,1,4,Race,Race Position,2
+sainz,1,4,Race,Race position gained,4
+sainz,1,4,Sprint Qualifying,Sprint position gained,1
+sainz,1,4,Sprint Qualifying,Sprint Position,0
+sainz,1,5,Qualifying,Qualifying Position,0
+sainz,1,5,Race,Race Position,2
+sainz,1,5,Race,Race position gained,6
+sainz,1,5,Sprint Qualifying,Sprint Position,0
+sainz,1,6,Qualifying,Qualifying Position,0
+sainz,1,6,Race,Race Position,0
+sainz,1,6,Race,Race Position lost,-4
+sainz,1,7,Qualifying,Qualifying Position,0
+sainz,1,7,Race,Race Position,0
+sainz,1,7,Race,Race position gained,4
+sainz,1,8,Qualifying,Qualifying Position,0
+sainz,1,8,Race,Race not classified,-20
+sainz,1,9,Qualifying,Qualifying Position,0
+sainz,1,9,Race,Race Position,0
+sainz,1,9,Race,Race Position lost,-3
+sainz,1,9,Sprint Qualifying,Sprint Position lost,-2
+sainz,1,9,Sprint Qualifying,Sprint Position,0
+sainz,1,10,Qualifying,Qualifying Position,0
+sainz,1,10,Race,Race Position,0
+sainz,1,10,Race,Race position gained,3
+sainz,1,11,Qualifying,Qualifying Position,0
+sainz,1,11,Race,Race Position,0
+sainz,1,12,Qualifying,Qualifying Position,0
+sainz,1,12,Race,Race Position,0
+sainz,1,12,Race,Race position gained,1
+sainz,1,12,Sprint Qualifying,Sprint position gained,1
+sainz,1,12,Sprint Qualifying,Sprint Position,0
+sainz,1,13,Qualifying,Qualifying Position,0
+sainz,1,13,Race,Race Position,0
+sainz,1,14,Qualifying,Qualifying Position,0
+sainz,1,14,Race,Race not classified,-20
+sainz,1,15,Qualifying,Qualifying Position,2
+sainz,1,15,Race,Race Position,1
+sainz,1,15,Race,Race position gained,4
+sainz,1,16,Qualifying,Qualifying Position,0
+sainz,1,16,Race,Race Position,0
+sainz,1,16,Race,Race Position lost,-4
+sainz,1,17,Qualifying,Qualifying Position,0
+sainz,1,17,Race,Race Position,0
+sainz,1,17,Race,Race Position lost,-1
+sainz,1,17,Sprint Qualifying,Sprint position gained,10
+sainz,1,17,Sprint Qualifying,Sprint Position,0
+sainz,1,18,Qualifying,Qualifying Position,0
+sainz,1,18,Race,Race Position,0
+sainz,1,18,Race,Race Position lost,-2
+sainz,1,19,Qualifying,Qualifying Position,0
+sainz,1,19,Race,Race Position,0
+sainz,1,19,Race,Race position gained,3
+sainz,1,20,Qualifying,Qualifying Position,0
+sainz,1,20,Race,Race Position,0
+sainz,1,20,Race,Race Position lost,-7
+sainz,1,21,Qualifying,Qualifying Position,0
+sainz,1,21,Race,Race Position,4
+sainz,1,21,Race,Race position gained,12
+sainz,1,22,Qualifying,Qualifying Position,0
+sainz,1,22,Race,Race Position,0
+sainz,1,22,Race,Race position gained,1
+stroll,1,1,Qualifying,QF not classified,-5
+stroll,1,1,Race,Race not classified,-20
+stroll,1,2,Qualifying,Qualifying Position,0
+stroll,1,2,Race,Race not classified,-20
+stroll,1,2,Sprint Qualifying,Sprint position gained,1
+stroll,1,2,Sprint Qualifying,Sprint Position,0
+stroll,1,3,Qualifying,Qualifying Position,0
+stroll,1,3,Race,Race not classified,-20
+stroll,1,4,Qualifying,Qualifying Position,0
+stroll,1,4,Race,Race Position,0
+stroll,1,4,Race,Race position gained,1
+stroll,1,4,Sprint Qualifying,Sprint position gained,4
+stroll,1,4,Sprint Qualifying,Sprint Position,0
+stroll,1,5,Qualifying,Qualifying Position,0
+stroll,1,5,Race,Race Position,0
+stroll,1,5,Race,Race position gained,7
+stroll,1,5,Sprint Qualifying,Sprint position gained,1
+stroll,1,5,Sprint Qualifying,Sprint Position,0
+stroll,1,6,Qualifying,Qualifying Position,0
+stroll,1,6,Race,Race not classified,-20
+stroll,1,7,Qualifying,Qualifying Position,0
+stroll,1,7,Race,Race not classified,-20
+stroll,1,8,Qualifying,Qualifying Position,0
+stroll,1,8,Race,Race not classified,-20
+stroll,1,9,Qualifying,Qualifying Position,0
+stroll,1,9,Race,Race Position,0
+stroll,1,9,Race,Race position gained,3
+stroll,1,9,Sprint Qualifying,Sprint Position,0
+stroll,1,10,Qualifying,Qualifying Position,0
+stroll,1,10,Race,Race not classified,-20
+stroll,1,11,Qualifying,Qualifying Position,0
+stroll,1,11,Race,Race Position,0
+stroll,1,11,Race,Race position gained,7
+stroll,1,12,Qualifying,Qualifying Position,0
+stroll,1,12,Race,Race not classified,-20
+stroll,1,12,Sprint Qualifying,Sprint position gained,1
+stroll,1,12,Sprint Qualifying,Sprint Position,0
+stroll,1,13,Qualifying,Qualifying Position,0
+stroll,1,13,Race,Race not classified,-20
+stroll,1,14,Qualifying,QF not classified,-5
+stroll,1,14,Race,Race not classified,-20
+stroll,1,15,Qualifying,Qualifying Position,0
+stroll,1,15,Race,Race not classified,-20
+stroll,1,16,Qualifying,Qualifying Position,0
+stroll,1,16,Race,Race Position,0
+stroll,1,16,Race,Race position gained,2
+stroll,1,17,Qualifying,Qualifying Position,0
+stroll,1,17,Race,Race not classified,-20
+stroll,1,17,Sprint Qualifying,Sprint Not Classified,-10
+stroll,1,18,Qualifying,Qualifying Position,0
+stroll,1,18,Race,Race Position,0
+stroll,1,18,Race,Race position gained,7
+stroll,1,19,Qualifying,Qualifying Position,0
+stroll,1,19,Race,Race not classified,-20
+stroll,1,20,Qualifying,Qualifying Position,0
+stroll,1,20,Race,Race not classified,-20
+stroll,1,21,Qualifying,Qualifying Position,0
+stroll,1,21,Race,Race Position,0
+stroll,1,21,Race,Race position gained,4
+stroll,1,22,Qualifying,Qualifying Position,0
+stroll,1,22,Race,Race not classified,-20
+tsunoda,1,12,Qualifying,Qualifying Position,0
+tsunoda,1,12,Race,Race Position,0
+tsunoda,1,12,Race,Race position gained,1
+tsunoda,1,12,Sprint Qualifying,Sprint Position lost,-1
+tsunoda,1,12,Sprint Qualifying,Sprint Position,0
+tsunoda,1,13,Qualifying,Qualifying Position,0
+tsunoda,1,13,Race,Race Position,1
+tsunoda,1,13,Race,Race position gained,5
+tsunoda,1,14,Qualifying,Qualifying Position,0
+tsunoda,1,14,Race,Race Position,0
+tsunoda,1,14,Race,Race position gained,1
+verstappen,1,1,Qualifying,QF not classified,-5
+verstappen,1,1,Race,Race Position,8
+verstappen,1,1,Race,Race position gained,14
+verstappen,1,1,Race,Race Fastest lap,10
+verstappen,1,2,Qualifying,Qualifying Position,3
+verstappen,1,2,Race,Race not classified,-20
+verstappen,1,2,Sprint Qualifying,Sprint Position lost,-1
+verstappen,1,2,Sprint Qualifying,Sprint Position,0
+verstappen,1,3,Qualifying,Qualifying Position,0
+verstappen,1,3,Race,Race Position,4
+verstappen,1,3,Race,Race position gained,3
+verstappen,1,4,Qualifying,Qualifying Position,9
+verstappen,1,4,Race,Race Position,10
+verstappen,1,4,Race,Race Position lost,-3
+verstappen,1,4,Sprint Qualifying,Sprint Position,4
+verstappen,1,5,Qualifying,Qualifying Position,5
+verstappen,1,5,Race,Race Position,15
+verstappen,1,5,Race,Race position gained,3
+verstappen,1,5,Sprint Qualifying,Sprint Position,2
+verstappen,1,6,Qualifying,Qualifying Position,9
+verstappen,1,6,Race,Race not classified,-20
+verstappen,1,7,Qualifying,Qualifying Position,6
+verstappen,1,7,Race,Race Position,12
+verstappen,1,7,Race,Race position gained,1
+verstappen,1,8,Qualifying,Qualifying Position,6
+verstappen,1,8,Race,Race Position,18
+verstappen,1,8,Race,Race position gained,3
+verstappen,1,9,Qualifying,Qualifying Position,4
+verstappen,1,9,Race,Race Position,0
+verstappen,1,9,Race,Race Position lost,-13
+verstappen,1,9,Sprint Qualifying,Sprint Position lost,-3
+verstappen,1,9,Sprint Qualifying,Sprint Position,3
+verstappen,1,10,Qualifying,Qualifying Position,9
+verstappen,1,10,Race,Race Position,15
+verstappen,1,10,Race,Race Position lost,-1
+verstappen,1,11,Qualifying,Qualifying Position,5
+verstappen,1,11,Race,Race Position,18
+verstappen,1,11,Race,Race position gained,2
+verstappen,1,12,Qualifying,Qualifying Position,4
+verstappen,1,12,Race,Race not classified,-20
+verstappen,1,12,Sprint Qualifying,Sprint Position,3
+verstappen,1,13,Qualifying,Qualifying Position,5
+verstappen,1,13,Race,Race Position,15
+verstappen,1,13,Race,Race position gained,2
+verstappen,1,14,Qualifying,Qualifying Position,8
+verstappen,1,14,Race,Race Position,18
+verstappen,1,14,Race,Race position gained,1
+verstappen,1,15,Qualifying,Qualifying Position,3
+verstappen,1,15,Race,Race Position,18
+verstappen,1,15,Race,Race position gained,6
+verstappen,1,16,Qualifying,Qualifying Position,10
+verstappen,1,16,Race,Race Position,25
+verstappen,1,16,Race,Race Fastest lap,10
+verstappen,1,17,Qualifying,Qualifying Position,10
+verstappen,1,17,Race,Race Position,25
+verstappen,1,17,Sprint Qualifying,Sprint Position,8
+verstappen,1,18,Qualifying,Qualifying Position,9
+verstappen,1,18,Race,Race Position,15
+verstappen,1,18,Race,Race Position lost,-1
+verstappen,1,19,Qualifying,Qualifying Position,7
+verstappen,1,19,Race,Race Position,25
+verstappen,1,19,Race,Race position gained,4
+verstappen,1,20,Qualifying,Qualifying Position,0
+verstappen,1,20,Race,Race Position,18
+verstappen,1,20,Race,Race position gained,19
+verstappen,1,21,Qualifying,Qualifying Position,9
+verstappen,1,21,Race,Race Position,25
+verstappen,1,22,Qualifying,Qualifying Position,5
+verstappen,1,22,Race,Race Position,12
+verstappen,1,22,Race,Race position gained,2
+williams,2,1,Qualifying,Qualifying Position,0
+williams,2,1,Qualifying,QF not classified,-5
+williams,2,1,Qualifying,One Driver Q2,1
+williams,2,1,Race,Race Position,0
+williams,2,1,Race,Race position gained,9
+williams,2,2,Qualifying,Qualifying Position,0
+williams,2,2,Qualifying,No Driver Q2,-1
+williams,2,2,Race,Race Position,2
+williams,2,2,Race,Race not classified,-20
+williams,2,2,Race,Race position gained,8
+williams,2,2,Sprint Qualifying,Sprint position gained,11
+williams,2,2,Sprint Qualifying,Sprint Position,0
+williams,2,3,Qualifying,Qualifying Position,0
+williams,2,3,Qualifying,One Driver Q2,1
+williams,2,3,Race,Race Position,0
+williams,2,3,Race,Race Position lost,-2
+williams,2,4,Qualifying,Both Driver Q2,3
+williams,2,4,Qualifying,Qualifying Position,0
+williams,2,4,Race,Race Position,3
+williams,2,4,Race,Race position gained,9
+williams,2,4,Sprint Qualifying,Sprint position gained,1
+williams,2,4,Sprint Qualifying,Sprint Position,0
+williams,2,5,Qualifying,Qualifying Position,0
+williams,2,5,Qualifying,One Driver Q2,1
+williams,2,5,Race,Race Position,2
+williams,2,5,Race,Race not classified,-20
+williams,2,5,Race,Race position gained,6
+williams,2,5,Sprint Qualifying,Sprint position gained,3
+williams,2,5,Sprint Qualifying,Sprint Position,0
+williams,2,6,Qualifying,Both Driver Q2,3
+williams,2,6,Qualifying,Qualifying Position,0
+williams,2,6,Race,Race Position,4
+williams,2,6,Race,Race Position lost,-1
+williams,2,7,Qualifying,Qualifying Position,0
+williams,2,7,Qualifying,One Driver Q2,1
+williams,2,7,Race,Race Position,0
+williams,2,7,Race,Race not classified,-20
+williams,2,7,Race,Race position gained,4
+williams,2,8,Qualifying,Qualifying Position,0
+williams,2,8,Qualifying,No Driver Q2,-1
+williams,2,8,Race,Race Position,0
+williams,2,8,Race,Race not classified,-20
+williams,2,8,Race,Race position gained,1
+williams,2,9,Qualifying,Both Driver Q2,3
+williams,2,9,Qualifying,Qualifying Position,0
+williams,2,9,Race,Race Position,0
+williams,2,9,Race,Race not classified,-20
+williams,2,9,Race,Race Position lost,-3
+williams,2,9,Sprint Qualifying,Sprint position gained,2
+williams,2,9,Sprint Qualifying,Sprint Position,0
+williams,2,10,Qualifying,Qualifying Position,0
+williams,2,10,Qualifying,One Driver Q2,1
+williams,2,10,Race,Race Position,0
+williams,2,10,Race,Race position gained,3
+williams,2,11,Qualifying,Qualifying Position,0
+williams,2,11,Qualifying,No Driver Q2,-1
+williams,2,11,Race,Race Position,0
+williams,2,11,Race,Race position gained,2
+williams,2,12,Qualifying,Qualifying Position,0
+williams,2,12,Qualifying,One Driver Q2,1
+williams,2,12,Race,Race Position,0
+williams,2,12,Sprint Qualifying,Sprint position gained,1
+williams,2,12,Sprint Qualifying,Sprint Position,0
+williams,2,13,Qualifying,Qualifying Position,0
+williams,2,13,Qualifying,One Driver Q2,1
+williams,2,13,Race,Race Position,0
+williams,2,13,Race,Race position gained,3
+williams,2,14,Qualifying,Qualifying Position,0
+williams,2,14,Qualifying,One Driver Q2,1
+williams,2,14,Race,Race Position,0
+williams,2,14,Race,Race not classified,-20
+williams,2,14,Race,Race position gained,1
+williams,2,15,Qualifying,Qualifying Position,2
+williams,2,15,Qualifying,One Driver Q3,5
+williams,2,15,Race,Race Position,1
+williams,2,15,Race,Race not classified,-20
+williams,2,15,Race,Race position gained,4
+williams,2,16,Qualifying,Qualifying Position,0
+williams,2,16,Qualifying,One Driver Q2,1
+williams,2,16,Race,Race Position,0
+williams,2,16,Race,Race not classified,-20
+williams,2,16,Race,Race Position lost,-4
+williams,2,17,Qualifying,Qualifying Position,0
+williams,2,17,Qualifying,One Driver Q2,1
+williams,2,17,Race,Race Position,0
+williams,2,17,Race,Race Position lost,-3
+williams,2,17,Sprint Qualifying,Sprint position gained,10
+williams,2,17,Sprint Qualifying,Sprint Position,0
+williams,2,17,Sprint Qualifying,Sprint Not Classified,-10
+williams,2,18,Qualifying,Qualifying Position,0
+williams,2,18,Qualifying,No Driver Q2,-1
+williams,2,18,Race,Race Position,0
+williams,2,18,Race,Race Position lost,-2
+williams,2,19,Qualifying,Both Driver Q2,3
+williams,2,19,Qualifying,Qualifying Position,0
+williams,2,19,Race,Race Position,0
+williams,2,19,Race,Race position gained,8
+williams,2,20,Qualifying,Qualifying Position,1
+williams,2,20,Qualifying,One Driver Q3,5
+williams,2,20,Race,Race Position,0
+williams,2,20,Race,Race Position lost,-13
+williams,2,21,Qualifying,Both Driver Q2,3
+williams,2,21,Qualifying,Qualifying Position,0
+williams,2,21,Race,Race Position,4
+williams,2,21,Race,Race not classified,-20
+williams,2,21,Race,Race position gained,12
+williams,2,22,Qualifying,Qualifying Position,0
+williams,2,22,Qualifying,No Driver Q2,-1
+williams,2,22,Race,Race Position,0
+williams,2,22,Race,Race position gained,1
+piastri,1,1,Qualifying,Qualifying Position,6
+piastri,1,1,Race,Race not classified,-20
+piastri,1,2,Qualifying,Qualifying Position,6
+piastri,1,2,Race,Race not classified,-20
+piastri,1,2,Sprint Qualifying,Sprint Position lost,-1
+piastri,1,2,Sprint Qualifying,Sprint Position,3
+piastri,1,3,Qualifying,Qualifying Position,8
+piastri,1,3,Race,Race Position,18
+piastri,1,3,Race,Race position gained,1
+piastri,1,4,Qualifying,Qualifying Position,4
+piastri,1,4,Race,Race Position,15
+piastri,1,4,Race,Race position gained,4
+piastri,1,4,Sprint Qualifying,Sprint position gained,1
+piastri,1,4,Sprint Qualifying,Sprint Position,7
+piastri,1,5,Qualifying,Qualifying Position,7
+piastri,1,5,Race,Race Position,0
+piastri,1,5,Race,Race Position lost,-7
+piastri,1,5,Sprint Qualifying,Sprint Position,5
+piastri,1,6,Qualifying,Qualifying Position,4
+piastri,1,6,Race,Race Position,12
+piastri,1,6,Race,Race position gained,3
+piastri,1,7,Qualifying,Qualifying Position,4
+piastri,1,7,Race,Race Position,10
+piastri,1,7,Race,Race position gained,2
+piastri,1,8,Qualifying,Qualifying Position,4
+piastri,1,8,Race,Race Position,12
+piastri,1,8,Race,Race position gained,3
+piastri,1,9,Qualifying,Qualifying Position,3
+piastri,1,9,Race,Race Position,0
+piastri,1,9,Race,Race Position lost,-3
+piastri,1,9,Sprint Qualifying,Sprint Position,2
+piastri,1,10,Qualifying,Qualifying Position,4
+piastri,1,10,Race,Race Position,10
+piastri,1,10,Race,Race position gained,1
+piastri,1,11,Qualifying,Qualifying Position,6
+piastri,1,11,Race,Race not classified,-20
+piastri,1,12,Qualifying,Qualifying Position,7
+piastri,1,12,Race,Race Position,8
+piastri,1,12,Race,Race Position lost,-2
+piastri,1,12,Sprint Qualifying,Sprint Position lost,-1
+piastri,1,12,Sprint Qualifying,Sprint Position,4
+piastri,1,13,Qualifying,Qualifying Position,8
+piastri,1,13,Race,Race Position,10
+piastri,1,13,Race,Race position gained,1
+piastri,1,14,Qualifying,Qualifying Position,4
+piastri,1,14,Race,Race Position,4
+piastri,1,14,Race,Race Position lost,-1
+piastri,1,15,Qualifying,Qualifying Position,8
+piastri,1,15,Race,Race Position,0
+piastri,1,15,Race,Race Position lost,-10
+piastri,1,16,Qualifying,Qualifying Position,4
+piastri,1,16,Race,Race Position,8
+piastri,1,17,Qualifying,Qualifying Position,4
+piastri,1,17,Race,Race Position,10
+piastri,1,17,Race,Race position gained,1
+piastri,1,17,Sprint Qualifying,Sprint Position lost,-10
+piastri,1,17,Sprint Qualifying,Sprint Position,0
+piastri,1,18,Qualifying,Qualifying Position,4
+piastri,1,18,Race,Race Position,6
+piastri,1,19,Qualifying,Qualifying Position,0
+piastri,1,19,Race,Race Position,0
+piastri,1,19,Race,Race Position lost,-1
+piastri,1,20,Qualifying,Qualifying Position,0
+piastri,1,20,Race,Race Position,8
+piastri,1,20,Race,Race position gained,4
+piastri,1,21,Qualifying,Qualifying Position,4
+piastri,1,21,Race,Race Position,15
+piastri,1,21,Race,Race position gained,14
+piastri,1,22,Qualifying,Qualifying Position,7
+piastri,1,22,Race,Race Position,15
+piastri,1,22,Race,Race position gained,1
+bulls,2,1,Qualifying,Qualifying Position,5
+bulls,2,1,Qualifying,Both Driver Q3,10
+bulls,2,1,Race,Race Position,4
+bulls,2,1,Race,Race Position lost,-4
+bulls,2,2,Qualifying,Both Driver Q2,3
+bulls,2,2,Qualifying,Qualifying Position,0
+bulls,2,2,Race,Race Position,6
+bulls,2,2,Race,Race position gained,10
+bulls,2,2,Sprint Qualifying,Sprint position gained,6
+bulls,2,2,Sprint Qualifying,Sprint Position,2
+bulls,2,2,Sprint Qualifying,Sprint Not Classified,-10
+bulls,2,3,Qualifying,Qualifying Position,1
+bulls,2,3,Qualifying,One Driver Q3,5
+bulls,2,3,Race,Race Position,2
+bulls,2,3,Race,Race position gained,1
+bulls,2,4,Qualifying,Both Driver Q2,3
+bulls,2,4,Qualifying,Qualifying Position,0
+bulls,2,4,Race,Race Position,0
+bulls,2,4,Race,Race not classified,-20
+bulls,2,4,Race,Race position gained,2
+bulls,2,4,Sprint Qualifying,Sprint position gained,1
+bulls,2,4,Sprint Qualifying,Sprint Position,0
+bulls,2,4,Sprint Qualifying,Sprint Not Classified,-10
+bulls,2,5,Qualifying,Qualifying Position,2
+bulls,2,5,Qualifying,One Driver Q3,5
+bulls,2,5,Race,Race Position,6
+bulls,2,5,Race,Race not classified,-20
+bulls,2,5,Race,Race position gained,5
+bulls,2,5,Sprint Qualifying,Sprint position gained,8
+bulls,2,5,Sprint Qualifying,Sprint Position,1
+bulls,2,6,Qualifying,Qualifying Position,1
+bulls,2,6,Qualifying,One Driver Q3,5
+bulls,2,6,Race,Race Position,18
+bulls,2,6,Race,Race position gained,14
+bulls,2,7,Qualifying,Qualifying Position,3
+bulls,2,7,Qualifying,One Driver Q3,5
+bulls,2,7,Race,Race Position,6
+bulls,2,7,Race,Race position gained,2
+bulls,2,8,Qualifying,Qualifying Position,3
+bulls,2,8,Qualifying,Both Driver Q3,10
+bulls,2,8,Race,Race Position,3
+bulls,2,9,Qualifying,Qualifying Position,3
+bulls,2,9,Qualifying,Both Driver Q3,10
+bulls,2,9,Race,Race Position,14
+bulls,2,9,Race,Race position gained,6
+bulls,2,9,Sprint Qualifying,Sprint position gained,1
+bulls,2,9,Sprint Qualifying,Sprint Position,1
+bulls,2,10,Qualifying,Qualifying Position,3
+bulls,2,10,Qualifying,One Driver Q3,5
+bulls,2,10,Race,Race Position,2
+bulls,2,10,Race,Race Position lost,-5
+bulls,2,11,Qualifying,Qualifying Position,2
+bulls,2,11,Qualifying,One Driver Q3,5
+bulls,2,11,Race,Race Position,5
+bulls,2,11,Race,Race position gained,2
+bulls,2,12,Qualifying,Qualifying Position,1
+bulls,2,12,Qualifying,One Driver Q3,5
+bulls,2,12,Race,Race Position,0
+bulls,2,12,Race,Race Position lost,-1
+bulls,2,12,Sprint Qualifying,Sprint Position lost,-1
+bulls,2,12,Sprint Qualifying,Sprint Position,0
+bulls,2,13,Qualifying,Qualifying Position,1
+bulls,2,13,Qualifying,One Driver Q3,5
+bulls,2,13,Race,Race Position,5
+bulls,2,13,Race,Race position gained,6
+bulls,2,14,Qualifying,Qualifying Position,1
+bulls,2,14,Qualifying,One Driver Q3,5
+bulls,2,14,Race,Race Position,2
+bulls,2,14,Race,Race position gained,2
+bulls,2,15,Qualifying,Both Driver Q2,3
+bulls,2,15,Qualifying,Qualifying Position,0
+bulls,2,15,Race,Race Position,6
+bulls,2,15,Race,Race position gained,7
+bulls,2,16,Qualifying,Both Driver Q2,3
+bulls,2,16,Qualifying,Qualifying Position,0
+bulls,2,16,Race,Race Position,7
+bulls,2,16,Race,Race position gained,16
+bulls,2,17,Qualifying,Qualifying Position,3
+bulls,2,17,Qualifying,Both Driver Q3,10
+bulls,2,17,Race,Race Position,6
+bulls,2,17,Race,Race Position lost,-5
+bulls,2,17,Sprint Qualifying,Sprint position gained,7
+bulls,2,17,Sprint Qualifying,Sprint Position,4
+bulls,2,18,Qualifying,Qualifying Position,3
+bulls,2,18,Qualifying,Both Driver Q3,10
+bulls,2,18,Race,Race Position,2
+bulls,2,18,Race,Race position gained,2
+bulls,2,19,Qualifying,Qualifying Position,3
+bulls,2,19,Qualifying,QF not classified,-10
+bulls,2,19,Qualifying,One Driver Q3,5
+bulls,2,19,Race,Race Position,6
+bulls,2,19,Race,Race not classified,-20
+bulls,2,19,Race,Race position gained,15
+bulls,2,20,Qualifying,Qualifying Position,6
+bulls,2,20,Qualifying,One Driver Q3,5
+bulls,2,20,Race,Race Position,6
+bulls,2,20,Race,Race position gained,3
+bulls,2,21,Qualifying,Qualifying Position,8
+bulls,2,21,Qualifying,Both Driver Q3,10
+bulls,2,21,Race,Race Position,0
+bulls,2,21,Race,Race not classified,-20
+bulls,2,21,Race,Race Position lost,-7
+bulls,2,21,Race,Race Fastest lap,10
+bulls,2,22,Qualifying,Qualifying Position,4
+bulls,2,22,Qualifying,Both Driver Q3,10
+bulls,2,22,Race,Race Position,2
+bulls,2,22,Race,Race not classified,-20
+bulls,2,22,Race,Race position gained,1
+audi,2,1,Qualifying,Qualifying Position,1
+audi,2,1,Qualifying,One Driver Q3,5
+audi,2,1,Race,Race Position,2
+audi,2,1,Race,Race not classified,-20
+audi,2,1,Race,Race position gained,1
+audi,2,2,Qualifying,Both Driver Q2,3
+audi,2,2,Qualifying,Qualifying Position,0
+audi,2,2,Race,Race Position,0
+audi,2,2,Race,Race not classified,-20
+audi,2,2,Sprint Qualifying,Sprint position gained,1
+audi,2,2,Sprint Qualifying,Sprint Position,0
+audi,2,2,Sprint Qualifying,Sprint Not Classified,-10
+audi,2,3,Qualifying,Qualifying Position,2
+audi,2,3,Qualifying,One Driver Q3,5
+audi,2,3,Race,Race Position,0
+audi,2,3,Race,Race Position lost,-2
+audi,2,4,Qualifying,Qualifying Position,1
+audi,2,4,Qualifying,One Driver Q3,5
+audi,2,4,Race,Race Position,0
+audi,2,4,Race,Race not classified,-20
+audi,2,4,Race,Race position gained,9
+audi,2,4,Sprint Qualifying,Sprint Position,0
+audi,2,4,Sprint Qualifying,DQ Sprint,-20
+audi,2,4,Sprint Qualifying,Sprint Not Classified,-10
+audi,2,5,Qualifying,Both Driver Q2,3
+audi,2,5,Qualifying,Qualifying Position,0
+audi,2,5,Race,Race Position,0
+audi,2,5,Race,Race Position lost,-1
+audi,2,5,Sprint Qualifying,Sprint Position lost,-4
+audi,2,5,Sprint Qualifying,Sprint Position,0
+audi,2,6,Qualifying,Both Driver Q2,3
+audi,2,6,Qualifying,Qualifying Position,0
+audi,2,6,Race,Race Position,0
+audi,2,6,Race,Race position gained,5
+audi,2,7,Qualifying,Qualifying Position,2
+audi,2,7,Qualifying,One Driver Q3,5
+audi,2,7,Race,Race Position,0
+audi,2,7,Race,Race not classified,-20
+audi,2,7,Race,Race position gained,1
+audi,2,8,Qualifying,Both Driver Q2,3
+audi,2,8,Qualifying,Qualifying Position,0
+audi,2,8,Race,Race Position,0
+audi,2,8,Race,Race position gained,3
+audi,2,9,Qualifying,Both Driver Q2,3
+audi,2,9,Qualifying,Qualifying Position,0
+audi,2,9,Race,Race Position,4
+audi,2,9,Race,Race not classified,-20
+audi,2,9,Race,Race position gained,3
+audi,2,9,Sprint Qualifying,Sprint Position lost,-3
+audi,2,9,Sprint Qualifying,Sprint Position,0
+audi,2,10,Qualifying,Qualifying Position,2
+audi,2,10,Qualifying,One Driver Q3,5
+audi,2,10,Race,Race Position,4
+audi,2,10,Race,Race Position lost,-1
+audi,2,11,Qualifying,Qualifying Position,1
+audi,2,11,Qualifying,One Driver Q3,5
+audi,2,11,Race,Race Position,2
+audi,2,11,Race,Race position gained,4
+audi,2,12,Qualifying,Qualifying Position,2
+audi,2,12,Qualifying,One Driver Q3,5
+audi,2,12,Race,Race Position,4
+audi,2,12,Race,Race position gained,1
+audi,2,12,Sprint Qualifying,Sprint Position,0
+audi,2,12,Sprint Qualifying,Sprint Not Classified,-10
+audi,2,13,Qualifying,Both Driver Q2,3
+audi,2,13,Qualifying,Qualifying Position,0
+audi,2,13,Race,Race Position,0
+audi,2,13,Race,Race Position lost,-1
+audi,2,14,Qualifying,Both Driver Q2,3
+audi,2,14,Qualifying,Qualifying Position,0
+audi,2,14,Race,Race Position,1
+audi,2,15,Qualifying,Qualifying Position,0
+audi,2,15,Qualifying,No Driver Q2,-1
+audi,2,15,Race,Race Position,0
+audi,2,15,Race,Race position gained,9
+audi,2,16,Qualifying,Qualifying Position,1
+audi,2,16,Qualifying,One Driver Q3,5
+audi,2,16,Race,Race Position,0
+audi,2,16,Race,Race Position lost,-4
+audi,2,17,Qualifying,Both Driver Q2,3
+audi,2,17,Qualifying,Qualifying Position,0
+audi,2,17,Race,Race Position,4
+audi,2,17,Race,Race not classified,-20
+audi,2,17,Race,Race position gained,2
+audi,2,17,Sprint Qualifying,Sprint position gained,5
+audi,2,17,Sprint Qualifying,Sprint Position,2
+audi,2,17,Sprint Qualifying,Sprint Not Classified,-10
+audi,2,18,Qualifying,Both Driver Q2,3
+audi,2,18,Qualifying,Qualifying Position,0
+audi,2,18,Race,Race Position,0
+audi,2,18,Race,Race position gained,8
+audi,2,19,Qualifying,Qualifying Position,1
+audi,2,19,Qualifying,One Driver Q3,5
+audi,2,19,Race,Race Position,4
+audi,2,19,Race,Race position gained,1
+audi,2,20,Qualifying,Qualifying Position,5
+audi,2,20,Qualifying,One Driver Q3,5
+audi,2,20,Race,Race Position,1
+audi,2,20,Race,Race Position lost,-3
+audi,2,21,Qualifying,Both Driver Q2,3
+audi,2,21,Qualifying,Qualifying Position,0
+audi,2,21,Race,Race Position,0
+audi,2,21,Race,Race position gained,2
+audi,2,22,Qualifying,Both Driver Q2,3
+audi,2,22,Qualifying,Qualifying Position,0
+audi,2,22,Race,Race Position,1
+audi,2,22,Race,Race position gained,6
+cadillac,2,1,Qualifying,Qualifying Position,0
+cadillac,2,1,Qualifying,No Driver Q2,-1
+cadillac,2,1,Race,Race Position,0
+cadillac,2,1,Race,Race not classified,-20
+cadillac,2,1,Race,Race position gained,2
+cadillac,2,2,Qualifying,Qualifying Position,0
+cadillac,2,2,Qualifying,No Driver Q2,-1
+cadillac,2,2,Race,Race Position,0
+cadillac,2,2,Race,Race position gained,12
+cadillac,2,2,Sprint Qualifying,Sprint position gained,2
+cadillac,2,2,Sprint Qualifying,Sprint Position,0
+cadillac,2,2,Sprint Qualifying,Sprint Not Classified,-10
+cadillac,2,3,Qualifying,Qualifying Position,0
+cadillac,2,3,Qualifying,No Driver Q2,-1
+cadillac,2,3,Race,Race Position,0
+cadillac,2,3,Race,Race position gained,3
+cadillac,2,4,Qualifying,Qualifying Position,0
+cadillac,2,4,Qualifying,No Driver Q2,-1
+cadillac,2,4,Race,Race Position,0
+cadillac,2,4,Race,Race position gained,5
+cadillac,2,4,Sprint Qualifying,Sprint position gained,1
+cadillac,2,4,Sprint Qualifying,Sprint Position,0
+cadillac,2,5,Qualifying,Qualifying Position,0
+cadillac,2,5,Qualifying,No Driver Q2,-1
+cadillac,2,5,Race,Race Position,0
+cadillac,2,5,Race,Race not classified,-20
+cadillac,2,5,Race,Race position gained,5
+cadillac,2,5,Sprint Qualifying,Sprint position gained,6
+cadillac,2,5,Sprint Qualifying,Sprint Position,0
+cadillac,2,6,Qualifying,Qualifying Position,0
+cadillac,2,6,Qualifying,No Driver Q2,-1
+cadillac,2,6,Race,Race Position,0
+cadillac,2,6,Race,Race not classified,-20
+cadillac,2,6,Race,Race position gained,3
+cadillac,2,7,Qualifying,Qualifying Position,0
+cadillac,2,7,Qualifying,No Driver Q2,-1
+cadillac,2,7,Race,Race Position,0
+cadillac,2,7,Race,Race not classified,-20
+cadillac,2,7,Race,Race position gained,5
+cadillac,2,8,Qualifying,Qualifying Position,0
+cadillac,2,8,Qualifying,No Driver Q2,-1
+cadillac,2,8,Race,Race Position,0
+cadillac,2,8,Race,Race not classified,-40
+cadillac,2,9,Qualifying,Qualifying Position,0
+cadillac,2,9,Qualifying,No Driver Q2,-1
+cadillac,2,9,Race,Race Position,0
+cadillac,2,9,Race,Race position gained,8
+cadillac,2,9,Sprint Qualifying,Sprint Position lost,-4
+cadillac,2,9,Sprint Qualifying,Sprint Position,0
+cadillac,2,10,Qualifying,Qualifying Position,0
+cadillac,2,10,Qualifying,No Driver Q2,-1
+cadillac,2,10,Race,Race Position,0
+cadillac,2,10,Race,Race not classified,-20
+cadillac,2,10,Race,Race Position lost,-1
+cadillac,2,11,Qualifying,Qualifying Position,0
+cadillac,2,11,Qualifying,No Driver Q2,-1
+cadillac,2,11,Race,Race Position,0
+cadillac,2,11,Race,Race not classified,-40
+cadillac,2,12,Qualifying,Qualifying Position,0
+cadillac,2,12,Qualifying,No Driver Q2,-1
+cadillac,2,12,Race,Race Position,0
+cadillac,2,12,Race,Race not classified,-20
+cadillac,2,12,Race,Race position gained,7
+cadillac,2,12,Sprint Qualifying,Sprint Position lost,-1
+cadillac,2,12,Sprint Qualifying,Sprint Position,0
+cadillac,2,13,Qualifying,Qualifying Position,0
+cadillac,2,13,Qualifying,No Driver Q2,-1
+cadillac,2,13,Race,Race Position,0
+cadillac,2,13,Race,Race Position lost,-4
+cadillac,2,14,Qualifying,Qualifying Position,0
+cadillac,2,14,Qualifying,No Driver Q2,-1
+cadillac,2,14,Race,Race Position,0
+cadillac,2,14,Race,Race not classified,-20
+cadillac,2,14,Race,Race position gained,1
+cadillac,2,15,Qualifying,Qualifying Position,0
+cadillac,2,15,Qualifying,No Driver Q2,-1
+cadillac,2,15,Race,Race Position,0
+cadillac,2,15,Race,Race position gained,9
+cadillac,2,16,Qualifying,Qualifying Position,0
+cadillac,2,16,Qualifying,No Driver Q2,-1
+cadillac,2,16,Race,Race Position,0
+cadillac,2,16,Race,Race not classified,-20
+cadillac,2,16,Race,Race position gained,1
+cadillac,2,17,Qualifying,Qualifying Position,0
+cadillac,2,17,Qualifying,No Driver Q2,-1
+cadillac,2,17,Race,Race Position,0
+cadillac,2,17,Race,Race Position lost,-1
+cadillac,2,17,Sprint Qualifying,Sprint Position,0
+cadillac,2,17,Sprint Qualifying,Sprint Not Classified,-20
+cadillac,2,18,Qualifying,Qualifying Position,0
+cadillac,2,18,Qualifying,No Driver Q2,-1
+cadillac,2,18,Race,Race Position,0
+cadillac,2,18,Race,Race not classified,-20
+cadillac,2,18,Race,Race Position lost,-1
+cadillac,2,19,Qualifying,Qualifying Position,0
+cadillac,2,19,Qualifying,No Driver Q2,-1
+cadillac,2,19,Race,Race Position,0
+cadillac,2,19,Race,Race not classified,-20
+cadillac,2,19,Race,Race position gained,4
+cadillac,2,20,Qualifying,Qualifying Position,0
+cadillac,2,20,Qualifying,No Driver Q2,-1
+cadillac,2,20,Race,Race Position,0
+cadillac,2,20,Race,Race not classified,-20
+cadillac,2,20,Race,Race position gained,4
+cadillac,2,21,Qualifying,Qualifying Position,0
+cadillac,2,21,Qualifying,No Driver Q2,-1
+cadillac,2,21,Race,Race Position,0
+cadillac,2,21,Race,Race not classified,-20
+cadillac,2,21,Race,Race position gained,1
+cadillac,2,22,Qualifying,Qualifying Position,0
+cadillac,2,22,Qualifying,No Driver Q2,-1
+cadillac,2,22,Race,Race Position,0
+cadillac,2,22,Race,Race position gained,6
+bearman,1,1,Qualifying,Qualifying Position,0
+bearman,1,1,Race,Race Position,6
+bearman,1,1,Race,Race position gained,5
+bearman,1,2,Qualifying,Qualifying Position,1
+bearman,1,2,Race,Race Position,10
+bearman,1,2,Race,Race position gained,5
+bearman,1,2,Sprint Qualifying,Sprint position gained,1
+bearman,1,2,Sprint Qualifying,Sprint Position,1
+bearman,1,3,Qualifying,Qualifying Position,0
+bearman,1,3,Race,Race not classified,-20
+bearman,1,4,Qualifying,Qualifying Position,0
+bearman,1,4,Race,Race Position,0
+bearman,1,4,Race,Race position gained,1
+bearman,1,4,Sprint Qualifying,Sprint position gained,1
+bearman,1,4,Sprint Qualifying,Sprint Position,0
+bearman,1,5,Qualifying,Qualifying Position,0
+bearman,1,5,Race,Race Position,1
+bearman,1,5,Race,Race position gained,6
+bearman,1,5,Sprint Qualifying,Sprint position gained,1
+bearman,1,5,Sprint Qualifying,Sprint Position,0
+bearman,1,6,Qualifying,Qualifying Position,0
+bearman,1,6,Race,Race not classified,-20
+bearman,1,7,Qualifying,Qualifying Position,0
+bearman,1,7,Race,Race Position,0
+bearman,1,7,Race,Race Position lost,-2
+bearman,1,8,Qualifying,Qualifying Position,0
+bearman,1,8,Race,Race Position,0
+bearman,1,8,Race,Race Position lost,-1
+bearman,1,9,Qualifying,Qualifying Position,0
+bearman,1,9,Race,Race Position,0
+bearman,1,9,Race,Race position gained,1
+bearman,1,9,Sprint Qualifying,Sprint position gained,2
+bearman,1,9,Sprint Qualifying,Sprint Position,0
+bearman,1,10,Qualifying,Qualifying Position,0
+bearman,1,10,Race,Race Position,0
+bearman,1,11,Qualifying,Qualifying Position,0
+bearman,1,11,Race,Race Position,0
+bearman,1,11,Race,Race Position lost,-2
+bearman,1,12,Qualifying,Qualifying Position,0
+bearman,1,12,Race,Race not classified,-20
+bearman,1,12,Sprint Qualifying,Sprint position gained,2
+bearman,1,12,Sprint Qualifying,Sprint Position,0
+bearman,1,13,Qualifying,Qualifying Position,0
+bearman,1,13,Race,Race Position,0
+bearman,1,13,Race,Race Position lost,-4
+bearman,1,14,Qualifying,QF not classified,-5
+bearman,1,14,Race,Race Position,0
+bearman,1,14,Race,Race position gained,6
+bearman,1,15,Qualifying,Qualifying Position,0
+bearman,1,15,Race,Race Position,2
+bearman,1,15,Race,Race position gained,1
+bearman,1,16,Qualifying,Qualifying Position,0
+bearman,1,16,Race,Race Position,0
+bearman,1,16,Race,Race position gained,2
+bearman,1,17,Qualifying,Qualifying Position,0
+bearman,1,17,Race,Race Position,0
+bearman,1,17,Race,Race Position lost,-1
+bearman,1,17,Sprint Qualifying,Sprint position gained,7
+bearman,1,17,Sprint Qualifying,Sprint Position,3
+bearman,1,18,Qualifying,Qualifying Position,0
+bearman,1,18,Race,Race not classified,-20
+bearman,1,19,Qualifying,Qualifying Position,0
+bearman,1,19,Race,Race not classified,-20
+bearman,1,20,Qualifying,Qualifying Position,3
+bearman,1,20,Race,Race Position,0
+bearman,1,20,Race,Race Position lost,-11
+bearman,1,21,Qualifying,QF not classified,-5
+bearman,1,21,Race,Race Position,0
+bearman,1,21,Race,Race position gained,9
+bearman,1,22,Qualifying,Qualifying Position,0
+bearman,1,22,Race,Race Position,0
+hadjar,1,1,Qualifying,Qualifying Position,8
+hadjar,1,1,Race,Race not classified,-20
+hadjar,1,2,Qualifying,Qualifying Position,2
+hadjar,1,2,Race,Race Position,4
+hadjar,1,2,Race,Race position gained,1
+hadjar,1,2,Sprint Qualifying,Sprint Position lost,-5
+hadjar,1,2,Sprint Qualifying,Sprint Position,0
+hadjar,1,3,Qualifying,Qualifying Position,3
+hadjar,1,3,Race,Race Position,0
+hadjar,1,3,Race,Race Position lost,-4
+hadjar,1,4,Qualifying,QF not classified,-5
+hadjar,1,4,Race,Race not classified,-20
+hadjar,1,4,Sprint Qualifying,Sprint Position,0
+hadjar,1,5,Qualifying,Qualifying Position,4
+hadjar,1,5,Race,Race Position,10
+hadjar,1,5,Race,Race position gained,2
+hadjar,1,5,Sprint Qualifying,Sprint Position lost,-10
+hadjar,1,5,Sprint Qualifying,Sprint Position,0
+hadjar,1,6,Qualifying,Qualifying Position,6
+hadjar,1,6,Race,Race Position,15
+hadjar,1,6,Race,Race position gained,2
+hadjar,1,7,Qualifying,Qualifying Position,5
+hadjar,1,7,Race,Race Position,8
+hadjar,1,8,Qualifying,Qualifying Position,3
+hadjar,1,8,Race,Race Position,8
+hadjar,1,8,Race,Race position gained,2
+hadjar,1,9,Qualifying,Qualifying Position,6
+hadjar,1,9,Race,Race Position,10
+hadjar,1,9,Sprint Qualifying,Sprint Position lost,-1
+hadjar,1,9,Sprint Qualifying,Sprint Position,0
+hadjar,1,10,Qualifying,Qualifying Position,1
+hadjar,1,10,Race,Race Position,8
+hadjar,1,10,Race,Race position gained,15
+hadjar,1,11,Qualifying,Qualifying Position,3
+hadjar,1,11,Race,Race Position,8
+hadjar,1,11,Race,Race position gained,2
+hadjar,1,15,Qualifying,Qualifying Position,7
+hadjar,1,15,Race,Race Position,15
+hadjar,1,15,Race,Race position gained,1
+hadjar,1,16,Qualifying,Qualifying Position,8
+hadjar,1,16,Race,Race Position,10
+hadjar,1,16,Race,Race position gained,3
+hadjar,1,17,Qualifying,QF not classified,-5
+hadjar,1,17,Race,Race Position,1
+hadjar,1,17,Race,Race position gained,12
+hadjar,1,17,Sprint Qualifying,Sprint Not Classified,-10
+hadjar,1,18,Qualifying,Qualifying Position,8
+hadjar,1,18,Race,Race Position,8
+hadjar,1,18,Race,Race Position lost,-3
+hadjar,1,19,Qualifying,Qualifying Position,4
+hadjar,1,19,Race,Race Position,2
+hadjar,1,19,Race,Race Position lost,-2
+hadjar,1,20,Qualifying,Qualifying Position,4
+hadjar,1,20,Race,Race Position,15
+hadjar,1,20,Race,Race position gained,2
+hadjar,1,21,Qualifying,Qualifying Position,6
+hadjar,1,21,Race,Race Position,0
+hadjar,1,21,Race,Race Position lost,-11
+hadjar,1,22,Qualifying,Qualifying Position,6
+hadjar,1,22,Race,Race Position,4
+hadjar,1,22,Race,Race Position lost,-3
+bortoleto,1,1,Qualifying,Qualifying Position,1
+bortoleto,1,1,Race,Race Position,2
+bortoleto,1,1,Race,Race position gained,1
+bortoleto,1,2,Qualifying,Qualifying Position,0
+bortoleto,1,2,Race,Race not classified,-20
+bortoleto,1,2,Sprint Qualifying,Sprint position gained,1
+bortoleto,1,2,Sprint Qualifying,Sprint Position,0
+bortoleto,1,3,Qualifying,Qualifying Position,2
+bortoleto,1,3,Race,Race Position,0
+bortoleto,1,3,Race,Race Position lost,-4
+bortoleto,1,4,Qualifying,Qualifying Position,0
+bortoleto,1,4,Race,Race Position,0
+bortoleto,1,4,Race,Race position gained,9
+bortoleto,1,4,Sprint Qualifying,DQ Sprint,-10
+bortoleto,1,5,Qualifying,Qualifying Position,0
+bortoleto,1,5,Race,Race Position,0
+bortoleto,1,5,Sprint Qualifying,Sprint Position,0
+bortoleto,1,6,Qualifying,Qualifying Position,0
+bortoleto,1,6,Race,Race Position,0
+bortoleto,1,6,Race,Race position gained,5
+bortoleto,1,7,Qualifying,Qualifying Position,0
+bortoleto,1,7,Race,Race Position,0
+bortoleto,1,7,Race,Race position gained,1
+bortoleto,1,8,Qualifying,Qualifying Position,0
+bortoleto,1,8,Race,Race Position,0
+bortoleto,1,8,Race,Race position gained,1
+bortoleto,1,9,Qualifying,Qualifying Position,0
+bortoleto,1,9,Race,Race Position,4
+bortoleto,1,9,Race,Race position gained,3
+bortoleto,1,9,Sprint Qualifying,Sprint Position lost,-1
+bortoleto,1,9,Sprint Qualifying,Sprint Position,0
+bortoleto,1,10,Qualifying,Qualifying Position,2
+bortoleto,1,10,Race,Race Position,4
+bortoleto,1,11,Qualifying,Qualifying Position,0
+bortoleto,1,11,Race,Race Position,0
+bortoleto,1,11,Race,Race position gained,3
+bortoleto,1,12,Qualifying,Qualifying Position,2
+bortoleto,1,12,Race,Race Position,0
+bortoleto,1,12,Race,Race Position lost,-4
+bortoleto,1,12,Sprint Qualifying,Sprint Position,0
+bortoleto,1,13,Qualifying,Qualifying Position,0
+bortoleto,1,13,Race,Race Position,0
+bortoleto,1,13,Race,Race Position lost,-1
+bortoleto,1,14,Qualifying,Qualifying Position,0
+bortoleto,1,14,Race,Race Position,0
+bortoleto,1,14,Race,Race Position lost,-1
+bortoleto,1,15,Qualifying,Qualifying Position,0
+bortoleto,1,15,Race,Race Position,0
+bortoleto,1,15,Race,Race position gained,2
+bortoleto,1,16,Qualifying,Qualifying Position,1
+bortoleto,1,16,Race,Race Position,0
+bortoleto,1,16,Race,Race Position lost,-8
+bortoleto,1,17,Qualifying,Qualifying Position,0
+bortoleto,1,17,Race,Race not classified,-20
+bortoleto,1,17,Sprint Qualifying,Sprint Not Classified,-10
+bortoleto,1,18,Qualifying,Qualifying Position,0
+bortoleto,1,18,Race,Race Position,0
+bortoleto,1,18,Race,Race position gained,8
+bortoleto,1,19,Qualifying,Qualifying Position,0
+bortoleto,1,19,Race,Race Position,4
+bortoleto,1,19,Race,Race position gained,5
+bortoleto,1,20,Qualifying,Qualifying Position,0
+bortoleto,1,20,Race,Race Position,0
+bortoleto,1,20,Race,Race position gained,3
+bortoleto,1,21,Qualifying,Qualifying Position,0
+bortoleto,1,21,Race,Race Position,0
+bortoleto,1,21,Race,Race position gained,1
+bortoleto,1,22,Qualifying,Qualifying Position,0
+bortoleto,1,22,Race,Race Position,1
+bortoleto,1,22,Race,Race position gained,3
+colapinto,1,1,Qualifying,Qualifying Position,0
+colapinto,1,1,Race,Race Position,0
+colapinto,1,1,Race,Race position gained,2
+colapinto,1,2,Qualifying,Qualifying Position,0
+colapinto,1,2,Race,Race Position,1
+colapinto,1,2,Race,Race position gained,2
+colapinto,1,2,Sprint Qualifying,Sprint position gained,2
+colapinto,1,2,Sprint Qualifying,Sprint Position,0
+colapinto,1,3,Qualifying,Qualifying Position,0
+colapinto,1,3,Race,Race Position,0
+colapinto,1,3,Race,Race Position lost,-1
+colapinto,1,4,Qualifying,Qualifying Position,3
+colapinto,1,4,Race,Race Position,6
+colapinto,1,4,Race,Race position gained,1
+colapinto,1,4,Sprint Qualifying,Sprint Position lost,-2
+colapinto,1,4,Sprint Qualifying,Sprint Position,0
+colapinto,1,5,Qualifying,Qualifying Position,1
+colapinto,1,5,Race,Race Position,8
+colapinto,1,5,Race,Race position gained,4
+colapinto,1,5,Sprint Qualifying,Sprint position gained,4
+colapinto,1,5,Sprint Qualifying,Sprint Position,0
+colapinto,1,6,Qualifying,Qualifying Position,0
+colapinto,1,6,Race,Race Position,0
+colapinto,1,7,Qualifying,Qualifying Position,0
+colapinto,1,7,Race,Race Position,1
+colapinto,1,7,Race,Race position gained,3
+colapinto,1,8,Qualifying,Qualifying Position,0
+colapinto,1,8,Race,Race Position,0
+colapinto,1,8,Race,Race position gained,1
+colapinto,1,9,Qualifying,Qualifying Position,0
+colapinto,1,9,Race,Race Position,2
+colapinto,1,9,Race,Race position gained,10
+colapinto,1,9,Sprint Qualifying,Sprint position gained,2
+colapinto,1,9,Sprint Qualifying,Sprint Position,0
+colapinto,1,10,Qualifying,Qualifying Position,0
+colapinto,1,10,Race,Race Position,1
+colapinto,1,10,Race,Race position gained,1
+colapinto,1,11,Qualifying,Qualifying Position,0
+colapinto,1,11,Race,Race Position,0
+colapinto,1,11,Race,Race Position lost,-2
+colapinto,1,12,Qualifying,Qualifying Position,0
+colapinto,1,12,Race,Race Position,0
+colapinto,1,12,Sprint Qualifying,Sprint position gained,1
+colapinto,1,12,Sprint Qualifying,Sprint Position,0
+colapinto,1,13,Qualifying,Qualifying Position,3
+colapinto,1,13,Race,Race Position,2
+colapinto,1,13,Race,Race Position lost,-2
+colapinto,1,14,Qualifying,Qualifying Position,2
+colapinto,1,14,Race,Race Position,6
+colapinto,1,14,Race,Race position gained,2
+colapinto,1,15,Qualifying,Qualifying Position,1
+colapinto,1,15,Race,Race not classified,-20
+colapinto,1,16,Qualifying,Qualifying Position,0
+colapinto,1,16,Race,Race Position,0
+colapinto,1,16,Race,Race position gained,8
+colapinto,1,17,Qualifying,Qualifying Position,0
+colapinto,1,17,Race,Race not classified,-20
+colapinto,1,17,Sprint Qualifying,Sprint Not Classified,-10
+colapinto,1,18,Qualifying,Qualifying Position,0
+colapinto,1,18,Race,Race not classified,-20
+colapinto,1,19,Qualifying,Qualifying Position,0
+colapinto,1,19,Race,Race Position,0
+colapinto,1,19,Race,Race Position lost,-4
+colapinto,1,20,Qualifying,Qualifying Position,0
+colapinto,1,20,Race,Race Position,0
+colapinto,1,21,Qualifying,Qualifying Position,1
+colapinto,1,21,Race,Race Position,8
+colapinto,1,21,Race,Race position gained,3
+colapinto,1,22,Qualifying,Qualifying Position,0
+colapinto,1,22,Race,Race Position,0
+colapinto,1,22,Race,Race position gained,1
+lindblad,1,1,Qualifying,Qualifying Position,2
+lindblad,1,1,Race,Race Position,4
+lindblad,1,1,Race,Race position gained,1
+lindblad,1,2,Qualifying,Qualifying Position,0
+lindblad,1,2,Race,Race Position,0
+lindblad,1,2,Race,Race position gained,3
+lindblad,1,2,Sprint Qualifying,Sprint Not Classified,-10
+lindblad,1,3,Qualifying,Qualifying Position,1
+lindblad,1,3,Race,Race Position,0
+lindblad,1,3,Race,Race Position lost,-4
+lindblad,1,4,Qualifying,Qualifying Position,0
+lindblad,1,4,Race,Race Position,0
+lindblad,1,4,Race,Race position gained,2
+lindblad,1,4,Sprint Qualifying,Sprint Not Classified,-10
+lindblad,1,5,Qualifying,Qualifying Position,2
+lindblad,1,5,Race,Race not classified,-20
+lindblad,1,5,Sprint Qualifying,Sprint position gained,1
+lindblad,1,5,Sprint Qualifying,Sprint Position,1
+lindblad,1,6,Qualifying,Qualifying Position,0
+lindblad,1,6,Race,Race Position,8
+lindblad,1,6,Race,Race position gained,9
+lindblad,1,7,Qualifying,Qualifying Position,0
+lindblad,1,7,Race,Race Position,2
+lindblad,1,7,Race,Race position gained,2
+lindblad,1,8,Qualifying,Qualifying Position,1
+lindblad,1,8,Race,Race Position,1
+lindblad,1,9,Qualifying,Qualifying Position,2
+lindblad,1,9,Race,Race Position,6
+lindblad,1,9,Race,Race position gained,2
+lindblad,1,9,Sprint Qualifying,Sprint Position,0
+lindblad,1,10,Qualifying,Qualifying Position,3
+lindblad,1,10,Race,Race Position,2
+lindblad,1,10,Race,Race Position lost,-2
+lindblad,1,11,Qualifying,Qualifying Position,2
+lindblad,1,11,Race,Race Position,1
+lindblad,1,11,Race,Race Position lost,-1
+lindblad,1,12,Qualifying,Qualifying Position,1
+lindblad,1,12,Race,Race Position,0
+lindblad,1,12,Race,Race Position lost,-2
+lindblad,1,12,Sprint Qualifying,Sprint Position,0
+lindblad,1,13,Qualifying,Qualifying Position,1
+lindblad,1,13,Race,Race Position,4
+lindblad,1,13,Race,Race position gained,1
+lindblad,1,14,Qualifying,Qualifying Position,1
+lindblad,1,14,Race,Race Position,2
+lindblad,1,14,Race,Race position gained,1
+lindblad,1,15,Qualifying,Qualifying Position,0
+lindblad,1,15,Race,Race Position,6
+lindblad,1,15,Race,Race position gained,8
+lindblad,1,16,Qualifying,Qualifying Position,0
+lindblad,1,16,Race,Race Position,1
+lindblad,1,16,Race,Race position gained,12
+lindblad,1,17,Qualifying,Qualifying Position,1
+lindblad,1,17,Race,Race Position,0
+lindblad,1,17,Race,Race Position lost,-6
+lindblad,1,17,Sprint Qualifying,Sprint position gained,4
+lindblad,1,17,Sprint Qualifying,Sprint Position,0
+lindblad,1,18,Qualifying,Qualifying Position,2
+lindblad,1,18,Race,Race Position,0
+lindblad,1,18,Race,Race position gained,2
+lindblad,1,19,Qualifying,Qualifying Position,3
+lindblad,1,19,Race,Race not classified,-20
+lindblad,1,20,Qualifying,Qualifying Position,0
+lindblad,1,20,Race,Race Position,0
+lindblad,1,20,Race,Race position gained,7
+lindblad,1,21,Qualifying,Qualifying Position,5
+lindblad,1,21,Race,Race not classified,-20
+lindblad,1,22,Qualifying,Qualifying Position,3
+lindblad,1,22,Race,Race not classified,-20
+antonelli,1,1,Qualifying,Qualifying Position,9
+antonelli,1,1,Race,Race Position,18
+antonelli,1,2,Qualifying,Qualifying Position,10
+antonelli,1,2,Race,Race Position,25
+antonelli,1,2,Race,Race Fastest lap,10
+antonelli,1,2,Sprint Qualifying,Sprint Position lost,-3
+antonelli,1,2,Sprint Qualifying,Sprint Position,4
+antonelli,1,3,Qualifying,Qualifying Position,10
+antonelli,1,3,Race,Race Position,25
+antonelli,1,3,Race,Race Fastest lap,10
+antonelli,1,4,Qualifying,Qualifying Position,10
+antonelli,1,4,Race,Race Position,25
+antonelli,1,4,Sprint Qualifying,Sprint Position lost,-4
+antonelli,1,4,Sprint Qualifying,Sprint Position,3
+antonelli,1,5,Qualifying,Qualifying Position,9
+antonelli,1,5,Race,Race Position,25
+antonelli,1,5,Race,Race position gained,1
+antonelli,1,5,Race,Race Fastest lap,10
+antonelli,1,5,Sprint Qualifying,Sprint Fastest lap,5
+antonelli,1,5,Sprint Qualifying,Sprint Position lost,-1
+antonelli,1,5,Sprint Qualifying,Sprint Position,6
+antonelli,1,6,Qualifying,Qualifying Position,10
+antonelli,1,6,Race,Race Position,25
+antonelli,1,6,Race,Race Fastest lap,10
+antonelli,1,7,Qualifying,Qualifying Position,8
+antonelli,1,7,Race,Race Position,0
+antonelli,1,7,Race,Race Position lost,-13
+antonelli,1,8,Qualifying,Qualifying Position,7
+antonelli,1,8,Race,Race Position,15
+antonelli,1,8,Race,Race position gained,1
+antonelli,1,8,Race,Race Fastest lap,10
+antonelli,1,9,Qualifying,Qualifying Position,10
+antonelli,1,9,Race,Race Position,0
+antonelli,1,9,Race,Race Position lost,-14
+antonelli,1,9,Race,Race Fastest lap,10
+antonelli,1,9,Sprint Qualifying,Sprint Fastest lap,5
+antonelli,1,9,Sprint Qualifying,Sprint position gained,1
+antonelli,1,9,Sprint Qualifying,Sprint Position,8
+antonelli,1,10,Qualifying,Qualifying Position,10
+antonelli,1,10,Race,Race Position,25
+antonelli,1,11,Qualifying,Qualifying Position,7
+antonelli,1,11,Race,Race Position,15
+antonelli,1,11,Race,Race position gained,4
+antonelli,1,12,Qualifying,Qualifying Position,8
+antonelli,1,12,Race,Race Position,18
+antonelli,1,12,Race,Race position gained,1
+antonelli,1,12,Sprint Qualifying,Sprint position gained,1
+antonelli,1,12,Sprint Qualifying,Sprint Position,5
+antonelli,1,13,Qualifying,Qualifying Position,4
+antonelli,1,13,Race,Race Position,25
+antonelli,1,13,Race,Race position gained,18
+antonelli,1,13,Race,Race Fastest lap,10
+antonelli,1,14,Qualifying,Qualifying Position,9
+antonelli,1,14,Race,Race Position,25
+antonelli,1,14,Race,Race position gained,1
+antonelli,1,15,Qualifying,Qualifying Position,0
+antonelli,1,15,Race,Race Position,10
+antonelli,1,15,Race,Race position gained,11
+antonelli,1,16,Qualifying,Qualifying Position,7
+antonelli,1,16,Race,Race Position,18
+antonelli,1,16,Race,Race position gained,1
+antonelli,1,17,Qualifying,Qualifying Position,7
+antonelli,1,17,Race,Race Position,15
+antonelli,1,17,Race,Race position gained,1
+antonelli,1,17,Sprint Qualifying,Sprint position gained,3
+antonelli,1,17,Sprint Qualifying,Sprint Position,5
+antonelli,1,18,Qualifying,Qualifying Position,10
+antonelli,1,18,Race,Race Position,25
+antonelli,1,19,Qualifying,Qualifying Position,6
+antonelli,1,19,Race,Race Position,15
+antonelli,1,19,Race,Race position gained,1
+antonelli,1,20,Qualifying,Qualifying Position,8
+antonelli,1,20,Race,Race Position,10
+antonelli,1,20,Race,Race Position lost,-3
+antonelli,1,20,Race,Race Fastest lap,10
+antonelli,1,21,Qualifying,Qualifying Position,10
+antonelli,1,21,Race,Race Position,12
+antonelli,1,21,Race,Race position gained,2
+antonelli,1,22,Qualifying,Qualifying Position,9
+antonelli,1,22,Race,Race Position,25
+antonelli,1,22,Race,Race position gained,1
+antonelli,1,22,Race,Race Fastest lap,10
+hirakawa,1,19,Qualifying,Qualifying Position,0
+hirakawa,1,19,Race,Race Position,1
+hirakawa,1,19,Race,Race position gained,8
+camara,1,20,Qualifying,Qualifying Position,0
+camara,1,20,Race,Race Position,0
+camara,1,20,Race,Race Position lost,-9
+camara,1,21,Qualifying,Qualifying Position,0
+camara,1,21,Race,Race Position,0
+camara,1,21,Race,Race Position lost,-1
+camara,1,22,Qualifying,Qualifying Position,0
+camara,1,22,Race,Race Position,0
+camara,1,22,Race,Race position gained,2
+albon,1,1,Qualifying,Total,0.0
+albon,1,1,Race,Total,3.0
+albon,1,2,Qualifying,Total,0.0
+albon,1,2,Race,Total,-20.0
+albon,1,2,Sprint Qualifying,Total,6.0
+albon,1,3,Qualifying,Total,0.0
+albon,1,3,Race,Total,-3.0
+albon,1,4,Qualifying,Total,0.0
+albon,1,4,Race,Total,6.0
+albon,1,4,Sprint Qualifying,Total,0.0
+albon,1,5,Qualifying,Total,0.0
+albon,1,5,Race,Total,-20.0
+albon,1,5,Sprint Qualifying,Total,3.0
+albon,1,6,Qualifying,Total,0.0
+albon,1,6,Race,Total,7.0
+albon,1,7,Qualifying,Total,0.0
+albon,1,7,Race,Total,-20.0
+albon,1,8,Qualifying,Total,0.0
+albon,1,8,Race,Total,1.0
+albon,1,9,Qualifying,Total,0.0
+albon,1,9,Race,Total,-20.0
+albon,1,9,Sprint Qualifying,Total,4.0
+albon,1,10,Qualifying,Total,0.0
+albon,1,10,Race,Total,0.0
+albon,1,11,Qualifying,Total,0.0
+albon,1,11,Race,Total,2.0
+albon,1,12,Qualifying,Total,0.0
+albon,1,12,Race,Total,-1.0
+albon,1,12,Sprint Qualifying,Total,0.0
+albon,1,13,Qualifying,Total,0.0
+albon,1,13,Race,Total,3.0
+albon,1,14,Qualifying,Total,0.0
+albon,1,14,Race,Total,1.0
+albon,1,15,Qualifying,Total,0.0
+albon,1,15,Race,Total,-20.0
+albon,1,16,Qualifying,Total,0.0
+albon,1,16,Race,Total,-20.0
+albon,1,17,Qualifying,Total,0.0
+albon,1,17,Race,Total,-2.0
+albon,1,17,Sprint Qualifying,Total,-10.0
+albon,1,18,Qualifying,Total,0.0
+albon,1,18,Race,Total,0.0
+albon,1,19,Qualifying,Total,0.0
+albon,1,19,Race,Total,5.0
+albon,1,20,Qualifying,Total,1.0
+albon,1,20,Race,Total,-6.0
+albon,1,21,Qualifying,Total,0.0
+albon,1,21,Race,Total,-20.0
+albon,1,22,Qualifying,Total,0.0
+albon,1,22,Race,Total,0.0
+alonso,1,1,Qualifying,Total,0.0
+alonso,1,1,Race,Total,-20.0
+alonso,1,2,Qualifying,Total,0.0
+alonso,1,2,Race,Total,-20.0
+alonso,1,2,Sprint Qualifying,Total,1.0
+alonso,1,3,Qualifying,Total,0.0
+alonso,1,3,Race,Total,3.0
+alonso,1,4,Qualifying,Total,0.0
+alonso,1,4,Race,Total,2.0
+alonso,1,4,Sprint Qualifying,Total,5.0
+alonso,1,5,Qualifying,Total,0.0
+alonso,1,5,Race,Total,-20.0
+alonso,1,5,Sprint Qualifying,Total,-10.0
+alonso,1,6,Qualifying,Total,0.0
+alonso,1,6,Race,Total,12.0
+alonso,1,7,Qualifying,Total,0.0
+alonso,1,7,Race,Total,-20.0
+alonso,1,8,Qualifying,Total,0.0
+alonso,1,8,Race,Total,3.0
+alonso,1,9,Qualifying,Total,0.0
+alonso,1,9,Race,Total,3.0
+alonso,1,9,Sprint Qualifying,Total,0.0
+alonso,1,10,Qualifying,Total,0.0
+alonso,1,10,Race,Total,3.0
+alonso,1,11,Qualifying,Total,0.0
+alonso,1,11,Race,Total,2.0
+alonso,1,12,Qualifying,Total,0.0
+alonso,1,12,Race,Total,11.0
+alonso,1,12,Sprint Qualifying,Total,4.0
+alonso,1,13,Qualifying,Total,0.0
+alonso,1,13,Race,Total,-20.0
+alonso,1,14,Qualifying,Total,0.0
+alonso,1,14,Race,Total,0.0
+alonso,1,15,Qualifying,Total,0.0
+alonso,1,15,Race,Total,-20.0
+alonso,1,16,Qualifying,Total,0.0
+alonso,1,16,Race,Total,8.0
+alonso,1,17,Qualifying,Total,0.0
+alonso,1,17,Race,Total,4.0
+alonso,1,17,Sprint Qualifying,Total,4.0
+alonso,1,18,Qualifying,Total,0.0
+alonso,1,18,Race,Total,-4.0
+alonso,1,19,Qualifying,Total,0.0
+alonso,1,19,Race,Total,-20.0
+alonso,1,20,Qualifying,Total,2.0
+alonso,1,20,Race,Total,-4.0
+alonso,1,21,Qualifying,Total,0.0
+alonso,1,21,Race,Total,-1.0
+alonso,1,22,Qualifying,Total,0.0
+alonso,1,22,Race,Total,-20.0
+bottas,1,1,Qualifying,Total,0.0
+bottas,1,1,Race,Total,-20.0
+bottas,1,2,Qualifying,Total,0.0
+bottas,1,2,Race,Total,6.0
+bottas,1,2,Sprint Qualifying,Total,-10.0
+bottas,1,3,Qualifying,Total,0.0
+bottas,1,3,Race,Total,1.0
+bottas,1,4,Qualifying,Total,0.0
+bottas,1,4,Race,Total,1.0
+bottas,1,4,Sprint Qualifying,Total,0.0
+bottas,1,5,Qualifying,Total,0.0
+bottas,1,5,Race,Total,5.0
+bottas,1,5,Sprint Qualifying,Total,4.0
+bottas,1,6,Qualifying,Total,0.0
+bottas,1,6,Race,Total,-20.0
+bottas,1,7,Qualifying,Total,0.0
+bottas,1,7,Race,Total,-20.0
+bottas,1,8,Qualifying,Total,0.0
+bottas,1,8,Race,Total,-20.0
+bottas,1,9,Qualifying,Total,0.0
+bottas,1,9,Race,Total,2.0
+bottas,1,9,Sprint Qualifying,Total,0.0
+bottas,1,10,Qualifying,Total,0.0
+bottas,1,10,Race,Total,-1.0
+bottas,1,11,Qualifying,Total,0.0
+bottas,1,11,Race,Total,-20.0
+bottas,1,12,Qualifying,Total,0.0
+bottas,1,12,Race,Total,-20.0
+bottas,1,12,Sprint Qualifying,Total,0.0
+bottas,1,13,Qualifying,Total,0.0
+bottas,1,13,Race,Total,-3.0
+bottas,1,14,Qualifying,Total,0.0
+bottas,1,14,Race,Total,1.0
+bottas,1,15,Qualifying,Total,0.0
+bottas,1,15,Race,Total,3.0
+bottas,1,16,Qualifying,Total,0.0
+bottas,1,16,Race,Total,-20.0
+bottas,1,17,Qualifying,Total,0.0
+bottas,1,17,Race,Total,-1.0
+bottas,1,17,Sprint Qualifying,Total,-10.0
+bottas,1,18,Qualifying,Total,0.0
+bottas,1,18,Race,Total,-20.0
+bottas,1,19,Qualifying,Total,0.0
+bottas,1,19,Race,Total,-20.0
+bottas,1,20,Qualifying,Total,0.0
+bottas,1,20,Race,Total,-20.0
+bottas,1,21,Qualifying,Total,0.0
+bottas,1,21,Race,Total,1.0
+bottas,1,22,Qualifying,Total,0.0
+bottas,1,22,Race,Total,2.0
+gasly,1,1,Qualifying,Total,0.0
+gasly,1,1,Race,Total,5.0
+gasly,1,2,Qualifying,Total,4.0
+gasly,1,2,Race,Total,9.0
+gasly,1,2,Sprint Qualifying,Total,-4.0
+gasly,1,3,Qualifying,Total,4.0
+gasly,1,3,Race,Total,6.0
+gasly,1,4,Qualifying,Total,2.0
+gasly,1,4,Race,Total,-20.0
+gasly,1,4,Sprint Qualifying,Total,3.0
+gasly,1,5,Qualifying,Total,0.0
+gasly,1,5,Race,Total,10.0
+gasly,1,5,Sprint Qualifying,Total,0.0
+gasly,1,6,Qualifying,Total,2.0
+gasly,1,6,Race,Total,8.0
+gasly,1,7,Qualifying,Total,0.0
+gasly,1,7,Race,Total,13.0
+gasly,1,8,Qualifying,Total,0.0
+gasly,1,8,Race,Total,-2.0
+gasly,1,9,Qualifying,Total,0.0
+gasly,1,9,Race,Total,6.0
+gasly,1,9,Sprint Qualifying,Total,0.0
+gasly,1,10,Qualifying,Total,0.0
+gasly,1,10,Race,Total,-1.0
+gasly,1,11,Qualifying,Total,0.0
+gasly,1,11,Race,Total,0.0
+gasly,1,12,Qualifying,Total,0.0
+gasly,1,12,Race,Total,2.0
+gasly,1,12,Sprint Qualifying,Total,1.0
+gasly,1,13,Qualifying,Total,10.0
+gasly,1,13,Race,Total,0.0
+gasly,1,14,Qualifying,Total,0.0
+gasly,1,14,Race,Total,2.0
+gasly,1,15,Qualifying,Total,4.0
+gasly,1,15,Race,Total,-20.0
+gasly,1,16,Qualifying,Total,2.0
+gasly,1,16,Race,Total,-7.0
+gasly,1,17,Qualifying,Total,3.0
+gasly,1,17,Race,Total,-4.0
+gasly,1,17,Sprint Qualifying,Total,1.0
+gasly,1,18,Qualifying,Total,0.0
+gasly,1,18,Race,Total,1.0
+gasly,1,19,Qualifying,Total,2.0
+gasly,1,19,Race,Total,-8.0
+gasly,1,20,Qualifying,Total,0.0
+gasly,1,20,Race,Total,1.0
+gasly,1,21,Qualifying,Total,2.0
+gasly,1,21,Race,Total,13.0
+gasly,1,22,Qualifying,Total,0.0
+gasly,1,22,Race,Total,-2.0
+alpine,2,1,Qualifying,Total,3.0
+alpine,2,1,Race,Total,7.0
+alpine,2,2,Qualifying,Total,9.0
+alpine,2,2,Race,Total,12.0
+alpine,2,2,Sprint Qualifying,Total,-2.0
+alpine,2,3,Qualifying,Total,9.0
+alpine,2,3,Race,Total,5.0
+alpine,2,4,Qualifying,Total,15.0
+alpine,2,4,Race,Total,-13.0
+alpine,2,4,Sprint Qualifying,Total,1.0
+alpine,2,5,Qualifying,Total,6.0
+alpine,2,5,Race,Total,22.0
+alpine,2,5,Sprint Qualifying,Total,4.0
+alpine,2,6,Qualifying,Total,7.0
+alpine,2,6,Race,Total,8.0
+alpine,2,7,Qualifying,Total,3.0
+alpine,2,7,Race,Total,17.0
+alpine,2,8,Qualifying,Total,3.0
+alpine,2,8,Race,Total,-1.0
+alpine,2,9,Qualifying,Total,1.0
+alpine,2,9,Race,Total,18.0
+alpine,2,9,Sprint Qualifying,Total,2.0
+alpine,2,10,Qualifying,Total,3.0
+alpine,2,10,Race,Total,1.0
+alpine,2,11,Qualifying,Total,3.0
+alpine,2,11,Race,Total,-2.0
+alpine,2,12,Qualifying,Total,3.0
+alpine,2,12,Race,Total,2.0
+alpine,2,12,Sprint Qualifying,Total,2.0
+alpine,2,13,Qualifying,Total,23.0
+alpine,2,13,Race,Total,0.0
+alpine,2,14,Qualifying,Total,7.0
+alpine,2,14,Race,Total,10.0
+alpine,2,15,Qualifying,Total,15.0
+alpine,2,15,Race,Total,-40.0
+alpine,2,16,Qualifying,Total,7.0
+alpine,2,16,Race,Total,1.0
+alpine,2,17,Qualifying,Total,8.0
+alpine,2,17,Race,Total,-24.0
+alpine,2,17,Sprint Qualifying,Total,-9.0
+alpine,2,18,Qualifying,Total,3.0
+alpine,2,18,Race,Total,-19.0
+alpine,2,19,Qualifying,Total,7.0
+alpine,2,19,Race,Total,-12.0
+alpine,2,20,Qualifying,Total,-1.0
+alpine,2,20,Race,Total,1.0
+alpine,2,21,Qualifying,Total,13.0
+alpine,2,21,Race,Total,24.0
+alpine,2,22,Qualifying,Total,3.0
+alpine,2,22,Race,Total,-1.0
+astonmartin,2,1,Qualifying,Total,-6.0
+astonmartin,2,1,Race,Total,-40.0
+astonmartin,2,2,Qualifying,Total,-1.0
+astonmartin,2,2,Race,Total,-40.0
+astonmartin,2,2,Sprint Qualifying,Total,2.0
+astonmartin,2,3,Qualifying,Total,-1.0
+astonmartin,2,3,Race,Total,-17.0
+astonmartin,2,4,Qualifying,Total,-1.0
+astonmartin,2,4,Race,Total,3.0
+astonmartin,2,4,Sprint Qualifying,Total,9.0
+astonmartin,2,5,Qualifying,Total,-1.0
+astonmartin,2,5,Race,Total,-13.0
+astonmartin,2,5,Sprint Qualifying,Total,-9.0
+astonmartin,2,6,Qualifying,Total,-1.0
+astonmartin,2,6,Race,Total,-8.0
+astonmartin,2,7,Qualifying,Total,-1.0
+astonmartin,2,7,Race,Total,-40.0
+astonmartin,2,8,Qualifying,Total,-1.0
+astonmartin,2,8,Race,Total,-17.0
+astonmartin,2,9,Qualifying,Total,-1.0
+astonmartin,2,9,Race,Total,6.0
+astonmartin,2,9,Sprint Qualifying,Total,0.0
+astonmartin,2,10,Qualifying,Total,-1.0
+astonmartin,2,10,Race,Total,-17.0
+astonmartin,2,11,Qualifying,Total,1.0
+astonmartin,2,11,Race,Total,9.0
+astonmartin,2,12,Qualifying,Total,-1.0
+astonmartin,2,12,Race,Total,-9.0
+astonmartin,2,12,Sprint Qualifying,Total,5.0
+astonmartin,2,13,Qualifying,Total,-1.0
+astonmartin,2,13,Race,Total,-40.0
+astonmartin,2,14,Qualifying,Total,-6.0
+astonmartin,2,14,Race,Total,-20.0
+astonmartin,2,15,Qualifying,Total,-1.0
+astonmartin,2,15,Race,Total,-40.0
+astonmartin,2,16,Qualifying,Total,3.0
+astonmartin,2,16,Race,Total,10.0
+astonmartin,2,17,Qualifying,Total,-1.0
+astonmartin,2,17,Race,Total,-16.0
+astonmartin,2,17,Sprint Qualifying,Total,-6.0
+astonmartin,2,18,Qualifying,Total,1.0
+astonmartin,2,18,Race,Total,3.0
+astonmartin,2,19,Qualifying,Total,-1.0
+astonmartin,2,19,Race,Total,-40.0
+astonmartin,2,20,Qualifying,Total,7.0
+astonmartin,2,20,Race,Total,-24.0
+astonmartin,2,21,Qualifying,Total,-1.0
+astonmartin,2,21,Race,Total,3.0
+astonmartin,2,22,Qualifying,Total,-1.0
+astonmartin,2,22,Race,Total,-40.0
+ferrari,2,1,Qualifying,Total,21.0
+ferrari,2,1,Race,Total,31.0
+ferrari,2,2,Qualifying,Total,25.0
+ferrari,2,2,Race,Total,27.0
+ferrari,2,2,Sprint Qualifying,Total,23.0
+ferrari,2,3,Qualifying,Total,22.0
+ferrari,2,3,Race,Total,24.0
+ferrari,2,4,Qualifying,Total,23.0
+ferrari,2,4,Race,Total,7.0
+ferrari,2,4,Sprint Qualifying,Total,9.0
+ferrari,2,5,Qualifying,Total,19.0
+ferrari,2,5,Race,Total,37.0
+ferrari,2,5,Sprint Qualifying,Total,7.0
+ferrari,2,6,Qualifying,Total,25.0
+ferrari,2,6,Race,Total,-1.0
+ferrari,2,7,Qualifying,Total,20.0
+ferrari,2,7,Race,Total,31.0
+ferrari,2,8,Qualifying,Total,27.0
+ferrari,2,8,Race,Total,6.0
+ferrari,2,9,Qualifying,Total,27.0
+ferrari,2,9,Race,Total,41.0
+ferrari,2,9,Sprint Qualifying,Total,9.0
+ferrari,2,10,Qualifying,Total,21.0
+ferrari,2,10,Race,Total,33.0
+ferrari,2,11,Qualifying,Total,27.0
+ferrari,2,11,Race,Total,30.0
+ferrari,2,12,Qualifying,Total,21.0
+ferrari,2,12,Race,Total,34.0
+ferrari,2,12,Sprint Qualifying,Total,10.0
+ferrari,2,13,Qualifying,Total,23.0
+ferrari,2,13,Race,Total,-14.0
+ferrari,2,14,Qualifying,Total,23.0
+ferrari,2,14,Race,Total,-7.0
+ferrari,2,15,Qualifying,Total,24.0
+ferrari,2,15,Race,Total,18.0
+ferrari,2,16,Qualifying,Total,25.0
+ferrari,2,16,Race,Total,26.0
+ferrari,2,17,Qualifying,Total,27.0
+ferrari,2,17,Race,Total,33.0
+ferrari,2,17,Sprint Qualifying,Total,22.0
+ferrari,2,18,Qualifying,Total,23.0
+ferrari,2,18,Race,Total,43.0
+ferrari,2,19,Qualifying,Total,28.0
+ferrari,2,19,Race,Total,38.0
+ferrari,2,20,Qualifying,Total,12.0
+ferrari,2,20,Race,Total,23.0
+ferrari,2,21,Qualifying,Total,3.0
+ferrari,2,21,Race,Total,11.0
+ferrari,2,22,Qualifying,Total,16.0
+ferrari,2,22,Race,Total,17.0
+haas,2,1,Qualifying,Total,3.0
+haas,2,1,Race,Total,13.0
+haas,2,2,Qualifying,Total,6.0
+haas,2,2,Race,Total,14.0
+haas,2,2,Sprint Qualifying,Total,4.0
+haas,2,3,Qualifying,Total,1.0
+haas,2,3,Race,Total,-17.0
+haas,2,4,Qualifying,Total,3.0
+haas,2,4,Race,Total,2.0
+haas,2,4,Sprint Qualifying,Total,6.0
+haas,2,5,Qualifying,Total,1.0
+haas,2,5,Race,Total,10.0
+haas,2,5,Sprint Qualifying,Total,2.0
+haas,2,6,Qualifying,Total,-1.0
+haas,2,6,Race,Total,-10.0
+haas,2,7,Qualifying,Total,1.0
+haas,2,7,Race,Total,2.0
+haas,2,8,Qualifying,Total,3.0
+haas,2,8,Race,Total,-2.0
+haas,2,9,Qualifying,Total,1.0
+haas,2,9,Race,Total,5.0
+haas,2,9,Sprint Qualifying,Total,3.0
+haas,2,10,Qualifying,Total,1.0
+haas,2,10,Race,Total,-1.0
+haas,2,11,Qualifying,Total,1.0
+haas,2,11,Race,Total,-3.0
+haas,2,12,Qualifying,Total,1.0
+haas,2,12,Race,Total,-40.0
+haas,2,12,Sprint Qualifying,Total,3.0
+haas,2,13,Qualifying,Total,3.0
+haas,2,13,Race,Total,-6.0
+haas,2,14,Qualifying,Total,-4.0
+haas,2,14,Race,Total,8.0
+haas,2,15,Qualifying,Total,3.0
+haas,2,15,Race,Total,12.0
+haas,2,16,Qualifying,Total,-1.0
+haas,2,16,Race,Total,4.0
+haas,2,17,Qualifying,Total,3.0
+haas,2,17,Race,Total,-2.0
+haas,2,17,Sprint Qualifying,Total,16.0
+haas,2,18,Qualifying,Total,1.0
+haas,2,18,Race,Total,-19.0
+haas,2,19,Qualifying,Total,1.0
+haas,2,19,Race,Total,-11.0
+haas,2,20,Qualifying,Total,8.0
+haas,2,20,Race,Total,-20.0
+haas,2,21,Qualifying,Total,-6.0
+haas,2,21,Race,Total,8.0
+haas,2,22,Qualifying,Total,3.0
+haas,2,22,Race,Total,2.0
+mclaren,2,1,Qualifying,Total,21.0
+mclaren,2,1,Race,Total,-9.0
+mclaren,2,2,Qualifying,Total,21.0
+mclaren,2,2,Race,Total,-40.0
+mclaren,2,2,Sprint Qualifying,Total,6.0
+mclaren,2,3,Qualifying,Total,24.0
+mclaren,2,3,Race,Total,29.0
+mclaren,2,4,Qualifying,Total,21.0
+mclaren,2,4,Race,Total,49.0
+mclaren,2,4,Sprint Qualifying,Total,21.0
+mclaren,2,5,Qualifying,Total,25.0
+mclaren,2,5,Race,Total,-27.0
+mclaren,2,5,Sprint Qualifying,Total,13.0
+mclaren,2,6,Qualifying,Total,17.0
+mclaren,2,6,Race,Total,-5.0
+mclaren,2,7,Qualifying,Total,21.0
+mclaren,2,7,Race,Total,28.0
+mclaren,2,8,Qualifying,Total,19.0
+mclaren,2,8,Race,Total,20.0
+mclaren,2,9,Qualifying,Total,18.0
+mclaren,2,9,Race,Total,11.0
+mclaren,2,9,Sprint Qualifying,Total,11.0
+mclaren,2,10,Qualifying,Total,22.0
+mclaren,2,10,Race,Total,33.0
+mclaren,2,11,Qualifying,Total,26.0
+mclaren,2,11,Race,Total,5.0
+mclaren,2,12,Qualifying,Total,27.0
+mclaren,2,12,Race,Total,31.0
+mclaren,2,12,Sprint Qualifying,Total,13.0
+mclaren,2,13,Qualifying,Total,20.0
+mclaren,2,13,Race,Total,27.0
+mclaren,2,14,Qualifying,Total,24.0
+mclaren,2,14,Race,Total,16.0
+mclaren,2,15,Qualifying,Total,24.0
+mclaren,2,15,Race,Total,-30.0
+mclaren,2,16,Qualifying,Total,19.0
+mclaren,2,16,Race,Total,6.0
+mclaren,2,17,Qualifying,Total,20.0
+mclaren,2,17,Race,Total,24.0
+mclaren,2,17,Sprint Qualifying,Total,-12.0
+mclaren,2,18,Qualifying,Total,17.0
+mclaren,2,18,Race,Total,19.0
+mclaren,2,19,Qualifying,Total,10.0
+mclaren,2,19,Race,Total,10.0
+mclaren,2,20,Qualifying,Total,15.0
+mclaren,2,20,Race,Total,37.0
+mclaren,2,21,Qualifying,Total,21.0
+mclaren,2,21,Race,Total,48.0
+mclaren,2,22,Qualifying,Total,25.0
+mclaren,2,22,Race,Total,24.0
+mercedes,2,1,Qualifying,Total,29.0
+mercedes,2,1,Race,Total,43.0
+mercedes,2,2,Qualifying,Total,29.0
+mercedes,2,2,Race,Total,53.0
+mercedes,2,2,Sprint Qualifying,Total,9.0
+mercedes,2,3,Qualifying,Total,29.0
+mercedes,2,3,Race,Total,45.0
+mercedes,2,4,Qualifying,Total,26.0
+mercedes,2,4,Race,Total,38.0
+mercedes,2,4,Sprint Qualifying,Total,6.0
+mercedes,2,5,Qualifying,Total,29.0
+mercedes,2,5,Race,Total,16.0
+mercedes,2,5,Sprint Qualifying,Total,18.0
+mercedes,2,6,Qualifying,Total,25.0
+mercedes,2,6,Race,Total,29.0
+mercedes,2,7,Qualifying,Total,28.0
+mercedes,2,7,Race,Total,4.0
+mercedes,2,8,Qualifying,Total,27.0
+mercedes,2,8,Race,Total,51.0
+mercedes,2,9,Qualifying,Total,27.0
+mercedes,2,9,Race,Total,16.0
+mercedes,2,9,Sprint Qualifying,Total,20.0
+mercedes,2,10,Qualifying,Total,27.0
+mercedes,2,10,Race,Total,5.0
+mercedes,2,11,Qualifying,Total,21.0
+mercedes,2,11,Race,Total,24.0
+mercedes,2,12,Qualifying,Total,27.0
+mercedes,2,12,Race,Total,33.0
+mercedes,2,12,Sprint Qualifying,Total,14.0
+mercedes,2,13,Qualifying,Total,23.0
+mercedes,2,13,Race,Total,71.0
+mercedes,2,14,Qualifying,Total,24.0
+mercedes,2,14,Race,Total,47.0
+mercedes,2,15,Qualifying,Total,15.0
+mercedes,2,15,Race,Total,56.0
+mercedes,2,16,Qualifying,Total,20.0
+mercedes,2,16,Race,Total,6.0
+mercedes,2,17,Qualifying,Total,22.0
+mercedes,2,17,Race,Total,28.0
+mercedes,2,17,Sprint Qualifying,Total,-2.0
+mercedes,2,18,Qualifying,Total,25.0
+mercedes,2,18,Race,Total,27.0
+mercedes,2,19,Qualifying,Total,25.0
+mercedes,2,19,Race,Total,20.0
+mercedes,2,20,Qualifying,Total,27.0
+mercedes,2,20,Race,Total,32.0
+mercedes,2,21,Qualifying,Total,28.0
+mercedes,2,21,Race,Total,9.0
+mercedes,2,22,Qualifying,Total,29.0
+mercedes,2,22,Race,Total,53.0
+redbull,2,1,Qualifying,Total,8.0
+redbull,2,1,Race,Total,12.0
+redbull,2,2,Qualifying,Total,15.0
+redbull,2,2,Race,Total,-15.0
+redbull,2,2,Sprint Qualifying,Total,-6.0
+redbull,2,3,Qualifying,Total,8.0
+redbull,2,3,Race,Total,3.0
+redbull,2,4,Qualifying,Total,4.0
+redbull,2,4,Race,Total,-13.0
+redbull,2,4,Sprint Qualifying,Total,4.0
+redbull,2,5,Qualifying,Total,19.0
+redbull,2,5,Race,Total,30.0
+redbull,2,5,Sprint Qualifying,Total,-8.0
+redbull,2,6,Qualifying,Total,25.0
+redbull,2,6,Race,Total,-3.0
+redbull,2,7,Qualifying,Total,21.0
+redbull,2,7,Race,Total,21.0
+redbull,2,8,Qualifying,Total,19.0
+redbull,2,8,Race,Total,31.0
+redbull,2,9,Qualifying,Total,20.0
+redbull,2,9,Race,Total,-3.0
+redbull,2,9,Sprint Qualifying,Total,-1.0
+redbull,2,10,Qualifying,Total,20.0
+redbull,2,10,Race,Total,37.0
+redbull,2,11,Qualifying,Total,18.0
+redbull,2,11,Race,Total,30.0
+redbull,2,12,Qualifying,Total,17.0
+redbull,2,12,Race,Total,-13.0
+redbull,2,12,Sprint Qualifying,Total,3.0
+redbull,2,13,Qualifying,Total,10.0
+redbull,2,13,Race,Total,25.0
+redbull,2,14,Qualifying,Total,21.0
+redbull,2,14,Race,Total,29.0
+redbull,2,15,Qualifying,Total,20.0
+redbull,2,15,Race,Total,40.0
+redbull,2,16,Qualifying,Total,28.0
+redbull,2,16,Race,Total,48.0
+redbull,2,17,Qualifying,Total,10.0
+redbull,2,17,Race,Total,38.0
+redbull,2,17,Sprint Qualifying,Total,-2.0
+redbull,2,18,Qualifying,Total,27.0
+redbull,2,18,Race,Total,19.0
+redbull,2,19,Qualifying,Total,21.0
+redbull,2,19,Race,Total,29.0
+redbull,2,20,Qualifying,Total,9.0
+redbull,2,20,Race,Total,54.0
+redbull,2,21,Qualifying,Total,25.0
+redbull,2,21,Race,Total,14.0
+redbull,2,22,Qualifying,Total,21.0
+redbull,2,22,Race,Total,15.0
+hamilton,1,1,Qualifying,Total,4.0
+hamilton,1,1,Race,Total,15.0
+hamilton,1,2,Qualifying,Total,8.0
+hamilton,1,2,Race,Total,15.0
+hamilton,1,2,Sprint Qualifying,Total,7.0
+hamilton,1,3,Qualifying,Total,5.0
+hamilton,1,3,Race,Total,8.0
+hamilton,1,4,Qualifying,Total,5.0
+hamilton,1,4,Race,Total,8.0
+hamilton,1,4,Sprint Qualifying,Total,2.0
+hamilton,1,5,Qualifying,Total,6.0
+hamilton,1,5,Race,Total,21.0
+hamilton,1,5,Sprint Qualifying,Total,2.0
+hamilton,1,6,Qualifying,Total,8.0
+hamilton,1,6,Race,Total,19.0
+hamilton,1,7,Qualifying,Total,9.0
+hamilton,1,7,Race,Total,36.0
+hamilton,1,8,Qualifying,Total,8.0
+hamilton,1,8,Race,Total,8.0
+hamilton,1,9,Qualifying,Total,8.0
+hamilton,1,9,Race,Total,15.0
+hamilton,1,9,Sprint Qualifying,Total,6.0
+hamilton,1,10,Qualifying,Total,5.0
+hamilton,1,10,Race,Total,13.0
+hamilton,1,11,Qualifying,Total,9.0
+hamilton,1,11,Race,Total,10.0
+hamilton,1,12,Qualifying,Total,6.0
+hamilton,1,12,Race,Total,13.0
+hamilton,1,12,Sprint Qualifying,Total,2.0
+hamilton,1,13,Qualifying,Total,6.0
+hamilton,1,13,Race,Total,6.0
+hamilton,1,14,Qualifying,Total,7.0
+hamilton,1,14,Race,Total,-20.0
+hamilton,1,15,Qualifying,Total,5.0
+hamilton,1,15,Race,Total,8.0
+hamilton,1,16,Qualifying,Total,9.0
+hamilton,1,16,Race,Total,14.0
+hamilton,1,17,Qualifying,Total,8.0
+hamilton,1,17,Race,Total,5.0
+hamilton,1,17,Sprint Qualifying,Total,16.0
+hamilton,1,18,Qualifying,Total,6.0
+hamilton,1,18,Race,Total,13.0
+hamilton,1,19,Qualifying,Total,10.0
+hamilton,1,19,Race,Total,27.0
+hamilton,1,20,Qualifying,Total,0.0
+hamilton,1,20,Race,Total,13.0
+hamilton,1,21,Qualifying,Total,0.0
+hamilton,1,21,Race,Total,10.0
+hamilton,1,22,Qualifying,Total,2.0
+hamilton,1,22,Race,Total,11.0
+hulkenberg,1,1,Qualifying,Total,0.0
+hulkenberg,1,1,Race,Total,-20.0
+hulkenberg,1,2,Qualifying,Total,0.0
+hulkenberg,1,2,Race,Total,0.0
+hulkenberg,1,2,Sprint Qualifying,Total,-10.0
+hulkenberg,1,3,Qualifying,Total,0.0
+hulkenberg,1,3,Race,Total,2.0
+hulkenberg,1,4,Qualifying,Total,1.0
+hulkenberg,1,4,Race,Total,-20.0
+hulkenberg,1,4,Sprint Qualifying,Total,-10.0
+hulkenberg,1,5,Qualifying,Total,0.0
+hulkenberg,1,5,Race,Total,-1.0
+hulkenberg,1,5,Sprint Qualifying,Total,-4.0
+hulkenberg,1,6,Qualifying,Total,0.0
+hulkenberg,1,6,Race,Total,0.0
+hulkenberg,1,7,Qualifying,Total,2.0
+hulkenberg,1,7,Race,Total,-20.0
+hulkenberg,1,8,Qualifying,Total,0.0
+hulkenberg,1,8,Race,Total,2.0
+hulkenberg,1,9,Qualifying,Total,0.0
+hulkenberg,1,9,Race,Total,-20.0
+hulkenberg,1,9,Sprint Qualifying,Total,-2.0
+hulkenberg,1,10,Qualifying,Total,0.0
+hulkenberg,1,10,Race,Total,-1.0
+hulkenberg,1,11,Qualifying,Total,1.0
+hulkenberg,1,11,Race,Total,3.0
+hulkenberg,1,12,Qualifying,Total,0.0
+hulkenberg,1,12,Race,Total,9.0
+hulkenberg,1,12,Sprint Qualifying,Total,-10.0
+hulkenberg,1,13,Qualifying,Total,0.0
+hulkenberg,1,13,Race,Total,0.0
+hulkenberg,1,14,Qualifying,Total,0.0
+hulkenberg,1,14,Race,Total,2.0
+hulkenberg,1,15,Qualifying,Total,0.0
+hulkenberg,1,15,Race,Total,7.0
+hulkenberg,1,16,Qualifying,Total,0.0
+hulkenberg,1,16,Race,Total,4.0
+hulkenberg,1,17,Qualifying,Total,0.0
+hulkenberg,1,17,Race,Total,6.0
+hulkenberg,1,17,Sprint Qualifying,Total,7.0
+hulkenberg,1,18,Qualifying,Total,0.0
+hulkenberg,1,18,Race,Total,0.0
+hulkenberg,1,19,Qualifying,Total,1.0
+hulkenberg,1,19,Race,Total,-4.0
+hulkenberg,1,20,Qualifying,Total,5.0
+hulkenberg,1,20,Race,Total,-5.0
+hulkenberg,1,21,Qualifying,Total,0.0
+hulkenberg,1,21,Race,Total,1.0
+hulkenberg,1,22,Qualifying,Total,0.0
+hulkenberg,1,22,Race,Total,3.0
+lawson,1,1,Qualifying,Total,3.0
+lawson,1,1,Race,Total,-5.0
+lawson,1,2,Qualifying,Total,0.0
+lawson,1,2,Race,Total,13.0
+lawson,1,2,Sprint Qualifying,Total,8.0
+lawson,1,3,Qualifying,Total,0.0
+lawson,1,3,Race,Total,7.0
+lawson,1,4,Qualifying,Total,0.0
+lawson,1,4,Race,Total,-20.0
+lawson,1,4,Sprint Qualifying,Total,1.0
+lawson,1,5,Qualifying,Total,0.0
+lawson,1,5,Race,Total,11.0
+lawson,1,5,Sprint Qualifying,Total,7.0
+lawson,1,6,Qualifying,Total,1.0
+lawson,1,6,Race,Total,15.0
+lawson,1,7,Qualifying,Total,3.0
+lawson,1,7,Race,Total,4.0
+lawson,1,8,Qualifying,Total,2.0
+lawson,1,8,Race,Total,2.0
+lawson,1,9,Qualifying,Total,1.0
+lawson,1,9,Race,Total,12.0
+lawson,1,9,Sprint Qualifying,Total,2.0
+lawson,1,10,Qualifying,Total,0.0
+lawson,1,10,Race,Total,-3.0
+lawson,1,11,Qualifying,Total,0.0
+lawson,1,11,Race,Total,7.0
+lawson,1,15,Qualifying,Total,0.0
+lawson,1,15,Race,Total,-1.0
+lawson,1,16,Qualifying,Total,0.0
+lawson,1,16,Race,Total,10.0
+lawson,1,17,Qualifying,Total,2.0
+lawson,1,17,Race,Total,7.0
+lawson,1,17,Sprint Qualifying,Total,7.0
+lawson,1,18,Qualifying,Total,1.0
+lawson,1,18,Race,Total,2.0
+lawson,1,19,Qualifying,Total,-5.0
+lawson,1,19,Race,Total,21.0
+lawson,1,20,Qualifying,Total,6.0
+lawson,1,20,Race,Total,2.0
+lawson,1,21,Qualifying,Total,3.0
+lawson,1,21,Race,Total,3.0
+lawson,1,22,Qualifying,Total,1.0
+lawson,1,22,Race,Total,3.0
+leclerc,1,1,Qualifying,Total,7.0
+leclerc,1,1,Race,Total,16.0
+leclerc,1,2,Qualifying,Total,7.0
+leclerc,1,2,Race,Total,12.0
+leclerc,1,2,Sprint Qualifying,Total,16.0
+leclerc,1,3,Qualifying,Total,7.0
+leclerc,1,3,Race,Total,16.0
+leclerc,1,4,Qualifying,Total,8.0
+leclerc,1,4,Race,Total,-1.0
+leclerc,1,4,Sprint Qualifying,Total,7.0
+leclerc,1,5,Qualifying,Total,3.0
+leclerc,1,5,Race,Total,16.0
+leclerc,1,5,Sprint Qualifying,Total,5.0
+leclerc,1,6,Qualifying,Total,7.0
+leclerc,1,6,Race,Total,-20.0
+leclerc,1,7,Qualifying,Total,1.0
+leclerc,1,7,Race,Total,-5.0
+leclerc,1,8,Qualifying,Total,9.0
+leclerc,1,8,Race,Total,-2.0
+leclerc,1,9,Qualifying,Total,9.0
+leclerc,1,9,Race,Total,26.0
+leclerc,1,9,Sprint Qualifying,Total,3.0
+leclerc,1,10,Qualifying,Total,6.0
+leclerc,1,10,Race,Total,20.0
+leclerc,1,11,Qualifying,Total,8.0
+leclerc,1,11,Race,Total,20.0
+leclerc,1,12,Qualifying,Total,5.0
+leclerc,1,12,Race,Total,21.0
+leclerc,1,12,Sprint Qualifying,Total,8.0
+leclerc,1,13,Qualifying,Total,7.0
+leclerc,1,13,Race,Total,-20.0
+leclerc,1,14,Qualifying,Total,6.0
+leclerc,1,14,Race,Total,13.0
+leclerc,1,15,Qualifying,Total,9.0
+leclerc,1,15,Race,Total,10.0
+leclerc,1,16,Qualifying,Total,6.0
+leclerc,1,16,Race,Total,12.0
+leclerc,1,17,Qualifying,Total,9.0
+leclerc,1,17,Race,Total,28.0
+leclerc,1,17,Sprint Qualifying,Total,6.0
+leclerc,1,18,Qualifying,Total,7.0
+leclerc,1,18,Race,Total,30.0
+leclerc,1,19,Qualifying,Total,8.0
+leclerc,1,19,Race,Total,11.0
+leclerc,1,20,Qualifying,Total,7.0
+leclerc,1,20,Race,Total,10.0
+leclerc,1,21,Qualifying,Total,0.0
+leclerc,1,21,Race,Total,1.0
+leclerc,1,22,Qualifying,Total,4.0
+leclerc,1,22,Race,Total,6.0
+lawson,1,12,Qualifying,Total,3.0
+lawson,1,12,Race,Total,7.0
+lawson,1,12,Sprint Qualifying,Total,0.0
+lawson,1,13,Qualifying,Total,0.0
+lawson,1,13,Race,Total,8.0
+lawson,1,14,Qualifying,Total,3.0
+lawson,1,14,Race,Total,10.0
+norris,1,1,Qualifying,Total,5.0
+norris,1,1,Race,Total,11.0
+norris,1,2,Qualifying,Total,5.0
+norris,1,2,Race,Total,-20.0
+norris,1,2,Sprint Qualifying,Total,4.0
+norris,1,3,Qualifying,Total,6.0
+norris,1,3,Race,Total,10.0
+norris,1,4,Qualifying,Total,7.0
+norris,1,4,Race,Total,30.0
+norris,1,4,Sprint Qualifying,Total,13.0
+norris,1,5,Qualifying,Total,8.0
+norris,1,5,Race,Total,-20.0
+norris,1,5,Sprint Qualifying,Total,8.0
+norris,1,6,Qualifying,Total,3.0
+norris,1,6,Race,Total,-20.0
+norris,1,7,Qualifying,Total,7.0
+norris,1,7,Race,Total,16.0
+norris,1,8,Qualifying,Total,5.0
+norris,1,8,Race,Total,5.0
+norris,1,9,Qualifying,Total,5.0
+norris,1,9,Race,Total,14.0
+norris,1,9,Sprint Qualifying,Total,9.0
+norris,1,10,Qualifying,Total,8.0
+norris,1,10,Race,Total,22.0
+norris,1,11,Qualifying,Total,10.0
+norris,1,11,Race,Total,25.0
+norris,1,12,Qualifying,Total,10.0
+norris,1,12,Race,Total,25.0
+norris,1,12,Sprint Qualifying,Total,10.0
+norris,1,13,Qualifying,Total,2.0
+norris,1,13,Race,Total,16.0
+norris,1,14,Qualifying,Total,10.0
+norris,1,14,Race,Total,13.0
+norris,1,15,Qualifying,Total,6.0
+norris,1,15,Race,Total,-20.0
+norris,1,16,Qualifying,Total,5.0
+norris,1,16,Race,Total,-2.0
+norris,1,17,Qualifying,Total,6.0
+norris,1,17,Race,Total,13.0
+norris,1,17,Sprint Qualifying,Total,-2.0
+norris,1,18,Qualifying,Total,3.0
+norris,1,18,Race,Total,13.0
+norris,1,19,Qualifying,Total,5.0
+norris,1,19,Race,Total,11.0
+norris,1,20,Qualifying,Total,10.0
+norris,1,20,Race,Total,25.0
+norris,1,21,Qualifying,Total,7.0
+norris,1,21,Race,Total,19.0
+norris,1,22,Qualifying,Total,8.0
+norris,1,22,Race,Total,8.0
+ocon,1,1,Qualifying,Total,0.0
+ocon,1,1,Race,Total,2.0
+ocon,1,2,Qualifying,Total,0.0
+ocon,1,2,Race,Total,-1.0
+ocon,1,2,Sprint Qualifying,Total,2.0
+ocon,1,3,Qualifying,Total,0.0
+ocon,1,3,Race,Total,3.0
+ocon,1,4,Qualifying,Total,0.0
+ocon,1,4,Race,Total,1.0
+ocon,1,4,Sprint Qualifying,Total,5.0
+ocon,1,5,Qualifying,Total,0.0
+ocon,1,5,Race,Total,3.0
+ocon,1,5,Sprint Qualifying,Total,1.0
+ocon,1,6,Qualifying,Total,0.0
+ocon,1,6,Race,Total,10.0
+ocon,1,7,Qualifying,Total,0.0
+ocon,1,7,Race,Total,4.0
+ocon,1,8,Qualifying,Total,0.0
+ocon,1,8,Race,Total,-1.0
+ocon,1,9,Qualifying,Total,0.0
+ocon,1,9,Race,Total,4.0
+ocon,1,9,Sprint Qualifying,Total,1.0
+ocon,1,10,Qualifying,Total,0.0
+ocon,1,10,Race,Total,-1.0
+ocon,1,11,Qualifying,Total,0.0
+ocon,1,11,Race,Total,-1.0
+ocon,1,12,Qualifying,Total,0.0
+ocon,1,12,Race,Total,-20.0
+ocon,1,12,Sprint Qualifying,Total,1.0
+ocon,1,13,Qualifying,Total,0.0
+ocon,1,13,Race,Total,-2.0
+ocon,1,14,Qualifying,Total,0.0
+ocon,1,14,Race,Total,2.0
+ocon,1,15,Qualifying,Total,0.0
+ocon,1,15,Race,Total,9.0
+ocon,1,16,Qualifying,Total,0.0
+ocon,1,16,Race,Total,2.0
+ocon,1,17,Qualifying,Total,0.0
+ocon,1,17,Race,Total,-1.0
+ocon,1,17,Sprint Qualifying,Total,6.0
+ocon,1,18,Qualifying,Total,0.0
+ocon,1,18,Race,Total,1.0
+perez,1,1,Qualifying,Total,0.0
+perez,1,1,Race,Total,2.0
+perez,1,2,Qualifying,Total,0.0
+perez,1,2,Race,Total,6.0
+perez,1,2,Sprint Qualifying,Total,2.0
+perez,1,3,Qualifying,Total,0.0
+perez,1,3,Race,Total,2.0
+perez,1,4,Qualifying,Total,0.0
+perez,1,4,Race,Total,4.0
+perez,1,4,Sprint Qualifying,Total,1.0
+perez,1,5,Qualifying,Total,0.0
+perez,1,5,Race,Total,-20.0
+perez,1,5,Sprint Qualifying,Total,2.0
+perez,1,6,Qualifying,Total,0.0
+perez,1,6,Race,Total,3.0
+perez,1,7,Qualifying,Total,0.0
+perez,1,7,Race,Total,5.0
+perez,1,8,Qualifying,Total,0.0
+perez,1,8,Race,Total,-20.0
+perez,1,9,Qualifying,Total,0.0
+perez,1,9,Race,Total,6.0
+perez,1,9,Sprint Qualifying,Total,-4.0
+perez,1,10,Qualifying,Total,0.0
+perez,1,10,Race,Total,-20.0
+perez,1,11,Qualifying,Total,0.0
+perez,1,11,Race,Total,-20.0
+perez,1,12,Qualifying,Total,0.0
+perez,1,12,Race,Total,7.0
+perez,1,12,Sprint Qualifying,Total,-1.0
+perez,1,13,Qualifying,Total,0.0
+perez,1,13,Race,Total,-1.0
+perez,1,14,Qualifying,Total,0.0
+perez,1,14,Race,Total,-20.0
+perez,1,15,Qualifying,Total,0.0
+perez,1,15,Race,Total,6.0
+perez,1,16,Qualifying,Total,0.0
+perez,1,16,Race,Total,1.0
+perez,1,17,Qualifying,Total,0.0
+perez,1,17,Race,Total,0.0
+perez,1,17,Sprint Qualifying,Total,-10.0
+perez,1,18,Qualifying,Total,0.0
+perez,1,18,Race,Total,-1.0
+perez,1,19,Qualifying,Total,0.0
+perez,1,19,Race,Total,4.0
+perez,1,20,Qualifying,Total,0.0
+perez,1,20,Race,Total,4.0
+perez,1,21,Qualifying,Total,0.0
+perez,1,21,Race,Total,-20.0
+perez,1,22,Qualifying,Total,0.0
+perez,1,22,Race,Total,4.0
+russell,1,1,Qualifying,Total,10.0
+russell,1,1,Race,Total,25.0
+russell,1,2,Qualifying,Total,9.0
+russell,1,2,Race,Total,18.0
+russell,1,2,Sprint Qualifying,Total,8.0
+russell,1,3,Qualifying,Total,9.0
+russell,1,3,Race,Total,10.0
+russell,1,4,Qualifying,Total,6.0
+russell,1,4,Race,Total,13.0
+russell,1,4,Sprint Qualifying,Total,7.0
+russell,1,5,Qualifying,Total,10.0
+russell,1,5,Race,Total,-20.0
+russell,1,5,Sprint Qualifying,Total,8.0
+russell,1,6,Qualifying,Total,5.0
+russell,1,6,Race,Total,-6.0
+russell,1,7,Qualifying,Total,10.0
+russell,1,7,Race,Total,17.0
+russell,1,8,Qualifying,Total,10.0
+russell,1,8,Race,Total,25.0
+russell,1,9,Qualifying,Total,7.0
+russell,1,9,Race,Total,20.0
+russell,1,9,Sprint Qualifying,Total,6.0
+russell,1,10,Qualifying,Total,7.0
+russell,1,10,Race,Total,-20.0
+russell,1,11,Qualifying,Total,4.0
+russell,1,11,Race,Total,5.0
+russell,1,12,Qualifying,Total,9.0
+russell,1,12,Race,Total,14.0
+russell,1,12,Sprint Qualifying,Total,8.0
+russell,1,13,Qualifying,Total,9.0
+russell,1,13,Race,Total,18.0
+russell,1,14,Qualifying,Total,5.0
+russell,1,14,Race,Total,21.0
+russell,1,15,Qualifying,Total,10.0
+russell,1,15,Race,Total,35.0
+russell,1,16,Qualifying,Total,3.0
+russell,1,16,Race,Total,-13.0
+russell,1,17,Qualifying,Total,5.0
+russell,1,17,Race,Total,12.0
+russell,1,17,Sprint Qualifying,Total,-10.0
+russell,1,18,Qualifying,Total,5.0
+russell,1,18,Race,Total,2.0
+russell,1,19,Qualifying,Total,9.0
+russell,1,19,Race,Total,4.0
+russell,1,20,Qualifying,Total,9.0
+russell,1,20,Race,Total,15.0
+russell,1,21,Qualifying,Total,8.0
+russell,1,21,Race,Total,-5.0
+russell,1,22,Qualifying,Total,10.0
+russell,1,22,Race,Total,17.0
+sainz,1,1,Qualifying,Total,-5.0
+sainz,1,1,Race,Total,6.0
+sainz,1,2,Qualifying,Total,0.0
+sainz,1,2,Race,Total,10.0
+sainz,1,2,Sprint Qualifying,Total,5.0
+sainz,1,3,Qualifying,Total,0.0
+sainz,1,3,Race,Total,1.0
+sainz,1,4,Qualifying,Total,0.0
+sainz,1,4,Race,Total,6.0
+sainz,1,4,Sprint Qualifying,Total,1.0
+sainz,1,5,Qualifying,Total,0.0
+sainz,1,5,Race,Total,8.0
+sainz,1,5,Sprint Qualifying,Total,0.0
+sainz,1,6,Qualifying,Total,0.0
+sainz,1,6,Race,Total,-4.0
+sainz,1,7,Qualifying,Total,0.0
+sainz,1,7,Race,Total,4.0
+sainz,1,8,Qualifying,Total,0.0
+sainz,1,8,Race,Total,-20.0
+sainz,1,9,Qualifying,Total,0.0
+sainz,1,9,Race,Total,-3.0
+sainz,1,9,Sprint Qualifying,Total,-2.0
+sainz,1,10,Qualifying,Total,0.0
+sainz,1,10,Race,Total,3.0
+sainz,1,11,Qualifying,Total,0.0
+sainz,1,11,Race,Total,0.0
+sainz,1,12,Qualifying,Total,0.0
+sainz,1,12,Race,Total,1.0
+sainz,1,12,Sprint Qualifying,Total,1.0
+sainz,1,13,Qualifying,Total,0.0
+sainz,1,13,Race,Total,0.0
+sainz,1,14,Qualifying,Total,0.0
+sainz,1,14,Race,Total,-20.0
+sainz,1,15,Qualifying,Total,2.0
+sainz,1,15,Race,Total,5.0
+sainz,1,16,Qualifying,Total,0.0
+sainz,1,16,Race,Total,-4.0
+sainz,1,17,Qualifying,Total,0.0
+sainz,1,17,Race,Total,-1.0
+sainz,1,17,Sprint Qualifying,Total,10.0
+sainz,1,18,Qualifying,Total,0.0
+sainz,1,18,Race,Total,-2.0
+sainz,1,19,Qualifying,Total,0.0
+sainz,1,19,Race,Total,3.0
+sainz,1,20,Qualifying,Total,0.0
+sainz,1,20,Race,Total,-7.0
+sainz,1,21,Qualifying,Total,0.0
+sainz,1,21,Race,Total,16.0
+sainz,1,22,Qualifying,Total,0.0
+sainz,1,22,Race,Total,1.0
+stroll,1,1,Qualifying,Total,-5.0
+stroll,1,1,Race,Total,-20.0
+stroll,1,2,Qualifying,Total,0.0
+stroll,1,2,Race,Total,-20.0
+stroll,1,2,Sprint Qualifying,Total,1.0
+stroll,1,3,Qualifying,Total,0.0
+stroll,1,3,Race,Total,-20.0
+stroll,1,4,Qualifying,Total,0.0
+stroll,1,4,Race,Total,1.0
+stroll,1,4,Sprint Qualifying,Total,4.0
+stroll,1,5,Qualifying,Total,0.0
+stroll,1,5,Race,Total,7.0
+stroll,1,5,Sprint Qualifying,Total,1.0
+stroll,1,6,Qualifying,Total,0.0
+stroll,1,6,Race,Total,-20.0
+stroll,1,7,Qualifying,Total,0.0
+stroll,1,7,Race,Total,-20.0
+stroll,1,8,Qualifying,Total,0.0
+stroll,1,8,Race,Total,-20.0
+stroll,1,9,Qualifying,Total,0.0
+stroll,1,9,Race,Total,3.0
+stroll,1,9,Sprint Qualifying,Total,0.0
+stroll,1,10,Qualifying,Total,0.0
+stroll,1,10,Race,Total,-20.0
+stroll,1,11,Qualifying,Total,0.0
+stroll,1,11,Race,Total,7.0
+stroll,1,12,Qualifying,Total,0.0
+stroll,1,12,Race,Total,-20.0
+stroll,1,12,Sprint Qualifying,Total,1.0
+stroll,1,13,Qualifying,Total,0.0
+stroll,1,13,Race,Total,-20.0
+stroll,1,14,Qualifying,Total,-5.0
+stroll,1,14,Race,Total,-20.0
+stroll,1,15,Qualifying,Total,0.0
+stroll,1,15,Race,Total,-20.0
+stroll,1,16,Qualifying,Total,0.0
+stroll,1,16,Race,Total,2.0
+stroll,1,17,Qualifying,Total,0.0
+stroll,1,17,Race,Total,-20.0
+stroll,1,17,Sprint Qualifying,Total,-10.0
+stroll,1,18,Qualifying,Total,0.0
+stroll,1,18,Race,Total,7.0
+stroll,1,19,Qualifying,Total,0.0
+stroll,1,19,Race,Total,-20.0
+stroll,1,20,Qualifying,Total,0.0
+stroll,1,20,Race,Total,-20.0
+stroll,1,21,Qualifying,Total,0.0
+stroll,1,21,Race,Total,4.0
+stroll,1,22,Qualifying,Total,0.0
+stroll,1,22,Race,Total,-20.0
+tsunoda,1,12,Qualifying,Total,0.0
+tsunoda,1,12,Race,Total,1.0
+tsunoda,1,12,Sprint Qualifying,Total,-1.0
+tsunoda,1,13,Qualifying,Total,0.0
+tsunoda,1,13,Race,Total,6.0
+tsunoda,1,14,Qualifying,Total,0.0
+tsunoda,1,14,Race,Total,1.0
+verstappen,1,1,Qualifying,Total,-5.0
+verstappen,1,1,Race,Total,32.0
+verstappen,1,2,Qualifying,Total,3.0
+verstappen,1,2,Race,Total,-20.0
+verstappen,1,2,Sprint Qualifying,Total,-1.0
+verstappen,1,3,Qualifying,Total,0.0
+verstappen,1,3,Race,Total,7.0
+verstappen,1,4,Qualifying,Total,9.0
+verstappen,1,4,Race,Total,7.0
+verstappen,1,4,Sprint Qualifying,Total,4.0
+verstappen,1,5,Qualifying,Total,5.0
+verstappen,1,5,Race,Total,18.0
+verstappen,1,5,Sprint Qualifying,Total,2.0
+verstappen,1,6,Qualifying,Total,9.0
+verstappen,1,6,Race,Total,-20.0
+verstappen,1,7,Qualifying,Total,6.0
+verstappen,1,7,Race,Total,13.0
+verstappen,1,8,Qualifying,Total,6.0
+verstappen,1,8,Race,Total,21.0
+verstappen,1,9,Qualifying,Total,4.0
+verstappen,1,9,Race,Total,-13.0
+verstappen,1,9,Sprint Qualifying,Total,0.0
+verstappen,1,10,Qualifying,Total,9.0
+verstappen,1,10,Race,Total,14.0
+verstappen,1,11,Qualifying,Total,5.0
+verstappen,1,11,Race,Total,20.0
+verstappen,1,12,Qualifying,Total,4.0
+verstappen,1,12,Race,Total,-20.0
+verstappen,1,12,Sprint Qualifying,Total,3.0
+verstappen,1,13,Qualifying,Total,5.0
+verstappen,1,13,Race,Total,17.0
+verstappen,1,14,Qualifying,Total,8.0
+verstappen,1,14,Race,Total,19.0
+verstappen,1,15,Qualifying,Total,3.0
+verstappen,1,15,Race,Total,24.0
+verstappen,1,16,Qualifying,Total,10.0
+verstappen,1,16,Race,Total,35.0
+verstappen,1,17,Qualifying,Total,10.0
+verstappen,1,17,Race,Total,25.0
+verstappen,1,17,Sprint Qualifying,Total,8.0
+verstappen,1,18,Qualifying,Total,9.0
+verstappen,1,18,Race,Total,14.0
+verstappen,1,19,Qualifying,Total,7.0
+verstappen,1,19,Race,Total,29.0
+verstappen,1,20,Qualifying,Total,0.0
+verstappen,1,20,Race,Total,37.0
+verstappen,1,21,Qualifying,Total,9.0
+verstappen,1,21,Race,Total,25.0
+verstappen,1,22,Qualifying,Total,5.0
+verstappen,1,22,Race,Total,14.0
+williams,2,1,Qualifying,Total,-4.0
+williams,2,1,Race,Total,9.0
+williams,2,2,Qualifying,Total,-1.0
+williams,2,2,Race,Total,-10.0
+williams,2,2,Sprint Qualifying,Total,11.0
+williams,2,3,Qualifying,Total,1.0
+williams,2,3,Race,Total,-2.0
+williams,2,4,Qualifying,Total,3.0
+williams,2,4,Race,Total,12.0
+williams,2,4,Sprint Qualifying,Total,1.0
+williams,2,5,Qualifying,Total,1.0
+williams,2,5,Race,Total,-12.0
+williams,2,5,Sprint Qualifying,Total,3.0
+williams,2,6,Qualifying,Total,3.0
+williams,2,6,Race,Total,3.0
+williams,2,7,Qualifying,Total,1.0
+williams,2,7,Race,Total,-16.0
+williams,2,8,Qualifying,Total,-1.0
+williams,2,8,Race,Total,-19.0
+williams,2,9,Qualifying,Total,3.0
+williams,2,9,Race,Total,-23.0
+williams,2,9,Sprint Qualifying,Total,2.0
+williams,2,10,Qualifying,Total,1.0
+williams,2,10,Race,Total,3.0
+williams,2,11,Qualifying,Total,-1.0
+williams,2,11,Race,Total,2.0
+williams,2,12,Qualifying,Total,1.0
+williams,2,12,Race,Total,0.0
+williams,2,12,Sprint Qualifying,Total,1.0
+williams,2,13,Qualifying,Total,1.0
+williams,2,13,Race,Total,3.0
+williams,2,14,Qualifying,Total,1.0
+williams,2,14,Race,Total,-19.0
+williams,2,15,Qualifying,Total,7.0
+williams,2,15,Race,Total,-15.0
+williams,2,16,Qualifying,Total,1.0
+williams,2,16,Race,Total,-24.0
+williams,2,17,Qualifying,Total,1.0
+williams,2,17,Race,Total,-3.0
+williams,2,17,Sprint Qualifying,Total,0.0
+williams,2,18,Qualifying,Total,-1.0
+williams,2,18,Race,Total,-2.0
+williams,2,19,Qualifying,Total,3.0
+williams,2,19,Race,Total,8.0
+williams,2,20,Qualifying,Total,6.0
+williams,2,20,Race,Total,-13.0
+williams,2,21,Qualifying,Total,3.0
+williams,2,21,Race,Total,-4.0
+williams,2,22,Qualifying,Total,-1.0
+williams,2,22,Race,Total,1.0
+piastri,1,1,Qualifying,Total,6.0
+piastri,1,1,Race,Total,-20.0
+piastri,1,2,Qualifying,Total,6.0
+piastri,1,2,Race,Total,-20.0
+piastri,1,2,Sprint Qualifying,Total,2.0
+piastri,1,3,Qualifying,Total,8.0
+piastri,1,3,Race,Total,19.0
+piastri,1,4,Qualifying,Total,4.0
+piastri,1,4,Race,Total,19.0
+piastri,1,4,Sprint Qualifying,Total,8.0
+piastri,1,5,Qualifying,Total,7.0
+piastri,1,5,Race,Total,-7.0
+piastri,1,5,Sprint Qualifying,Total,5.0
+piastri,1,6,Qualifying,Total,4.0
+piastri,1,6,Race,Total,15.0
+piastri,1,7,Qualifying,Total,4.0
+piastri,1,7,Race,Total,12.0
+piastri,1,8,Qualifying,Total,4.0
+piastri,1,8,Race,Total,15.0
+piastri,1,9,Qualifying,Total,3.0
+piastri,1,9,Race,Total,-3.0
+piastri,1,9,Sprint Qualifying,Total,2.0
+piastri,1,10,Qualifying,Total,4.0
+piastri,1,10,Race,Total,11.0
+piastri,1,11,Qualifying,Total,6.0
+piastri,1,11,Race,Total,-20.0
+piastri,1,12,Qualifying,Total,7.0
+piastri,1,12,Race,Total,6.0
+piastri,1,12,Sprint Qualifying,Total,3.0
+piastri,1,13,Qualifying,Total,8.0
+piastri,1,13,Race,Total,11.0
+piastri,1,14,Qualifying,Total,4.0
+piastri,1,14,Race,Total,3.0
+piastri,1,15,Qualifying,Total,8.0
+piastri,1,15,Race,Total,-10.0
+piastri,1,16,Qualifying,Total,4.0
+piastri,1,16,Race,Total,8.0
+piastri,1,17,Qualifying,Total,4.0
+piastri,1,17,Race,Total,11.0
+piastri,1,17,Sprint Qualifying,Total,-10.0
+piastri,1,18,Qualifying,Total,4.0
+piastri,1,18,Race,Total,6.0
+piastri,1,19,Qualifying,Total,0.0
+piastri,1,19,Race,Total,-1.0
+piastri,1,20,Qualifying,Total,0.0
+piastri,1,20,Race,Total,12.0
+piastri,1,21,Qualifying,Total,4.0
+piastri,1,21,Race,Total,29.0
+piastri,1,22,Qualifying,Total,7.0
+piastri,1,22,Race,Total,16.0
+bulls,2,1,Qualifying,Total,15.0
+bulls,2,1,Race,Total,0.0
+bulls,2,2,Qualifying,Total,3.0
+bulls,2,2,Race,Total,16.0
+bulls,2,2,Sprint Qualifying,Total,-2.0
+bulls,2,3,Qualifying,Total,6.0
+bulls,2,3,Race,Total,3.0
+bulls,2,4,Qualifying,Total,3.0
+bulls,2,4,Race,Total,-18.0
+bulls,2,4,Sprint Qualifying,Total,-9.0
+bulls,2,5,Qualifying,Total,7.0
+bulls,2,5,Race,Total,-9.0
+bulls,2,5,Sprint Qualifying,Total,9.0
+bulls,2,6,Qualifying,Total,6.0
+bulls,2,6,Race,Total,32.0
+bulls,2,7,Qualifying,Total,8.0
+bulls,2,7,Race,Total,8.0
+bulls,2,8,Qualifying,Total,13.0
+bulls,2,8,Race,Total,3.0
+bulls,2,9,Qualifying,Total,13.0
+bulls,2,9,Race,Total,20.0
+bulls,2,9,Sprint Qualifying,Total,2.0
+bulls,2,10,Qualifying,Total,8.0
+bulls,2,10,Race,Total,-3.0
+bulls,2,11,Qualifying,Total,7.0
+bulls,2,11,Race,Total,7.0
+bulls,2,12,Qualifying,Total,6.0
+bulls,2,12,Race,Total,-1.0
+bulls,2,12,Sprint Qualifying,Total,-1.0
+bulls,2,13,Qualifying,Total,6.0
+bulls,2,13,Race,Total,11.0
+bulls,2,14,Qualifying,Total,6.0
+bulls,2,14,Race,Total,4.0
+bulls,2,15,Qualifying,Total,3.0
+bulls,2,15,Race,Total,13.0
+bulls,2,16,Qualifying,Total,3.0
+bulls,2,16,Race,Total,23.0
+bulls,2,17,Qualifying,Total,13.0
+bulls,2,17,Race,Total,1.0
+bulls,2,17,Sprint Qualifying,Total,11.0
+bulls,2,18,Qualifying,Total,13.0
+bulls,2,18,Race,Total,4.0
+bulls,2,19,Qualifying,Total,-2.0
+bulls,2,19,Race,Total,1.0
+bulls,2,20,Qualifying,Total,11.0
+bulls,2,20,Race,Total,9.0
+bulls,2,21,Qualifying,Total,18.0
+bulls,2,21,Race,Total,-17.0
+bulls,2,22,Qualifying,Total,14.0
+bulls,2,22,Race,Total,-17.0
+audi,2,1,Qualifying,Total,6.0
+audi,2,1,Race,Total,-17.0
+audi,2,2,Qualifying,Total,3.0
+audi,2,2,Race,Total,-20.0
+audi,2,2,Sprint Qualifying,Total,-9.0
+audi,2,3,Qualifying,Total,7.0
+audi,2,3,Race,Total,-2.0
+audi,2,4,Qualifying,Total,6.0
+audi,2,4,Race,Total,-11.0
+audi,2,4,Sprint Qualifying,Total,-30.0
+audi,2,5,Qualifying,Total,3.0
+audi,2,5,Race,Total,-1.0
+audi,2,5,Sprint Qualifying,Total,-4.0
+audi,2,6,Qualifying,Total,3.0
+audi,2,6,Race,Total,5.0
+audi,2,7,Qualifying,Total,7.0
+audi,2,7,Race,Total,-19.0
+audi,2,8,Qualifying,Total,3.0
+audi,2,8,Race,Total,3.0
+audi,2,9,Qualifying,Total,3.0
+audi,2,9,Race,Total,-13.0
+audi,2,9,Sprint Qualifying,Total,-3.0
+audi,2,10,Qualifying,Total,7.0
+audi,2,10,Race,Total,3.0
+audi,2,11,Qualifying,Total,6.0
+audi,2,11,Race,Total,6.0
+audi,2,12,Qualifying,Total,7.0
+audi,2,12,Race,Total,5.0
+audi,2,12,Sprint Qualifying,Total,-10.0
+audi,2,13,Qualifying,Total,3.0
+audi,2,13,Race,Total,-1.0
+audi,2,14,Qualifying,Total,3.0
+audi,2,14,Race,Total,1.0
+audi,2,15,Qualifying,Total,-1.0
+audi,2,15,Race,Total,9.0
+audi,2,16,Qualifying,Total,6.0
+audi,2,16,Race,Total,-4.0
+audi,2,17,Qualifying,Total,3.0
+audi,2,17,Race,Total,-14.0
+audi,2,17,Sprint Qualifying,Total,-3.0
+audi,2,18,Qualifying,Total,3.0
+audi,2,18,Race,Total,8.0
+audi,2,19,Qualifying,Total,6.0
+audi,2,19,Race,Total,5.0
+audi,2,20,Qualifying,Total,10.0
+audi,2,20,Race,Total,-2.0
+audi,2,21,Qualifying,Total,3.0
+audi,2,21,Race,Total,2.0
+audi,2,22,Qualifying,Total,3.0
+audi,2,22,Race,Total,7.0
+cadillac,2,1,Qualifying,Total,-1.0
+cadillac,2,1,Race,Total,-18.0
+cadillac,2,2,Qualifying,Total,-1.0
+cadillac,2,2,Race,Total,12.0
+cadillac,2,2,Sprint Qualifying,Total,-8.0
+cadillac,2,3,Qualifying,Total,-1.0
+cadillac,2,3,Race,Total,3.0
+cadillac,2,4,Qualifying,Total,-1.0
+cadillac,2,4,Race,Total,5.0
+cadillac,2,4,Sprint Qualifying,Total,1.0
+cadillac,2,5,Qualifying,Total,-1.0
+cadillac,2,5,Race,Total,-15.0
+cadillac,2,5,Sprint Qualifying,Total,6.0
+cadillac,2,6,Qualifying,Total,-1.0
+cadillac,2,6,Race,Total,-17.0
+cadillac,2,7,Qualifying,Total,-1.0
+cadillac,2,7,Race,Total,-15.0
+cadillac,2,8,Qualifying,Total,-1.0
+cadillac,2,8,Race,Total,-40.0
+cadillac,2,9,Qualifying,Total,-1.0
+cadillac,2,9,Race,Total,8.0
+cadillac,2,9,Sprint Qualifying,Total,-4.0
+cadillac,2,10,Qualifying,Total,-1.0
+cadillac,2,10,Race,Total,-21.0
+cadillac,2,11,Qualifying,Total,-1.0
+cadillac,2,11,Race,Total,-40.0
+cadillac,2,12,Qualifying,Total,-1.0
+cadillac,2,12,Race,Total,-13.0
+cadillac,2,12,Sprint Qualifying,Total,-1.0
+cadillac,2,13,Qualifying,Total,-1.0
+cadillac,2,13,Race,Total,-4.0
+cadillac,2,14,Qualifying,Total,-1.0
+cadillac,2,14,Race,Total,-19.0
+cadillac,2,15,Qualifying,Total,-1.0
+cadillac,2,15,Race,Total,9.0
+cadillac,2,16,Qualifying,Total,-1.0
+cadillac,2,16,Race,Total,-19.0
+cadillac,2,17,Qualifying,Total,-1.0
+cadillac,2,17,Race,Total,-1.0
+cadillac,2,17,Sprint Qualifying,Total,-20.0
+cadillac,2,18,Qualifying,Total,-1.0
+cadillac,2,18,Race,Total,-21.0
+cadillac,2,19,Qualifying,Total,-1.0
+cadillac,2,19,Race,Total,-16.0
+cadillac,2,20,Qualifying,Total,-1.0
+cadillac,2,20,Race,Total,-16.0
+cadillac,2,21,Qualifying,Total,-1.0
+cadillac,2,21,Race,Total,-19.0
+cadillac,2,22,Qualifying,Total,-1.0
+cadillac,2,22,Race,Total,6.0
+bearman,1,1,Qualifying,Total,0.0
+bearman,1,1,Race,Total,11.0
+bearman,1,2,Qualifying,Total,1.0
+bearman,1,2,Race,Total,15.0
+bearman,1,2,Sprint Qualifying,Total,2.0
+bearman,1,3,Qualifying,Total,0.0
+bearman,1,3,Race,Total,-20.0
+bearman,1,4,Qualifying,Total,0.0
+bearman,1,4,Race,Total,1.0
+bearman,1,4,Sprint Qualifying,Total,1.0
+bearman,1,5,Qualifying,Total,0.0
+bearman,1,5,Race,Total,7.0
+bearman,1,5,Sprint Qualifying,Total,1.0
+bearman,1,6,Qualifying,Total,0.0
+bearman,1,6,Race,Total,-20.0
+bearman,1,7,Qualifying,Total,0.0
+bearman,1,7,Race,Total,-2.0
+bearman,1,8,Qualifying,Total,0.0
+bearman,1,8,Race,Total,-1.0
+bearman,1,9,Qualifying,Total,0.0
+bearman,1,9,Race,Total,1.0
+bearman,1,9,Sprint Qualifying,Total,2.0
+bearman,1,10,Qualifying,Total,0.0
+bearman,1,10,Race,Total,0.0
+bearman,1,11,Qualifying,Total,0.0
+bearman,1,11,Race,Total,-2.0
+bearman,1,12,Qualifying,Total,0.0
+bearman,1,12,Race,Total,-20.0
+bearman,1,12,Sprint Qualifying,Total,2.0
+bearman,1,13,Qualifying,Total,0.0
+bearman,1,13,Race,Total,-4.0
+bearman,1,14,Qualifying,Total,-5.0
+bearman,1,14,Race,Total,6.0
+bearman,1,15,Qualifying,Total,0.0
+bearman,1,15,Race,Total,3.0
+bearman,1,16,Qualifying,Total,0.0
+bearman,1,16,Race,Total,2.0
+bearman,1,17,Qualifying,Total,0.0
+bearman,1,17,Race,Total,-1.0
+bearman,1,17,Sprint Qualifying,Total,10.0
+bearman,1,18,Qualifying,Total,0.0
+bearman,1,18,Race,Total,-20.0
+bearman,1,19,Qualifying,Total,0.0
+bearman,1,19,Race,Total,-20.0
+bearman,1,20,Qualifying,Total,3.0
+bearman,1,20,Race,Total,-11.0
+bearman,1,21,Qualifying,Total,-5.0
+bearman,1,21,Race,Total,9.0
+bearman,1,22,Qualifying,Total,0.0
+bearman,1,22,Race,Total,0.0
+hadjar,1,1,Qualifying,Total,8.0
+hadjar,1,1,Race,Total,-20.0
+hadjar,1,2,Qualifying,Total,2.0
+hadjar,1,2,Race,Total,5.0
+hadjar,1,2,Sprint Qualifying,Total,-5.0
+hadjar,1,3,Qualifying,Total,3.0
+hadjar,1,3,Race,Total,-4.0
+hadjar,1,4,Qualifying,Total,-5.0
+hadjar,1,4,Race,Total,-20.0
+hadjar,1,4,Sprint Qualifying,Total,0.0
+hadjar,1,5,Qualifying,Total,4.0
+hadjar,1,5,Race,Total,12.0
+hadjar,1,5,Sprint Qualifying,Total,-10.0
+hadjar,1,6,Qualifying,Total,6.0
+hadjar,1,6,Race,Total,17.0
+hadjar,1,7,Qualifying,Total,5.0
+hadjar,1,7,Race,Total,8.0
+hadjar,1,8,Qualifying,Total,3.0
+hadjar,1,8,Race,Total,10.0
+hadjar,1,9,Qualifying,Total,6.0
+hadjar,1,9,Race,Total,10.0
+hadjar,1,9,Sprint Qualifying,Total,-1.0
+hadjar,1,10,Qualifying,Total,1.0
+hadjar,1,10,Race,Total,23.0
+hadjar,1,11,Qualifying,Total,3.0
+hadjar,1,11,Race,Total,10.0
+hadjar,1,15,Qualifying,Total,7.0
+hadjar,1,15,Race,Total,16.0
+hadjar,1,16,Qualifying,Total,8.0
+hadjar,1,16,Race,Total,13.0
+hadjar,1,17,Qualifying,Total,-5.0
+hadjar,1,17,Race,Total,13.0
+hadjar,1,17,Sprint Qualifying,Total,-10.0
+hadjar,1,18,Qualifying,Total,8.0
+hadjar,1,18,Race,Total,5.0
+hadjar,1,19,Qualifying,Total,4.0
+hadjar,1,19,Race,Total,0.0
+hadjar,1,20,Qualifying,Total,4.0
+hadjar,1,20,Race,Total,17.0
+hadjar,1,21,Qualifying,Total,6.0
+hadjar,1,21,Race,Total,-11.0
+hadjar,1,22,Qualifying,Total,6.0
+hadjar,1,22,Race,Total,1.0
+bortoleto,1,1,Qualifying,Total,1.0
+bortoleto,1,1,Race,Total,3.0
+bortoleto,1,2,Qualifying,Total,0.0
+bortoleto,1,2,Race,Total,-20.0
+bortoleto,1,2,Sprint Qualifying,Total,1.0
+bortoleto,1,3,Qualifying,Total,2.0
+bortoleto,1,3,Race,Total,-4.0
+bortoleto,1,4,Qualifying,Total,0.0
+bortoleto,1,4,Race,Total,9.0
+bortoleto,1,4,Sprint Qualifying,Total,-10.0
+bortoleto,1,5,Qualifying,Total,0.0
+bortoleto,1,5,Race,Total,0.0
+bortoleto,1,5,Sprint Qualifying,Total,0.0
+bortoleto,1,6,Qualifying,Total,0.0
+bortoleto,1,6,Race,Total,5.0
+bortoleto,1,7,Qualifying,Total,0.0
+bortoleto,1,7,Race,Total,1.0
+bortoleto,1,8,Qualifying,Total,0.0
+bortoleto,1,8,Race,Total,1.0
+bortoleto,1,9,Qualifying,Total,0.0
+bortoleto,1,9,Race,Total,7.0
+bortoleto,1,9,Sprint Qualifying,Total,-1.0
+bortoleto,1,10,Qualifying,Total,2.0
+bortoleto,1,10,Race,Total,4.0
+bortoleto,1,11,Qualifying,Total,0.0
+bortoleto,1,11,Race,Total,3.0
+bortoleto,1,12,Qualifying,Total,2.0
+bortoleto,1,12,Race,Total,-4.0
+bortoleto,1,12,Sprint Qualifying,Total,0.0
+bortoleto,1,13,Qualifying,Total,0.0
+bortoleto,1,13,Race,Total,-1.0
+bortoleto,1,14,Qualifying,Total,0.0
+bortoleto,1,14,Race,Total,-1.0
+bortoleto,1,15,Qualifying,Total,0.0
+bortoleto,1,15,Race,Total,2.0
+bortoleto,1,16,Qualifying,Total,1.0
+bortoleto,1,16,Race,Total,-8.0
+bortoleto,1,17,Qualifying,Total,0.0
+bortoleto,1,17,Race,Total,-20.0
+bortoleto,1,17,Sprint Qualifying,Total,-10.0
+bortoleto,1,18,Qualifying,Total,0.0
+bortoleto,1,18,Race,Total,8.0
+bortoleto,1,19,Qualifying,Total,0.0
+bortoleto,1,19,Race,Total,9.0
+bortoleto,1,20,Qualifying,Total,0.0
+bortoleto,1,20,Race,Total,3.0
+bortoleto,1,21,Qualifying,Total,0.0
+bortoleto,1,21,Race,Total,1.0
+bortoleto,1,22,Qualifying,Total,0.0
+bortoleto,1,22,Race,Total,4.0
+colapinto,1,1,Qualifying,Total,0.0
+colapinto,1,1,Race,Total,2.0
+colapinto,1,2,Qualifying,Total,0.0
+colapinto,1,2,Race,Total,3.0
+colapinto,1,2,Sprint Qualifying,Total,2.0
+colapinto,1,3,Qualifying,Total,0.0
+colapinto,1,3,Race,Total,-1.0
+colapinto,1,4,Qualifying,Total,3.0
+colapinto,1,4,Race,Total,7.0
+colapinto,1,4,Sprint Qualifying,Total,-2.0
+colapinto,1,5,Qualifying,Total,1.0
+colapinto,1,5,Race,Total,12.0
+colapinto,1,5,Sprint Qualifying,Total,4.0
+colapinto,1,6,Qualifying,Total,0.0
+colapinto,1,6,Race,Total,0.0
+colapinto,1,7,Qualifying,Total,0.0
+colapinto,1,7,Race,Total,4.0
+colapinto,1,8,Qualifying,Total,0.0
+colapinto,1,8,Race,Total,1.0
+colapinto,1,9,Qualifying,Total,0.0
+colapinto,1,9,Race,Total,12.0
+colapinto,1,9,Sprint Qualifying,Total,2.0
+colapinto,1,10,Qualifying,Total,0.0
+colapinto,1,10,Race,Total,2.0
+colapinto,1,11,Qualifying,Total,0.0
+colapinto,1,11,Race,Total,-2.0
+colapinto,1,12,Qualifying,Total,0.0
+colapinto,1,12,Race,Total,0.0
+colapinto,1,12,Sprint Qualifying,Total,1.0
+colapinto,1,13,Qualifying,Total,3.0
+colapinto,1,13,Race,Total,0.0
+colapinto,1,14,Qualifying,Total,2.0
+colapinto,1,14,Race,Total,8.0
+colapinto,1,15,Qualifying,Total,1.0
+colapinto,1,15,Race,Total,-20.0
+colapinto,1,16,Qualifying,Total,0.0
+colapinto,1,16,Race,Total,8.0
+colapinto,1,17,Qualifying,Total,0.0
+colapinto,1,17,Race,Total,-20.0
+colapinto,1,17,Sprint Qualifying,Total,-10.0
+colapinto,1,18,Qualifying,Total,0.0
+colapinto,1,18,Race,Total,-20.0
+colapinto,1,19,Qualifying,Total,0.0
+colapinto,1,19,Race,Total,-4.0
+colapinto,1,20,Qualifying,Total,0.0
+colapinto,1,20,Race,Total,0.0
+colapinto,1,21,Qualifying,Total,1.0
+colapinto,1,21,Race,Total,11.0
+colapinto,1,22,Qualifying,Total,0.0
+colapinto,1,22,Race,Total,1.0
+lindblad,1,1,Qualifying,Total,2.0
+lindblad,1,1,Race,Total,5.0
+lindblad,1,2,Qualifying,Total,0.0
+lindblad,1,2,Race,Total,3.0
+lindblad,1,2,Sprint Qualifying,Total,-10.0
+lindblad,1,3,Qualifying,Total,1.0
+lindblad,1,3,Race,Total,-4.0
+lindblad,1,4,Qualifying,Total,0.0
+lindblad,1,4,Race,Total,2.0
+lindblad,1,4,Sprint Qualifying,Total,-10.0
+lindblad,1,5,Qualifying,Total,2.0
+lindblad,1,5,Race,Total,-20.0
+lindblad,1,5,Sprint Qualifying,Total,2.0
+lindblad,1,6,Qualifying,Total,0.0
+lindblad,1,6,Race,Total,17.0
+lindblad,1,7,Qualifying,Total,0.0
+lindblad,1,7,Race,Total,4.0
+lindblad,1,8,Qualifying,Total,1.0
+lindblad,1,8,Race,Total,1.0
+lindblad,1,9,Qualifying,Total,2.0
+lindblad,1,9,Race,Total,8.0
+lindblad,1,9,Sprint Qualifying,Total,0.0
+lindblad,1,10,Qualifying,Total,3.0
+lindblad,1,10,Race,Total,0.0
+lindblad,1,11,Qualifying,Total,2.0
+lindblad,1,11,Race,Total,0.0
+lindblad,1,12,Qualifying,Total,1.0
+lindblad,1,12,Race,Total,-2.0
+lindblad,1,12,Sprint Qualifying,Total,0.0
+lindblad,1,13,Qualifying,Total,1.0
+lindblad,1,13,Race,Total,5.0
+lindblad,1,14,Qualifying,Total,1.0
+lindblad,1,14,Race,Total,3.0
+lindblad,1,15,Qualifying,Total,0.0
+lindblad,1,15,Race,Total,14.0
+lindblad,1,16,Qualifying,Total,0.0
+lindblad,1,16,Race,Total,13.0
+lindblad,1,17,Qualifying,Total,1.0
+lindblad,1,17,Race,Total,-6.0
+lindblad,1,17,Sprint Qualifying,Total,4.0
+lindblad,1,18,Qualifying,Total,2.0
+lindblad,1,18,Race,Total,2.0
+lindblad,1,19,Qualifying,Total,3.0
+lindblad,1,19,Race,Total,-20.0
+lindblad,1,20,Qualifying,Total,0.0
+lindblad,1,20,Race,Total,7.0
+lindblad,1,21,Qualifying,Total,5.0
+lindblad,1,21,Race,Total,-20.0
+lindblad,1,22,Qualifying,Total,3.0
+lindblad,1,22,Race,Total,-20.0
+antonelli,1,1,Qualifying,Total,9.0
+antonelli,1,1,Race,Total,18.0
+antonelli,1,2,Qualifying,Total,10.0
+antonelli,1,2,Race,Total,35.0
+antonelli,1,2,Sprint Qualifying,Total,1.0
+antonelli,1,3,Qualifying,Total,10.0
+antonelli,1,3,Race,Total,35.0
+antonelli,1,4,Qualifying,Total,10.0
+antonelli,1,4,Race,Total,25.0
+antonelli,1,4,Sprint Qualifying,Total,-1.0
+antonelli,1,5,Qualifying,Total,9.0
+antonelli,1,5,Race,Total,36.0
+antonelli,1,5,Sprint Qualifying,Total,10.0
+antonelli,1,6,Qualifying,Total,10.0
+antonelli,1,6,Race,Total,35.0
+antonelli,1,7,Qualifying,Total,8.0
+antonelli,1,7,Race,Total,-13.0
+antonelli,1,8,Qualifying,Total,7.0
+antonelli,1,8,Race,Total,26.0
+antonelli,1,9,Qualifying,Total,10.0
+antonelli,1,9,Race,Total,-4.0
+antonelli,1,9,Sprint Qualifying,Total,14.0
+antonelli,1,10,Qualifying,Total,10.0
+antonelli,1,10,Race,Total,25.0
+antonelli,1,11,Qualifying,Total,7.0
+antonelli,1,11,Race,Total,19.0
+antonelli,1,12,Qualifying,Total,8.0
+antonelli,1,12,Race,Total,19.0
+antonelli,1,12,Sprint Qualifying,Total,6.0
+antonelli,1,13,Qualifying,Total,4.0
+antonelli,1,13,Race,Total,53.0
+antonelli,1,14,Qualifying,Total,9.0
+antonelli,1,14,Race,Total,26.0
+antonelli,1,15,Qualifying,Total,0.0
+antonelli,1,15,Race,Total,21.0
+antonelli,1,16,Qualifying,Total,7.0
+antonelli,1,16,Race,Total,19.0
+antonelli,1,17,Qualifying,Total,7.0
+antonelli,1,17,Race,Total,16.0
+antonelli,1,17,Sprint Qualifying,Total,8.0
+antonelli,1,18,Qualifying,Total,10.0
+antonelli,1,18,Race,Total,25.0
+antonelli,1,19,Qualifying,Total,6.0
+antonelli,1,19,Race,Total,16.0
+antonelli,1,20,Qualifying,Total,8.0
+antonelli,1,20,Race,Total,17.0
+antonelli,1,21,Qualifying,Total,10.0
+antonelli,1,21,Race,Total,14.0
+antonelli,1,22,Qualifying,Total,9.0
+antonelli,1,22,Race,Total,36.0
+hirakawa,1,19,Qualifying,Total,0.0
+hirakawa,1,19,Race,Total,9.0
+camara,1,20,Qualifying,Total,0.0
+camara,1,20,Race,Total,-9.0
+camara,1,21,Qualifying,Total,0.0
+camara,1,21,Race,Total,-1.0
+camara,1,22,Qualifying,Total,0.0
+camara,1,22,Race,Total,2.0
