@@ -1,0 +1,109 @@
+name: weekend
+
+# Race weekend automation. Every 30 minutes on Friday, Saturday and Sunday (UTC) it looks for a
+# practice session that has ended since the last run. When there is one it:
+#   1. pulls the practice pace from OpenF1             -> data/practice/*.csv
+#   2. turns it into small, capped point adjustments    -> data/predictions/adjustments_auto.json
+#   3. applies grid penalties you typed in (optional)   -> data/predictions/adjustments_penalties.json
+#   4. recomputes the transfer options for your lineup  -> data/predictions/lineup_summary.md
+# The summary is also shown on the page of the run (Summary tab). Nothing is committed when nothing is new.
+#
+# By hand: Run workflow, optionally fill in `penalties` (one per line, "Driver Name=places" or "Driver Name=pit")
+# and tick `force` to recompute even without a new session.
+on:
+  schedule:
+    - cron: "*/30 * * * 5,6,0"
+  workflow_dispatch:
+    inputs:
+      penalties:
+        description: 'Grid penalties, one per line, for example: Charles Leclerc=10'
+        required: false
+        default: ""
+      force:
+        description: "true = recompute even when no new practice session has ended"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekend
+  cancel-in-progress: false
+
+jobs:
+  weekend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PENALTIES: ${{ github.event.inputs.penalties }}
+      FORCE: ${{ github.event.inputs.force }}
+      BASELINE: data/predictions/baseline_latest.csv
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Baseline from the latest game data
+        run: |
+          mkdir -p data/predictions
+          python tools/baseline_form.py --events data/game/tidy/player_events.csv \
+            --players data/game/raw/players.json --out "$BASELINE"
+
+      - name: Practice pace (only when a session has ended)
+        id: pace
+        run: |
+          set +e
+          EXTRA="--only-new"
+          if [ "$FORCE" = "true" ]; then EXTRA=""; fi
+          python tools/practice_pace.py --year "$(date -u +%Y)" --auto-meeting $EXTRA \
+            --baseline "$BASELINE" --out data/practice --state data/practice/state.json 2>&1 | tee data/practice_log.txt
+          code=${PIPESTATUS[0]}
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # 3 = nothing new or data not published yet, try again at the next run
+          if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then exit "$code"; fi
+          exit 0
+
+      - name: Practice adjustments
+        if: steps.pace.outputs.code == '0'
+        run: python tools/practice_adjust.py --team data/practice/team_pace.csv --drivers data/practice/driver_pace.csv --baseline "$BASELINE" --out data/predictions/adjustments_auto.json
+
+      - name: Grid penalties
+        if: steps.pace.outputs.code == '0' || github.event_name == 'workflow_dispatch'
+        run: |
+          rm -f data/predictions/adjustments_penalties.json
+          if [ -n "$PENALTIES" ]; then
+            echo '[]' > data/predictions/adjustments_penalties.json
+            while IFS= read -r line; do
+              line="$(echo "$line" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+              [ -z "$line" ] && continue
+              python tools/penalty_model.py adjust --table config/penalty_table.json --baseline "$BASELINE" \
+                --penalty "$line" --append data/predictions/adjustments_penalties.json
+            done <<< "$PENALTIES"
+          fi
+
+      - name: Transfer options
+        if: steps.pace.outputs.code == '0' || github.event_name == 'workflow_dispatch'
+        run: |
+          python tools/lineup_optimizer.py --baseline "$BASELINE" --lineup config/my_lineup.json \
+            --adjustments config/adjustments.json \
+            --adjustments data/predictions/adjustments_auto.json \
+            --adjustments data/predictions/adjustments_penalties.json \
+            --out data/predictions/lineup_options.json --summary data/predictions/lineup_summary.md
+          cat data/predictions/lineup_summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data
+          git add --all data
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore: weekend update ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi
