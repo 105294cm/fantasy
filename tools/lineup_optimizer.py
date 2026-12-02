@@ -49,7 +49,8 @@ def build_estimates(rows, adjustments=None):
         estimates[r["name"]] = {"form": form + d, "season_mean": season + d, "last5": last5 + d,
                                 "blend": (form + season) / 2 + d}
         meta[r["name"]] = {"type": r["type"], "price": float(r["price"]), "races": int(r["races"]),
-                           "source": r.get("source") or "season"}
+                           "source": r.get("source") or "season",
+                           "team": (r.get("team") or "") if r["type"] == "driver" else r["name"]}
     return estimates, meta
 
 
@@ -68,14 +69,39 @@ def lineup_scores(drivers, constructors, estimates, boost):
 TRACK_RECORD_FACTOR = 0.25
 
 
+class LineupError(ValueError):
+    """The lineup holds a player that has no forecast: inactive, unknown, or a name that does not exist."""
+
+
+def lineup_warnings(lineup, known_names, roster=None):
+    """Plain sentences about the players of the lineup that cannot be trusted. roster: baseline_form.roster_notes."""
+    names = list(lineup["drivers"]) + list(lineup["constructors"])
+    inactive = {n["name"] for n in (roster or {}).get("inactive", [])}
+    doubled = {n["name"]: n["entries"] for n in (roster or {}).get("duplicates", [])}
+    out = []
+    for n in names:
+        if n in inactive:
+            out.append(f"{n} is not active: he scores nothing and the game takes 15 points off a lineup that keeps him, replace him")
+        elif n not in known_names:
+            out.append(f"{n} has no forecast (a wrong name, or a player that is not on the active roster)")
+        if n in doubled and n not in inactive:
+            entries = ", ".join(f"{e['team']} ({'active' if e['active'] else 'inactive'})" for e in doubled[n])
+            out.append(f"{n} exists twice in the game ({entries}): make sure the team holds the active one")
+    return out
+
+
 def default_min_races(meta):
     """Races a player must have played to be a candidate: 8 normally, but at the start of a season nobody has played 8,
     so it is the number of races of the player who has played the most."""
     return min(8, max((m["races"] for m in meta.values()), default=0))
 
 
-def optimize(rows, lineup, adjustments=None, price_change=None, growth_value=0.0):
+def optimize(rows, lineup, adjustments=None, price_change=None, growth_value=0.0, roster=None):
     estimates, meta = build_estimates(rows, adjustments)
+    warnings = lineup_warnings(lineup, set(meta), roster)
+    cannot = [w for w in warnings if "not active" in w or "no forecast" in w]
+    if cannot:
+        raise LineupError("; ".join(cannot))
     cur_d, cur_c = list(lineup["drivers"]), list(lineup["constructors"])
     budget = float(lineup["budget"])
     free = int(lineup.get("free_transfers", 2))
@@ -136,6 +162,7 @@ def optimize(rows, lineup, adjustments=None, price_change=None, growth_value=0.0
         "current": {"cost": round(current_cost, 1), "cash_left": round(budget - current_cost, 1),
                     "boost": base_boost, "expected_by_model": {m: round(v, 1) for m, v in base.items()}},
         "options": options,
+        "warnings": warnings,
     }
 
 
@@ -181,6 +208,8 @@ def write_summary(path, result, adjustments, lineup, top=5):
         lines += [f"- {a['name']}: {a['delta']:+.1f}（{a.get('reason', '')}）" for a in adjustments]
     else:
         lines.append("- 沒有")
+    for w in result.get("warnings", []):
+        lines.insert(0, f"**警告：{w}**")
     lines += ["", "增益是相對於目前陣容、依四種預期得分估法計算。它是從上萬種組合裡挑出「預期最高」的，會被高估："
               f"在使用者的 12 站，模型預期多 30 分、實際只多 4.5 分（誤差 ±10.7）；保守可乘上 {TRACK_RECORD_FACTOR}（很不確定），小的增益分不出和運氣的差別。"]
     if result.get("growth_value"):
@@ -223,6 +252,7 @@ def main(argv=None):
     ap.add_argument("--summary", help="also write a readable markdown summary to this path")
     ap.add_argument("--top", type=int, default=6)
     ap.add_argument("--price-json", help="last web_predictions.json: adds the value of the expected price changes")
+    ap.add_argument("--players", default="data/game/raw/players.json", help="the game's roster: warns about inactive and doubled players")
     ap.add_argument("--out", default="data/predictions/lineup_options.json")
     args = ap.parse_args(argv)
 
@@ -231,7 +261,17 @@ def main(argv=None):
     adjustments = load_adjustments(args.adjustments)
     rows = load_baseline(args.baseline)
     price_change, growth_value = growth_inputs(args.price_json, rows, adjustments, lineup)
-    result = optimize(rows, lineup, adjustments, price_change, growth_value)
+    roster = None
+    if args.players and os.path.exists(args.players):
+        import baseline_form
+        roster = baseline_form.roster_notes(args.players)
+    try:
+        result = optimize(rows, lineup, adjustments, price_change, growth_value, roster)
+    except LineupError as e:
+        print(f"LINEUP PROBLEM: {e}")
+        return 2
+    for w in result["warnings"]:
+        print("WARNING:", w)
     result["growth_value"] = round(growth_value, 2)
     if args.summary:
         write_summary(args.summary, result, adjustments, lineup, args.top)

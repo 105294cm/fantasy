@@ -27,7 +27,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from lineup_optimizer import MODELS, build_estimates, load_adjustments, load_baseline  # noqa: E402
 
 
-def export(baseline_rows, adjustments=None, note="", risk=None, chips=None, season=None, budget=None):
+def export(baseline_rows, adjustments=None, note="", risk=None, chips=None, season=None, budget=None, roster=None):
     estimates, meta = build_estimates(baseline_rows, adjustments)
     totals = {}
     for a in adjustments or []:
@@ -42,6 +42,7 @@ def export(baseline_rows, adjustments=None, note="", risk=None, chips=None, seas
             "ep": {m: round(ep[m], 2) for m in MODELS},
             "adjustment": round(totals.get(name, 0.0), 2),
             "source": meta[name].get("source", "season"),
+            "team": meta[name].get("team", ""),          # the page colours the players by team
         })
     players.sort(key=lambda p: (p["type"], -p["ep"]["blend"]))
     payload = {
@@ -60,6 +61,8 @@ def export(baseline_rows, adjustments=None, note="", risk=None, chips=None, seas
         payload["season"] = season
     if budget:
         payload["budget"] = budget
+    if roster:
+        payload["roster"] = roster
     return payload
 
 
@@ -185,7 +188,11 @@ def main(argv=None):
     budget = None
     if args.events and os.path.exists(args.events):
         budget = budget_block(args.events, args.players, args.prices) or previous.get("budget")
-    payload = export(rows, load_adjustments(args.adjustments), args.note, risk, chips, season, budget)
+    roster = None
+    if args.players and os.path.exists(args.players):
+        import baseline_form
+        roster = baseline_form.roster_notes(args.players)
+    payload = export(rows, load_adjustments(args.adjustments), args.note, risk, chips, season, budget, roster)
     if args.events and os.path.exists(args.events):
         sprint_next = bool(season and season["sprint_flags"] and season["sprint_flags"][0])
         ratio = (chips or {}).get("sprint_ratio", 0.0)
