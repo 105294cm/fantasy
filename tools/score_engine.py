@@ -90,14 +90,29 @@ def pitstop_points(seconds, thresholds):
 
 def score_pitstops(pit_stops, cfg):
     """Returns {constructor_id: {"pitstop": p, "fastest_pitstop": p, "world_record_bonus": p}}
-    or None when no stationary stop times are available."""
+    or None when no stationary stop times are available.
+
+    cfg["scored_stops"]:
+      "fastest_stop_only" (default, matches the game's data): the tier points are given once per
+                          team and race, for the team's fastest stop
+      "every_stop":       the tier points of every stop are added up"""
     timed = [s for s in pit_stops if s.get("stop_duration_seconds") is not None and s.get("constructor_id")]
     if not timed:
         return None
+    mode = cfg.get("scored_stops", "fastest_stop_only")
     out = {}
     for s in timed:
-        entry = out.setdefault(s["constructor_id"], {"pitstop": 0, "fastest_pitstop": 0, "world_record_bonus": 0})
-        entry["pitstop"] += pitstop_points(s["stop_duration_seconds"], cfg["thresholds_seconds"])
+        out.setdefault(s["constructor_id"], {"pitstop": 0, "fastest_pitstop": 0, "world_record_bonus": 0})
+    if mode == "every_stop":
+        for s in timed:
+            out[s["constructor_id"]]["pitstop"] += pitstop_points(s["stop_duration_seconds"], cfg["thresholds_seconds"])
+    else:
+        best = {}
+        for s in timed:
+            cid = s["constructor_id"]
+            best[cid] = min(best.get(cid, s["stop_duration_seconds"]), s["stop_duration_seconds"])
+        for cid, seconds in best.items():
+            out[cid]["pitstop"] = pitstop_points(seconds, cfg["thresholds_seconds"])
     fastest = min(timed, key=lambda s: s["stop_duration_seconds"])
     out[fastest["constructor_id"]]["fastest_pitstop"] = cfg["fastest_pitstop"]
     record = cfg.get("world_record_seconds")
