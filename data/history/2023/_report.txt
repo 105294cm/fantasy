@@ -1,0 +1,24 @@
+2023-01 Bahrain Grand Prix           quali 20 race 20 classified 17 pitlane 0 sprint - stops  50
+2023-02 Saudi Arabian Grand Prix     quali 20 race 20 classified 18 pitlane 0 sprint - stops  24
+2023-03 Australian Grand Prix        quali 20 race 20 classified 17 pitlane 0 sprint - stops  65
+2023-04 Azerbaijan Grand Prix        quali 20 race 20 classified 18 pitlane 0 sprint Y stops  23
+2023-05 Miami Grand Prix             quali 20 race 20 classified 20 pitlane 0 sprint - stops  20
+2023-06 Monaco Grand Prix            quali 20 race 20 classified 19 pitlane 0 sprint - stops  37
+2023-07 Spanish Grand Prix           quali 20 race 20 classified 20 pitlane 0 sprint - stops  43
+2023-08 Canadian Grand Prix          quali 20 race 20 classified 18 pitlane 0 sprint - stops  33
+2023-09 Austrian Grand Prix          quali 20 race 20 classified 19 pitlane 0 sprint Y stops  63
+2023-10 British Grand Prix           quali 20 race 20 classified 18 pitlane 0 sprint - stops  24
+2023-11 Hungarian Grand Prix         quali 20 race 20 classified 18 pitlane 0 sprint - stops  36
+2023-12 Belgian Grand Prix           quali 20 race 20 classified 18 pitlane 0 sprint Y stops  37
+2023-13 Dutch Grand Prix             quali 20 race 20 classified 17 pitlane 1 sprint - stops 101
+2023-14 Italian Grand Prix           quali 20 race 20 classified 18 pitlane 0 sprint - stops  25
+2023-15 Singapore Grand Prix         quali 20 race 20 classified 16 pitlane 1 sprint - stops  25
+2023-16 Japanese Grand Prix          quali 20 race 20 classified 15 pitlane 0 sprint - stops  43
+2023-17 Qatar Grand Prix             quali 20 race 20 classified 17 pitlane 0 sprint Y stops  54
+2023-18 United States Grand Prix     quali 20 race 20 classified 15 pitlane 0 sprint Y stops  36
+2023-19 Mexico City Grand Prix       quali 20 race 20 classified 17 pitlane 1 sprint - stops  38
+2023-20 São Paulo Grand Prix         quali 20 race 20 classified 14 pitlane 0 sprint Y stops  67
+2023-21 Las Vegas Grand Prix         quali 20 race 20 classified 19 pitlane 0 sprint - stops  31
+2023-22 Abu Dhabi Grand Prix         quali 20 race 20 classified 20 pitlane 0 sprint - stops  37
+
+22 races, 0 with warnings
