@@ -210,8 +210,11 @@ class ScoreTests(unittest.TestCase):
             {"constructor_id": "Y", "stop_duration_seconds": 3.4},
         ]
         out = se.score_pitstops(stops, cfg)
-        self.assertEqual(out["X"]["pitstop"], 22)
+        # game data: one tier item per team and race, for the team's fastest stop (1.9s -> 20)
+        self.assertEqual(out["X"]["pitstop"], 20)
         self.assertEqual(out["X"]["fastest_pitstop"], 5)
+        every = se.score_pitstops(stops, dict(cfg, scored_stops="every_stop"))
+        self.assertEqual(every["X"]["pitstop"], 22)
         self.assertEqual(out["X"]["world_record_bonus"], 0)
         self.assertEqual(out["Y"]["pitstop"], 5)
         record = se.score_pitstops([{"constructor_id": "Z", "stop_duration_seconds": 1.7}], cfg)
