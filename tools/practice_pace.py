@@ -310,7 +310,21 @@ def main(argv=None):
 
     sessions, per_session, drivers = collect(args.year, args.meeting, args.meeting_key, not args.include_unfinished)
     if not sessions:
-        print("no finished practice session found, run again after a session has ended (or use --list)")
+        # leave a status file so a failed run is still visible in the repo
+        year_sessions = get("sessions", {"year": args.year})
+        places = sorted({(str(x.get("location")), str(x.get("country_name")), str(x.get("circuit_short_name")))
+                         for x in year_sessions})
+        status = {
+            "result": "no finished practice session found",
+            "year": args.year, "meeting_text": args.meeting, "meeting_key": args.meeting_key,
+            "sessions_returned_for_year": len(year_sessions),
+            "available_places": [" / ".join(p) for p in places],
+            "hint": "check the meeting text against available_places, or run again after the session has ended",
+        }
+        os.makedirs(args.out, exist_ok=True)
+        with open(os.path.join(args.out, "status.json"), "w", encoding="utf-8") as f:
+            json.dump(status, f, ensure_ascii=False, indent=1)
+        print(json.dumps(status, ensure_ascii=False, indent=1))
         return 1
     rows = build_rows(per_session, drivers)
     teams = team_table(rows)
