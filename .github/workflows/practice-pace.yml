@@ -63,8 +63,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p data/practice
-          git add data/practice data/practice_log.txt data/practice_sessions.txt 2>/dev/null || true
+          mkdir -p data
+          # add everything under data/ (a pathspec that does not exist makes git add fail as a whole)
+          git add --all data
+          git status --short
           if git diff --cached --quiet; then
             echo "no changes"
           else
