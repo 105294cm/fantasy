@@ -1,11 +1,12 @@
-53 weekends, 530 constructor and 999 driver samples
-constructors: slope of the forecast error on the practice signal 0.26 +- 0.04 (production lam 0.25)
-drivers:      slope 0.10 +- 0.02, implied driver share 0.38 (production 0.4)
+80 weekends, 819 constructor and 1609 driver samples
+constructors: slope of the forecast error on the practice signal 0.29 +- 0.05 (production lam 0.25)
+drivers:      slope 0.11 +- 0.02, implied driver share 0.38 (production 0.4)
+constructor slope on weekends with practice 2 or 3: 0.29 +- 0.05 (58 weekends); with only practice 1 (signal already halved): 0.25 +- 0.12 (22 weekends)
 mean absolute error of the forecast with the nudge at strength lam (constructors, drivers):
-  lam 0.00:  13.54    8.56
-  lam 0.10:  13.26    8.50
-  lam 0.25:  13.10    8.45
-  lam 0.50:  13.19    8.48
-  lam 0.75:  13.27    8.52
-  lam 1.00:  13.36    8.54
+  lam 0.00:  13.72    8.75
+  lam 0.10:  13.47    8.69
+  lam 0.25:  13.34    8.65
+  lam 0.50:  13.39    8.67
+  lam 0.75:  13.44    8.70
+  lam 1.00:  13.50    8.71
 best strength by error: 0.25; recommended: 0.25 (the slope of the constructor error on the signal is more than two standard errors above zero)
