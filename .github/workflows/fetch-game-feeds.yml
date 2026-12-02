@@ -44,6 +44,7 @@ jobs:
           python tools/export_web.py --baseline data/predictions/baseline_latest.csv \
             --adjustments config/adjustments.json \
             --events data/game/tidy/player_events.csv --players data/game/raw/players.json \
+            --schedule data/game/raw/schedule.json --prices data/game/tidy/player_prices.csv \
             --out data/predictions/web_predictions.json
 
       - name: Commit results
