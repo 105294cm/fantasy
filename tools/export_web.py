@@ -73,9 +73,15 @@ def season_info(schedule_path):
     sprint = [g for g in gamedays if any(x["SessionType"] == "Sprint Qualifying" for x in by_g[g])]
     remaining = [g for g in gamedays if g >= current]
     first = min(by_g[current], key=lambda x: x["SessionStartDateISO8601"])
+    calendar = []
+    for g in remaining:
+        opening = min(by_g[g], key=lambda x: x["SessionStartDateISO8601"])
+        calendar.append({"gameday": g, "meeting": opening.get("MeetingName", ""), "sprint": g in sprint,
+                         "lock": opening["SessionStartDateISO8601"]})
     return {"gamedays": len(gamedays), "current": current, "remaining": len(remaining),
             "sprint_gamedays": sprint, "sprint_flags": [g in sprint for g in remaining],
-            "lock": first["SessionStartDateISO8601"], "meeting": first.get("MeetingName", "")}
+            "lock": first["SessionStartDateISO8601"], "meeting": first.get("MeetingName", ""),
+            "calendar": calendar}
 
 
 def price_block(baseline_rows, payload_players, events_csv, h=None, sprint_ratio=0.0, sprint_next=False):

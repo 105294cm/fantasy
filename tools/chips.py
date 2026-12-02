@@ -22,12 +22,16 @@ Gain of a chip = extra points over playing the same race without it:
 On a sprint weekend the three simulated chips are scaled by (1 + sprint ratio), the sprint points of the
 drivers were 43% of qualifying + race points in 2026.
 
-Plan for the rest of the season: only one chip per race, some chips need race 2 or later, three of them are
-worth about 43% more on a sprint weekend, and Limitless is worth more the smaller the budget is. For the races
-that are left the expected gain of every chip in every race is estimated (from the weekends already played, the
-sprint weekends of the schedule and the budget growth), the gain of the current race comes from the real
-lineup, and the best assignment of the chips still available to distinct races is found exactly. A chip assigned
-to the current race is the one to use now.
+Plan for the rest of the season, built from YOUR lineup: only one chip per race, some chips need race 2 or later,
+three of them are worth about 43% more on a sprint weekend, and Limitless is worth less as the budget grows. For the
+races that are left, the gain of x3 Boost, Autopilot and No Negative is the simulated gain of the lineup you have now
+(assuming you keep it, you can still adjust it with the free transfers), scaled for sprint weekends. Limitless is
+recomputed for the budget of each race (the budget grows by the expected price change of your lineup per race, from
+the game's price rule): unlimited lineup minus the best lineup the budget can buy. Wildcard uses its typical gain
+from the weekends already played, Final Fix about 0. The gain of the current race is the real one. The best
+assignment of the chips still available to distinct races is found exactly, and a chip assigned to the current
+race is the one to use now. The plan is only as good as the assumption that the lineup stays roughly the same:
+change the lineup and the plan changes.
 Standard library only.
 """
 import argparse
@@ -132,6 +136,13 @@ def deterministic_gains(drivers, constructors, cur_d, cur_c, budget, free=2):
     }
 
 
+def default_growth(budget, race_number):
+    """Average budget growth per race so far (start 100M), kept in a sensible range."""
+    if race_number < 4:
+        return 1.5
+    return min(3.0, max(0.5, (budget - 100.0) / (race_number - 1)))
+
+
 def stats(values):
     xs = sorted(values)
     n = len(xs)
@@ -223,17 +234,16 @@ def interpolate(curve, x):
     return pts[-1][1]
 
 
-def season_gain_function(now, base, curve, budget, growth, sprint_flags, sprint_ratio, race_number):
-    """gain(chip, i): the real gain for i = 0, the typical gain times the sprint factor for later races."""
+def season_gain_function(now, future, sprint_flags, sprint_ratio, race_number):
+    """gain(chip, i): the real gain for i = 0 (the current race). For later races future[chip](i) gives the typical
+    gain of a normal weekend, scaled by the sprint factor for the three chips that are worth more on a sprint weekend."""
     def gain(chip, i):
         if race_number + i < FROM_RACE.get(chip, 1):
             return float("-inf")
         if i == 0:
             return now[chip]
         mult = 1.0 + (sprint_ratio if sprint_flags[i] and chip in SCALES_WITH_SPRINT else 0.0)
-        if chip == "limitless":
-            return interpolate(curve, budget + growth * i) if curve else base[chip]
-        return base[chip] * mult
+        return future[chip](i) * mult
     return gain
 
 
@@ -280,9 +290,9 @@ def history_gains(events_csv, players_json, start=9, budget=100.0, prices=None, 
 
 
 def chip_report(baseline_rows, lineup, events_csv, players_json, adjustments=None, n=10000, history=None,
-                curve=None, sprint_flags=(False,), used=(), race_number=2, growth=None, lam=None):
+                sprint_flags=(False,), used=(), race_number=2, growth=None, lam=None):
     """Everything the page shows for the lineup in `lineup`. sprint_flags: one flag per race left, the first is the
-    current race."""
+    current race. growth: budget growth per race (M), default the average growth of this season so far."""
     est, _ = lo.build_estimates(baseline_rows, adjustments)
     pid_of = {r["name"]: r["player_id"] for r in baseline_rows}
     drivers = {r["name"]: (float(r["price"]), est[r["name"]]["blend"]) for r in baseline_rows
@@ -300,22 +310,50 @@ def chip_report(baseline_rows, lineup, events_csv, players_json, adjustments=Non
     flags = list(sprint_flags)
     mult_now = 1.0 + (ratio if flags[0] else 0.0)
 
+    unscaled = {c: stats(sim[c])["mean"] for c in SCALES_WITH_SPRINT}
     now, spread = {}, {}
     for chip in CHIPS:
         if chip in SCALES_WITH_SPRINT:
             s_ = stats(sim[chip])
             spread[chip] = {k: round(v * mult_now, 1) for k, v in s_.items()}
-            now[chip] = s_["mean"] * mult_now
+            now[chip] = unscaled[chip] * mult_now
         else:
             now[chip] = det.get(chip, 0.0)
-    base = {c: (statistics.mean(history[c]) if history and history.get(c) else now[c]) for c in CHIPS}
     if growth is None:
-        growth = (budget - 100.0) / (race_number - 1) if race_number > 1 else 1.5
+        growth = default_growth(budget, race_number)
+
+    top_unlimited = unlimited_score(drivers, cons)
+
+    def limitless_future(i):
+        best = bt.best_lineup(drivers, cons, budget + growth * i)
+        return max(0.0, top_unlimited - best[0]) if best else now["limitless"]
+
+    wildcard_typical = statistics.mean(history["wildcard"]) if history and history.get("wildcard") else now["wildcard"]
+    future = {c: (lambda i, c=c: unscaled[c]) for c in SCALES_WITH_SPRINT}
+    future["limitless"] = limitless_future
+    future["wildcard"] = lambda i: wildcard_typical
+    future["final_fix"] = lambda i: 0.0
+
     available = [c for c in CHIPS if c not in used]
-    gain = season_gain_function(now, base, curve, budget, growth, flags, ratio, race_number)
+    gain = season_gain_function(now, future, flags, ratio, race_number)
     total, plan = plan_chips(gain, available, len(flags))
+    schedule = []
+    by_race = {i: c for c, i in plan.items()}
+    for i in range(len(flags)):
+        c = by_race.get(i)
+        schedule.append({"race": race_number + i, "sprint": bool(flags[i]), "chip": c,
+                         "gain": round(gain(c, i), 1) if c else None})
+
+    # which players the value of a chip comes from
+    by_ep = sorted(lineup["drivers"], key=lambda x: drivers[x][1], reverse=True)
+    neg_mean = {x: -statistics.mean(h.neg.get((pid_of[x], g), 0.0) for g in h.weekends if (pid_of[x], g) in h.w)
+                for x in lineup["drivers"] + lineup["constructors"] if pid_of[x] in h.w_by_player}
+    drivers_info = {"x3_boost": by_ep[:2], "autopilot": by_ep[:1],
+                    "no_negative": sorted(neg_mean, key=neg_mean.get, reverse=True)[:3]}
+
     report = {"sprint": flags[0], "sprint_ratio": round(ratio, 3), "races_left": len(flags),
-              "plan_total": round(total, 1), "chips": {}}
+              "plan_total": round(total, 1), "growth": round(growth, 2), "chips": {}, "schedule": schedule,
+              "drivers": drivers_info}
     for chip in CHIPS:
         row = {"mean": round(now[chip], 1)}
         row.update(spread.get(chip, {}))
@@ -329,7 +367,7 @@ def chip_report(baseline_rows, lineup, events_csv, players_json, adjustments=Non
         elif chip in plan:
             row["action"] = "wait"
         else:
-            row["action"] = "optional"            # no race where it adds anything over the other chips
+            row["action"] = "optional"
         report["chips"][chip] = row
     return report
 
@@ -362,11 +400,10 @@ def main(argv=None):
         lineup = json.load(f)
     prices = bt.load_prices(args.prices) if args.prices else None
     history, _ = history_gains(args.events, args.players, prices=prices, budget=float(lineup["budget"]))
-    curve = limitless_curve(args.events, args.players, prices=prices)
     sprint_pos = {int(x) for x in args.sprint_left.split(",") if x.strip()}
     flags = [(i + 1) in sprint_pos for i in range(args.races_left)]
     report = chip_report(lo.load_baseline(args.baseline), lineup, args.events, args.players,
-                         lo.load_adjustments(args.adjustments), n=args.n, history=history, curve=curve,
+                         lo.load_adjustments(args.adjustments), n=args.n, history=history,
                          sprint_flags=flags, used=tuple(x for x in args.used.split(",") if x),
                          race_number=args.race_number)
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
@@ -378,6 +415,9 @@ def main(argv=None):
         extra = f" (90% range {row['p5']} to {row['p95']})" if "p5" in row else ""
         planned = "-" if row["planned_race"] is None else f"race +{row['planned_race']}"
         print(f"  {chip:12s} gain now {row['mean']:6.1f}{extra} | planned {planned} | {row['action']}")
+    print("schedule:")
+    for r in report["schedule"]:
+        print(f"  race {r['race']}{' (sprint)' if r['sprint'] else ''}: {r['chip'] or '-'}" + (f" ({r['gain']})" if r['chip'] else ""))
     return 0
 
 
