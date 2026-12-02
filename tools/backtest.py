@@ -13,7 +13,7 @@ Part 2, lineups: for every weekend a lineup is built from scratch under a fixed 
 and scored with the points the players really got (2x boost on the driver with the best expected points).
 Strategies: expected points (blend), season mean only, last weekend only, most expensive lineup (price as
 the predictor) and `--random` random lineups within the budget for scale. Prices come from the price history
-file (the price before the weekend); without it the current price is used for every weekend, which is only
+file (the price in force when the lineup is picked); without it the current price is used for every weekend, which is only
 an approximation and is flagged in the output.
 Standard library only.
 """
@@ -166,12 +166,15 @@ def lineup_actual(lineup_d, lineup_c, boost, actual):
 
 
 def load_prices(path):
-    """{(player_id, gameday): price before that weekend}"""
+    """{(player_id, gameday): price in force when the lineup for that gameday is picked}.
+    That is the `value` column of the price table: the game stores for every gameday the price after the
+    previous race (value) and the price one gameday earlier (old_value), and the current price shown for the
+    next race is the value of the last gameday. Using old_value would be one race too old."""
     out = {}
     with open(path, encoding="utf-8") as f:
         for r in csv.DictReader(f):
             try:
-                out[(r["player_id"], int(r["gameday_id"]))] = float(r["old_value"])
+                out[(r["player_id"], int(r["gameday_id"]))] = float(r["value"])
             except (KeyError, ValueError):
                 continue
     return out

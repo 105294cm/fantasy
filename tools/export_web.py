@@ -78,6 +78,32 @@ def season_info(schedule_path):
             "lock": first["SessionStartDateISO8601"], "meeting": first.get("MeetingName", "")}
 
 
+def price_block(baseline_rows, payload_players, events_csv, h=None, sprint_ratio=0.0, sprint_next=False):
+    """{name: {"expected_change", "p_up"}}: what the game's price rule is expected to do to each player's price after
+    the next race, from his last two races and the spread of his own past errors."""
+    import price_model
+    totals = price_model.gameday_totals(events_csv)
+    last_g = max((g for by in totals.values() for g in by), default=0)
+    pid = {r["name"]: r["player_id"] for r in baseline_rows}
+    scale = 1.0 + (sprint_ratio if sprint_next else 0.0)
+    out = {}
+    for pl in payload_players:
+        p = pid.get(pl["name"])
+        if p is None:
+            continue
+        ep = pl["ep"]["blend"]
+        outcomes = [ep]
+        if h is not None and p in h.w_by_player:
+            ws = h.w_by_player[p]
+            outcomes = [ep + h.sd[p] * (w - h.wmean[p]) for w in ws]
+        outcomes = [x * scale for x in outcomes]
+        last = [totals.get(p, {}).get(g) for g in (last_g - 1, last_g)]
+        last = [x for x in last if x is not None]
+        change, p_up = price_model.expected_next_change(pl["price"], last, outcomes)
+        out[pl["name"]] = {"expected_change": round(change, 2), "p_up": round(p_up, 2)}
+    return out
+
+
 def chips_block(events_csv, players_json, budget=120.0, prices_csv=None):
     """The gains the chips would have had in the weekends already played, for the typical lineup."""
     import chips
@@ -114,7 +140,7 @@ def main(argv=None):
                 previous = json.load(f)
         except (OSError, ValueError):
             previous = {}
-    risk = chips = None
+    risk = chips = h = None
     if args.events and os.path.exists(args.events):
         import montecarlo
         h = montecarlo.build_history(args.events, args.players)
@@ -130,6 +156,13 @@ def main(argv=None):
             chips = dict(previous["chips"], carried_over=True)
     season = season_info(args.schedule) if args.schedule and os.path.exists(args.schedule) else None
     payload = export(rows, load_adjustments(args.adjustments), args.note, risk, chips, season)
+    if args.events and os.path.exists(args.events):
+        sprint_next = bool(season and season["sprint_flags"] and season["sprint_flags"][0])
+        ratio = (chips or {}).get("sprint_ratio", 0.0)
+        for name, pn in price_block(rows, payload["players"], args.events, h, ratio, sprint_next).items():
+            for pl in payload["players"]:
+                if pl["name"] == name:
+                    pl["price_next"] = pn
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
