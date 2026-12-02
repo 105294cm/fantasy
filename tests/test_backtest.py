@@ -89,7 +89,9 @@ class PredictionTests(unittest.TestCase):
             with open(path, "w", encoding="utf-8") as f:
                 f.write("player_id,gameday_id,old_value,value\n7,3,12.5,12.9\n7,4,12.9,13.0\nx,y,,\n")
             prices = bt.load_prices(path)
-        self.assertEqual(prices[("7", 3)], 12.5)
+        # the price used to pick the lineup of gameday 3 is its `value` (after the change of race 2), not old_value
+        self.assertEqual(prices[("7", 3)], 12.9)
+        self.assertEqual(prices[("7", 4)], 13.0)
         self.assertEqual(len(prices), 2)
 
 
