@@ -334,7 +334,8 @@
 
   function optimize(p) {
     const { db, byId, constructors, drivers, locked = [], budget, freeTransfers = 2, penalty = 10,
-            maxTransfers = 3, minRaces = 8, priceChange = {}, growthValue = 0 } = p;
+            maxTransfers = 3, minRaces = null, priceChange = {}, growthValue = 0 } = p;
+    const minR = minRaces === null ? defaultMinRaces(byId) : minRaces;
     const items = {};
     [...db.constructors, ...db.drivers].forEach(x => { items[x.id] = x; });
     const cur = [...constructors, ...drivers];
@@ -342,7 +343,7 @@
     if (missing.length) return { error: 'missing', missing: missing.map(id => items[id] ? items[id].name : id) };
 
     const lockedSet = new Set(locked);
-    const eligible = x => byId[x.id] && (byId[x.id].races >= minRaces || cur.includes(x.id));
+    const eligible = x => byId[x.id] && (byId[x.id].races >= minR || cur.includes(x.id));
     const poolC = db.constructors.filter(eligible).map(x => x.id).filter(id => !constructors.includes(id));
     const poolD = db.drivers.filter(eligible).map(x => x.id).filter(id => !drivers.includes(id));
     const base = lineupScores(constructors, drivers, byId);
@@ -379,6 +380,13 @@
       }
     }
     return { current: { cost: baseCost, boost: base.boost, scores: base.scores }, options, checked: options.length };
+  }
+
+  // 候選選手至少要打過幾站：平常 8 站，賽季初大家都不到 8 站，就改成「目前打最多站的人打了幾站」
+  function defaultMinRaces(byId) {
+    let m = 0;
+    Object.values(byId).forEach(x => { if (x.races > m) m = x.races; });
+    return Math.min(8, m);
   }
 
   // 只留最好的幾個，加上「不換人」
@@ -758,7 +766,8 @@
     db.constructors.forEach(x => { types[x.id] = 'constructor'; });
     db.drivers.forEach(x => { types[x.id] = 'driver'; });
     Object.keys(byId).forEach(id => { eps[id] = byId[id].ep.blend; });
-    db.drivers.forEach(x => { if (byId[x.id] && (byId[x.id].races >= 8 || drivers.includes(x.id))) drv[x.id] = { price: x.price, ep: eps[x.id] }; });
+    const minR = defaultMinRaces(byId);
+    db.drivers.forEach(x => { if (byId[x.id] && (byId[x.id].races >= minR || drivers.includes(x.id))) drv[x.id] = { price: x.price, ep: eps[x.id] }; });
     db.constructors.forEach(x => { if (byId[x.id]) cons[x.id] = { price: x.price, ep: eps[x.id] }; });
     const missing = cur.filter(id => eps[id] === undefined);
     if (missing.length) return { error: 'missing', missing };
@@ -841,7 +850,7 @@
   }
 
   root.EpLogic = { MODELS, combinations, mapPredictions, meanEp, bestBoost, lineupScores, optimize, top, mulberry32, mapRisk, monteCarlo,
-                   CHIPS, GRID, GROWTH_WEIGHT, bestScoreUnderBudget, bestLineupUnderBudget, unlimitedScore, bestKTransfers, simulateChips, planChips, interpolate,
+                   CHIPS, GRID, GROWTH_WEIGHT, defaultMinRaces, bestScoreUnderBudget, bestLineupUnderBudget, unlimitedScore, bestKTransfers, simulateChips, planChips, interpolate,
                    chipReport, defaultGrowth, pavNonincreasing, valueCurve, slopeAt, growthMultiplier, growthPath };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -1653,7 +1662,8 @@ function getValueCurve() {
   const key = (epPayload && epPayload.generated_at) + '|' + db.drivers.length + '|' + db.constructors.length;
   if (valueCurveCache.key !== key) {
     const drv = {}, cons = {};
-    db.drivers.forEach(x => { const e = epById[x.id]; if (e && e.races >= 8) drv[x.id] = { price: x.price, ep: e.ep.blend }; });
+    const minR = EpLogic.defaultMinRaces(epById);
+    db.drivers.forEach(x => { const e = epById[x.id]; if (e && e.races >= minR) drv[x.id] = { price: x.price, ep: e.ep.blend }; });
     db.constructors.forEach(x => { const e = epById[x.id]; if (e) cons[x.id] = { price: x.price, ep: e.ep.blend }; });
     valueCurveCache = { key, curve: EpLogic.valueCurve(drv, cons, EpLogic.GRID) };
   }
