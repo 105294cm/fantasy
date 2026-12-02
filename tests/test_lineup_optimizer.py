@@ -93,5 +93,24 @@ class GrowthInputsTests(unittest.TestCase):
         self.assertEqual(budget_model.DEFAULT_WEIGHT, 0.5)
 
 
+class EarlySeasonTests(unittest.TestCase):
+    def test_threshold_follows_the_races_played_at_the_start_of_a_season(self):
+        meta = {"A": {"races": 3}, "B": {"races": 2}}
+        self.assertEqual(lo.default_min_races(meta), 3)
+        self.assertEqual(lo.default_min_races({"A": {"races": 22}}), 8)
+        self.assertEqual(lo.default_min_races({}), 0)
+
+    def test_there_are_options_after_three_races(self):
+        rows = [dict(r, races="3") for r in ROWS]
+        lineup = {k: v for k, v in LINEUP.items() if k != "min_races"}
+        res = lo.optimize(rows, lineup)
+        self.assertGreater(len(res["options"]), 1)
+
+    def test_with_the_old_fixed_threshold_there_were_none(self):
+        rows = [dict(r, races="3") for r in ROWS]
+        res = lo.optimize(rows, dict(LINEUP, min_races=8))
+        self.assertEqual(len(res["options"]), 1)                 # only "no change"
+
+
 if __name__ == "__main__":
     unittest.main()
