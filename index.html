@@ -308,7 +308,7 @@
     ((payload && payload.players) || []).forEach(p => {
       const list = p.type === 'constructor' ? db.constructors : db.drivers;
       const item = findMatchingItem(list, p.name);
-      if (item && p.ep) byId[item.id] = { ep: p.ep, races: p.races || 0, adjustment: p.adjustment || 0, price_next: p.price_next || null };
+      if (item && p.ep) byId[item.id] = { ep: p.ep, races: p.races || 0, adjustment: p.adjustment || 0, price_next: p.price_next || null, source: p.source || 'season' };
     });
     return byId;
   }
@@ -421,7 +421,8 @@
     const teams = (risk.teams || []).map(t => t.map(([name, type]) => find(name, type)).filter(Boolean)).filter(t => t.length);
     const wPool = [];
     Object.values(risk.players).forEach(p => p.w.forEach(x => { if (x !== null && x !== undefined) wPool.push(x); }));
-    return { lam: risk.lam, c: risk.c, byId, teams, wPool, typeSd: risk.type_sd || { driver: 14, constructor: 20 } };
+    return { lam: risk.lam, c: risk.c, byId, teams, wPool, typeSd: risk.type_sd || { driver: 14, constructor: 20 },
+             spreadFactor: risk.spread_factor || 1, negScale: risk.neg_scale === undefined ? 1 : risk.neg_scale };
   }
 
   function monteCarlo(p) {
@@ -440,7 +441,7 @@
     const spread = {}, centre = {}, own = {};
     needed.forEach(id => {
       const r = risk.byId[id];
-      spread[id] = r ? r.sd : (risk.typeSd[types && types[id]] || 14);
+      spread[id] = (r ? r.sd : (risk.typeSd[types && types[id]] || 14)) * (risk.spreadFactor || 1);
       centre[id] = r ? r.wmean : 0;
       const pool = r ? r.w.filter(x => x !== null && x !== undefined) : [];
       own[id] = pool.length ? pool : risk.wPool;
@@ -681,7 +682,7 @@
     const spread = {}, centre = {}, present = {};
     needed.forEach(id => {
       const r = risk.byId[id];
-      spread[id] = r ? r.sd : (risk.typeSd[types && types[id]] || 14);
+      spread[id] = (r ? r.sd : (risk.typeSd[types && types[id]] || 14)) * (risk.spreadFactor || 1);
       centre[id] = r ? r.wmean : 0;
       present[id] = r ? r.w.map((x, g) => (x === null || x === undefined ? -1 : g)).filter(g => g >= 0) : [];
     });
@@ -698,7 +699,7 @@
           else if (present[id].length) { const j = present[id][randInt(present[id].length)]; w = r.w[j]; ng = (r.neg && r.neg[j]) || 0; }
           else w = risk.wPool[randInt(risk.wPool.length)];
           outcome[id] = ep[id] + spread[id] * (common + w - centre[id]);
-          negs[id] = ng;
+          negs[id] = ng * (risk.negScale === undefined ? 1 : risk.negScale);
         }
       }
       x3[i] = outcome[top] + outcome[second];
@@ -1521,7 +1522,8 @@ function epBadge(id) {
   const e = epById[id];
   if (!e) return '';
   const tip = EpLogic.MODELS.map(m => `${m} ${e.ep[m]}`).join(' / ') + (e.adjustment ? `｜已含調整 ${e.adjustment > 0 ? '+' : ''}${e.adjustment}` : '') +
-    (e.price_next ? `｜這站後預期價格 ${e.price_next.expected_change >= 0 ? '+' : ''}${e.price_next.expected_change.toFixed(2)}M（上漲機率 ${(e.price_next.p_up * 100).toFixed(0)}%）` : '');
+    (e.price_next ? `｜這站後預期價格 ${e.price_next.expected_change >= 0 ? '+' : ''}${e.price_next.expected_change.toFixed(2)}M（上漲機率 ${(e.price_next.p_up * 100).toFixed(0)}%）` : '') +
+    (e.source === 'prior' ? '｜賽季初：只有上一季的資料，預測較不準' : e.source === 'prior+season' ? '｜賽季初：已混合上一季的資料' : '');
   return ` · <span class="text-fuchsia-400 font-semibold" title="${escHtml(tip)}">EP ${epValue(id).toFixed(1)}</span>`;
 }
 function refreshEpMap() {
