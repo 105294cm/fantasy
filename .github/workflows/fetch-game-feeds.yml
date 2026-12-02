@@ -1,0 +1,44 @@
+name: fetch-game-feeds
+
+# Downloads the F1 Fantasy game's public JSON feeds (no browser needed), parses them into
+# data/game/tidy/*.csv and commits the result. Runs after the weekly scraper and can be
+# started by hand.
+on:
+  schedule:
+    - cron: "30 0 * * 1,2"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+
+      - name: Download feeds
+        run: python tools/game_feeds.py fetch
+
+      - name: Parse into tables
+        run: python tools/game_feeds.py parse
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/game
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore: update game feeds ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi
