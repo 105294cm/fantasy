@@ -14,13 +14,17 @@
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #1e293b; }
     ::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
+    input:focus-visible { outline-offset: 0; }
+    @keyframes sheetIn { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+    @media (prefers-reduced-motion: no-preference) { .picker-sheet { animation: sheetIn .16s ease-out; } }
   </style>
 </head>
 <body class="min-h-screen">
 
-  <!-- 精簡頂部列 -->
   <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-2.5">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
       <div class="flex items-center gap-2.5">
         <span class="bg-red-600 text-white font-black px-2 py-0.5 rounded text-xs">F1 FANTASY</span>
         <span class="font-bold text-sm md:text-base">模擬器</span>
@@ -28,89 +32,77 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1" title="每位使用者各自的陣容存檔（只存在這台裝置的這個瀏覽器）">
+          <select id="profileSelect" onchange="switchProfile(this.value)" aria-label="使用者存檔"
+            class="max-w-[8rem] bg-slate-800 text-slate-100 text-xs px-2 py-1 rounded border border-slate-700"></select>
+          <button onclick="newProfile()" title="新增使用者" aria-label="新增使用者" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs px-2 py-1 rounded">＋</button>
+          <button onclick="renameProfile()" title="重新命名" aria-label="重新命名" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs px-2 py-1 rounded">✏️</button>
+          <button onclick="deleteProfile()" title="刪除此使用者存檔" aria-label="刪除此使用者存檔" class="bg-slate-800 hover:bg-rose-700 text-slate-200 text-xs px-2 py-1 rounded">🗑</button>
+        </div>
         <button id="cloudBtn" onclick="openAuthModal()" class="bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition whitespace-nowrap">☁️ 登入同步</button>
         <span id="cloudStatus" class="text-[11px] text-slate-400"></span>
-        <div class="flex items-center gap-1" title="每位使用者各自的陣容存檔（只存在這台裝置的這個瀏覽器）">
-          <span class="text-xs text-slate-400">👤</span>
-          <select id="profileSelect" onchange="switchProfile(this.value)"
-            class="max-w-[8rem] bg-slate-800 text-slate-100 text-xs px-2 py-1 rounded border border-slate-700 focus:outline-none focus:border-indigo-400"></select>
-          <button onclick="newProfile()" title="新增使用者" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs px-2 py-1 rounded">＋</button>
-          <button onclick="renameProfile()" title="重新命名" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs px-2 py-1 rounded">✏️</button>
-          <button onclick="deleteProfile()" title="刪除此使用者存檔" class="bg-slate-800 hover:bg-rose-700 text-slate-200 text-xs px-2 py-1 rounded">🗑</button>
-        </div>
-        <label for="budgetInput" class="text-xs text-slate-400">預算 ($M):</label>
-        <input id="budgetInput" type="number" step="0.1" value="133.7"
-          class="w-20 bg-slate-800 text-amber-400 font-bold text-right text-xs px-2 py-1 rounded border border-slate-700 focus:outline-none focus:border-amber-400" />
-        <button id="quickSyncBtn" onclick="quickSync()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition whitespace-nowrap">
-          🔄 一鍵更新
-        </button>
-        <button onclick="openDataModal('json')" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
-          ⚙️ 更新數據 / JSON 同步
-        </button>
+        <button onclick="openDataModal('json')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-3 py-1.5 rounded-lg transition whitespace-nowrap">⚙️ 資料設定</button>
       </div>
     </div>
   </header>
 
-  <!-- 左右雙視窗主畫面 -->
-  <main class="max-w-7xl mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+  <main class="max-w-3xl mx-auto p-4 space-y-4">
 
-    <!-- 左側視窗：目前陣容 -->
-    <section class="lg:col-span-5 bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="text-sm font-bold text-white">目前陣容</h2>
-        <div class="flex gap-1.5">
-          <button onclick="loadPresetRoster()" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-amber-300 px-2 py-1 rounded">預設陣容</button>
-          <button onclick="clearRoster()" class="text-[11px] bg-slate-800 hover:bg-rose-700 text-slate-300 px-2 py-1 rounded">清空</button>
+    <!-- 我的陣容：點任何一個位置，彈出選擇視窗 -->
+    <section class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-4" aria-labelledby="teamTitle">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="teamTitle" class="text-sm font-bold text-white">我的陣容 <span id="statCount" class="ml-1.5 text-xs font-normal text-slate-400">0/2 · 0/5</span></h2>
+        <div class="flex flex-wrap gap-1.5">
+          <button id="quickSyncBtn" onclick="quickSync()" class="text-[11px] bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-2.5 py-1 rounded transition whitespace-nowrap">🔄 一鍵更新</button>
+          <button onclick="loadPresetRoster()" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-amber-300 px-2.5 py-1 rounded">預設陣容</button>
+          <button onclick="clearRoster()" class="text-[11px] bg-slate-800 hover:bg-rose-700 text-slate-300 px-2.5 py-1 rounded">清空</button>
         </div>
       </div>
 
-      <!-- 陣容數據摘要 -->
-      <div class="grid grid-cols-5 gap-2 text-center bg-slate-950/80 border border-slate-800 rounded-lg p-2.5">
-        <div>
-          <div class="text-[10px] text-slate-400">編制</div>
-          <div id="statCount" class="text-xs font-bold text-white mt-0.5">0/2 · 0/5</div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <label for="budgetInput" class="block bg-slate-950/80 border border-slate-800 rounded-lg px-3 py-2 cursor-text">
+          <span class="block text-[11px] text-slate-400">預算 ($M)</span>
+          <input id="budgetInput" type="number" step="0.1" value="133.7" inputmode="decimal"
+            class="tnum w-full bg-transparent text-amber-400 font-bold text-sm focus:outline-none" />
+        </label>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-lg px-3 py-2">
+          <div class="text-[11px] text-slate-400">花費</div>
+          <div id="statCost" class="tnum text-sm font-bold text-sky-400">$0.0M</div>
         </div>
-        <div>
-          <div class="text-[10px] text-slate-400">花費</div>
-          <div id="statCost" class="text-xs font-bold text-sky-400 mt-0.5">$0.0M</div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-lg px-3 py-2">
+          <div class="text-[11px] text-slate-400">剩餘</div>
+          <div id="statRemaining" class="tnum text-sm font-bold text-emerald-400">$133.7M</div>
         </div>
-        <div>
-          <div class="text-[10px] text-slate-400">剩餘</div>
-          <div id="statRemaining" class="text-xs font-bold text-emerald-400 mt-0.5">$133.7M</div>
-        </div>
-        <div>
-          <div class="text-[10px] text-slate-400">積分 (PPM)</div>
-          <div id="statPoints" class="text-xs font-black text-amber-400 mt-0.5">0.00</div>
-        </div>
-        <div>
-          <div class="text-[10px] text-slate-400" title="預期得分：四種估法的平均，含 2 倍加成（給預期最高的車手）">預期 (EP)</div>
-          <div id="statEp" class="text-xs font-black text-fuchsia-400 mt-0.5">-</div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-lg px-3 py-2" title="預期得分：四種估法的平均，含 2 倍加成（給預期最高的車手）">
+          <div class="text-[11px] text-slate-400">預期得分</div>
+          <div id="statEp" class="tnum text-sm font-black text-fuchsia-400">-</div>
         </div>
       </div>
 
       <div id="budgetWarning" class="hidden text-[11px] text-rose-400 bg-rose-950/50 border border-rose-500/40 rounded-lg px-3 py-1.5">
-        剩餘預算為負值：目前無法新增選手，請先移除或替換現有選手。
+        剩餘預算為負值：請先替換或移除現有選手。
       </div>
 
-      <!-- 已選車隊 (2) -->
       <div>
-        <div class="text-xs font-semibold text-indigo-300 mb-1.5">車隊 (2)</div>
+        <h3 class="text-xs font-semibold text-indigo-300 mb-1.5">車隊</h3>
         <div id="selectedConstructorsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
       </div>
 
-      <!-- 已選車手 (5) -->
       <div>
-        <div class="text-xs font-semibold text-sky-300 mb-1.5">車手 (5)</div>
+        <h3 class="text-xs font-semibold text-sky-300 mb-1.5">車手</h3>
         <div id="selectedDriversGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
       </div>
+    </section>
 
-      <!-- 最佳化建議 -->
-      <div class="pt-2 border-t border-slate-800 space-y-2">
-        <div class="flex flex-wrap items-center gap-2 text-[11px]">
-          <select id="optModeSelect" onchange="saveCurrentProfile()" class="bg-slate-950 border border-slate-700 text-xs text-slate-200 rounded px-2 py-1">
-            <option value="ep">依預期得分（含換人扣分）</option>
-            <option value="ppm">依 PPM（舊算法）</option>
-          </select>
+    <!-- 建議：換人與晶片 -->
+    <section class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-3" aria-label="建議">
+      <div role="tablist" class="inline-flex bg-slate-950 border border-slate-700 rounded-lg p-0.5 text-xs">
+        <button id="tabTransfer" role="tab" aria-selected="true" aria-controls="panelTransfer" onclick="setAdviceTab('transfer')" class="px-3 py-1.5 rounded-md font-bold bg-indigo-600 text-white transition">換人建議</button>
+        <button id="tabChips" role="tab" aria-selected="false" aria-controls="panelChips" onclick="setAdviceTab('chips')" class="px-3 py-1.5 rounded-md font-bold text-slate-400 hover:text-white transition">晶片建議</button>
+      </div>
+
+      <div id="panelTransfer" role="tabpanel" class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
           <label for="freeTransfersSelect" class="text-slate-400">免費換人</label>
           <select id="freeTransfersSelect" onchange="saveCurrentProfile()" class="bg-slate-950 border border-slate-700 text-xs text-slate-200 rounded px-2 py-1">
             <option value="2" selected>2 次</option>
@@ -118,32 +110,29 @@
             <option value="1">1 次</option>
             <option value="0">0 次</option>
           </select>
-          <span class="text-slate-500">超額每次 −10 分</span>
-        </div>
-        <div id="epInfo" class="text-[11px] text-slate-400"></div>
-        <div class="flex items-center justify-between gap-2">
-          <select id="maxSwapsSelect" class="bg-slate-950 border border-slate-700 text-xs text-slate-200 rounded px-2 py-1">
-            <option value="unlimited">全局最高分</option>
-            <option value="1">最多換 1 項</option>
-            <option value="2">最多換 2 項</option>
-            <option value="3" selected>最多換 3 項</option>
+          <label for="maxSwapsSelect" class="text-slate-400">最多換</label>
+          <select id="maxSwapsSelect" onchange="saveCurrentProfile()" class="bg-slate-950 border border-slate-700 text-xs text-slate-200 rounded px-2 py-1">
+            <option value="1">1 人</option>
+            <option value="2">2 人</option>
+            <option value="3" selected>3 人</option>
+            <option value="unlimited">4 人</option>
           </select>
-          <button onclick="runOptimizer()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
-            計算最佳陣容
-          </button>
+          <span class="text-slate-500">超額每次 −10 分，車手和車隊都算</span>
+          <button onclick="runOptimizer()" class="ml-auto bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">計算換人建議</button>
         </div>
-        <label class="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer"><input type="checkbox" id="includePriceValue" checked onchange="saveCurrentProfile()" class="rounded bg-slate-900 border-slate-600" /> 把預算增值算進排名（權重 0.5，證據偏弱；預期漲價的選手，漲的錢之後每一站都用得到）</label>
+        <details class="text-[11px] text-slate-400">
+          <summary class="cursor-pointer hover:text-slate-200">進階設定</summary>
+          <label class="mt-1.5 flex items-start gap-1.5 text-slate-300 cursor-pointer"><input type="checkbox" id="includePriceValue" checked onchange="saveCurrentProfile()" class="mt-0.5 rounded bg-slate-900 border-slate-600" /><span>把預算增值算進排名（權重 0.5，證據偏弱）：預期漲價的選手，漲的錢之後每一站都用得到</span></label>
+        </details>
         <div id="optimizerResults" class="space-y-2"></div>
       </div>
 
-      <!-- 晶片建議 -->
-      <div class="pt-2 border-t border-slate-800 space-y-2">
+      <div id="panelChips" role="tabpanel" class="hidden space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <div class="text-xs font-bold text-white">晶片建議</div>
-          <button onclick="runChips()" class="bg-fuchsia-700 hover:bg-fuchsia-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">計算晶片建議</button>
+          <div class="text-xs text-slate-400">已經用過的晶片請勾選（每個晶片一季一次，一站最多一個）</div>
+          <button onclick="runChips()" class="shrink-0 bg-fuchsia-700 hover:bg-fuchsia-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">計算晶片建議</button>
         </div>
-        <div class="text-[11px] text-slate-400">已經用過的晶片請勾選（每個晶片一季只能用一次，一站最多一個）：</div>
-        <div id="chipUsedBox" class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-300">
+        <div id="chipUsedBox" class="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-slate-300">
           <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chipUsed_x3_boost" value="x3_boost" onchange="saveCurrentProfile()" class="rounded bg-slate-900 border-slate-600" /> x3 Boost</label>
           <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chipUsed_autopilot" value="autopilot" onchange="saveCurrentProfile()" class="rounded bg-slate-900 border-slate-600" /> Autopilot</label>
           <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chipUsed_no_negative" value="no_negative" onchange="saveCurrentProfile()" class="rounded bg-slate-900 border-slate-600" /> No Negative</label>
@@ -153,51 +142,36 @@
         </div>
         <div id="chipResults" class="space-y-2"></div>
       </div>
-    </section>
 
-    <!-- 右側視窗：選手與車隊列表（支援依價格或分數由高至低排列） -->
-    <section class="lg:col-span-7 bg-slate-900/80 border border-slate-800 rounded-xl p-4 flex flex-col">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div class="flex items-center gap-2">
-          <h2 class="text-sm font-bold text-white">選手與車隊列表</h2>
-          <div class="inline-flex bg-slate-950 border border-slate-700 rounded-lg p-0.5 text-[11px]">
-            <button id="sortPriceBtn" onclick="setPoolSort('price')" class="px-2.5 py-1 rounded-md font-bold bg-indigo-600 text-white transition">
-              價格高 → 低
-            </button>
-            <button id="sortPointsBtn" onclick="setPoolSort('points')" class="px-2.5 py-1 rounded-md font-bold text-slate-400 hover:text-white transition">
-              分數高 → 低
-            </button>
-            <button id="sortEpBtn" onclick="setPoolSort('ep')" title="依預期得分 (EP) 由高到低" class="px-2.5 py-1 rounded-md font-bold text-slate-400 hover:text-white transition">
-              預期得分
-            </button>
-          </div>
-        </div>
-        <input id="searchInput" type="text" oninput="renderPool()" placeholder="搜尋名稱..."
-          class="w-40 sm:w-48 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-indigo-500" />
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 flex-1">
-        <!-- 車隊清單 -->
-        <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5 flex flex-col max-h-[76vh]">
-          <div class="text-xs font-bold text-indigo-300 pb-1.5 mb-2 border-b border-slate-800 flex justify-between">
-            <span>車隊</span>
-            <span id="constructorCountBadge" class="text-slate-400 font-normal">0</span>
-          </div>
-          <div id="constructorPoolList" class="overflow-y-auto space-y-1.5 pr-1 flex-1"></div>
-        </div>
-
-        <!-- 車手清單 -->
-        <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5 flex flex-col max-h-[76vh]">
-          <div class="text-xs font-bold text-sky-300 pb-1.5 mb-2 border-b border-slate-800 flex justify-between">
-            <span>車手</span>
-            <span id="driverCountBadge" class="text-slate-400 font-normal">0</span>
-          </div>
-          <div id="driverPoolList" class="overflow-y-auto space-y-1.5 pr-1 flex-1"></div>
-        </div>
-      </div>
+      <div id="epInfo" class="text-[11px] text-slate-400 pt-2 border-t border-slate-800"></div>
     </section>
 
   </main>
+
+  <!-- 選人視窗：手機從下方滑出，電腦置中 -->
+  <div id="pickerModal" class="fixed inset-0 z-40 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4" onclick="if (event.target === this) closePicker()">
+    <div class="picker-sheet bg-slate-900 border border-slate-700 rounded-t-2xl sm:rounded-xl w-full sm:max-w-lg max-h-[88vh] flex flex-col" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+      <div class="flex items-start justify-between gap-3 px-4 pt-3 pb-2">
+        <div class="min-w-0">
+          <h3 id="pickerTitle" class="text-sm font-bold text-white">選擇車手</h3>
+          <div id="pickerSub" class="text-[11px] text-slate-400 truncate"></div>
+        </div>
+        <button onclick="closePicker()" aria-label="關閉" class="text-slate-400 hover:text-white text-lg px-2 -mt-1">✕</button>
+      </div>
+      <div class="flex items-center gap-2 px-4 pb-2">
+        <div class="inline-flex bg-slate-950 border border-slate-700 rounded-lg p-0.5 text-[11px] shrink-0">
+          <button id="pickerSortEp" onclick="setPickerSort('ep')" class="px-2.5 py-1 rounded-md font-bold bg-indigo-600 text-white transition">預期得分</button>
+          <button id="pickerSortPrice" onclick="setPickerSort('price')" class="px-2.5 py-1 rounded-md font-bold text-slate-400 hover:text-white transition">價格</button>
+        </div>
+        <input id="pickerSearch" type="search" oninput="renderPicker()" placeholder="搜尋名稱" aria-label="搜尋名稱" autocomplete="off"
+          class="min-w-0 flex-1 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white" />
+      </div>
+      <div id="pickerList" class="overflow-y-auto px-4 pb-3 space-y-1.5 flex-1"></div>
+      <div id="pickerFooter" class="hidden px-4 py-2.5 border-t border-slate-800 text-right">
+        <button onclick="removeFromPicker()" class="text-xs text-slate-400 hover:text-rose-400">移出陣容（留空位）</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 資料同步與匯入 Modal -->
   <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
@@ -387,6 +361,22 @@
     let m = 0;
     Object.values(byId).forEach(x => { if (x.races > m) m = x.races; });
     return Math.min(8, m);
+  }
+
+  // 陣容裡有不能得分的選手：inactive（遊戲每站扣 15 分），或同名有兩個遊戲帳號（車手換隊時遊戲會當成新球員）
+  function rosterWarnings(names, roster) {
+    if (!roster) return [];
+    const norm = s => String(s || '').trim().toLowerCase();
+    const inactive = new Set((roster.inactive || []).map(x => norm(x.name)));
+    const doubled = {};
+    (roster.duplicates || []).forEach(x => { doubled[norm(x.name)] = x.entries || []; });
+    const out = [];
+    names.forEach(n => {
+      const k = norm(n);
+      if (inactive.has(k)) out.push(`${n} 目前是 inactive：他不會得分，遊戲每站會從你的陣容扣 15 分，請先換掉`);
+      else if (doubled[k]) out.push(`${n} 在遊戲裡有兩個帳號（${doubled[k].map(e => e.team + (e.active ? '，active' : '，inactive')).join('；')}），請確認你的陣容用的是 active 的那個`);
+    });
+    return out;
   }
 
   // 只留最好的幾個，加上「不換人」
@@ -854,7 +844,7 @@
   }
 
   root.EpLogic = { MODELS, combinations, mapPredictions, meanEp, bestBoost, lineupScores, optimize, top, mulberry32, mapRisk, monteCarlo,
-                   CHIPS, GRID, GROWTH_WEIGHT, TRACK_RECORD, defaultMinRaces, bestScoreUnderBudget, bestLineupUnderBudget, unlimitedScore, bestKTransfers, simulateChips, planChips, interpolate,
+                   CHIPS, GRID, GROWTH_WEIGHT, TRACK_RECORD, rosterWarnings, defaultMinRaces, bestScoreUnderBudget, bestLineupUnderBudget, unlimitedScore, bestKTransfers, simulateChips, planChips, interpolate,
                    chipReport, defaultGrowth, pavNonincreasing, valueCurve, slopeAt, growthMultiplier, growthPath };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -947,21 +937,22 @@ let db = loadCleanDb();
 let selectedConstructors = [];
 let selectedDrivers = [];
 let lockedIds = new Set();
-let poolSortMode = 'price';
+let pickerTarget = null;   // 選人視窗正在換哪個位置：{ type: 'driver' | 'constructor', index }
+let pickerSort = 'ep';     // 選人視窗的排序：'ep'（預期得分）或 'price'（價格）
 let pendingParsedData = null;
 let epPayload = null; // 預測檔內容（tools/export_web.py 產生）
 let epById = {};      // id → 預期得分
 let riskMap = null;   // 誤差資料（蒙地卡羅用）
 
-function setPoolSort(mode) {
-  poolSortMode = mode;
+function setPickerSort(mode) {
+  pickerSort = mode;
   const on = 'px-2.5 py-1 rounded-md font-bold bg-indigo-600 text-white transition';
   const off = 'px-2.5 py-1 rounded-md font-bold text-slate-400 hover:text-white transition';
-  [['price', 'sortPriceBtn'], ['points', 'sortPointsBtn'], ['ep', 'sortEpBtn']].forEach(([m, id]) => {
+  [['ep', 'pickerSortEp'], ['price', 'pickerSortPrice']].forEach(([m, id]) => {
     const b = document.getElementById(id);
     if (b) b.className = m === mode ? on : off;
   });
-  renderPool();
+  renderPicker();
 }
 
 function saveDb(label = '已儲存') {
@@ -1055,7 +1046,7 @@ function persistProfileStore(push = true) {
 }
 
 function profileData(p) {
-  return { constructors: p.constructors || [], drivers: p.drivers || [], locked: p.locked || [], budget: p.budget, maxSwaps: p.maxSwaps, optMode: p.optMode || 'ep', freeTransfers: p.freeTransfers || '2', chipsUsed: p.chipsUsed || [], includePriceValue: p.includePriceValue !== false };
+  return { constructors: p.constructors || [], drivers: p.drivers || [], locked: p.locked || [], budget: p.budget, maxSwaps: p.maxSwaps, freeTransfers: p.freeTransfers || '2', chipsUsed: p.chipsUsed || [], includePriceValue: p.includePriceValue !== false };
 }
 
 function saveCurrentProfile() {
@@ -1070,7 +1061,6 @@ function saveCurrentProfile() {
     locked: [...lockedIds],
     budget,
     maxSwaps: document.getElementById('maxSwapsSelect').value,
-    optMode: document.getElementById('optModeSelect').value,
     freeTransfers: document.getElementById('freeTransfersSelect').value,
     chipsUsed: usedChips(),
     includePriceValue: !!(document.getElementById('includePriceValue') && document.getElementById('includePriceValue').checked)
@@ -1092,7 +1082,6 @@ function applyProfile(name) {
     lockedIds = new Set((p.locked || []).filter(id => selectedConstructors.includes(id) || selectedDrivers.includes(id)));
     document.getElementById('budgetInput').value = p.budget > 0 ? p.budget : DEFAULT_BUDGET;
     if (p.maxSwaps) document.getElementById('maxSwapsSelect').value = p.maxSwaps;
-    document.getElementById('optModeSelect').value = p.optMode || 'ep';
     document.getElementById('freeTransfersSelect').value = p.freeTransfers || '2';
     EpLogic.CHIPS.forEach(id => { const el = document.getElementById('chipUsed_' + id); if (el) el.checked = (p.chipsUsed || []).includes(id); });
     const ipv = document.getElementById('includePriceValue'); if (ipv) ipv.checked = p.includePriceValue !== false;
@@ -1417,7 +1406,6 @@ function updateUI() {
   const dItems = selectedDrivers.map(findItemById).filter(Boolean);
   const all = [...cItems, ...dItems];
   const totalCost = all.reduce((s, x) => s + x.price, 0);
-  const totalPoints = all.reduce((s, x) => s + x.points, 0);
   const rem = budget - totalCost;
   const isNegativeBudget = rem < -0.001;
 
@@ -1426,7 +1414,6 @@ function updateUI() {
   const remEl = document.getElementById('statRemaining');
   remEl.textContent = `${rem < 0 ? '-' : ''}$${Math.abs(rem).toFixed(1)}M`;
   remEl.className = `text-xs font-bold mt-0.5 ${isNegativeBudget ? 'text-rose-400' : 'text-emerald-400'}`;
-  document.getElementById('statPoints').textContent = totalPoints.toFixed(2);
   const epEl = document.getElementById('statEp');
   if (epEl) {
     const ids = [...selectedConstructors, ...selectedDrivers];
@@ -1435,81 +1422,149 @@ function updateUI() {
   }
   document.getElementById('budgetWarning').classList.toggle('hidden', !isNegativeBudget);
 
-  renderSlots('selectedConstructorsGrid', cItems, 2, 'constructor');
-  renderSlots('selectedDriversGrid', dItems, 5, 'driver');
-  renderPool();
+  renderSlots('selectedConstructorsGrid', selectedConstructors, 2, 'constructor');
+  renderSlots('selectedDriversGrid', selectedDrivers, 5, 'driver');
+  if (pickerTarget) renderPicker();
   saveCurrentProfile();
 }
 
-function renderSlots(containerId, items, maxCount, type) {
+const SLOT_MAX = { constructor: 2, driver: 5 };
+const TYPE_LABEL = { constructor: '車隊', driver: '車手' };
+function slotsOf(type) { return type === 'constructor' ? selectedConstructors : selectedDrivers; }
+
+// 陣容的一個位置：點整張卡片換人，右邊是鎖定和移除
+function renderSlots(containerId, ids, maxCount, type) {
   const el = document.getElementById(containerId);
+  const label = TYPE_LABEL[type];
   let html = '';
   for (let i = 0; i < maxCount; i++) {
-    const item = items[i];
-    if (item) {
-      const locked = lockedIds.has(item.id);
-      html += `
-        <div class="bg-slate-950 border ${locked ? 'border-amber-400/70' : 'border-slate-800'} rounded-lg p-2 flex items-center justify-between gap-1.5">
-          <div class="min-w-0">
-            <div class="text-xs font-bold text-white truncate">${item.name}</div>
-            <div class="text-[11px] text-slate-400">$${item.price.toFixed(1)}M · <span class="text-amber-400">${item.points.toFixed(2)}</span>${epBadge(item.id)}</div>
-          </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button onclick="toggleLock('${item.id}')" class="text-xs px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700">${locked ? '🔒' : '🔓'}</button>
-            <button onclick="toggleSelect('${type}', '${item.id}')" class="text-[11px] px-1.5 py-0.5 rounded bg-slate-800 hover:bg-rose-700 text-slate-300">✕</button>
-          </div>
-        </div>`;
-    } else {
-      html += `<div class="border border-dashed border-slate-800 rounded-lg p-2.5 text-center text-[11px] text-slate-600">空位</div>`;
+    const item = ids[i] ? findItemById(ids[i]) : null;
+    if (!item) {
+      html += `<button type="button" onclick="openPicker('${type}', ${i})" class="w-full min-h-[3.25rem] border border-dashed border-slate-700 hover:border-indigo-400 hover:bg-slate-900 rounded-lg px-3 py-2 text-left text-xs text-slate-400 transition">＋ 選擇${label}</button>`;
+      continue;
     }
+    const locked = lockedIds.has(item.id);
+    html += `
+      <div class="flex items-stretch bg-slate-950 border ${locked ? 'border-amber-400/70' : 'border-slate-800'} rounded-lg">
+        <button type="button" onclick="openPicker('${type}', ${i})" aria-label="更換${label}：${escHtml(item.name)}" class="flex-1 min-w-0 text-left px-3 py-2 rounded-l-lg hover:bg-slate-900 transition">
+          <div class="text-xs font-bold text-white truncate">${escHtml(item.name)}</div>
+          <div class="tnum text-[11px] text-slate-400">$${item.price.toFixed(1)}M${epBadge(item.id)}</div>
+        </button>
+        <div class="flex items-center gap-1 px-1.5 shrink-0">
+          <button type="button" onclick="toggleLock('${item.id}')" aria-label="${locked ? '解除鎖定' : '鎖定'}（建議時不會換掉）" title="${locked ? '已鎖定：換人建議不會換掉他' : '鎖定：換人建議不會換掉他'}" class="text-xs px-1.5 py-1 rounded bg-slate-800 hover:bg-slate-700">${locked ? '🔒' : '🔓'}</button>
+          <button type="button" onclick="toggleSelect('${type}', '${item.id}')" aria-label="移出陣容：${escHtml(item.name)}" class="text-[11px] px-1.5 py-1 rounded bg-slate-800 hover:bg-rose-700 text-slate-300">✕</button>
+        </div>
+      </div>`;
   }
   el.innerHTML = html;
 }
 
-function renderList(containerId, items, type, slotsFull, remaining) {
-  const el = document.getElementById(containerId);
-  const budgetNegative = remaining < -0.001;
-  el.innerHTML = items.map(item => {
-    const isSel = type === 'constructor' ? selectedConstructors.includes(item.id) : selectedDrivers.includes(item.id);
-    const overBudget = !isSel && (budgetNegative || item.price > remaining + 0.001);
-    const disabled = !isSel && (slotsFull || overBudget);
-    const btnLabel = isSel ? '已選' : overBudget ? '超預算' : '加入';
-
-    return `
-      <div class="flex items-center justify-between bg-slate-900 border ${isSel ? 'border-emerald-500/60 bg-emerald-950/20' : overBudget ? 'border-slate-800/60 opacity-55' : 'border-slate-800/90'} rounded-lg px-2.5 py-1.5 text-xs">
-        <div class="min-w-0 pr-2">
-          <div class="font-semibold text-white truncate">${item.name}</div>
-          <div class="text-[11px] text-slate-400"><span class="text-sky-400 font-bold">$${item.price.toFixed(1)}M</span> · <span class="text-amber-400 font-semibold">${item.points.toFixed(2)} 分</span>${epBadge(item.id)}</div>
-        </div>
-        <button onclick="toggleSelect('${type}', '${item.id}')" ${disabled ? 'disabled' : ''}
-          class="px-2 py-0.5 rounded text-[11px] font-bold shrink-0 ${
-            isSel ? 'bg-emerald-600 text-white hover:bg-rose-700' : disabled ? 'bg-slate-800 text-slate-500 cursor-not-allowed' : 'bg-slate-800 hover:bg-indigo-600 text-slate-200'
-          }">${btnLabel}</button>
-      </div>`;
-  }).join('');
+// ===== 選人視窗 =====
+function openPicker(type, index) {
+  pickerTarget = { type, index };
+  const search = document.getElementById('pickerSearch');
+  if (search) search.value = '';
+  document.getElementById('pickerModal').classList.remove('hidden');
+  renderPicker();
+  if (search) search.focus();
 }
 
-function compareDesc(a, b) {
-  if (poolSortMode === 'ep') {
+function closePicker() {
+  pickerTarget = null;
+  document.getElementById('pickerModal').classList.add('hidden');
+}
+
+function comparePick(a, b) {
+  if (pickerSort === 'ep') {
     const ea = epValue(a.id), eb = epValue(b.id);
     return ((eb === null ? -1e9 : eb) - (ea === null ? -1e9 : ea)) || (b.price - a.price);
   }
-  if (poolSortMode === 'points') {
-    return (b.points - a.points) || (b.price - a.price);
-  }
-  return (b.price - a.price) || (b.points - a.points);
+  return (b.price - a.price) || ((epValue(b.id) ?? -1e9) - (epValue(a.id) ?? -1e9));
 }
 
-function renderPool() {
-  const q = document.getElementById('searchInput').value.trim().toLowerCase();
-  const remaining = getBudget() - getCurrentCost();
-  const cs = db.constructors.filter(x => !q || x.name.toLowerCase().includes(q)).sort(compareDesc);
-  const ds = db.drivers.filter(x => !q || x.name.toLowerCase().includes(q)).sort(compareDesc);
+function renderPicker() {
+  if (!pickerTarget) return;
+  const { type, index } = pickerTarget;
+  const label = TYPE_LABEL[type];
+  const slots = slotsOf(type);
+  const current = slots[index] ? findItemById(slots[index]) : null;
+  const q = document.getElementById('pickerSearch').value.trim().toLowerCase();
+  // 換掉的人會退回他的價格，所以可用的錢是「剩餘 + 他的價格」
+  const available = getBudget() - getCurrentCost() + (current ? current.price : 0);
+  document.getElementById('pickerTitle').textContent = current ? `更換${label}` : `選擇${label}`;
+  document.getElementById('pickerSub').textContent =
+    `${current ? `目前：${current.name}，` : ''}可用預算 $${available.toFixed(1)}M`;
+  document.getElementById('pickerFooter').classList.toggle('hidden', !current);
 
-  document.getElementById('constructorCountBadge').textContent = `${cs.length}`;
-  document.getElementById('driverCountBadge').textContent = `${ds.length}`;
-  renderList('constructorPoolList', cs, 'constructor', selectedConstructors.length >= 2, remaining);
-  renderList('driverPoolList', ds, 'driver', selectedDrivers.length >= 5, remaining);
+  const list = (type === 'constructor' ? db.constructors : db.drivers)
+    .filter(x => !q || x.name.toLowerCase().includes(q)).sort(comparePick);
+  if (!list.length) {
+    document.getElementById('pickerList').innerHTML = `<div class="text-xs text-slate-400 py-6 text-center">找不到「${escHtml(q)}」，請換個關鍵字。</div>`;
+    return;
+  }
+  document.getElementById('pickerList').innerHTML = list.map(item => {
+    const isCurrent = current && current.id === item.id;
+    const taken = !isCurrent && slots.includes(item.id);
+    const over = !isCurrent && !taken && item.price > available + 0.001;
+    const disabled = taken || over;
+    const e = epById[item.id];
+    const pc = e && e.price_next ? e.price_next.expected_change : null;
+    const state = isCurrent ? '<span class="text-emerald-400">目前</span>'
+      : taken ? '<span class="text-slate-500">已在陣容</span>'
+      : over ? `<span class="text-rose-400">超預算 $${(item.price - available).toFixed(1)}M</span>` : '';
+    return `
+      <button type="button" ${disabled ? 'disabled' : ''} onclick="pickItem('${item.id}')"
+        class="w-full flex items-center justify-between gap-2 text-left rounded-lg border px-3 py-2 text-xs transition ${
+          isCurrent ? 'border-emerald-500/60 bg-emerald-950/20'
+          : disabled ? 'border-slate-800/60 bg-slate-900/40 opacity-60 cursor-not-allowed'
+          : 'border-slate-800 bg-slate-950 hover:border-indigo-400 hover:bg-slate-900'}">
+        <span class="min-w-0">
+          <span class="block font-semibold text-white truncate">${escHtml(item.name)}</span>
+          <span class="tnum block text-[11px] text-slate-400"><span class="text-sky-400 font-bold">$${item.price.toFixed(1)}M</span>${epBadge(item.id)}${
+            pc === null ? '' : ` · <span class="${pc >= 0 ? 'text-emerald-400' : 'text-rose-400'}" title="這一站之後預期的價格變動">預期 ${pc >= 0 ? '+' : ''}${pc.toFixed(2)}M</span>`}</span>
+        </span>
+        <span class="shrink-0 text-[11px]">${state}</span>
+      </button>`;
+  }).join('');
+}
+
+function pickItem(id) {
+  if (!pickerTarget) return;
+  const { type, index } = pickerTarget;
+  const slots = slotsOf(type);
+  const old = slots[index];
+  if (old === id) return closePicker();
+  const item = findItemById(id);
+  if (!item || slots.includes(id)) return;
+  const oldItem = old ? findItemById(old) : null;
+  if (item.price > getBudget() - getCurrentCost() + (oldItem ? oldItem.price : 0) + 0.001) return;   // 超預算
+  if (old) { lockedIds.delete(old); slots[index] = id; }
+  else if (slots.length < SLOT_MAX[type]) slots.push(id);
+  closePicker();
+  updateUI();
+}
+
+function removeFromPicker() {
+  if (!pickerTarget) return;
+  const { type, index } = pickerTarget;
+  const slots = slotsOf(type);
+  if (slots[index]) { lockedIds.delete(slots[index]); slots.splice(index, 1); }
+  closePicker();
+  updateUI();
+}
+
+window.addEventListener('keydown', e => { if (e.key === 'Escape' && pickerTarget) closePicker(); });
+
+// ===== 建議區的分頁：換人 / 晶片 =====
+function setAdviceTab(tab) {
+  const on = 'px-3 py-1.5 rounded-md font-bold bg-indigo-600 text-white transition';
+  const off = 'px-3 py-1.5 rounded-md font-bold text-slate-400 hover:text-white transition';
+  [['transfer', 'tabTransfer', 'panelTransfer'], ['chips', 'tabChips', 'panelChips']].forEach(([name, tabId, panelId]) => {
+    const b = document.getElementById(tabId);
+    b.className = name === tab ? on : off;
+    b.setAttribute && b.setAttribute('aria-selected', name === tab ? 'true' : 'false');
+    document.getElementById(panelId).classList.toggle('hidden', name !== tab);
+  });
 }
 
 // ===== 預期得分（EP）：讀 repo 裡的預測檔，顯示在列表上，並用來算換人建議 =====
@@ -1579,7 +1634,7 @@ function renderEpInfo(err) {
 
 function runEpOptimizer() {
   const box = document.getElementById('optimizerResults');
-  const msg = t => { box.innerHTML = `<div class="text-xs text-rose-400 bg-rose-950/40 rounded p-2.5">${escHtml(t)}</div>`; };
+  const msg = t => { box.innerHTML = lineupWarningHtml() + `<div class="text-xs text-rose-400 bg-rose-950/40 rounded p-2.5">${escHtml(t)}</div>`; };
   if (!epPayload) return msg('還沒有載入預測資料，請先按「一鍵更新」。');
   if (selectedConstructors.length !== 2 || selectedDrivers.length !== 5)
     return msg('「依預期得分」是從你目前的陣容出發算換人，請先選滿 2 支車隊與 5 位車手。');
@@ -1644,7 +1699,7 @@ function runEpOptimizer() {
   const dist = mc ? mc.out.summary.base : null;
   const curIds = [...selectedConstructors, ...selectedDrivers];
   const growth = curIds.every(id => epById[id] && epById[id].price_next) ? curIds.reduce((s, id) => s + epById[id].price_next.expected_change, 0) : null;
-  box.innerHTML = `<div class="text-[11px] text-slate-400">檢查了 ${res.checked} 種組合；目前陣容預期約 ${res.current.scores.blend.toFixed(0)} 分（加倍給 ${escHtml(name(res.current.boost))}）</div>` +
+  box.innerHTML = lineupWarningHtml() + `<div class="text-[11px] text-slate-400">檢查了 ${res.checked} 種組合；目前陣容預期約 ${res.current.scores.blend.toFixed(0)} 分（加倍給 ${escHtml(name(res.current.boost))}）</div>` +
     (growth !== null ? `<div class="text-[11px] text-slate-400">這一站之後，目前陣容的價格預期變動 ${growth >= 0 ? '+' : ''}${growth.toFixed(1)}M（團隊總值，賣出沒有手續費；規則：最近三站平均得分 ÷ 價格）</div>` : '') +
     (growthValue ? `<div class="text-[11px] text-slate-400">預算增值已算進排名（權重 ${EpLogic.GROWTH_WEIGHT}）：現在多 1M 團隊總值，在剩下 ${season.remaining - 1} 站裡約值 ${growthValue.toFixed(1)} 分（預算預期每站增加約 ${growthPathUsed[0].toFixed(1)}M）。證據偏弱：整季模擬顯示這會穩定增加預算，但得分改善在誤差範圍內，所以只算一半的價值。</div>` : '') +
     (dist ? `<div class="text-[11px] text-slate-400">單站結果有多不確定：目前陣容平均 ${dist.mean.toFixed(0)}、標準差 ${dist.sd.toFixed(0)}、90% 的情況落在 ${dist.p5.toFixed(0)} ~ ${dist.p95.toFixed(0)} 分之間（用今年 ${riskMap.c.length} 站的真實預測誤差模擬 10000 次）</div>` : '') +
@@ -1675,13 +1730,18 @@ function getValueCurve() {
   }
   return valueCurveCache.curve;
 }
+function lineupWarningHtml() {
+  const names = [...selectedConstructors, ...selectedDrivers].map(id => (findItemById(id) || {}).name).filter(Boolean);
+  const w = EpLogic.rosterWarnings(names, epPayload && epPayload.roster);
+  return w.length ? `<div class="text-xs text-rose-300 bg-rose-950/40 border border-rose-800 rounded p-2.5 space-y-1">${w.map(x => `<div>⚠ ${escHtml(x)}</div>`).join('')}</div>` : '';
+}
 const CHIP_LABELS = { x3_boost: 'x3 Boost', autopilot: 'Autopilot', no_negative: 'No Negative', wildcard: 'Wildcard', limitless: 'Limitless', final_fix: 'Final Fix' };
 function usedChips() {
   return EpLogic.CHIPS.filter(id => { const el = document.getElementById('chipUsed_' + id); return el && el.checked; });
 }
 function runChips() {
   const box = document.getElementById('chipResults');
-  const msg = t => { box.innerHTML = `<div class="text-xs text-rose-400 bg-rose-950/40 rounded p-2.5">${escHtml(t)}</div>`; };
+  const msg = t => { box.innerHTML = lineupWarningHtml() + `<div class="text-xs text-rose-400 bg-rose-950/40 rounded p-2.5">${escHtml(t)}</div>`; };
   if (!epPayload) return msg('還沒有載入預測資料，請先按「一鍵更新」。');
   if (!riskMap || !epPayload.chips || !epPayload.season)
     return msg('預測檔還沒有晶片需要的資料（誤差資料、晶片歷史、賽程），請稍後再按「一鍵更新」，或請網站管理者重新產生預測檔。');
@@ -1723,7 +1783,7 @@ function runChips() {
     `Autopilot 要和 ${res.drivers.autopilot.map(nm).join('、')}（加倍的車手）比，看誰這站實際得分更高`,
     res.drivers.no_negative.length ? `No Negative 補回最多分的是 ${res.drivers.no_negative.map(nm).join('、')}（他們平均每站被扣最多）` : ''
   ].filter(Boolean).map(x => `<div>${x}</div>`).join('');
-  box.innerHTML = `<div class="text-[11px] text-slate-400">第 ${season.current} 站（共 ${season.gamedays} 站），還剩 ${season.remaining} 站；本站${res.sprint ? '是衝刺賽' : '不是衝刺賽'}${lock ? '；鎖定陣容：' + escHtml(lock) : ''}</div>
+  box.innerHTML = lineupWarningHtml() + `<div class="text-[11px] text-slate-400">第 ${season.current} 站（共 ${season.gamedays} 站），還剩 ${season.remaining} 站；本站${res.sprint ? '是衝刺賽' : '不是衝刺賽'}${lock ? '；鎖定陣容：' + escHtml(lock) : ''}</div>
     <table class="w-full text-[11px]"><thead><tr class="text-slate-500 text-left"><th class="font-normal pb-1">晶片</th><th class="font-normal pb-1">這站預期增益（分）</th><th class="font-normal pb-1">建議</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="text-[11px] text-slate-300 font-bold mt-2">逐站排程（依你目前的陣容；總價值約 ${res.planTotal.toFixed(0)} 分）</div>
     <table class="w-full text-[11px]"><tbody>${planRows}</tbody></table>
@@ -1736,76 +1796,7 @@ function runChips() {
     </div>`;
 }
 
-function runOptimizer() {
-  const modeSel = document.getElementById('optModeSelect');
-  if (modeSel && modeSel.value === 'ep') return runEpOptimizer();
-  const budget = getBudget();
-  const maxSwapsVal = document.getElementById('maxSwapsSelect').value;
-  const maxSwaps = maxSwapsVal === 'unlimited' ? 99 : parseInt(maxSwapsVal, 10);
-  const lockedC = selectedConstructors.filter(id => lockedIds.has(id));
-  const lockedD = selectedDrivers.filter(id => lockedIds.has(id));
-  const currentSet = new Set([...selectedConstructors, ...selectedDrivers]);
-  const hasFullBase = selectedConstructors.length === 2 && selectedDrivers.length === 5;
-
-  const cCombos = [];
-  for (let i = 0; i < db.constructors.length; i++) {
-    for (let j = i + 1; j < db.constructors.length; j++) {
-      const pair = [db.constructors[i], db.constructors[j]];
-      if (lockedC.every(lid => pair.some(x => x.id === lid))) cCombos.push(pair);
-    }
-  }
-
-  const dCombos = [];
-  const ds = db.drivers;
-  for (let a = 0; a < ds.length - 4; a++)
-    for (let b = a + 1; b < ds.length - 3; b++)
-      for (let c = b + 1; c < ds.length - 2; c++)
-        for (let d = c + 1; d < ds.length - 1; d++)
-          for (let e = d + 1; e < ds.length; e++) {
-            const five = [ds[a], ds[b], ds[c], ds[d], ds[e]];
-            if (lockedD.every(lid => five.some(x => x.id === lid))) dCombos.push(five);
-          }
-
-  const top = [];
-  for (const cc of cCombos) {
-    const cCost = cc[0].price + cc[1].price;
-    if (cCost > budget + 0.001) continue;
-    const cPts = cc[0].points + cc[1].points;
-    for (const dc of dCombos) {
-      const cost = cCost + dc[0].price + dc[1].price + dc[2].price + dc[3].price + dc[4].price;
-      if (cost > budget + 0.001) continue;
-      if (maxSwaps < 99 && hasFullBase) {
-        const candIds = [...cc.map(x => x.id), ...dc.map(x => x.id)];
-        if (7 - candIds.filter(id => currentSet.has(id)).length > maxSwaps) continue;
-      }
-      const pts = cPts + dc[0].points + dc[1].points + dc[2].points + dc[3].points + dc[4].points;
-      if (top.length < 2 || pts > top[top.length - 1].pts) {
-        top.push({ cc, dc, cost, pts });
-        top.sort((x, y) => y.pts - x.pts);
-        if (top.length > 2) top.pop();
-      }
-    }
-  }
-
-  const box = document.getElementById('optimizerResults');
-  if (!top.length) {
-    box.innerHTML = `<div class="text-xs text-rose-400 bg-rose-950/40 rounded p-2.5">預算或鎖定條件下無可行組合</div>`;
-    return;
-  }
-  box.innerHTML = top.map((r, i) => {
-    const cJson = JSON.stringify(r.cc.map(x => x.id)).replace(/"/g, '&quot;');
-    const dJson = JSON.stringify(r.dc.map(x => x.id)).replace(/"/g, '&quot;');
-    return `
-      <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs space-y-1">
-        <div class="flex items-center justify-between">
-          <span class="font-bold text-amber-400">#${i + 1} · ${r.pts.toFixed(2)} 分 ($${r.cost.toFixed(1)}M)</span>
-          <button onclick="applyCombo(${cJson}, ${dJson})" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2 py-0.5 rounded text-[11px] font-bold">套用</button>
-        </div>
-        <div class="text-slate-300 text-[11px]">車隊：${r.cc.map(x => x.name).join('、')}</div>
-        <div class="text-slate-400 text-[11px]">車手：${r.dc.map(x => x.name).join('、')}</div>
-      </div>`;
-  }).join('');
-}
+function runOptimizer() { return runEpOptimizer(); }
 
 function applyCombo(cIds, dIds) { selectedConstructors = cIds; selectedDrivers = dIds; updateUI(); }
 
