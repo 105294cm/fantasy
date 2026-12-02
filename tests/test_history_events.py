@@ -71,6 +71,15 @@ class CanonicalTests(unittest.TestCase):
         self.assertEqual(he.canonical_key(1, "Sergio Pérez"), "perez")
         self.assertEqual(he.canonical_key(1, "hamilton"), "hamilton")
 
+    def test_openf1_names_with_capitalised_family_names(self):
+        self.assertEqual(he.canonical_key(1, "Max VERSTAPPEN"), "verstappen")
+        self.assertEqual(he.canonical_key(1, "ZHOU Guanyu"), "zhou")               # the family name comes first
+        self.assertEqual(he.canonical_key(1, "ZHOU Guanyu"), he.canonical_key(1, "zhou"))
+        self.assertEqual(he.canonical_key(1, "Nyck DE VRIES"), he.canonical_key(1, "de_vries"))
+        self.assertEqual(he.canonical_key(1, "Andrea Kimi ANTONELLI"), he.canonical_key(1, "Kimi Antonelli"))
+        self.assertEqual(he.canonical_key(1, "LEWIS HAMILTON"), "hamilton")        # all capitals: the last word
+        self.assertEqual(he.canonical_key(1, "Nico HÜLKENBERG"), "hulkenberg")
+
     def test_constructors_and_renamed_teams(self):
         self.assertEqual(he.canonical_key(2, "red_bull"), he.canonical_key(2, "Red Bull Racing"))
         self.assertEqual(he.canonical_key(2, "aston_martin"), he.canonical_key(2, "Aston Martin"))
@@ -179,6 +188,40 @@ class ValidationTests(unittest.TestCase):
         in_season = rows["in-season only (from race 4)"]["4-7"][0]
         blended = rows["blend prior weight 4"]["4-7"][0]
         self.assertLessEqual(blended, max(prior, in_season) + 1e-9)
+
+
+class SourcesTests(unittest.TestCase):
+    def test_missing_config_means_nothing_available(self):
+        self.assertEqual(he.load_sources("/does/not/exist.json"), {"prior_events": None, "deduction_history": []})
+        self.assertEqual(he.load_sources(None), {"prior_events": None, "deduction_history": []})
+
+    def test_archive_season_keeps_the_table_and_updates_the_config(self):
+        import json
+        with tempfile.TemporaryDirectory() as tmp:
+            feed = os.path.join(tmp, "players.json")
+            with open(feed, "w", encoding="utf-8") as f:
+                json.dump({"Data": {"Value": [{"PlayerId": 7, "FUllName": "Lando Norris"}]}}, f)
+            events = os.path.join(tmp, "events.csv")
+            with open(events, "w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f)
+                w.writerow(he.FIELDS)
+                w.writerow(["7", 1, 1, "Race", "Total", 18])
+            config = os.path.join(tmp, "config", "history_sources.json")
+            os.makedirs(os.path.dirname(config))
+            with open(config, "w", encoding="utf-8") as f:
+                json.dump({"prior_events": None, "deduction_history": ["data/history/events_2025.csv"]}, f)
+            out_dir = os.path.join(tmp, "history")
+            rows, cfg = he.archive_season(2026, events, feed, config, out_dir)
+            again = he.archive_season(2026, events, feed, config, out_dir)[1]      # running it twice adds nothing
+            on_disk = he.load_sources(config)
+            with open(os.path.join(out_dir, "game_events_2026.csv"), encoding="utf-8") as g:
+                ids = {r["player_id"] for r in csv.DictReader(g)}
+        self.assertEqual(rows, 1)
+        self.assertEqual(ids, {"norris"})
+        self.assertTrue(cfg["prior_events"].endswith("game_events_2026.csv"))
+        self.assertEqual(len(cfg["deduction_history"]), 2)
+        self.assertEqual(len(again["deduction_history"]), 2)
+        self.assertEqual(on_disk["prior_events"], cfg["prior_events"])
 
 
 if __name__ == "__main__":

@@ -116,6 +116,20 @@ class SignalTests(unittest.TestCase):
         self.assertTrue(all(s["weekend"] == "2024-8" for s in samples))
 
 
+class RosterTests(unittest.TestCase):
+    def test_a_reserve_driver_who_did_not_race_is_left_out_of_the_team_pace(self):
+        pts, skill = world()
+        rows = pace_rows(TEAMS) + [{"name": "Reserve RESERVE", "team": "Mercedes", "sessions": "1", "best_gap_pct": -5.0, "long_run_gap_pct": None}]
+        kept = pc.racing_rows(rows, pts, 8)
+        self.assertEqual(len(kept), 12)
+        self.assertNotIn("Reserve RESERVE", [r["name"] for r in kept])
+
+    def test_openf1_name_order_does_not_hide_a_driver(self):
+        pts = {"zhou": {8: 5.0}}
+        rows = [{"name": "ZHOU Guanyu", "team": "Kick Sauber"}, {"name": "Someone ELSE", "team": "X"}]
+        self.assertEqual([r["name"] for r in pc.racing_rows(rows, pts, 8)], ["ZHOU Guanyu"])
+
+
 class StatisticsTests(unittest.TestCase):
     def synthetic(self, true_slope, n_weekends=60, noise=6.0, seed=3):
         rng = random.Random(seed)
@@ -218,6 +232,11 @@ class CommandLineTests(unittest.TestCase):
         self.assertEqual(rep["constructor_samples"], 36)
         self.assertEqual(rep["driver_samples"], 72)
         self.assertIn("recommended_lam", rep)
+
+    def test_a_season_without_an_events_table_is_skipped_not_fatal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            samples, weekends = pc.collect_samples({2031: os.path.join(tmp, "missing.csv")}, tmp)
+        self.assertEqual((samples, weekends), ([], 0))
 
     def test_analyse_without_data_says_so(self):
         with tempfile.TemporaryDirectory() as tmp:
