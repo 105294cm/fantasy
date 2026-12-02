@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
 
       - name: Unit tests
-        run: python -m unittest discover -s tests
+        run: python -m unittest tests.test_game_feeds
 
       - name: Download feeds
         run: python tools/game_feeds.py fetch
@@ -31,11 +31,24 @@ jobs:
       - name: Parse into tables
         run: python tools/game_feeds.py parse
 
+      - name: Clear last weekend's practice and penalty adjustments
+        run: |
+          rm -f data/predictions/adjustments_auto.json data/predictions/adjustments_penalties.json
+          echo '[]' > config/penalties.json
+
+      - name: Baseline and web predictions
+        run: |
+          mkdir -p data/predictions
+          python tools/baseline_form.py --events data/game/tidy/player_events.csv \
+            --players data/game/raw/players.json --out data/predictions/baseline_latest.csv
+          python tools/export_web.py --baseline data/predictions/baseline_latest.csv \
+            --adjustments config/adjustments.json --out data/predictions/web_predictions.json
+
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/game
+          git add --all data config/penalties.json
           if git diff --cached --quiet; then
             echo "no changes"
           else

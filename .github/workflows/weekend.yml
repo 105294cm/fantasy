@@ -103,6 +103,15 @@ jobs:
             --out data/predictions/lineup_options.json --summary data/predictions/lineup_summary.md
           cat data/predictions/lineup_summary.md >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Export for the web page
+        if: steps.pace.outputs.code == '0' || github.event_name == 'workflow_dispatch'
+        run: |
+          python tools/export_web.py --baseline "$BASELINE" \
+            --adjustments config/adjustments.json \
+            --adjustments data/predictions/adjustments_auto.json \
+            --adjustments data/predictions/adjustments_penalties.json \
+            --out data/predictions/web_predictions.json
+
       - name: Commit results
         if: always()
         run: |
