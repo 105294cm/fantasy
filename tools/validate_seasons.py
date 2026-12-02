@@ -176,6 +176,35 @@ def start_of_season(prev, cur, ks=(2, 4, 8, 16), rounds=range(1, 8)):
     return rows, len(common)
 
 
+def early_weights(prev, cur, ks=(0.5, 1, 2, 3, 4, 6, 8), rounds=range(2, 8)):
+    """After one, after two and after three to six races of the new season: the error of (k * last season + races * this
+    season) / (k + races) for several k, of last season alone and of this season alone. {label: {group: [errors]}}"""
+    groups = (1, 2, "3-6")
+    out = {"prior alone": {g: [] for g in groups}, "in-season alone": {g: [] for g in groups}}
+    for k in ks:
+        out[f"k = {k}"] = {g: [] for g in groups}
+    common = [p for p in cur["pts"] if p in prev["pts"] and cur["skill"].get(p) == prev["skill"].get(p)]
+    for pid in common:
+        prior = bf.form_stats(prev["pts"][pid])
+        if prior is None or prior["races"] < 6:
+            continue
+        p0 = (prior["form"] + prior["season_mean"]) / 2
+        by_g = cur["pts"][pid]
+        for g in rounds:
+            earlier = {k: v for k, v in by_g.items() if k < g}
+            if g not in by_g or not earlier:
+                continue
+            n = len(earlier)
+            group = n if n in (1, 2) else "3-6"
+            s_ = bf.form_stats(earlier)
+            own = (s_["form"] + s_["season_mean"]) / 2
+            out["prior alone"][group].append(abs(by_g[g] - p0))
+            out["in-season alone"][group].append(abs(by_g[g] - own))
+            for k in ks:
+                out[f"k = {k}"][group].append(abs(by_g[g] - (k * p0 + n * own) / (k + n)))
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--season", action="append", required=True, help="name=events.csv, in the order of the seasons")
@@ -228,6 +257,23 @@ def main(argv=None):
             print(f"    {'estimator':32s}{'races 1-3':>14s}{'races 4-7':>14s}")
             for key, r in rows.items():
                 print(f"    {key:32s}{r['1-3'][0]:9.2f} (n={r['1-3'][1]:3d}){r['4-7'][0]:9.2f} (n={r['4-7'][1]:3d})")
+    if len(names) > 1:
+        print("\n== weights of last season after one, two and three to six races of the new season (mean absolute error)")
+        pooled = {}
+        for a, b in zip(names, names[1:]):
+            tab = early_weights(worlds[a], worlds[b])
+            print(f"  {a} -> {b}")
+            print(f"    {'':18s}{'1 race':>9s}{'2 races':>9s}{'3-6 races':>11s}")
+            for label, groups in tab.items():
+                print(f"    {label:18s}" + "".join(f"{statistics.mean(groups[g]) if groups[g] else float('nan'):{w}.2f}" for g, w in ((1, 9), (2, 9), ('3-6', 11))))
+                for g, v in groups.items():
+                    pooled.setdefault(label, {}).setdefault(g, []).extend(v)
+        print("  all transitions together")
+        print(f"    {'':18s}{'1 race':>9s}{'2 races':>9s}{'3-6 races':>11s}")
+        for label, groups in pooled.items():
+            print(f"    {label:18s}" + "".join(f"{statistics.mean(groups[g]) if groups[g] else float('nan'):{w}.2f}" for g, w in ((1, 9), (2, 9), ('3-6', 11))))
+        print("  the baseline uses the prior alone before the first race, then weight 1, 3, 4, 4... (baseline_form.prior_weight_for);")
+        print("  the weight after one race rests on three weekends only")
     return 0
 
 
