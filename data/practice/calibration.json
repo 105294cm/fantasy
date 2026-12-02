@@ -1,0 +1,48 @@
+{
+ "weekends": 19,
+ "constructor_samples": 190,
+ "driver_samples": 354,
+ "constructor_slope": {
+  "slope": 0.1943251209229565,
+  "se": 0.05120431190956213,
+  "n": 190,
+  "weekends": 19
+ },
+ "driver_slope": {
+  "slope": 0.06766084766920882,
+  "se": 0.02432289774486975,
+  "n": 354,
+  "weekends": 19
+ },
+ "implied_driver_share": 0.3481837414938963,
+ "mae": {
+  "0.0": {
+   "constructor": 12.68734429154705,
+   "driver": 8.514216824513957
+  },
+  "0.1": {
+   "constructor": 12.541476477737607,
+   "driver": 8.470801576480286
+  },
+  "0.25": {
+   "constructor": 12.684965632401495,
+   "driver": 8.503605772789522
+  },
+  "0.5": {
+   "constructor": 13.087747760426387,
+   "driver": 8.576772927240764
+  },
+  "0.75": {
+   "constructor": 13.248383833518872,
+   "driver": 8.627762279362175
+  },
+  "1.0": {
+   "constructor": 13.370551288202225,
+   "driver": 8.656299257360782
+  }
+ },
+ "best_lam_by_mae": 0.1,
+ "recommended_lam": 0.1,
+ "note": "the slope of the constructor error on the signal is more than two standard errors above zero",
+ "now_in_production": 0.25
+}
