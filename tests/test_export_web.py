@@ -71,6 +71,9 @@ class SeasonAndCarryOverTests(unittest.TestCase):
         self.assertEqual(info["sprint_flags"], [False, True, False])
         self.assertTrue(info["lock"].startswith("2027-03-03T05"))
         self.assertEqual(info["meeting"], "GP 3")
+        self.assertEqual([c["gameday"] for c in info["calendar"]], [3, 4, 5])
+        self.assertEqual([c["sprint"] for c in info["calendar"]], [False, True, False])
+        self.assertEqual(info["calendar"][1]["meeting"], "GP 4")
 
     def test_season_info_after_the_last_race(self):
         import tempfile
