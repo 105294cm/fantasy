@@ -1,0 +1,8 @@
+{
+ "prior_events": null,
+ "deduction_history": [
+  "data/history/events_2023.csv",
+  "data/history/events_2024.csv",
+  "data/history/events_2025.csv"
+ ]
+}
