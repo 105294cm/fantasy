@@ -1,7 +1,7 @@
 {
  "races": 24,
  "drivers": {
-  "max_verstappen": {
+  "max_verstappen@red_bull": {
    "total": 671,
    "total_no_negative": 707,
    "items": {
@@ -21,9 +21,10 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 15
    },
+   "driver_id": "max_verstappen",
    "constructor_id": "red_bull"
   },
-  "leclerc": {
+  "leclerc@ferrari": {
    "total": 541,
    "total_no_negative": 577,
    "items": {
@@ -43,9 +44,10 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 5
    },
+   "driver_id": "leclerc",
    "constructor_id": "ferrari"
   },
-  "russell": {
+  "russell@mercedes": {
    "total": 372,
    "total_no_negative": 445,
    "items": {
@@ -65,9 +67,10 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 0
    },
+   "driver_id": "russell",
    "constructor_id": "mercedes"
   },
-  "sainz": {
+  "sainz@ferrari": {
    "total": 392,
    "total_no_negative": 453,
    "items": {
@@ -87,9 +90,10 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 0
    },
+   "driver_id": "sainz",
    "constructor_id": "ferrari"
   },
-  "perez": {
+  "perez@red_bull": {
    "total": 191,
    "total_no_negative": 293,
    "items": {
@@ -109,9 +113,10 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 5
    },
+   "driver_id": "perez",
    "constructor_id": "red_bull"
   },
-  "alonso": {
+  "alonso@aston_martin": {
    "total": 92,
    "total_no_negative": 171,
    "items": {
@@ -131,9 +136,10 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 0
    },
+   "driver_id": "alonso",
    "constructor_id": "aston_martin"
   },
-  "norris": {
+  "norris@mclaren": {
    "total": 580,
    "total_no_negative": 639,
    "items": {
@@ -153,9 +159,10 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 5
    },
+   "driver_id": "norris",
    "constructor_id": "mclaren"
   },
-  "piastri": {
+  "piastri@mclaren": {
    "total": 458,
    "total_no_negative": 481,
    "items": {
@@ -175,9 +182,10 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 0
    },
+   "driver_id": "piastri",
    "constructor_id": "mclaren"
   },
-  "hamilton": {
+  "hamilton@mercedes": {
    "total": 341,
    "total_no_negative": 397,
    "items": {
@@ -197,9 +205,10 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 0
    },
+   "driver_id": "hamilton",
    "constructor_id": "mercedes"
   },
-  "hulkenberg": {
+  "hulkenberg@haas": {
    "total": 1,
    "total_no_negative": 106,
    "items": {
@@ -219,9 +228,10 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 0
    },
+   "driver_id": "hulkenberg",
    "constructor_id": "haas"
   },
-  "tsunoda": {
+  "tsunoda@rb": {
    "total": -35,
    "total_no_negative": 89,
    "items": {
@@ -241,9 +251,10 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 0
    },
+   "driver_id": "tsunoda",
    "constructor_id": "rb"
   },
-  "stroll": {
+  "stroll@aston_martin": {
    "total": -23,
    "total_no_negative": 76,
    "items": {
@@ -263,9 +274,10 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 0
    },
+   "driver_id": "stroll",
    "constructor_id": "aston_martin"
   },
-  "albon": {
+  "albon@williams": {
    "total": -98,
    "total_no_negative": 62,
    "items": {
@@ -285,9 +297,10 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 0
    },
+   "driver_id": "albon",
    "constructor_id": "williams"
   },
-  "ricciardo": {
+  "ricciardo@rb": {
    "total": 6,
    "total_no_negative": 61,
    "items": {
@@ -307,9 +320,10 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 0
    },
+   "driver_id": "ricciardo",
    "constructor_id": "rb"
   },
-  "kevin_magnussen": {
+  "kevin_magnussen@haas": {
    "total": 47,
    "total_no_negative": 83,
    "items": {
@@ -329,9 +343,10 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 0
    },
+   "driver_id": "kevin_magnussen",
    "constructor_id": "haas"
   },
-  "bottas": {
+  "bottas@sauber": {
    "total": -37,
    "total_no_negative": 32,
    "items": {
@@ -351,9 +366,10 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 0
    },
+   "driver_id": "bottas",
    "constructor_id": "sauber"
   },
-  "zhou": {
+  "zhou@sauber": {
    "total": 15,
    "total_no_negative": 71,
    "items": {
@@ -373,9 +389,10 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 0
    },
+   "driver_id": "zhou",
    "constructor_id": "sauber"
   },
-  "sargeant": {
+  "sargeant@williams": {
    "total": -31,
    "total_no_negative": 26,
    "items": {
@@ -395,9 +412,10 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 0
    },
+   "driver_id": "sargeant",
    "constructor_id": "williams"
   },
-  "ocon": {
+  "ocon@alpine": {
    "total": 31,
    "total_no_negative": 95,
    "items": {
@@ -417,9 +435,10 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 0
    },
+   "driver_id": "ocon",
    "constructor_id": "alpine"
   },
-  "gasly": {
+  "gasly@alpine": {
    "total": 12,
    "total_no_negative": 118,
    "items": {
@@ -439,31 +458,27 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 0
    },
+   "driver_id": "gasly",
    "constructor_id": "alpine"
   },
-  "bearman": {
+  "bearman@ferrari": {
    "total": 10,
-   "total_no_negative": 14,
+   "total_no_negative": 10,
    "items": {
     "qualifying.position": 0,
     "qualifying.no_time_nc_dsq": 0,
-    "race.result": 7,
+    "race.result": 6,
     "race.not_classified_dsq": 0,
-    "race.positions_gained": 7,
+    "race.positions_gained": 4,
     "race.positions_lost": 0,
     "race.overtakes": 0,
     "race.fastest_lap": 0,
-    "race.driver_of_the_day": 0,
-    "sprint.result": 0,
-    "sprint.not_classified_dsq": 0,
-    "sprint.positions_gained": 0,
-    "sprint.positions_lost": -4,
-    "sprint.overtakes": 0,
-    "sprint.fastest_lap": 0
+    "race.driver_of_the_day": 0
    },
-   "constructor_id": "haas"
+   "driver_id": "bearman",
+   "constructor_id": "ferrari"
   },
-  "colapinto": {
+  "colapinto@williams": {
    "total": -29,
    "total_no_negative": 33,
    "items": {
@@ -483,9 +498,33 @@
     "sprint.overtakes": 0,
     "sprint.fastest_lap": 0
    },
+   "driver_id": "colapinto",
    "constructor_id": "williams"
   },
-  "lawson": {
+  "bearman@haas": {
+   "total": 0,
+   "total_no_negative": 4,
+   "items": {
+    "qualifying.position": 0,
+    "qualifying.no_time_nc_dsq": 0,
+    "race.result": 1,
+    "race.not_classified_dsq": 0,
+    "race.positions_gained": 3,
+    "race.positions_lost": 0,
+    "race.overtakes": 0,
+    "race.fastest_lap": 0,
+    "race.driver_of_the_day": 0,
+    "sprint.result": 0,
+    "sprint.not_classified_dsq": 0,
+    "sprint.positions_gained": 0,
+    "sprint.positions_lost": -4,
+    "sprint.overtakes": 0,
+    "sprint.fastest_lap": 0
+   },
+   "driver_id": "bearman",
+   "constructor_id": "haas"
+  },
+  "lawson@rb": {
    "total": 0,
    "total_no_negative": 23,
    "items": {
@@ -505,9 +544,10 @@
     "race.fastest_lap": 0,
     "race.driver_of_the_day": 0
    },
+   "driver_id": "lawson",
    "constructor_id": "rb"
   },
-  "doohan": {
+  "doohan@alpine": {
    "total": 2,
    "total_no_negative": 2,
    "items": {
@@ -521,6 +561,7 @@
     "race.fastest_lap": 0,
     "race.driver_of_the_day": 0
    },
+   "driver_id": "doohan",
    "constructor_id": "alpine"
   }
  },

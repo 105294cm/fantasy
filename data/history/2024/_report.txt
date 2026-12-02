@@ -1,0 +1,26 @@
+2024-01 Bahrain Grand Prix           quali 20 race 20 classified 20 pitlane 0 sprint - stops  43
+2024-02 Saudi Arabian Grand Prix     quali 20 race 20 classified 18 pitlane 0 sprint - stops  19
+2024-03 Australian Grand Prix        quali 19 race 19 classified 17 pitlane 0 sprint - stops  36
+2024-04 Japanese Grand Prix          quali 20 race 20 classified 17 pitlane 0 sprint - stops  54
+2024-05 Chinese Grand Prix           quali 20 race 20 classified 17 pitlane 0 sprint Y stops  40
+2024-06 Miami Grand Prix             quali 20 race 20 classified 19 pitlane 0 sprint Y stops  28
+2024-07 Emilia Romagna Grand Prix    quali 20 race 20 classified 19 pitlane 0 sprint - stops  27
+2024-08 Monaco Grand Prix            quali 20 race 20 classified 16 pitlane 0 sprint - stops  23
+2024-09 Canadian Grand Prix          quali 20 race 20 classified 15 pitlane 0 sprint - stops  42
+2024-10 Spanish Grand Prix           quali 20 race 20 classified 20 pitlane 0 sprint - stops  42
+2024-11 Austrian Grand Prix          quali 20 race 20 classified 20 pitlane 0 sprint Y stops  45
+2024-12 British Grand Prix           quali 20 race 20 classified 18 pitlane 0 sprint - stops  45
+2024-13 Hungarian Grand Prix         quali 20 race 20 classified 19 pitlane 0 sprint - stops  40
+2024-14 Belgian Grand Prix           quali 20 race 20 classified 18 pitlane 0 sprint - stops  34
+2024-15 Dutch Grand Prix             quali 20 race 20 classified 20 pitlane 0 sprint - stops  26
+2024-16 Italian Grand Prix           quali 20 race 20 classified 19 pitlane 0 sprint - stops  30
+2024-17 Azerbaijan Grand Prix        quali 20 race 20 classified 19 pitlane 0 sprint - stops  22
+2024-18 Singapore Grand Prix         quali 20 race 20 classified 19 pitlane 0 sprint - stops  23
+2024-19 United States Grand Prix     quali 20 race 20 classified 19 pitlane 0 sprint Y stops  23
+2024-20 Mexico City Grand Prix       quali 20 race 20 classified 17 pitlane 1 sprint - stops  21
+2024-21 São Paulo Grand Prix         quali 20 race 20 classified 15 pitlane 0 sprint Y stops  35
+2024-22 Las Vegas Grand Prix         quali 20 race 20 classified 18 pitlane 0 sprint - stops  39
+2024-23 Qatar Grand Prix             quali 20 race 20 classified 15 pitlane 0 sprint Y stops  60
+2024-24 Abu Dhabi Grand Prix         quali 20 race 20 classified 17 pitlane 0 sprint - stops  28
+
+24 races, 0 with warnings
