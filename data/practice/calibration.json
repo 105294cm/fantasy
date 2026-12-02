@@ -1,48 +1,48 @@
 {
- "weekends": 19,
- "constructor_samples": 190,
- "driver_samples": 354,
+ "weekends": 53,
+ "constructor_samples": 530,
+ "driver_samples": 999,
  "constructor_slope": {
-  "slope": 0.1943251209229565,
-  "se": 0.05120431190956213,
-  "n": 190,
-  "weekends": 19
+  "slope": 0.26454529883988587,
+  "se": 0.039870638666863585,
+  "n": 530,
+  "weekends": 53
  },
  "driver_slope": {
-  "slope": 0.06766084766920882,
-  "se": 0.02432289774486975,
-  "n": 354,
-  "weekends": 19
+  "slope": 0.1007442776798663,
+  "se": 0.019266741119430046,
+  "n": 999,
+  "weekends": 53
  },
- "implied_driver_share": 0.3481837414938963,
+ "implied_driver_share": 0.3808205177777173,
  "mae": {
   "0.0": {
-   "constructor": 12.68734429154705,
-   "driver": 8.514216824513957
+   "constructor": 13.537142110406265,
+   "driver": 8.560250212174576
   },
   "0.1": {
-   "constructor": 12.541476477737607,
-   "driver": 8.470801576480286
+   "constructor": 13.257693340801913,
+   "driver": 8.499747044100198
   },
   "0.25": {
-   "constructor": 12.684965632401495,
-   "driver": 8.503605772789522
+   "constructor": 13.09980460827413,
+   "driver": 8.454982068629004
   },
   "0.5": {
-   "constructor": 13.087747760426387,
-   "driver": 8.576772927240764
+   "constructor": 13.185832187552366,
+   "driver": 8.482995196483746
   },
   "0.75": {
-   "constructor": 13.248383833518872,
-   "driver": 8.627762279362175
+   "constructor": 13.274901120381216,
+   "driver": 8.51818720220446
   },
   "1.0": {
-   "constructor": 13.370551288202225,
-   "driver": 8.656299257360782
+   "constructor": 13.35908645813547,
+   "driver": 8.541116872783189
   }
  },
- "best_lam_by_mae": 0.1,
- "recommended_lam": 0.1,
+ "best_lam_by_mae": 0.25,
+ "recommended_lam": 0.25,
  "note": "the slope of the constructor error on the signal is more than two standard errors above zero",
  "now_in_production": 0.25
 }
