@@ -134,6 +134,24 @@
         </div>
         <div id="optimizerResults" class="space-y-2"></div>
       </div>
+
+      <!-- 晶片建議 -->
+      <div class="pt-2 border-t border-slate-800 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-bold text-white">晶片建議</div>
+          <button onclick="runChips()" class="bg-fuchsia-700 hover:bg-fuchsia-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">計算晶片建議</button>
+        </div>
+        <div class="text-[11px] text-slate-400">已經用過的晶片請勾選（每個晶片一季只能用一次，一站最多一個）：</div>
+        <div id="chipUsedBox" class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-300">
+          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chipUsed_x3_boost" value="x3_boost" onchange="saveCurrentProfile()" class="rounded bg-slate-900 border-slate-600" /> x3 Boost</label>
+          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chipUsed_autopilot" value="autopilot" onchange="saveCurrentProfile()" class="rounded bg-slate-900 border-slate-600" /> Autopilot</label>
+          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chipUsed_no_negative" value="no_negative" onchange="saveCurrentProfile()" class="rounded bg-slate-900 border-slate-600" /> No Negative</label>
+          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chipUsed_wildcard" value="wildcard" onchange="saveCurrentProfile()" class="rounded bg-slate-900 border-slate-600" /> Wildcard</label>
+          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chipUsed_limitless" value="limitless" onchange="saveCurrentProfile()" class="rounded bg-slate-900 border-slate-600" /> Limitless</label>
+          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chipUsed_final_fix" value="final_fix" onchange="saveCurrentProfile()" class="rounded bg-slate-900 border-slate-600" /> Final Fix</label>
+        </div>
+        <div id="chipResults" class="space-y-2"></div>
+      </div>
     </section>
 
     <!-- 右側視窗：選手與車隊列表（支援依價格或分數由高至低排列） -->
@@ -385,7 +403,7 @@
     const byId = {};
     Object.entries(risk.players).forEach(([name, p]) => {
       const id = find(name, p.type);
-      if (id) byId[id] = { sd: p.sd, wmean: p.wmean, w: p.w };
+      if (id) byId[id] = { sd: p.sd, wmean: p.wmean, w: p.w, neg: p.neg };
     });
     const teams = (risk.teams || []).map(t => t.map(([name, type]) => find(name, type)).filter(Boolean)).filter(t => t.length);
     const wPool = [];
@@ -461,7 +479,216 @@
     return { summary, vs };
   }
 
-  root.EpLogic = { MODELS, combinations, mapPredictions, meanEp, bestBoost, lineupScores, optimize, top, mulberry32, mapRisk, monteCarlo };
+  // ----- 晶片：每個晶片這一站的價值、整季排程。和 tools/chips.py 是同一套算法 -----
+  const CHIPS = ['x3_boost', 'autopilot', 'no_negative', 'wildcard', 'limitless', 'final_fix'];
+  const SPRINT_SCALED = ['x3_boost', 'autopilot', 'no_negative'];
+  const FROM_RACE = { wildcard: 2, limitless: 2, final_fix: 2 };
+
+  // 預算內的最佳陣容分數（5 車手 + 2 車隊 + 預期最高車手的加倍）；只回傳分數，不回傳陣容
+  function bestScoreUnderBudget(drivers, constructors, budget) {
+    const unit = p => Math.round(p * 10), cap = unit(budget);
+    const ids = Object.keys(drivers), cl = Object.keys(constructors);
+    const pairs = [];
+    for (let a = 0; a < cl.length; a++) for (let b = a + 1; b < cl.length; b++)
+      pairs.push([unit(constructors[cl[a]].price) + unit(constructors[cl[b]].price), constructors[cl[a]].ep + constructors[cl[b]].ep]);
+    let best = null;
+    const NEG = -Infinity;
+    for (const boost of ids) {
+      const dp = Array.from({ length: 5 }, () => new Float64Array(cap + 1).fill(NEG));
+      dp[0][0] = 0;
+      for (const i of ids) {
+        if (i === boost) continue;
+        const c = unit(drivers[i].price), v = drivers[i].ep;
+        for (let k = 3; k >= 0; k--) {
+          const row = dp[k], nxt = dp[k + 1];
+          for (let spent = cap - c; spent >= 0; spent--) {
+            if (row[spent] !== NEG && row[spent] + v > nxt[spent + c]) nxt[spent + c] = row[spent] + v;
+          }
+        }
+      }
+      const prefix = new Float64Array(cap + 1);
+      let run = NEG;
+      for (let s = 0; s <= cap; s++) { if (dp[4][s] > run) run = dp[4][s]; prefix[s] = run; }
+      const cb = unit(drivers[boost].price);
+      for (const [ccost, cscore] of pairs) {
+        const room = cap - ccost - cb;
+        if (room < 0 || prefix[room] === NEG) continue;
+        const total = cscore + drivers[boost].ep * 2 + prefix[room];
+        if (best === null || total > best) best = total;
+      }
+    }
+    return best;
+  }
+
+  function unlimitedScore(drivers, constructors) {
+    const d = Object.values(drivers).map(x => x.ep).sort((a, b) => b - a).slice(0, 5);
+    const c = Object.values(constructors).map(x => x.ep).sort((a, b) => b - a).slice(0, 2);
+    return d.reduce((s, x) => s + x, 0) + c.reduce((s, x) => s + x, 0) + d[0];
+  }
+
+  // 目前陣容最多改 k 人（不扣分）能到的最高分數
+  function bestKTransfers(curD, curC, drivers, constructors, budget, k) {
+    const score = (d, c) => d.reduce((s, x) => s + drivers[x].ep, 0) + c.reduce((s, x) => s + constructors[x].ep, 0) +
+                            Math.max(...d.map(x => drivers[x].ep));
+    const cur = [...curD, ...curC];
+    let best = score(curD, curC);
+    const poolD = Object.keys(drivers).filter(x => !curD.includes(x)), poolC = Object.keys(constructors).filter(x => !curC.includes(x));
+    for (let m = 1; m <= k; m++) {
+      for (const removed of combinations(cur, m)) {
+        const rd = removed.filter(x => curD.includes(x)), rc = removed.filter(x => curC.includes(x));
+        const keepD = curD.filter(x => !removed.includes(x)), keepC = curC.filter(x => !removed.includes(x));
+        for (const addD of combinations(poolD, rd.length)) for (const addC of combinations(poolC, rc.length)) {
+          const d = [...keepD, ...addD], c = [...keepC, ...addC];
+          const cost = d.reduce((s, x) => s + drivers[x].price, 0) + c.reduce((s, x) => s + constructors[x].price, 0);
+          if (cost > budget + 1e-9) continue;
+          best = Math.max(best, score(d, c));
+        }
+      }
+    }
+    return best;
+  }
+
+  // x3 Boost、Autopilot、No Negative 三個晶片的模擬增益（同一組隨機結果）
+  function simulateChips(p) {
+    const { risk, ep, types, constructors, drivers, n = 10000, seed = 1 } = p;
+    const rng = mulberry32(seed), W = risk.c.length;
+    const randInt = k => Math.floor(rng() * k);
+    const order = [...drivers].sort((a, b) => ep[b] - ep[a]);
+    const top = order[0], second = order[1];
+    const needed = new Set([...constructors, ...drivers]);
+    const blocks = [], covered = new Set();
+    risk.teams.forEach(t => {
+      const m = t.filter(id => needed.has(id));
+      if (m.length) { blocks.push(m); m.forEach(id => covered.add(id)); }
+    });
+    needed.forEach(id => { if (!covered.has(id)) blocks.push([id]); });
+    const spread = {}, centre = {}, present = {};
+    needed.forEach(id => {
+      const r = risk.byId[id];
+      spread[id] = r ? r.sd : (risk.typeSd[types && types[id]] || 14);
+      centre[id] = r ? r.wmean : 0;
+      present[id] = r ? r.w.map((x, g) => (x === null || x === undefined ? -1 : g)).filter(g => g >= 0) : [];
+    });
+    const x3 = new Float64Array(n), auto = new Float64Array(n), noneg = new Float64Array(n);
+    const outcome = {}, negs = {};
+    for (let i = 0; i < n; i++) {
+      const common = risk.lam * risk.c[randInt(W)];
+      for (const block of blocks) {
+        const g = randInt(W);
+        for (const id of block) {
+          const r = risk.byId[id];
+          let w, ng = 0;
+          if (r && r.w[g] !== null && r.w[g] !== undefined) { w = r.w[g]; ng = (r.neg && r.neg[g]) || 0; }
+          else if (present[id].length) { const j = present[id][randInt(present[id].length)]; w = r.w[j]; ng = (r.neg && r.neg[j]) || 0; }
+          else w = risk.wPool[randInt(risk.wPool.length)];
+          outcome[id] = ep[id] + spread[id] * (common + w - centre[id]);
+          negs[id] = ng;
+        }
+      }
+      x3[i] = outcome[top] + outcome[second];
+      let best = -Infinity;
+      for (const d of drivers) if (outcome[d] > best) best = outcome[d];
+      auto[i] = best - outcome[top];
+      let neg = negs[top];
+      for (const id of needed) neg += negs[id];
+      noneg[i] = -neg;
+    }
+    return { x3_boost: x3, autopilot: auto, no_negative: noneg };
+  }
+
+  function stats(arr) {
+    const n = arr.length, xs = Float64Array.from(arr).sort();
+    const mean = xs.reduce((s, x) => s + x, 0) / n;
+    return { mean, p5: xs[Math.floor(0.05 * n)], p95: xs[Math.min(n - 1, Math.floor(0.95 * n))] };
+  }
+
+  function interpolate(curve, x) {
+    const pts = curve.budgets.map((b, i) => [b, curve.gains[i]]).filter(p => p[1] !== null && p[1] !== undefined).sort((a, b) => a[0] - b[0]);
+    if (!pts.length) return 0;
+    if (x <= pts[0][0]) return pts[0][1];
+    for (let i = 1; i < pts.length; i++)
+      if (x <= pts[i][0]) return pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * (x - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0]);
+    return pts[pts.length - 1][1];
+  }
+
+  // 剩下的晶片和剩下的比賽，找最好的一對一分配（一站只能一個晶片）；用「已放的晶片集合」做動態規劃，是精確解
+  function planChips(gain, available, races) {
+    const k = available.length, NEG = -Infinity, size = 1 << k;
+    const best = Array.from({ length: races + 1 }, () => new Array(size).fill(NEG));
+    const take = Array.from({ length: races + 1 }, () => new Array(size).fill(null));
+    best[0][0] = 0;
+    for (let i = 0; i < races; i++) {
+      for (let mask = 0; mask < size; mask++) {
+        const cur = best[i][mask];
+        if (cur === NEG) continue;
+        if (cur > best[i + 1][mask]) { best[i + 1][mask] = cur; take[i + 1][mask] = [mask, -1]; }
+        for (let j = 0; j < k; j++) {
+          if ((mask >> j) & 1) continue;
+          const g = gain(available[j], i);
+          if (g === NEG) continue;
+          const nxt = mask | (1 << j);
+          if (cur + g > best[i + 1][nxt]) { best[i + 1][nxt] = cur + g; take[i + 1][nxt] = [mask, j]; }
+        }
+      }
+    }
+    let final = 0;
+    for (let m = 1; m < size; m++) if (best[races][m] > best[races][final]) final = m;
+    const plan = {}; let mask = final;
+    for (let i = races; i >= 1; i--) { const [prev, j] = take[i][mask]; if (j >= 0) plan[available[j]] = i - 1; mask = prev; }
+    return { total: best[races][final], plan };
+  }
+
+  function chipReport(p) {
+    const { db, byId, riskMap, chips, season, constructors, drivers, budget, freeTransfers = 2, used = [], n = 10000, seed = 1 } = p;
+    const eps = {}, drv = {}, cons = {}, types = {};
+    const cur = [...constructors, ...drivers];
+    db.constructors.forEach(x => { types[x.id] = 'constructor'; });
+    db.drivers.forEach(x => { types[x.id] = 'driver'; });
+    Object.keys(byId).forEach(id => { eps[id] = byId[id].ep.blend; });
+    db.drivers.forEach(x => { if (byId[x.id] && (byId[x.id].races >= 8 || drivers.includes(x.id))) drv[x.id] = { price: x.price, ep: eps[x.id] }; });
+    db.constructors.forEach(x => { if (byId[x.id]) cons[x.id] = { price: x.price, ep: eps[x.id] }; });
+    const missing = cur.filter(id => eps[id] === undefined);
+    if (missing.length) return { error: 'missing', missing };
+
+    const normal = bestKTransfers(drivers, constructors, drv, cons, budget, freeTransfers);
+    const wild = bestScoreUnderBudget(drv, cons, budget);
+    const det = { wildcard: wild === null ? 0 : Math.max(0, wild - normal), limitless: Math.max(0, unlimitedScore(drv, cons) - normal) };
+    const sim = simulateChips({ risk: riskMap, ep: eps, types, constructors, drivers, n, seed });
+    const ratio = chips.sprint_ratio || 0, flags = season.sprint_flags, raceNumber = season.current;
+    const multNow = 1 + (flags[0] ? ratio : 0);
+    const now = {}, spread = {};
+    CHIPS.forEach(c => {
+      if (SPRINT_SCALED.includes(c)) {
+        const s = stats(sim[c]);
+        spread[c] = { mean: s.mean * multNow, p5: s.p5 * multNow, p95: s.p95 * multNow };
+        now[c] = s.mean * multNow;
+      } else now[c] = det[c] || 0;
+    });
+    const growth = raceNumber > 1 ? (budget - 100) / (raceNumber - 1) : 1.5;
+    const available = CHIPS.filter(c => !used.includes(c));
+    const gain = (chip, i) => {
+      if (raceNumber + i < (FROM_RACE[chip] || 1)) return -Infinity;
+      if (i === 0) return now[chip];
+      if (chip === 'limitless') return chips.limitless_curve ? interpolate(chips.limitless_curve, budget + growth * i) : chips.base[chip];
+      return chips.base[chip] * (1 + (flags[i] && SPRINT_SCALED.includes(chip) ? ratio : 0));
+    };
+    const { total, plan } = planChips(gain, available, flags.length);
+    const rows = {};
+    CHIPS.forEach(c => {
+      const row = { mean: now[c], plannedRace: plan[c] === undefined ? null : plan[c] };
+      if (spread[c]) Object.assign(row, spread[c]);
+      if (used.includes(c)) row.action = 'used';
+      else if (raceNumber < (FROM_RACE[c] || 1)) row.action = 'not_yet';
+      else if (plan[c] === 0) row.action = 'use';
+      else if (plan[c] !== undefined) row.action = 'wait';
+      else row.action = 'optional';
+      rows[c] = row;
+    });
+    return { sprint: !!flags[0], sprintRatio: ratio, racesLeft: flags.length, planTotal: total, chips: rows, raceNumber };
+  }
+
+  root.EpLogic = { MODELS, combinations, mapPredictions, meanEp, bestBoost, lineupScores, optimize, top, mulberry32, mapRisk, monteCarlo,
+                   CHIPS, bestScoreUnderBudget, unlimitedScore, bestKTransfers, simulateChips, planChips, interpolate, chipReport };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 
@@ -661,7 +888,7 @@ function persistProfileStore(push = true) {
 }
 
 function profileData(p) {
-  return { constructors: p.constructors || [], drivers: p.drivers || [], locked: p.locked || [], budget: p.budget, maxSwaps: p.maxSwaps, optMode: p.optMode || 'ep', freeTransfers: p.freeTransfers || '2' };
+  return { constructors: p.constructors || [], drivers: p.drivers || [], locked: p.locked || [], budget: p.budget, maxSwaps: p.maxSwaps, optMode: p.optMode || 'ep', freeTransfers: p.freeTransfers || '2', chipsUsed: p.chipsUsed || [] };
 }
 
 function saveCurrentProfile() {
@@ -677,7 +904,8 @@ function saveCurrentProfile() {
     budget,
     maxSwaps: document.getElementById('maxSwapsSelect').value,
     optMode: document.getElementById('optModeSelect').value,
-    freeTransfers: document.getElementById('freeTransfersSelect').value
+    freeTransfers: document.getElementById('freeTransfersSelect').value,
+    chipsUsed: usedChips()
   };
   // 空陣容且從沒存過：不建立存檔（避免新裝置的空白畫面蓋掉雲端資料）
   if (!old && !data.constructors.length && !data.drivers.length) return;
@@ -698,6 +926,7 @@ function applyProfile(name) {
     if (p.maxSwaps) document.getElementById('maxSwapsSelect').value = p.maxSwaps;
     document.getElementById('optModeSelect').value = p.optMode || 'ep';
     document.getElementById('freeTransfersSelect').value = p.freeTransfers || '2';
+    EpLogic.CHIPS.forEach(id => { const el = document.getElementById('chipUsed_' + id); if (el) el.checked = (p.chipsUsed || []).includes(id); });
   } else {
     // 全新的使用者：空陣容、預設預算
     selectedConstructors = [];
@@ -1239,6 +1468,54 @@ function runEpOptimizer() {
     `<div class="text-[10px] text-slate-500">增益是相對目前陣容、用四種估法各算一次；` +
       (mc ? `勝率只有五成多代表這是小優勢，要靠多站累積。` : '') +
       `小於 5 分不必看得太重。要在遊戲裡實際換人才算數。</div>`;
+}
+
+// ===== 晶片建議：每個晶片這一站值多少分，以及整季怎麼分配最划算 =====
+const CHIP_LABELS = { x3_boost: 'x3 Boost', autopilot: 'Autopilot', no_negative: 'No Negative', wildcard: 'Wildcard', limitless: 'Limitless', final_fix: 'Final Fix' };
+function usedChips() {
+  return EpLogic.CHIPS.filter(id => { const el = document.getElementById('chipUsed_' + id); return el && el.checked; });
+}
+function runChips() {
+  const box = document.getElementById('chipResults');
+  const msg = t => { box.innerHTML = `<div class="text-xs text-rose-400 bg-rose-950/40 rounded p-2.5">${escHtml(t)}</div>`; };
+  if (!epPayload) return msg('還沒有載入預測資料，請先按「一鍵更新」。');
+  if (!riskMap || !epPayload.chips || !epPayload.season)
+    return msg('預測檔還沒有晶片需要的資料（誤差資料、晶片歷史、賽程），請稍後再按「一鍵更新」，或請網站管理者重新產生預測檔。');
+  if (selectedConstructors.length !== 2 || selectedDrivers.length !== 5) return msg('請先選滿 2 支車隊與 5 位車手。');
+  refreshEpMap();
+  const season = epPayload.season;
+  const res = EpLogic.chipReport({
+    db, byId: epById, riskMap, chips: epPayload.chips, season, constructors: selectedConstructors, drivers: selectedDrivers,
+    budget: getBudget(), freeTransfers: parseInt(document.getElementById('freeTransfersSelect').value, 10) || 0,
+    used: usedChips(), n: 10000, seed: 1
+  });
+  if (res.error) return msg('這些選手沒有預測資料：' + res.missing.map(id => (findItemById(id) || {}).name || id).join('、') + '。');
+  const f1 = v => (v >= 0 ? '+' : '') + v.toFixed(0);
+  const advice = (chip, r) => {
+    if (r.action === 'used') return '<span class="text-slate-500">已用過</span>';
+    if (r.action === 'not_yet') return '<span class="text-slate-500">第 2 站起才能用</span>';
+    if (r.action === 'use') return r.mean < 8 ? '<span class="text-amber-300">可以用，但價值很小</span>' : '<span class="text-emerald-400 font-bold">建議這站用</span>';
+    if (r.action === 'wait') {
+      const g = season.current + r.plannedRace;
+      return `<span class="text-sky-300">等到第 ${g} 站${season.sprint_flags[r.plannedRace] ? '（衝刺賽）' : ''}</span>`;
+    }
+    return chip === 'final_fix' ? '<span class="text-slate-400">當保險，或賽季最後一站作廢前使用</span>' : '<span class="text-slate-400">沒有哪一站比其他晶片更值得，可用可不用</span>';
+  };
+  const order = EpLogic.CHIPS.slice().sort((a, b) => res.chips[b].mean - res.chips[a].mean);
+  const rows = order.map(c => {
+    const r = res.chips[c];
+    const range = r.p5 !== undefined ? ` <span class="text-slate-500">(90% ${f1(r.p5)} ~ ${f1(r.p95)})</span>` : '';
+    return `<tr class="border-t border-slate-800"><td class="py-1 pr-2 font-semibold text-white">${CHIP_LABELS[c]}</td><td class="py-1 pr-2 text-fuchsia-400">${f1(r.mean)}${range}</td><td class="py-1">${advice(c, r)}</td></tr>`;
+  }).join('');
+  const lock = season.lock ? new Date(season.lock).toLocaleString() : '';
+  box.innerHTML = `<div class="text-[11px] text-slate-400">第 ${season.current} 站（共 ${season.gamedays} 站），還剩 ${season.remaining} 站；本站${res.sprint ? '是衝刺賽' : '不是衝刺賽'}${lock ? '；鎖定陣容：' + escHtml(lock) : ''}</div>
+    <table class="w-full text-[11px]"><thead><tr class="text-slate-500 text-left"><th class="font-normal pb-1">晶片</th><th class="font-normal pb-1">這站預期增益（分）</th><th class="font-normal pb-1">建議</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="text-[10px] text-slate-500 space-y-0.5">
+      <div>增益 = 用這個晶片比不用多拿的分數（模擬 10000 次的平均，括號是 90% 的情況）。x3 Boost、Autopilot、No Negative 在衝刺賽週末約多 ${(res.sprintRatio * 100).toFixed(0)}%。</div>
+      <div>排程：一站只能用一個晶片，所以是把你還沒用的晶片，分配到剩下的比賽（含衝刺賽與預算成長），找出整季最划算的組合；排到本站的就是建議用的。</div>
+      <div>Limitless 在預算越少時越值錢，越早用越划算。Wildcard 如果每站都有認真換人，額外價值很小。Final Fix：今年資料裡找不到排位結果能預測正賽得分的證據，只當保險。</div>
+      <div>估計值有誤差，僅供參考。</div>
+    </div>`;
 }
 
 function runOptimizer() {
