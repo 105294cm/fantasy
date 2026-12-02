@@ -1,0 +1,48 @@
+{
+ "cap_places": 12,
+ "front_mid_pace_max": 14,
+ "buckets": {
+  "front_mid": {
+   "slope_driver": 0.824,
+   "se_driver": 0.251,
+   "slope_constructor_part": 0.833,
+   "slope_driver_used": 0.824,
+   "slope_constructor_used": 0.833,
+   "rows": 357,
+   "drivers": 17
+  },
+  "back": {
+   "slope_driver": -0.912,
+   "se_driver": 0.595,
+   "slope_constructor_part": -0.912,
+   "slope_driver_used": 0.0,
+   "slope_constructor_used": 0.0,
+   "rows": 85,
+   "drivers": 4
+  }
+ },
+ "driver_pace": {
+  "Pierre Gasly": 10.16,
+  "Franco Colapinto": 11.22,
+  "Fernando Alonso": 15.15,
+  "Gabriel Bortoleto": 11.74,
+  "Nico Hulkenberg": 11.06,
+  "Valtteri Bottas": 17.42,
+  "Sergio Perez": 16.07,
+  "Lewis Hamilton": 4.48,
+  "Charles Leclerc": 4.95,
+  "Esteban Ocon": 13.12,
+  "Oliver Bearman": 12.81,
+  "Lando Norris": 4.06,
+  "Oscar Piastri": 6.32,
+  "Kimi Antonelli": 3.32,
+  "George Russell": 5.2,
+  "Liam Lawson": 8.67,
+  "Arvid Lindblad": 9.94,
+  "Max Verstappen": 3.84,
+  "Isack Hadjar": 6.82,
+  "Carlos Sainz": 13.9,
+  "Alexander Albon": 15.07
+ },
+ "fit_rows": 472
+}
