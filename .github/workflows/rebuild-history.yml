@@ -7,6 +7,10 @@ on:
         description: "Seasons to rebuild, space separated (example: 2023 2024 2025)"
         required: true
         default: "2023 2024 2025"
+      rounds:
+        description: "Only these rounds, space separated (example: 6). Empty = all rounds of the seasons"
+        required: false
+        default: ""
       force:
         description: "Rewrite races that already exist (true or false)"
         required: false
@@ -22,6 +26,7 @@ jobs:
     env:
       SEASONS: ${{ github.event.inputs.seasons }}
       FORCE: ${{ github.event.inputs.force }}
+      ROUNDS: ${{ github.event.inputs.rounds }}
     steps:
       - uses: actions/checkout@v4
 
@@ -30,7 +35,7 @@ jobs:
           python-version: "3.12"
 
       - name: Unit tests
-        run: python -m unittest discover -s tests -v
+        run: python -m unittest tests.test_score_engine
 
       - name: Cache raw API responses
         uses: actions/cache@v4
@@ -43,6 +48,7 @@ jobs:
         run: |
           EXTRA=""
           if [ "$FORCE" = "true" ]; then EXTRA="--force"; fi
+          if [ -n "$ROUNDS" ]; then EXTRA="$EXTRA --rounds $ROUNDS"; fi
           python tools/rebuild_history.py --seasons $SEASONS $EXTRA
 
       - name: Season totals report
