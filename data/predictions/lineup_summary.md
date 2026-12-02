@@ -1,0 +1,31 @@
+# 換人建議
+
+目前陣容：車手 Kimi Antonelli, Oscar Piastri, Fernando Alonso, Sergio Perez, Gabriel Bortoleto；車隊 Mercedes, Red Bull Racing
+總價 133.3M，預算 134.4M，剩餘現金 1.1M，免費換人 2 次，加倍給 **Kimi Antonelli**
+
+## 平均增益最高
+
+| 平均增益 | 最差增益 | 換人數 | 換出 | 換入 | 總價 | 加倍 |
+|---|---|---|---|---|---|---|
+| +5.4 | +1.3 | 2 | Fernando Alonso, Red Bull Racing | Carlos Sainz, Ferrari | 134.0 | Kimi Antonelli |
+| +4.3 | +1.6 | 2 | Fernando Alonso, Red Bull Racing | Nico Hulkenberg, Ferrari | 132.6 | Kimi Antonelli |
+| +3.7 | -0.6 | 2 | Fernando Alonso, Red Bull Racing | Franco Colapinto, Ferrari | 133.6 | Kimi Antonelli |
+| +3.3 | +0.2 | 2 | Oscar Piastri, Fernando Alonso | Isack Hadjar, Pierre Gasly | 133.1 | Kimi Antonelli |
+| +2.6 | +0.8 | 2 | Oscar Piastri, Fernando Alonso | Isack Hadjar, Carlos Sainz | 132.1 | Kimi Antonelli |
+| +2.1 | -5.6 | 2 | Fernando Alonso, Red Bull Racing | Arvid Lindblad, Ferrari | 133.6 | Kimi Antonelli |
+
+## 最差情況增益最高（最穩）
+
+| 平均增益 | 最差增益 | 換人數 | 換出 | 換入 | 總價 | 加倍 |
+|---|---|---|---|---|---|---|
+| +4.3 | +1.6 | 2 | Fernando Alonso, Red Bull Racing | Nico Hulkenberg, Ferrari | 132.6 | Kimi Antonelli |
+| +5.4 | +1.3 | 2 | Fernando Alonso, Red Bull Racing | Carlos Sainz, Ferrari | 134.0 | Kimi Antonelli |
+| +2.6 | +0.8 | 2 | Oscar Piastri, Fernando Alonso | Isack Hadjar, Carlos Sainz | 132.1 | Kimi Antonelli |
+| +3.3 | +0.2 | 2 | Oscar Piastri, Fernando Alonso | Isack Hadjar, Pierre Gasly | 133.1 | Kimi Antonelli |
+| +0.0 | +0.0 | 0 | - | - | 133.3 | Kimi Antonelli |
+| +3.7 | -0.6 | 2 | Fernando Alonso, Red Bull Racing | Franco Colapinto, Ferrari | 133.6 | Kimi Antonelli |
+
+## 套用的調整
+- 沒有
+
+增益是相對於目前陣容、依四種預期得分估法計算；單站誤差約 10 分，增益小於 5 分不必看得太重。
