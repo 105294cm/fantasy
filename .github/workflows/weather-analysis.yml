@@ -1,0 +1,59 @@
+name: weather-analysis
+
+# Measures what rain does to the fantasy points on every race weekend of 2023-2026: how much larger the forecast errors are,
+# whether more drivers retire, whether the order of the field gets squeezed, whether some drivers do better in the wet.
+# Needs the internet (OpenF1), so it runs here. Weekends already fetched are skipped, run it again until it says that nothing
+# new was fetched (max_new limits one run). Result: data/weather/analysis.json and data/weather/report.txt.
+on:
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "Seasons, comma separated"
+        required: true
+        default: "2023,2024,2025,2026"
+      max_new:
+        description: "Most new weekends to fetch in this run"
+        required: true
+        default: "60"
+
+permissions:
+  contents: write
+
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      YEARS: ${{ github.event.inputs.years }}
+      MAX_NEW: ${{ github.event.inputs.max_new }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests (when the test file is in the repo)
+        run: |
+          python -m unittest discover -s tests -p "test_weather_analysis.py" || [ $? -eq 5 ]
+
+      - name: Fetch the weather of the past weekends
+        run: |
+          python tools/weather_analysis.py fetch --years "$YEARS" --history-dir data/history \
+            --schedule 2026=data/game/raw/schedule.json --cache data/weather --max-new "$MAX_NEW"
+
+      - name: Analyse
+        run: |
+          python tools/weather_analysis.py analyse \
+            --events 2023=data/history/events_2023.csv --events 2024=data/history/events_2024.csv \
+            --events 2025=data/history/events_2025.csv --events 2026=data/history/events_2026_like.csv \
+            --cache data/weather --out data/weather/analysis.json | tee data/weather/report.txt
+          cat data/weather/report.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/weather
+          git diff --cached --quiet || git commit -m "weather analysis: fetched weekends and report"
+          git push
