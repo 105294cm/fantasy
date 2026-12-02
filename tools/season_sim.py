@@ -174,12 +174,13 @@ def simulate(world, weight=0.0, oracle=False, start=4, end=22, budget0=100.0, ma
                     pool[x] = ("d" if x in held_d else "c", world["prices"][(x, g)], 0.0)
             budget = budget_state["cash"] + sum(pool[x][1] for x in held_d + held_c)
             extra = {}
-            if weight:
+            w_now = weight(g) if callable(weight) else weight      # the weight can change during the season
+            if w_now:
                 races_left = end - g + 1
                 m = curve_multiplier(world, pool, g, budget, races_left, start, curves)
                 for x, (kind, price, ep) in pool.items():
                     ch = real_change(world, x, g) if oracle else expected_change(world, x, g, price, ep)
-                    extra[x] = weight * m * ch
+                    extra[x] = w_now * m * ch
             base_score = score_lineup(held_d, held_c, pool, extra)
             before = race_points(world, held_d, held_c, g, pool)
             s, d, c, k_used = best_change(held_d, held_c, pool, extra, budget, free, penalty, max_k)
