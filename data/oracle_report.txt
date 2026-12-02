@@ -1,0 +1,58 @@
+== the best a manager could do in races 1 to 22 of 2026 (real points and prices, everything the game scores)
+
+1. every race on its own: the best seven players the budget can buy (nothing carried over), boost on the best driver
+   budget  100.0M:    6650 points in 22 races, 302.3 a race (range 199 to 461)
+   budget  134.4M:    7873 points in 22 races, 357.9 a race (range 266 to 518)
+   budget  150.0M:    8239 points in 22 races, 374.5 a race (range 290 to 538)
+   no budget limit (what Limitless gives):    8766 points, 398.5 a race
+
+2. a season with perfect foresight under the real rules (budget 100M at race 1, at most 3 changes a race, 2 free transfers
+   carried over to 3, -10 for an extra one, prices move as they really did)
+   points only                                   :    7029 points, 54 changes, penalty 110, final budget 144.9M
+   points and the real price changes (weight 1)  :    7152 points, 56 changes, penalty 130, final budget 153.7M
+   budget path of the better one: 100, 110, 116, 124, 132, 138, 145, 151 (every third race)
+
+3. plus the chips that would have been worth most, one race each (an estimate)
+   x3 Boost in race 13 (+93), Limitless in race 4 (+185), Wildcard in race 2 (+59): +337
+   season with chips: about 7489 points
+
+for reference: the user 5453 (22 races, with chips), the leader 6454, rank 100 6203, rank 300 6133
+
+== the model against these ceilings
+   the lineup the model's expected points pick every race (no limit on the changes), what it really scored
+   budget  100.0M: model    4159 of ceiling    6360 = 65.4% in races 2 to 22
+   budget  134.4M: model    5387 of ceiling    7521 = 71.6% in races 2 to 22
+   budget  150.0M: model    5760 of ceiling    7868 = 73.2% in races 2 to 22
+
+   the same picks by other information (budget 134.4M, races 2 to 22):
+   model (prior of last season + the races so far)               :    5387 = 71.6% of the ceiling of those races (21 races)
+   price only (the line from price to points)                    :    3342 = 63.8% of the ceiling of those races (15 races)
+   knowing the true skill (mean of the other races of the season):    5453 = 72.5% of the ceiling of those races (21 races)
+
+== calibration of the expected points (actual qualifying + race points on expected, races 2 to 22)
+   all                                                    +1.06 (+-0.04) over 696
+   drivers                                                +1.00 (+-0.07) over 467
+   drivers top third: mean (actual - expected)            +1.18 (+-1.53) over 144
+   drivers rest: mean (actual - expected)                 -0.10 (+-0.67) over 323
+   constructors                                           +1.10 (+-0.04) over 229
+   constructors top third: mean (actual - expected)       +3.01 (+-2.74) over 63
+   constructors rest: mean (actual - expected)            -0.19 (+-1.51) over 166
+
+== the same calibration in the rebuilt seasons (last season as the prior, all races from the second)
+   2024
+      all                                                  +0.95 (+-0.05) over 679
+      drivers                                              +0.93 (+-0.06) over 449
+      constructors                                         +0.94 (+-0.06) over 230
+   2025
+      all                                                  +0.90 (+-0.05) over 680
+      drivers                                              +0.88 (+-0.05) over 450
+      constructors                                         +0.88 (+-0.07) over 230
+
+== what perfect knowledge of the price changes would add (6 simulated managers, from race 1, model expected points)
+   expected price changes, weight 0.5 (the page)   4893 points, final budget 132.3M
+   real price changes, weight 0.5                  5415 points (+522 +-67), final budget 145.7M
+   real price changes, weight 1.0                  5555 points (+662 +-78), final budget 150.5M
+
+== calibration by phase (slope of actual on expected)
+   2024: races 2-7 +1.00, races 8-24 +0.93 | 2025: +1.02, +0.86 | 2026: +0.97, +1.09
+   -> the slope is below 1 in 2024 and 2025 and above 1 in 2026: no stretch is justified.
