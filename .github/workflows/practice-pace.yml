@@ -1,0 +1,64 @@
+name: practice-pace
+
+# Manual run, start it after a practice session has ended (practice 2 and practice 3).
+# Pulls laps and stints from the OpenF1 API and writes data/practice/driver_pace.csv and team_pace.csv.
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: "Season"
+        required: true
+        default: "2026"
+      meeting:
+        description: "Text matched against location, country and circuit (example: Abu Dhabi, Yas)"
+        required: true
+        default: "Abu Dhabi"
+      list_only:
+        description: "true = only list the matching sessions and their times, nothing is written"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  pace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      YEAR: ${{ github.event.inputs.year }}
+      MEETING: ${{ github.event.inputs.meeting }}
+      LIST_ONLY: ${{ github.event.inputs.list_only }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+
+      - name: List sessions
+        if: ${{ env.LIST_ONLY == 'true' }}
+        run: python tools/practice_pace.py --year "$YEAR" --meeting "$MEETING" --list
+
+      - name: Practice pace
+        if: ${{ env.LIST_ONLY != 'true' }}
+        run: |
+          BASELINE=""
+          if [ -f data/predictions/baseline_gameday23.csv ]; then BASELINE="--baseline data/predictions/baseline_gameday23.csv"; fi
+          python tools/practice_pace.py --year "$YEAR" --meeting "$MEETING" $BASELINE --out data/practice | tee data/practice_log.txt
+
+      - name: Commit results
+        if: ${{ env.LIST_ONLY != 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/practice data/practice_log.txt
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore: practice pace ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi
