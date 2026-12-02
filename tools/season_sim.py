@@ -137,6 +137,20 @@ PRIOR_WEIGHT = bf.prior_weight_for          # the weight of the prior by the num
 PRIOR_ALONE_BELOW = bf.PRIOR_ALONE_BELOW    # the prior alone only before the first race
 
 
+def oracle_pool(world, g):
+    """Perfect foresight: the expected points of every player are the points he really scores in race g (everything the game
+    scores, sprint included). Only players that are active and score in that race can be bought."""
+    out = {}
+    for pid, kind_skill in world["skill"].items():
+        if (pid, g) not in world["prices"] or not world["active"].get((pid, g), True):
+            continue
+        tot = world["totals"].get(pid, {})
+        if g not in tot:
+            continue
+        out[pid] = ("d" if kind_skill == 1 else "c", world["prices"][(pid, g)], tot[g])
+    return out
+
+
 def pool_at(world, g):
     """{player_id: (kind, price, expected points)} of the players that can be bought for race g.
     world["price_mix"] = {"d": w, "c": w} mixes the price-implied points into the expected points with that weight (the
@@ -145,6 +159,8 @@ def pool_at(world, g):
     races of prior and the races played; a player without a prior is expected to score as many points as his price in
     millions (the price rule treats that as neutral). world["ep_noise"] = (sd, seed) adds a fixed random error to every expected
     value, to play many managers that judge the same players a little differently."""
+    if world.get("oracle_ep"):
+        return oracle_pool(world, g)
     out = {}
     mix = world.get("price_mix") or {}
     prior = world.get("prior")
