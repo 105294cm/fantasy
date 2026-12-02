@@ -81,18 +81,33 @@ def practice_number(session_name):
     return None
 
 
+# OpenF1 stores the place, the country and the circuit, not the grand prix name
+MEETING_ALIASES = {
+    "abu dhabi": ["yas", "united arab emirates"],
+    "yas marina": ["yas"],
+    "uae": ["united arab emirates"],
+    "usa": ["united states"],
+    "united states grand prix": ["austin"],
+    "great britain": ["united kingdom"],
+    "britain": ["united kingdom"],
+    "mexico": ["mexico"],
+    "brazil": ["interlagos", "brazil"],
+}
+
+
 def pick_sessions(sessions, meeting_text=None, meeting_key=None, only_finished=True, now=None):
     now = now or datetime.now(timezone.utc)
     picked = []
     needle = (meeting_text or "").strip().lower()
+    needles = [needle] + MEETING_ALIASES.get(needle, []) if needle else []
     for s in sessions:
         if practice_number(s.get("session_name")) is None:
             continue
         if meeting_key is not None and int(s.get("meeting_key", -1)) != int(meeting_key):
             continue
-        if needle:
+        if needles:
             hay = " ".join(str(s.get(k, "")) for k in ("location", "country_name", "circuit_short_name")).lower()
-            if needle not in hay:
+            if not any(n in hay for n in needles):
                 continue
         end = _parse_time(s.get("date_end"))
         if only_finished and end is not None and end > now:
@@ -314,8 +329,15 @@ def main(argv=None):
         year_sessions = get("sessions", {"year": args.year})
         places = sorted({(str(x.get("location")), str(x.get("country_name")), str(x.get("circuit_short_name")))
                          for x in year_sessions})
+        matched = pick_sessions(year_sessions, args.meeting, args.meeting_key, only_finished=False)
+        if matched:
+            result = f"{len(matched)} practice sessions match but none has ended yet"
+        else:
+            result = "no practice session matches the meeting text"
         status = {
-            "result": "no finished practice session found",
+            "result": result,
+            "matched_sessions": [f"{x['session_key']} {x['session_name']} {x.get('date_start')} to {x.get('date_end')}"
+                                 for x in matched],
             "year": args.year, "meeting_text": args.meeting, "meeting_key": args.meeting_key,
             "sessions_returned_for_year": len(year_sessions),
             "available_places": [" / ".join(p) for p in places],
