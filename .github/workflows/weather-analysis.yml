@@ -43,6 +43,7 @@ jobs:
             --schedule 2026=data/game/raw/schedule.json --cache data/weather --max-new "$MAX_NEW"
 
       - name: Analyse
+        if: ${{ always() }}
         run: |
           python tools/weather_analysis.py analyse \
             --events 2023=data/history/events_2023.csv --events 2024=data/history/events_2024.csv \
@@ -51,6 +52,7 @@ jobs:
           cat data/weather/report.txt >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit results
+        if: ${{ always() }}
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
