@@ -252,6 +252,16 @@ def team_table(driver_rows):
     return sorted(rows, key=lambda r: (r.get("long_run_rank") or 99, r.get("best_rank") or 99))
 
 
+def filter_to_roster(driver_rows, baseline_rows):
+    """Drop drivers who are not on the game's roster (for example a rookie who only drove practice 1),
+    because they would distort the team averages. Returns (kept rows, dropped names)."""
+    roster = {_plain(r["name"]) for r in baseline_rows if r["type"] == "driver"}
+    kept, dropped = [], []
+    for r in driver_rows:
+        (kept if _plain(r["name"]) in roster else dropped).append(r)
+    return kept, [str(r["name"]) for r in dropped]
+
+
 def compare_with_baseline(team_rows, baseline_rows):
     """Add the rank of the season form (baseline constructors) next to the practice ranks."""
     cons = [r for r in baseline_rows if r["type"] == "constructor"]
@@ -271,17 +281,33 @@ def compare_with_baseline(team_rows, baseline_rows):
 
 # ---------------------------------------------------------------------------- main
 
+def safe_get(path, params):
+    """Returns (records, error text). One failing endpoint must not hide what the others returned."""
+    try:
+        return get(path, params), None
+    except Exception as e:  # network or HTTP problem
+        return [], f"{type(e).__name__}: {e}"
+
+
 def collect(year, meeting_text, meeting_key, only_finished=True):
     sessions = pick_sessions(get("sessions", {"year": year}), meeting_text, meeting_key, only_finished)
-    per_session, drivers = {}, {}
+    per_session, drivers, diag = {}, {}, {}
     for s in sessions:
         key = s["session_key"]
         number = practice_number(s["session_name"]) or len(per_session) + 1
-        for d in get("drivers", {"session_key": key}):
+        drv, e1 = safe_get("drivers", {"session_key": key})
+        laps, e2 = safe_get("laps", {"session_key": key})
+        stints, e3 = safe_get("stints", {"session_key": key})
+        for d in drv:
             drivers[d["driver_number"]] = {"name": d.get("full_name") or d.get("broadcast_name"),
                                            "team": d.get("team_name"), "acronym": d.get("name_acronym")}
-        per_session[number] = session_pace(get("laps", {"session_key": key}), get("stints", {"session_key": key}))
-    return sessions, per_session, drivers
+        per_session[number] = session_pace(laps, stints)
+        diag[f"{s['session_name']} ({key})"] = {
+            "drivers": len(drv), "laps": len(laps), "clean_laps": sum(1 for x in laps if valid_lap(x)),
+            "stints": len(stints), "drivers_with_pace": len(per_session[number]),
+            "errors": [e for e in (e1, e2, e3) if e],
+        }
+    return sessions, per_session, drivers, diag
 
 
 def build_rows(per_session, drivers):
@@ -323,7 +349,8 @@ def main(argv=None):
             print(s["session_key"], s["session_name"], s.get("date_start"), s.get("date_end"), s.get("location"))
         return 0
 
-    sessions, per_session, drivers = collect(args.year, args.meeting, args.meeting_key, not args.include_unfinished)
+    sessions, per_session, drivers, diag = collect(args.year, args.meeting, args.meeting_key,
+                                                   not args.include_unfinished)
     if not sessions:
         # leave a status file so a failed run is still visible in the repo
         year_sessions = get("sessions", {"year": args.year})
@@ -349,10 +376,25 @@ def main(argv=None):
         print(json.dumps(status, ensure_ascii=False, indent=1))
         return 1
     rows = build_rows(per_session, drivers)
-    teams = team_table(rows)
+    baseline_rows, dropped = None, []
     if args.baseline:
         with open(args.baseline, encoding="utf-8") as f:
-            teams = compare_with_baseline(teams, list(csv.DictReader(f)))
+            baseline_rows = list(csv.DictReader(f))
+        rows, dropped = filter_to_roster(rows, baseline_rows)
+    os.makedirs(args.out, exist_ok=True)
+    with open(os.path.join(args.out, "run_summary.json"), "w", encoding="utf-8") as f:
+        json.dump({"sessions": [f"{x['session_name']} ({x['session_key']})" for x in sessions],
+                   "per_session_counts": diag, "driver_rows": len(rows),
+                   "dropped_not_on_roster": dropped}, f, ensure_ascii=False, indent=1)
+    if dropped:
+        print("left out (not on the game's roster):", ", ".join(dropped))
+    if not rows:
+        print("practice sessions were found but no usable lap data came back:")
+        print(json.dumps(diag, ensure_ascii=False, indent=1))
+        return 1
+    teams = team_table(rows)
+    if baseline_rows is not None:
+        teams = compare_with_baseline(teams, baseline_rows)
     write_csv(os.path.join(args.out, "driver_pace.csv"), rows)
     write_csv(os.path.join(args.out, "team_pace.csv"), teams)
 
