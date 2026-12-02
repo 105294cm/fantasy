@@ -333,6 +333,36 @@ def write_csv(path, rows):
         w.writerows(rows)
 
 
+def auto_meeting_key(sessions, now=None, margin_days=1):
+    """The race weekend that is on right now: the meeting whose sessions span `now`, give or take a day."""
+    from datetime import timedelta
+    now = now or datetime.now(timezone.utc)
+    spans = {}
+    for s in sessions:
+        start, end = _parse_time(s.get("date_start")), _parse_time(s.get("date_end"))
+        if start is None or end is None or s.get("meeting_key") is None:
+            continue
+        lo, hi = spans.get(s["meeting_key"], (start, end))
+        spans[s["meeting_key"]] = (min(lo, start), max(hi, end))
+    margin = timedelta(days=margin_days)
+    inside = [(abs((lo - now).total_seconds()), key) for key, (lo, hi) in spans.items()
+              if lo - margin <= now <= hi + margin]
+    return int(min(inside)[1]) if inside else None
+
+
+def load_state(path):
+    if path and os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+
+def save_state(path, state):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=1)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--year", type=int, default=datetime.now(timezone.utc).year)
@@ -342,12 +372,37 @@ def main(argv=None):
     ap.add_argument("--out", default="data/practice")
     ap.add_argument("--list", action="store_true", help="only list the matching practice sessions")
     ap.add_argument("--include-unfinished", action="store_true")
+    ap.add_argument("--auto-meeting", action="store_true", help="pick the race weekend that is on now")
+    ap.add_argument("--only-new", action="store_true",
+                    help="exit with code 3 (nothing to do) unless a practice session has ended since the last run")
+    ap.add_argument("--state", default="data/practice/state.json", help="remembers which sessions were processed")
     args = ap.parse_args(argv)
 
     if args.list:
         for s in pick_sessions(get("sessions", {"year": args.year}), args.meeting, args.meeting_key, False):
             print(s["session_key"], s["session_name"], s.get("date_start"), s.get("date_end"), s.get("location"))
         return 0
+
+    state, state_key = None, None
+    if args.auto_meeting or args.only_new:
+        all_sessions = get("sessions", {"year": args.year})
+        if args.auto_meeting:
+            key = auto_meeting_key(all_sessions)
+            if key is None:
+                print("no race weekend in progress, nothing to do")
+                return 3
+            args.meeting_key, args.meeting = key, ""
+            print(f"race weekend in progress: meeting_key {key}")
+        if args.only_new:
+            state = load_state(args.state)
+            state_key = str(args.meeting_key) if args.meeting_key else f"text:{args.meeting}"
+            finished = pick_sessions(all_sessions, args.meeting, args.meeting_key, True)
+            done = set(state.get("processed", {}).get(state_key, []))
+            fresh = [x for x in finished if x["session_key"] not in done]
+            if not fresh:
+                print("no new finished practice session since the last run")
+                return 3
+            print("new finished sessions:", ", ".join(f"{x['session_name']} ({x['session_key']})" for x in fresh))
 
     sessions, per_session, drivers, diag = collect(args.year, args.meeting, args.meeting_key,
                                                    not args.include_unfinished)
@@ -391,12 +446,15 @@ def main(argv=None):
     if not rows:
         print("practice sessions were found but no usable lap data came back:")
         print(json.dumps(diag, ensure_ascii=False, indent=1))
-        return 1
+        return 3 if args.only_new else 1     # in the automatic mode the data may just not be published yet
     teams = team_table(rows)
     if baseline_rows is not None:
         teams = compare_with_baseline(teams, baseline_rows)
     write_csv(os.path.join(args.out, "driver_pace.csv"), rows)
     write_csv(os.path.join(args.out, "team_pace.csv"), teams)
+    if args.only_new:
+        state.setdefault("processed", {})[state_key] = sorted({x["session_key"] for x in sessions})
+        save_state(args.state, state)
 
     print("sessions used:", ", ".join(f"{s['session_name']} ({s['session_key']})" for s in sessions))
     print("\nTEAMS (gap in percent to the best team, rank 1 = fastest)")

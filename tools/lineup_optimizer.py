@@ -116,22 +116,59 @@ def optimize(rows, lineup, adjustments=None):
     }
 
 
+def load_adjustments(paths):
+    """Entries from every existing file, in order. Missing files are skipped."""
+    entries = []
+    for path in paths or []:
+        if path and os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                entries.extend(json.load(f))
+    return entries
+
+
+def write_summary(path, result, adjustments, lineup, top=5):
+    cur = result["current"]
+    opts = result["options"]
+    lines = ["# 換人建議", ""]
+    lines.append(f"目前陣容：車手 {', '.join(lineup['drivers'])}；車隊 {', '.join(lineup['constructors'])}")
+    lines.append(f"總價 {cur['cost']}M，預算 {lineup['budget']}M，剩餘現金 {cur['cash_left']}M，"
+                 f"免費換人 {lineup.get('free_transfers', 2)} 次，加倍給 **{cur['boost']}**")
+    lines.append("")
+    for title, key in (("平均增益最高", lambda o: (o["mean_gain"], o["min_gain"])),
+                       ("最差情況增益最高（最穩）", lambda o: (o["min_gain"], o["mean_gain"]))):
+        lines += [f"## {title}", "", "| 平均增益 | 最差增益 | 換人數 | 換出 | 換入 | 總價 | 加倍 |", "|---|---|---|---|---|---|---|"]
+        for o in sorted(opts, key=key, reverse=True)[:top]:
+            lines.append(f"| {o['mean_gain']:+.1f} | {o['min_gain']:+.1f} | {o['transfers']} | "
+                         f"{', '.join(o['out']) or '-'} | {', '.join(o['in']) or '-'} | {o['cost']} | {o['boost']} |")
+        lines.append("")
+    lines.append("## 套用的調整")
+    if adjustments:
+        lines += [f"- {a['name']}: {a['delta']:+.1f}（{a.get('reason', '')}）" for a in adjustments]
+    else:
+        lines.append("- 沒有")
+    lines += ["", "增益是相對於目前陣容、依四種預期得分估法計算；單站誤差約 10 分，增益小於 5 分不必看得太重。"]
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--baseline", default="data/predictions/baseline_gameday23.csv")
     ap.add_argument("--lineup", default="config/my_lineup.json")
-    ap.add_argument("--adjustments")
+    ap.add_argument("--adjustments", action="append",
+                    help="adjustments file, can be given several times (manual, practice, penalties)")
+    ap.add_argument("--summary", help="also write a readable markdown summary to this path")
     ap.add_argument("--top", type=int, default=6)
     ap.add_argument("--out", default="data/predictions/lineup_options.json")
     args = ap.parse_args(argv)
 
     with open(args.lineup, encoding="utf-8") as f:
         lineup = json.load(f)
-    adjustments = None
-    if args.adjustments and os.path.exists(args.adjustments):
-        with open(args.adjustments, encoding="utf-8") as f:
-            adjustments = json.load(f)
+    adjustments = load_adjustments(args.adjustments)
     result = optimize(load_baseline(args.baseline), lineup, adjustments)
+    if args.summary:
+        write_summary(args.summary, result, adjustments, lineup, args.top)
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=1)
