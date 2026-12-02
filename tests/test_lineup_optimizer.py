@@ -65,5 +65,16 @@ class OptimizerTests(unittest.TestCase):
         self.assertEqual(zero[0]["mean_gain"], 0)
 
 
+class TrimTests(unittest.TestCase):
+    def test_trim_keeps_no_change_and_best_and_is_much_smaller(self):
+        result = lo.optimize(ROWS, LINEUP)
+        trimmed = lo.trim_options(result["options"], top=3)
+        self.assertLess(len(trimmed), len(result["options"]))
+        self.assertTrue(any(o["transfers"] == 0 for o in trimmed))
+        best_mean = max(result["options"], key=lambda o: (o["mean_gain"], o["min_gain"]))
+        self.assertIn((tuple(best_mean["out"]), tuple(best_mean["in"])),
+                      {(tuple(o["out"]), tuple(o["in"])) for o in trimmed})
+
+
 if __name__ == "__main__":
     unittest.main()
