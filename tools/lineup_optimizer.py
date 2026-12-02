@@ -116,6 +116,18 @@ def optimize(rows, lineup, adjustments=None):
     }
 
 
+def trim_options(options, top=25):
+    """The full list has tens of thousands of lines. Keep the no-change option and the best ones."""
+    keep = {}
+    for key in (lambda o: (o["mean_gain"], o["min_gain"]), lambda o: (o["min_gain"], o["mean_gain"])):
+        for o in sorted(options, key=key, reverse=True)[:top]:
+            keep[(tuple(o["out"]), tuple(o["in"]))] = o
+    for o in options:
+        if o["transfers"] == 0:
+            keep[(tuple(o["out"]), tuple(o["in"]))] = o
+    return sorted(keep.values(), key=lambda o: (o["mean_gain"], o["min_gain"]), reverse=True)
+
+
 def load_adjustments(paths):
     """Entries from every existing file, in order. Missing files are skipped."""
     entries = []
@@ -169,6 +181,9 @@ def main(argv=None):
     result = optimize(load_baseline(args.baseline), lineup, adjustments)
     if args.summary:
         write_summary(args.summary, result, adjustments, lineup, args.top)
+    full_options = result["options"]
+    result = dict(result, options=trim_options(full_options), options_checked=len(full_options),
+                  lineup=lineup, adjustments_applied=adjustments)
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=1)
