@@ -58,7 +58,7 @@ class FetchTests(unittest.TestCase):
         calendars = {2024: [{"round": 1, "race_name": "A", "date": "2024-03-03"}, {"round": 2, "race_name": "B", "date": "2024-03-10"},
                             {"round": 3, "race_name": "C", "date": "2024-03-17"}]}
 
-        def fake_get(path, params=None):
+        def fake_get(path, params=None, **kwargs):
             return sessions if path == "sessions" else weather
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -112,6 +112,87 @@ def write_weather(cache, season, wet_rounds, some_rounds=(), rounds=24):
             race = {"records": 100, "rain_records": 0, "rain_share": 0.0}
         with open(wa.cache_path(cache, season, g), "w", encoding="utf-8") as f:
             json.dump({"year": season, "round": g, "race_name": "x", "meeting_key": g, "race": race, "qualifying": {"records": 50, "rain_records": 0, "rain_share": 0.0}}, f)
+
+
+class FailureTests(unittest.TestCase):
+    """The server sometimes gives up on one request (the run that failed on São Paulo 2026): the other weekends must still be saved."""
+
+    def setUp(self):
+        self.sessions = [
+            {"session_name": "Race", "meeting_key": 5, "session_key": 50, "date_start": "2024-03-03T15:00:00+00:00", "date_end": "2024-03-03T17:00:00+00:00"},
+            {"session_name": "Qualifying", "meeting_key": 5, "session_key": 49, "date_start": "2024-03-02T15:00:00+00:00", "date_end": "2024-03-02T16:00:00+00:00"},
+            {"session_name": "Race", "meeting_key": 6, "session_key": 60, "date_start": "2024-03-10T15:00:00+00:00", "date_end": "2024-03-10T17:00:00+00:00"},
+            {"session_name": "Qualifying", "meeting_key": 6, "session_key": 59, "date_start": "2024-03-09T15:00:00+00:00", "date_end": "2024-03-09T16:00:00+00:00"},
+        ]
+        self.calendars = {2024: [{"round": 1, "race_name": "A", "date": "2024-03-03"}, {"round": 2, "race_name": "B", "date": "2024-03-10"}]}
+        self.weather = [{"date": "2024-03-03T15:30:00+00:00", "rainfall": 0}, {"date": "2024-03-10T15:30:00+00:00", "rainfall": 1},
+                        {"date": "2024-03-03T15:40:00+00:00", "rainfall": 0}, {"date": "2024-03-02T15:30:00+00:00", "rainfall": 0},
+                        {"date": "2024-03-09T15:30:00+00:00", "rainfall": 0}]
+
+    def getter(self, failing):
+        def fake_get(path, params=None, **kwargs):
+            if path == "sessions":
+                return self.sessions
+            if params["session_key"] in failing:
+                raise RuntimeError(f"giving up on weather?session_key={params['session_key']}")
+            return self.weather
+        return fake_get
+
+    def read(self, tmp, rnd):
+        with open(wa.cache_path(tmp, 2024, rnd), encoding="utf-8") as f:
+            return json.load(f)
+
+    def test_one_failing_session_does_not_stop_the_other_weekends(self):
+        logs = []
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(wa.pp, "get", side_effect=self.getter({50})):
+            n = wa.fetch([2024], self.calendars, tmp, max_new=10, log=logs.append)
+            first, second = self.read(tmp, 1), self.read(tmp, 2)
+        self.assertEqual(n, 2)
+        self.assertIn("Race", first["errors"])
+        self.assertEqual(first["attempts"], 1)
+        self.assertIn("qualifying", first)                         # the session that worked is kept
+        self.assertNotIn("race", first)
+        self.assertNotIn("errors", second)                         # the next weekend is complete
+        self.assertEqual(second["race"]["rain_records"], 1)
+        self.assertTrue(any("tried again" in line for line in logs))
+
+    def test_the_failed_session_is_retried_and_only_that_one(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with mock.patch.object(wa.pp, "get", side_effect=self.getter({50})):
+                wa.fetch([2024], self.calendars, tmp, max_new=10, log=lambda *_: None)
+            calls = []
+            inner = self.getter(set())
+
+            def spy(path, params=None, **kwargs):
+                calls.append((path, (params or {}).get("session_key")))
+                return inner(path, params, **kwargs)
+
+            with mock.patch.object(wa.pp, "get", side_effect=spy):
+                n = wa.fetch([2024], self.calendars, tmp, max_new=10, log=lambda *_: None)
+            fixed = self.read(tmp, 1)
+        self.assertEqual(n, 1)                                     # only the weekend with the failure
+        self.assertEqual([c for c in calls if c[0] == "weather"], [("weather", 50)])    # and only its race session
+        self.assertNotIn("errors", fixed)
+        self.assertNotIn("attempts", fixed)
+        self.assertIn("race", fixed)
+        self.assertIn("qualifying", fixed)
+
+    def test_after_the_last_attempt_it_is_given_up_and_the_analysis_skips_that_race(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with mock.patch.object(wa.pp, "get", side_effect=self.getter({50})):
+                for _ in range(wa.MAX_ATTEMPTS):
+                    wa.fetch([2024], self.calendars, tmp, max_new=10, log=lambda *_: None)
+                again = wa.fetch([2024], self.calendars, tmp, max_new=10, log=lambda *_: None)
+            self.assertEqual(again, 0)                             # nothing left to try
+            self.assertEqual(self.read(tmp, 1)["attempts"], wa.MAX_ATTEMPTS)
+            weather = wa.load_weather(tmp)
+        self.assertIsNone(weather[(2024, 1)]["race"])              # no weather, left out of the groups
+        self.assertEqual(weather[(2024, 2)]["race"], "wet")
+
+    def test_the_limit_counts_weekends_and_failed_ones_count_too(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(wa.pp, "get", side_effect=self.getter({50})):
+            self.assertEqual(wa.fetch([2024], self.calendars, tmp, max_new=1, log=lambda *_: None), 1)
+            self.assertFalse(os.path.exists(wa.cache_path(tmp, 2024, 2)))
 
 
 class AnalysisTests(unittest.TestCase):
