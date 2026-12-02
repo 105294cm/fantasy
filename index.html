@@ -365,7 +365,103 @@
     return options.slice().sort(k).slice(0, n);
   }
 
-  root.EpLogic = { MODELS, combinations, mapPredictions, meanEp, bestBoost, lineupScores, optimize, top };
+  // ----- 蒙地卡羅：用今年真實的預測誤差，算「換人方案贏過目前陣容的機率」。和 tools/montecarlo.py 是同一個方法 -----
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // 預測檔的 risk 區塊 → 以頁面的 id 為鍵
+  function mapRisk(risk, db, findMatchingItem) {
+    if (!risk || !risk.players || !Array.isArray(risk.c) || !risk.c.length) return null;
+    const find = (name, type) => {
+      const it = findMatchingItem(type === 'constructor' ? db.constructors : db.drivers, name);
+      return it ? it.id : null;
+    };
+    const byId = {};
+    Object.entries(risk.players).forEach(([name, p]) => {
+      const id = find(name, p.type);
+      if (id) byId[id] = { sd: p.sd, wmean: p.wmean, w: p.w };
+    });
+    const teams = (risk.teams || []).map(t => t.map(([name, type]) => find(name, type)).filter(Boolean)).filter(t => t.length);
+    const wPool = [];
+    Object.values(risk.players).forEach(p => p.w.forEach(x => { if (x !== null && x !== undefined) wPool.push(x); }));
+    return { lam: risk.lam, c: risk.c, byId, teams, wPool, typeSd: risk.type_sd || { driver: 14, constructor: 20 } };
+  }
+
+  function monteCarlo(p) {
+    const { risk, ep, types, lineups, n = 5000, seed = 1, base = 'base' } = p;
+    const rng = mulberry32(seed), W = risk.c.length;
+    const randInt = k => Math.floor(rng() * k);
+    const names = Object.keys(lineups);
+    const needed = new Set();
+    names.forEach(nm => lineups[nm].players.forEach(id => needed.add(id)));
+    const blocks = [], covered = new Set();
+    risk.teams.forEach(t => {
+      const m = t.filter(id => needed.has(id) && ep[id] !== undefined);
+      if (m.length) { blocks.push(m); m.forEach(id => covered.add(id)); }
+    });
+    needed.forEach(id => { if (!covered.has(id)) blocks.push([id]); });
+    const spread = {}, centre = {}, own = {};
+    needed.forEach(id => {
+      const r = risk.byId[id];
+      spread[id] = r ? r.sd : (risk.typeSd[types && types[id]] || 14);
+      centre[id] = r ? r.wmean : 0;
+      const pool = r ? r.w.filter(x => x !== null && x !== undefined) : [];
+      own[id] = pool.length ? pool : risk.wPool;
+    });
+    const totals = {};
+    names.forEach(nm => { totals[nm] = new Float64Array(n); });
+    const outcome = {};
+    for (let i = 0; i < n; i++) {
+      const common = risk.lam * risk.c[randInt(W)];
+      for (const block of blocks) {
+        const g = randInt(W);
+        for (const id of block) {
+          const r = risk.byId[id];
+          let w = r ? r.w[g] : null;
+          if (w === null || w === undefined) { const pool = own[id]; w = pool[randInt(pool.length)]; }
+          outcome[id] = ep[id] + spread[id] * (common + w - centre[id]);
+        }
+      }
+      for (const nm of names) {
+        const l = lineups[nm];
+        let t = 0;
+        for (const id of l.players) t += outcome[id];
+        if (l.boost !== undefined && l.boost !== null) t += outcome[l.boost];
+        totals[nm][i] = t;
+      }
+    }
+    const pct = (sorted, q) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
+    const summary = {}, vs = {};
+    names.forEach(nm => {
+      const xs = Float64Array.from(totals[nm]).sort();
+      const mean = xs.reduce((s, x) => s + x, 0) / n;
+      const sd = Math.sqrt(xs.reduce((s, x) => s + (x - mean) * (x - mean), 0) / n);
+      summary[nm] = { mean, sd, p5: pct(xs, 0.05), p50: pct(xs, 0.5), p95: pct(xs, 0.95) };
+      if (nm !== base && totals[base]) {
+        const d = new Float64Array(n);
+        let better = 0, better5 = 0, worse5 = 0, sum = 0;
+        for (let i = 0; i < n; i++) {
+          const x = totals[nm][i] - totals[base][i];
+          d[i] = x; sum += x;
+          if (x > 0) better++;
+          if (x > 5) better5++;
+          if (x < -5) worse5++;
+        }
+        d.sort();
+        vs[nm] = { mean_diff: sum / n, p_better: better / n, p_better_by_5: better5 / n, p_worse_by_5: worse5 / n,
+                   diff_p5: pct(d, 0.05), diff_p95: pct(d, 0.95) };
+      }
+    });
+    return { summary, vs };
+  }
+
+  root.EpLogic = { MODELS, combinations, mapPredictions, meanEp, bestBoost, lineupScores, optimize, top, mulberry32, mapRisk, monteCarlo };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 
@@ -461,6 +557,7 @@ let poolSortMode = 'price';
 let pendingParsedData = null;
 let epPayload = null; // 預測檔內容（tools/export_web.py 產生）
 let epById = {};      // id → 預期得分
+let riskMap = null;   // 誤差資料（蒙地卡羅用）
 
 function setPoolSort(mode) {
   poolSortMode = mode;
@@ -1032,7 +1129,10 @@ function epBadge(id) {
   const tip = EpLogic.MODELS.map(m => `${m} ${e.ep[m]}`).join(' / ') + (e.adjustment ? `｜已含調整 ${e.adjustment > 0 ? '+' : ''}${e.adjustment}` : '');
   return ` · <span class="text-fuchsia-400 font-semibold" title="${escHtml(tip)}">EP ${epValue(id).toFixed(1)}</span>`;
 }
-function refreshEpMap() { epById = epPayload ? EpLogic.mapPredictions(epPayload, db, findMatchingItem) : {}; }
+function refreshEpMap() {
+  epById = epPayload ? EpLogic.mapPredictions(epPayload, db, findMatchingItem) : {};
+  riskMap = epPayload && epPayload.risk ? EpLogic.mapRisk(epPayload.risk, db, findMatchingItem) : null;
+}
 
 function loadEpCache() {
   try {
@@ -1093,10 +1193,32 @@ function runEpOptimizer() {
   if (res.error) return msg('這些選手沒有預測資料：' + res.missing.join('、') + '。請先換掉他們，或更新預測。');
   const name = id => (findItemById(id) || {}).name || id;
   const sign = v => (v >= 0 ? '+' : '') + v.toFixed(1);
+  const topMean = EpLogic.top(res.options, 3, 'mean'), topMin = EpLogic.top(res.options, 3, 'min');
+
+  // 蒙地卡羅：每個方案和目前陣容用同一組隨機結果比較
+  let mc = null;
+  if (riskMap) {
+    const types = {};
+    db.constructors.forEach(x => { types[x.id] = 'constructor'; });
+    db.drivers.forEach(x => { types[x.id] = 'driver'; });
+    const ep = {};
+    Object.keys(epById).forEach(id => { ep[id] = epById[id].ep.blend; });
+    const lineups = { base: { players: [...selectedConstructors, ...selectedDrivers], boost: res.current.boost } };
+    const keys = new Map();
+    const keyOf = o => o.out.join('|') + '>' + o.in.join('|');
+    [...topMean, ...topMin].forEach(o => {
+      if (!keys.has(keyOf(o))) { keys.set(keyOf(o), 'o' + keys.size); lineups[keys.get(keyOf(o))] = { players: [...o.constructors, ...o.drivers], boost: o.boost }; }
+    });
+    mc = { out: EpLogic.monteCarlo({ risk: riskMap, ep, types, lineups, n: 10000, seed: 1 }), id: o => keys.get(keyOf(o)) };
+  }
+
   const row = o => {
     const cJson = JSON.stringify(o.constructors).replace(/"/g, '&quot;');
     const dJson = JSON.stringify(o.drivers).replace(/"/g, '&quot;');
     const change = o.transfers === 0 ? '不換人' : `換出 ${o.out.map(name).map(escHtml).join('、')} → 換入 ${o.in.map(name).map(escHtml).join('、')}`;
+    const m = mc && o.transfers > 0 ? mc.out.vs[mc.id(o)] : null;
+    const pct = v => (v * 100).toFixed(0) + '%';
+    const risk = m ? `<div class="text-[11px] text-slate-400" title="差距的 90% 區間：${m.diff_p5.toFixed(0)} ~ ${m.diff_p95 >= 0 ? '+' : ''}${m.diff_p95.toFixed(0)} 分">贏過目前陣容 <b class="text-slate-200">${pct(m.p_better)}</b>｜贏 5 分以上 ${pct(m.p_better_by_5)}｜輸 5 分以上 ${pct(m.p_worse_by_5)}</div>` : '';
     return `
       <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs space-y-1">
         <div class="flex items-center justify-between">
@@ -1104,14 +1226,19 @@ function runEpOptimizer() {
           <button onclick="applyCombo(${cJson}, ${dJson})" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2 py-0.5 rounded text-[11px] font-bold">套用</button>
         </div>
         <div class="text-slate-300 text-[11px]">${change}</div>
+        ${risk}
         <div class="text-slate-500 text-[11px]">加倍：${escHtml(name(o.boost))}</div>
       </div>`;
   };
   const section = (title, list) => `<div class="text-[11px] text-slate-400 mt-1">${title}</div>` + list.map(row).join('');
+  const dist = mc ? mc.out.summary.base : null;
   box.innerHTML = `<div class="text-[11px] text-slate-400">檢查了 ${res.checked} 種組合；目前陣容預期約 ${res.current.scores.blend.toFixed(0)} 分（加倍給 ${escHtml(name(res.current.boost))}）</div>` +
-    section('平均增益最高', EpLogic.top(res.options, 3, 'mean')) +
-    section('最差情況增益最高（最穩）', EpLogic.top(res.options, 3, 'min')) +
-    `<div class="text-[10px] text-slate-500">增益是相對目前陣容、用四種估法各算一次；小於 5 分不必看得太重。要在遊戲裡實際換人才算數。</div>`;
+    (dist ? `<div class="text-[11px] text-slate-400">單站結果有多不確定：目前陣容平均 ${dist.mean.toFixed(0)}、標準差 ${dist.sd.toFixed(0)}、90% 的情況落在 ${dist.p5.toFixed(0)} ~ ${dist.p95.toFixed(0)} 分之間（用今年 ${riskMap.c.length} 站的真實預測誤差模擬 10000 次）</div>` : '') +
+    section('平均增益最高', topMean) +
+    section('最差情況增益最高（最穩）', topMin) +
+    `<div class="text-[10px] text-slate-500">增益是相對目前陣容、用四種估法各算一次；` +
+      (mc ? `勝率只有五成多代表這是小優勢，要靠多站累積。` : '') +
+      `小於 5 分不必看得太重。要在遊戲裡實際換人才算數。</div>`;
 }
 
 function runOptimizer() {
