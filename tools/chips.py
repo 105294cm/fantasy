@@ -290,8 +290,9 @@ def chip_report(baseline_rows, lineup, events_csv, players_json, adjustments=Non
     current race. growth: budget growth after each race (a number, or a list), default see budget_model.growth_path."""
     est, _ = lo.build_estimates(baseline_rows, adjustments)
     pid_of = {r["name"]: r["player_id"] for r in baseline_rows}
+    min_races = min(8, max((int(r["races"]) for r in baseline_rows), default=0))
     drivers = {r["name"]: (float(r["price"]), est[r["name"]]["blend"]) for r in baseline_rows
-               if r["type"] == "driver" and (int(r["races"]) >= 8 or r["name"] in lineup["drivers"])}
+               if r["type"] == "driver" and (int(r["races"]) >= min_races or r["name"] in lineup["drivers"])}
     cons = {r["name"]: (float(r["price"]), est[r["name"]]["blend"]) for r in baseline_rows if r["type"] == "constructor"}
     budget = float(lineup["budget"])
     det = deterministic_gains(drivers, cons, lineup["drivers"], lineup["constructors"], budget,

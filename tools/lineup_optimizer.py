@@ -61,6 +61,12 @@ def lineup_scores(drivers, constructors, estimates, boost):
     return out
 
 
+def default_min_races(meta):
+    """Races a player must have played to be a candidate: 8 normally, but at the start of a season nobody has played 8,
+    so it is the number of races of the player who has played the most."""
+    return min(8, max((m["races"] for m in meta.values()), default=0))
+
+
 def optimize(rows, lineup, adjustments=None, price_change=None, growth_value=0.0):
     estimates, meta = build_estimates(rows, adjustments)
     cur_d, cur_c = list(lineup["drivers"]), list(lineup["constructors"])
@@ -68,7 +74,7 @@ def optimize(rows, lineup, adjustments=None, price_change=None, growth_value=0.0
     free = int(lineup.get("free_transfers", 2))
     penalty = float(lineup.get("transfer_penalty", 10))
     max_t = int(lineup.get("max_transfers", 3))
-    min_races = int(lineup.get("min_races", 8))
+    min_races = int(lineup.get("min_races", default_min_races(meta)))
     excluded = set(lineup.get("exclude", []))
 
     def eligible(name, kind):
@@ -190,7 +196,8 @@ def growth_inputs(price_json, rows, adjustments, lineup):
         return {}, 0.0
     import budget_model as bm
     est, meta = build_estimates(rows, adjustments)
-    drivers = {n: (meta[n]["price"], est[n]["blend"]) for n in meta if meta[n]["type"] == "driver" and meta[n]["races"] >= 8}
+    min_races = default_min_races(meta)
+    drivers = {n: (meta[n]["price"], est[n]["blend"]) for n in meta if meta[n]["type"] == "driver" and meta[n]["races"] >= min_races}
     cons = {n: (meta[n]["price"], est[n]["blend"]) for n in meta if meta[n]["type"] == "constructor"}
     curve = bm.value_curve(drivers, cons)
     profile = {int(k): v for k, v in (data.get("budget") or {}).get("profile", {}).items()}
