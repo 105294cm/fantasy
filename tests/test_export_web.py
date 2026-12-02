@@ -36,6 +36,22 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(set(out), {"generated_at", "models", "note", "players", "adjustments"})
 
 
+    def test_every_player_has_its_team_a_constructor_is_its_own_team(self):
+        by = {p["name"]: p for p in ew.export(ROWS)["players"]}
+        self.assertEqual(by["A"]["team"], "T")
+        self.assertEqual(by["B"]["team"], "T")
+        self.assertEqual(by["T"]["team"], "T")
+
+    def test_roster_notes_are_added_only_when_given(self):
+        self.assertNotIn("roster", ew.export(ROWS))
+        notes = {"inactive": [{"name": "A", "entries": []}], "duplicates": []}
+        self.assertEqual(ew.export(ROWS, roster=notes)["roster"], notes)
+
+    def test_budget_section_is_added_only_when_given(self):
+        self.assertNotIn("budget", ew.export(ROWS))
+        out = ew.export(ROWS, budget={"start": 100.0, "profile": {"4": 1.6}})
+        self.assertEqual(out["budget"]["profile"]["4"], 1.6)
+
     def test_risk_section_is_added_only_when_given(self):
         self.assertNotIn("risk", ew.export(ROWS))
         out = ew.export(ROWS, None, "", {"lam": 0.6, "c": [0.1], "weekends": [8], "players": {}, "teams": []})
