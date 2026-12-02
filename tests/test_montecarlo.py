@@ -136,5 +136,29 @@ class MarkdownTests(unittest.TestCase):
         self.assertIn("標準差 60.0", md)
 
 
+class ExportRiskTests(unittest.TestCase):
+    def test_export_is_aligned_small_and_has_nothing_personal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "events.csv")
+            write_events(path)
+            h = mc.build_history(path, start=6)
+        rows = [
+            {"type": "constructor", "name": "Team A", "team": "", "player_id": "c1"},
+            {"type": "driver", "name": "Driver One", "team": "Team A", "player_id": "d1"},
+            {"type": "driver", "name": "Driver Two", "team": "Team A", "player_id": "d2"},
+            {"type": "driver", "name": "Solo", "team": "Other", "player_id": "d3"},
+        ]
+        risk = mc.export_risk(h, rows, n_calibrate=800)
+        self.assertEqual(risk["weekends"], h.weekends)
+        self.assertEqual(len(risk["c"]), len(h.weekends))
+        self.assertEqual(set(risk["players"]), {"Team A", "Driver One", "Driver Two", "Solo"})
+        for p in risk["players"].values():
+            self.assertEqual(len(p["w"]), len(h.weekends))
+        self.assertIn(["Team A", "constructor"], risk["teams"][0])
+        self.assertIn(["Driver One", "driver"], risk["teams"][0])
+        self.assertIn(risk["lam"], mc.LAM_GRID)
+        self.assertEqual(set(risk), {"lam", "field_ratio_observed", "weekends", "c", "players", "teams", "type_sd"})
+
+
 if __name__ == "__main__":
     unittest.main()

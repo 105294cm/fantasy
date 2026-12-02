@@ -35,6 +35,12 @@ class ExportTests(unittest.TestCase):
         out = ew.export(ROWS)
         self.assertEqual(set(out), {"generated_at", "models", "note", "players", "adjustments"})
 
+
+    def test_risk_section_is_added_only_when_given(self):
+        self.assertNotIn("risk", ew.export(ROWS))
+        out = ew.export(ROWS, None, "", {"lam": 0.6, "c": [0.1], "weekends": [8], "players": {}, "teams": []})
+        self.assertEqual(out["risk"]["lam"], 0.6)
+
     def test_sorted_by_type_then_expected_points(self):
         names = [p["name"] for p in ew.export(ROWS)["players"]]
         self.assertEqual(names, ["T", "A", "B"])          # constructor first (type sorts before driver), then by blend
