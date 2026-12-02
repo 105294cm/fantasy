@@ -62,6 +62,34 @@ class History:
         self.w_by_player = {}
         self.w_pool = []
         self.wmean = {}          # player_id -> mean of w, removed so the simulated mean is exactly the expected points
+        self.neg = {}            # (player_id, gameday) -> sum of the deduction items of that weekend (qualifying + race), <= 0
+        self.race = {}           # player_id -> {gameday: race session points}
+        self.sprint_ratio = 0.0  # sprint points / (qualifying + race points) of the drivers on sprint weekends
+
+
+def read_sessions(events_csv):
+    """Per session totals, the deduction items of qualifying and race, and the sprint ratio of the drivers."""
+    series = {"Qualifying": {}, "Race": {}, "Sprint Qualifying": {}}
+    neg, skill = {}, {}
+    with open(events_csv, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            pid, g, sess, ev = r["player_id"], int(r["gameday_id"]), r["session_type"], r["event"]
+            skill[pid] = int(r["skill"])
+            if sess not in series:
+                continue
+            v = float(r["value"])
+            if ev == "Total":
+                series[sess].setdefault(pid, {})[g] = v
+            elif v < 0 and sess in ("Qualifying", "Race"):
+                neg[(pid, g)] = neg.get((pid, g), 0.0) + v
+    num = den = 0.0
+    for pid, by_g in series["Sprint Qualifying"].items():
+        if skill.get(pid) != 1:
+            continue
+        for g, v in by_g.items():
+            num += v
+            den += series["Qualifying"].get(pid, {}).get(g, 0.0) + series["Race"].get(pid, {}).get(g, 0.0)
+    return series, neg, (num / den if den else 0.0)
 
 
 def build_history(events_csv, players_json=None, start=8):
@@ -114,6 +142,8 @@ def build_history(events_csv, players_json=None, start=8):
         h.w_pool.append(w)
     h.wmean = {pid: statistics.mean(ws) for pid, ws in h.w_by_player.items()}
     h.type_sd = {k: math.sqrt(v) for k, v in type_var.items()}
+    series, h.neg, h.sprint_ratio = read_sessions(events_csv)
+    h.race = series["Race"]
     return h
 
 
@@ -273,16 +303,23 @@ def export_risk(h, baseline_rows, n_calibrate=3000):
     for pid, r in by_pid.items():
         if pid not in h.w_by_player:
             continue
-        players[r["name"]] = {
+        entry = {
             "type": r["type"], "sd": round(h.sd[pid], 4), "wmean": round(h.wmean[pid], 4),
             "w": [round(h.w[(pid, g)], 4) if (pid, g) in h.w else None for g in h.weekends],
+            "neg": [round(h.neg.get((pid, g), 0.0), 2) if (pid, g) in h.w else None for g in h.weekends],
         }
+        race = h.race.get(pid)
+        if race:
+            st_ = bf.form_stats(race)
+            entry["ep_race"] = round((st_["form"] + st_["season_mean"]) / 2, 2)
+        players[r["name"]] = entry
     names = lambda team: [[by_pid[p]["name"], by_pid[p]["type"]] for p in team if p in by_pid]
     return {
         "lam": lam, "field_ratio_observed": round(target, 3), "weekends": h.weekends,
         "c": [round(h.c[g], 4) for g in h.weekends], "players": players,
         "teams": [names(t) for t in teams if len(names(t)) > 0],
         "type_sd": {"driver": round(h.type_sd.get(1, 10.0), 4), "constructor": round(h.type_sd.get(2, 15.0), 4)},
+        "sprint_ratio": round(h.sprint_ratio, 3),
     }
 
 

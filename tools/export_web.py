@@ -21,11 +21,13 @@ import os
 import sys
 from datetime import datetime, timezone
 
+MIN_WEEKENDS_FOR_RISK = 5
+
 sys.path.insert(0, os.path.dirname(__file__))
 from lineup_optimizer import MODELS, build_estimates, load_adjustments, load_baseline  # noqa: E402
 
 
-def export(baseline_rows, adjustments=None, note="", risk=None):
+def export(baseline_rows, adjustments=None, note="", risk=None, chips=None, season=None):
     estimates, meta = build_estimates(baseline_rows, adjustments)
     totals = {}
     for a in adjustments or []:
@@ -51,7 +53,45 @@ def export(baseline_rows, adjustments=None, note="", risk=None):
     }
     if risk:
         payload["risk"] = risk
+    if chips:
+        payload["chips"] = chips
+    if season:
+        payload["season"] = season
     return payload
+
+
+def season_info(schedule_path):
+    """What the page needs to plan chips: how many gamedays, the next one, the sprint weekends, the lock time."""
+    with open(schedule_path, encoding="utf-8") as f:
+        fixtures = json.load(f)["Data"]["fixtures"]
+    by_g = {}
+    for fx in fixtures:
+        by_g.setdefault(int(fx["GamedayId"]), []).append(fx)
+    gamedays = sorted(by_g)
+    unfinished = [g for g in gamedays if any(int(x.get("GDStatus", 0)) != 4 for x in by_g[g])]
+    current = unfinished[0] if unfinished else gamedays[-1]
+    sprint = [g for g in gamedays if any(x["SessionType"] == "Sprint Qualifying" for x in by_g[g])]
+    remaining = [g for g in gamedays if g >= current]
+    first = min(by_g[current], key=lambda x: x["SessionStartDateISO8601"])
+    return {"gamedays": len(gamedays), "current": current, "remaining": len(remaining),
+            "sprint_gamedays": sprint, "sprint_flags": [g in sprint for g in remaining],
+            "lock": first["SessionStartDateISO8601"], "meeting": first.get("MeetingName", "")}
+
+
+def chips_block(events_csv, players_json, budget=120.0, prices_csv=None):
+    """The gains the chips would have had in the weekends already played, for the typical lineup."""
+    import chips
+    import backtest
+    prices = backtest.load_prices(prices_csv) if prices_csv and os.path.exists(prices_csv) else None
+    history, h = chips.history_gains(events_csv, players_json, budget=budget, prices=prices)
+    curve = chips.limitless_curve(events_csv, players_json, prices=prices)
+    pts = sorted((b, g) for b, g in curve.items() if g is not None)
+    return {
+        "budget": budget, "sprint_ratio": round(h.sprint_ratio, 3),
+        "history": {c: [round(x, 2) for x in v] for c, v in history.items()},
+        "base": {c: round(sum(v) / len(v), 2) if v else 0.0 for c, v in history.items()},
+        "limitless_curve": {"budgets": [b for b, _ in pts], "gains": [round(g, 2) for _, g in pts]},
+    }
 
 
 def main(argv=None):
@@ -61,19 +101,42 @@ def main(argv=None):
     ap.add_argument("--out", default="data/predictions/web_predictions.json")
     ap.add_argument("--events", help="player_events.csv, adds the error data for the browser Monte Carlo")
     ap.add_argument("--players", default="data/game/raw/players.json")
+    ap.add_argument("--schedule", help="game schedule feed (data/game/raw/schedule.json), adds the season information")
+    ap.add_argument("--prices", help="player_prices.csv, makes the chip history use the real prices")
+    ap.add_argument("--chip-budget", type=float, default=120.0, help="budget of the typical lineup in the chip history")
     ap.add_argument("--note", default="Prediction for the next race. Expected points have a typical error of about 10 points per driver weekend.")
     args = ap.parse_args(argv)
     rows = load_baseline(args.baseline)
-    risk = None
+    previous = {}
+    if os.path.exists(args.out):
+        try:
+            with open(args.out, encoding="utf-8") as f:
+                previous = json.load(f)
+        except (OSError, ValueError):
+            previous = {}
+    risk = chips = None
     if args.events and os.path.exists(args.events):
         import montecarlo
-        risk = montecarlo.export_risk(montecarlo.build_history(args.events, args.players), rows)
-    payload = export(rows, load_adjustments(args.adjustments), args.note, risk)
+        h = montecarlo.build_history(args.events, args.players)
+        # at the start of a season there are too few weekends to measure the errors: keep the last good ones
+        if len(h.weekends) >= MIN_WEEKENDS_FOR_RISK:
+            risk = montecarlo.export_risk(h, rows)
+            chips = chips_block(args.events, args.players, args.chip_budget, args.prices)
+            if not any(chips["history"].values()):
+                chips = None
+        if risk is None and previous.get("risk"):
+            risk = dict(previous["risk"], carried_over=True)
+        if chips is None and previous.get("chips"):
+            chips = dict(previous["chips"], carried_over=True)
+    season = season_info(args.schedule) if args.schedule and os.path.exists(args.schedule) else None
+    payload = export(rows, load_adjustments(args.adjustments), args.note, risk, chips, season)
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
     print(f"{len(payload['players'])} players, {len(payload['adjustments'])} adjustments"
-          + (f", error data of {len(risk['weekends'])} weekends" if risk else "") + f" written to {args.out}")
+          + (f", error data of {len(risk['weekends'])} weekends" if risk else "")
+          + (", chip history" if chips else "") + (f", season info (gameday {season['current']} of {season['gamedays']})" if season else "")
+          + f" written to {args.out}")
     return 0
 
 
