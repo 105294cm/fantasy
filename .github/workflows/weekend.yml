@@ -103,6 +103,17 @@ jobs:
             --out data/predictions/lineup_options.json --summary data/predictions/lineup_summary.md
           cat data/predictions/lineup_summary.md >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Risk (Monte Carlo)
+        if: steps.pace.outputs.code == '0' || github.event_name == 'workflow_dispatch'
+        run: |
+          python tools/montecarlo.py options --baseline "$BASELINE" --lineup config/my_lineup.json \
+            --events data/game/tidy/player_events.csv --players data/game/raw/players.json \
+            --adjustments config/adjustments.json \
+            --adjustments data/predictions/adjustments_auto.json \
+            --adjustments data/predictions/adjustments_penalties.json \
+            --n 20000 --out data/predictions/risk.json --md data/predictions/risk_summary.md
+          cat data/predictions/risk_summary.md >> "$GITHUB_STEP_SUMMARY"
+
       - name: Export for the web page
         if: steps.pace.outputs.code == '0' || github.event_name == 'workflow_dispatch'
         run: |
