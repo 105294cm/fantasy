@@ -65,7 +65,7 @@
       </div>
 
       <!-- 陣容數據摘要 -->
-      <div class="grid grid-cols-4 gap-2 text-center bg-slate-950/80 border border-slate-800 rounded-lg p-2.5">
+      <div class="grid grid-cols-5 gap-2 text-center bg-slate-950/80 border border-slate-800 rounded-lg p-2.5">
         <div>
           <div class="text-[10px] text-slate-400">編制</div>
           <div id="statCount" class="text-xs font-bold text-white mt-0.5">0/2 · 0/5</div>
@@ -81,6 +81,10 @@
         <div>
           <div class="text-[10px] text-slate-400">積分 (PPM)</div>
           <div id="statPoints" class="text-xs font-black text-amber-400 mt-0.5">0.00</div>
+        </div>
+        <div>
+          <div class="text-[10px] text-slate-400" title="預期得分：四種估法的平均，含 2 倍加成（給預期最高的車手）">預期 (EP)</div>
+          <div id="statEp" class="text-xs font-black text-fuchsia-400 mt-0.5">-</div>
         </div>
       </div>
 
@@ -102,6 +106,21 @@
 
       <!-- 最佳化建議 -->
       <div class="pt-2 border-t border-slate-800 space-y-2">
+        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+          <select id="optModeSelect" onchange="saveCurrentProfile()" class="bg-slate-950 border border-slate-700 text-xs text-slate-200 rounded px-2 py-1">
+            <option value="ep">依預期得分（含換人扣分）</option>
+            <option value="ppm">依 PPM（舊算法）</option>
+          </select>
+          <label for="freeTransfersSelect" class="text-slate-400">免費換人</label>
+          <select id="freeTransfersSelect" onchange="saveCurrentProfile()" class="bg-slate-950 border border-slate-700 text-xs text-slate-200 rounded px-2 py-1">
+            <option value="2" selected>2 次</option>
+            <option value="3">3 次</option>
+            <option value="1">1 次</option>
+            <option value="0">0 次</option>
+          </select>
+          <span class="text-slate-500">超額每次 −10 分</span>
+        </div>
+        <div id="epInfo" class="text-[11px] text-slate-400"></div>
         <div class="flex items-center justify-between gap-2">
           <select id="maxSwapsSelect" class="bg-slate-950 border border-slate-700 text-xs text-slate-200 rounded px-2 py-1">
             <option value="unlimited">全局最高分</option>
@@ -128,6 +147,9 @@
             </button>
             <button id="sortPointsBtn" onclick="setPoolSort('points')" class="px-2.5 py-1 rounded-md font-bold text-slate-400 hover:text-white transition">
               分數高 → 低
+            </button>
+            <button id="sortEpBtn" onclick="setPoolSort('ep')" title="依預期得分 (EP) 由高到低" class="px-2.5 py-1 rounded-md font-bold text-slate-400 hover:text-white transition">
+              預期得分
             </button>
           </div>
         </div>
@@ -247,6 +269,106 @@
     </div>
   </div>
 
+<script id="ep-logic">
+// ===== 預期得分（EP）邏輯：純函式，沒有 DOM。和 tools/lineup_optimizer.py 是同一套算法 =====
+(function (root) {
+  'use strict';
+  const MODELS = ['form', 'season_mean', 'last5', 'blend'];
+  const sum = a => a.reduce((s, x) => s + x, 0);
+  const mean = a => sum(a) / a.length;
+
+  function* combinations(arr, k, start = 0) {
+    if (k === 0) { yield []; return; }
+    for (let i = start; i <= arr.length - k; i++)
+      for (const rest of combinations(arr, k - 1, i + 1)) yield [arr[i], ...rest];
+  }
+
+  // 把預測檔（tools/export_web.py 產生）對應到頁面上的車手/車隊 id
+  function mapPredictions(payload, db, findMatchingItem) {
+    const byId = {};
+    ((payload && payload.players) || []).forEach(p => {
+      const list = p.type === 'constructor' ? db.constructors : db.drivers;
+      const item = findMatchingItem(list, p.name);
+      if (item && p.ep) byId[item.id] = { ep: p.ep, races: p.races || 0, adjustment: p.adjustment || 0 };
+    });
+    return byId;
+  }
+
+  const meanEp = (byId, id) => (byId[id] ? mean(MODELS.map(m => byId[id].ep[m])) : null);
+
+  // 2 倍加成給平均預期得分最高的車手
+  function bestBoost(driverIds, byId) {
+    let best = null, bestV = -Infinity;
+    driverIds.forEach(id => { const v = meanEp(byId, id); if (v !== null && v > bestV) { best = id; bestV = v; } });
+    return best;
+  }
+
+  function lineupScores(constructorIds, driverIds, byId) {
+    const boost = bestBoost(driverIds, byId);
+    const scores = {};
+    MODELS.forEach(m => {
+      scores[m] = sum([...constructorIds, ...driverIds].map(id => (byId[id] ? byId[id].ep[m] : 0))) +
+                  (boost ? byId[boost].ep[m] : 0);
+    });
+    return { scores, boost };
+  }
+
+  function optimize(p) {
+    const { db, byId, constructors, drivers, locked = [], budget, freeTransfers = 2, penalty = 10,
+            maxTransfers = 3, minRaces = 8 } = p;
+    const items = {};
+    [...db.constructors, ...db.drivers].forEach(x => { items[x.id] = x; });
+    const cur = [...constructors, ...drivers];
+    const missing = cur.filter(id => !byId[id]);
+    if (missing.length) return { error: 'missing', missing: missing.map(id => items[id] ? items[id].name : id) };
+
+    const lockedSet = new Set(locked);
+    const eligible = x => byId[x.id] && (byId[x.id].races >= minRaces || cur.includes(x.id));
+    const poolC = db.constructors.filter(eligible).map(x => x.id).filter(id => !constructors.includes(id));
+    const poolD = db.drivers.filter(eligible).map(x => x.id).filter(id => !drivers.includes(id));
+    const base = lineupScores(constructors, drivers, byId);
+    const baseCost = sum(cur.map(id => items[id].price));
+    const options = [];
+    const movable = cur.filter(id => !lockedSet.has(id));
+
+    for (let k = 0; k <= Math.min(maxTransfers, movable.length); k++) {
+      for (const removed of combinations(movable, k)) {
+        const rc = removed.filter(id => constructors.includes(id));
+        const rd = removed.filter(id => drivers.includes(id));
+        const keepC = constructors.filter(id => !removed.includes(id));
+        const keepD = drivers.filter(id => !removed.includes(id));
+        const keepCost = sum([...keepC, ...keepD].map(id => items[id].price));
+        for (const addC of combinations(poolC, rc.length)) {
+          const cCost = keepCost + sum(addC.map(id => items[id].price));
+          for (const addD of combinations(poolD, rd.length)) {
+            const cost = cCost + sum(addD.map(id => items[id].price));
+            if (cost > budget + 0.001) continue;
+            const c = [...keepC, ...addC], d = [...keepD, ...addD];
+            const { scores, boost } = lineupScores(c, d, byId);
+            const pen = penalty * Math.max(0, k - freeTransfers);
+            const gains = {};
+            MODELS.forEach(m => { gains[m] = scores[m] - base.scores[m] - pen; });
+            const vals = MODELS.map(m => gains[m]);
+            options.push({ transfers: k, out: removed, in: [...addC, ...addD], cost, boost, gains,
+                           mean_gain: mean(vals), min_gain: Math.min(...vals), constructors: c, drivers: d });
+          }
+        }
+      }
+    }
+    return { current: { cost: baseCost, boost: base.boost, scores: base.scores }, options, checked: options.length };
+  }
+
+  // 只留最好的幾個，加上「不換人」
+  function top(options, n, key) {
+    const k = key === 'min' ? (a, b) => (b.min_gain - a.min_gain) || (b.mean_gain - a.mean_gain)
+                            : (a, b) => (b.mean_gain - a.mean_gain) || (b.min_gain - a.min_gain);
+    return options.slice().sort(k).slice(0, n);
+  }
+
+  root.EpLogic = { MODELS, combinations, mapPredictions, meanEp, bestBoost, lineupScores, optimize, top };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
 <script>
 // ===== Firebase 雲端同步設定 =====
 // 到 Firebase 控制台 → 專案設定 → 一般 → 你的應用程式（網頁）複製 firebaseConfig 貼到這裡。
@@ -337,18 +459,17 @@ let selectedDrivers = [];
 let lockedIds = new Set();
 let poolSortMode = 'price';
 let pendingParsedData = null;
+let epPayload = null; // 預測檔內容（tools/export_web.py 產生）
+let epById = {};      // id → 預期得分
 
 function setPoolSort(mode) {
   poolSortMode = mode;
-  const priceBtn = document.getElementById('sortPriceBtn');
-  const pointsBtn = document.getElementById('sortPointsBtn');
-  if (mode === 'price') {
-    priceBtn.className = 'px-2.5 py-1 rounded-md font-bold bg-indigo-600 text-white transition';
-    pointsBtn.className = 'px-2.5 py-1 rounded-md font-bold text-slate-400 hover:text-white transition';
-  } else {
-    pointsBtn.className = 'px-2.5 py-1 rounded-md font-bold bg-indigo-600 text-white transition';
-    priceBtn.className = 'px-2.5 py-1 rounded-md font-bold text-slate-400 hover:text-white transition';
-  }
+  const on = 'px-2.5 py-1 rounded-md font-bold bg-indigo-600 text-white transition';
+  const off = 'px-2.5 py-1 rounded-md font-bold text-slate-400 hover:text-white transition';
+  [['price', 'sortPriceBtn'], ['points', 'sortPointsBtn'], ['ep', 'sortEpBtn']].forEach(([m, id]) => {
+    const b = document.getElementById(id);
+    if (b) b.className = m === mode ? on : off;
+  });
   renderPool();
 }
 
@@ -443,7 +564,7 @@ function persistProfileStore(push = true) {
 }
 
 function profileData(p) {
-  return { constructors: p.constructors || [], drivers: p.drivers || [], locked: p.locked || [], budget: p.budget, maxSwaps: p.maxSwaps };
+  return { constructors: p.constructors || [], drivers: p.drivers || [], locked: p.locked || [], budget: p.budget, maxSwaps: p.maxSwaps, optMode: p.optMode || 'ep', freeTransfers: p.freeTransfers || '2' };
 }
 
 function saveCurrentProfile() {
@@ -457,7 +578,9 @@ function saveCurrentProfile() {
     drivers: [...selectedDrivers],
     locked: [...lockedIds],
     budget,
-    maxSwaps: document.getElementById('maxSwapsSelect').value
+    maxSwaps: document.getElementById('maxSwapsSelect').value,
+    optMode: document.getElementById('optModeSelect').value,
+    freeTransfers: document.getElementById('freeTransfersSelect').value
   };
   // 空陣容且從沒存過：不建立存檔（避免新裝置的空白畫面蓋掉雲端資料）
   if (!old && !data.constructors.length && !data.drivers.length) return;
@@ -476,6 +599,8 @@ function applyProfile(name) {
     lockedIds = new Set((p.locked || []).filter(id => selectedConstructors.includes(id) || selectedDrivers.includes(id)));
     document.getElementById('budgetInput').value = p.budget > 0 ? p.budget : DEFAULT_BUDGET;
     if (p.maxSwaps) document.getElementById('maxSwapsSelect').value = p.maxSwaps;
+    document.getElementById('optModeSelect').value = p.optMode || 'ep';
+    document.getElementById('freeTransfersSelect').value = p.freeTransfers || '2';
   } else {
     // 全新的使用者：空陣容、預設預算
     selectedConstructors = [];
@@ -791,6 +916,7 @@ function clearRoster() {
 }
 
 function updateUI() {
+  refreshEpMap();
   const budget = getBudget();
   const cItems = selectedConstructors.map(findItemById).filter(Boolean);
   const dItems = selectedDrivers.map(findItemById).filter(Boolean);
@@ -806,6 +932,12 @@ function updateUI() {
   remEl.textContent = `${rem < 0 ? '-' : ''}$${Math.abs(rem).toFixed(1)}M`;
   remEl.className = `text-xs font-bold mt-0.5 ${isNegativeBudget ? 'text-rose-400' : 'text-emerald-400'}`;
   document.getElementById('statPoints').textContent = totalPoints.toFixed(2);
+  const epEl = document.getElementById('statEp');
+  if (epEl) {
+    const ids = [...selectedConstructors, ...selectedDrivers];
+    epEl.textContent = (epPayload && cItems.length === 2 && dItems.length === 5 && ids.every(id => epById[id]))
+      ? EpLogic.lineupScores(selectedConstructors, selectedDrivers, epById).scores.blend.toFixed(0) : '-';
+  }
   document.getElementById('budgetWarning').classList.toggle('hidden', !isNegativeBudget);
 
   renderSlots('selectedConstructorsGrid', cItems, 2, 'constructor');
@@ -825,7 +957,7 @@ function renderSlots(containerId, items, maxCount, type) {
         <div class="bg-slate-950 border ${locked ? 'border-amber-400/70' : 'border-slate-800'} rounded-lg p-2 flex items-center justify-between gap-1.5">
           <div class="min-w-0">
             <div class="text-xs font-bold text-white truncate">${item.name}</div>
-            <div class="text-[11px] text-slate-400">$${item.price.toFixed(1)}M · <span class="text-amber-400">${item.points.toFixed(2)}</span></div>
+            <div class="text-[11px] text-slate-400">$${item.price.toFixed(1)}M · <span class="text-amber-400">${item.points.toFixed(2)}</span>${epBadge(item.id)}</div>
           </div>
           <div class="flex items-center gap-1 shrink-0">
             <button onclick="toggleLock('${item.id}')" class="text-xs px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700">${locked ? '🔒' : '🔓'}</button>
@@ -852,7 +984,7 @@ function renderList(containerId, items, type, slotsFull, remaining) {
       <div class="flex items-center justify-between bg-slate-900 border ${isSel ? 'border-emerald-500/60 bg-emerald-950/20' : overBudget ? 'border-slate-800/60 opacity-55' : 'border-slate-800/90'} rounded-lg px-2.5 py-1.5 text-xs">
         <div class="min-w-0 pr-2">
           <div class="font-semibold text-white truncate">${item.name}</div>
-          <div class="text-[11px] text-slate-400"><span class="text-sky-400 font-bold">$${item.price.toFixed(1)}M</span> · <span class="text-amber-400 font-semibold">${item.points.toFixed(2)} 分</span></div>
+          <div class="text-[11px] text-slate-400"><span class="text-sky-400 font-bold">$${item.price.toFixed(1)}M</span> · <span class="text-amber-400 font-semibold">${item.points.toFixed(2)} 分</span>${epBadge(item.id)}</div>
         </div>
         <button onclick="toggleSelect('${type}', '${item.id}')" ${disabled ? 'disabled' : ''}
           class="px-2 py-0.5 rounded text-[11px] font-bold shrink-0 ${
@@ -863,6 +995,10 @@ function renderList(containerId, items, type, slotsFull, remaining) {
 }
 
 function compareDesc(a, b) {
+  if (poolSortMode === 'ep') {
+    const ea = epValue(a.id), eb = epValue(b.id);
+    return ((eb === null ? -1e9 : eb) - (ea === null ? -1e9 : ea)) || (b.price - a.price);
+  }
   if (poolSortMode === 'points') {
     return (b.points - a.points) || (b.price - a.price);
   }
@@ -881,7 +1017,106 @@ function renderPool() {
   renderList('driverPoolList', ds, 'driver', selectedDrivers.length >= 5, remaining);
 }
 
+// ===== 預期得分（EP）：讀 repo 裡的預測檔，顯示在列表上，並用來算換人建議 =====
+const DEFAULT_PRED_URL = 'https://raw.githubusercontent.com/105294cm/fantasy/refs/heads/main/data/predictions/web_predictions.json';
+const FALLBACK_PRED_URL = 'https://cdn.jsdelivr.net/gh/105294cm/fantasy@main/data/predictions/web_predictions.json';
+const PRED_CACHE_KEY = 'f1_pred_v1';
+
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function epValue(id) { return epById[id] ? EpLogic.meanEp(epById, id) : null; }
+function epBadge(id) {
+  const e = epById[id];
+  if (!e) return '';
+  const tip = EpLogic.MODELS.map(m => `${m} ${e.ep[m]}`).join(' / ') + (e.adjustment ? `｜已含調整 ${e.adjustment > 0 ? '+' : ''}${e.adjustment}` : '');
+  return ` · <span class="text-fuchsia-400 font-semibold" title="${escHtml(tip)}">EP ${epValue(id).toFixed(1)}</span>`;
+}
+function refreshEpMap() { epById = epPayload ? EpLogic.mapPredictions(epPayload, db, findMatchingItem) : {}; }
+
+function loadEpCache() {
+  try {
+    const c = JSON.parse(localStorage.getItem(PRED_CACHE_KEY));
+    if (c && Array.isArray(c.players)) epPayload = c;
+  } catch (e) {}
+  renderEpInfo();
+}
+
+async function fetchPredictions(showMsg = true) {
+  const tryFetch = async u => {
+    const res = await fetch(u + (u.includes('?') ? '&' : '?') + 't=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (!data || !Array.isArray(data.players) || !data.players.length) throw new Error('預測檔沒有資料');
+    return data;
+  };
+  for (const u of [DEFAULT_PRED_URL, FALLBACK_PRED_URL]) {
+    try {
+      epPayload = await tryFetch(u);
+      try { localStorage.setItem(PRED_CACHE_KEY, JSON.stringify(epPayload)); } catch (e) {}
+      updateUI();
+      renderEpInfo();
+      return true;
+    } catch (e) {}
+  }
+  renderEpInfo('預測資料載入失敗，使用上次的快取（若有）');
+  return false;
+}
+
+function renderEpInfo(err) {
+  const box = document.getElementById('epInfo');
+  if (!box) return;
+  if (!epPayload) { box.innerHTML = escHtml(err || '預測資料尚未載入，請按「一鍵更新」。'); return; }
+  const adj = epPayload.adjustments || [];
+  const when = epPayload.generated_at ? new Date(epPayload.generated_at).toLocaleString() : '';
+  box.innerHTML = `預測更新於 ${escHtml(when)}｜${adj.length} 筆調整` +
+    (err ? ` <span class="text-rose-400">${escHtml(err)}</span>` : '') +
+    (adj.length ? `<details class="mt-1"><summary class="cursor-pointer text-slate-500">看調整內容</summary><div class="mt-1 space-y-0.5">` +
+      adj.map(a => `<div>${escHtml(a.name)} <span class="${a.delta >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${a.delta >= 0 ? '+' : ''}${escHtml(a.delta)}</span> ${escHtml(a.reason || '')}</div>`).join('') +
+      `</div></details>` : '') +
+    `<div class="text-slate-500 mt-1">EP 是估計值，單站每位車手的誤差約 10 分，僅供參考。</div>`;
+}
+
+function runEpOptimizer() {
+  const box = document.getElementById('optimizerResults');
+  const msg = t => { box.innerHTML = `<div class="text-xs text-rose-400 bg-rose-950/40 rounded p-2.5">${escHtml(t)}</div>`; };
+  if (!epPayload) return msg('還沒有載入預測資料，請先按「一鍵更新」。');
+  if (selectedConstructors.length !== 2 || selectedDrivers.length !== 5)
+    return msg('「依預期得分」是從你目前的陣容出發算換人，請先選滿 2 支車隊與 5 位車手。');
+  refreshEpMap();
+  const maxVal = document.getElementById('maxSwapsSelect').value;
+  const res = EpLogic.optimize({
+    db, byId: epById, constructors: selectedConstructors, drivers: selectedDrivers, locked: [...lockedIds],
+    budget: getBudget(), freeTransfers: parseInt(document.getElementById('freeTransfersSelect').value, 10) || 0,
+    penalty: 10, maxTransfers: maxVal === 'unlimited' ? 4 : parseInt(maxVal, 10)
+  });
+  if (res.error) return msg('這些選手沒有預測資料：' + res.missing.join('、') + '。請先換掉他們，或更新預測。');
+  const name = id => (findItemById(id) || {}).name || id;
+  const sign = v => (v >= 0 ? '+' : '') + v.toFixed(1);
+  const row = o => {
+    const cJson = JSON.stringify(o.constructors).replace(/"/g, '&quot;');
+    const dJson = JSON.stringify(o.drivers).replace(/"/g, '&quot;');
+    const change = o.transfers === 0 ? '不換人' : `換出 ${o.out.map(name).map(escHtml).join('、')} → 換入 ${o.in.map(name).map(escHtml).join('、')}`;
+    return `
+      <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs space-y-1">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-fuchsia-400">平均 ${sign(o.mean_gain)} · 最差 ${sign(o.min_gain)} <span class="text-slate-500 font-normal">($${o.cost.toFixed(1)}M，換 ${o.transfers} 人)</span></span>
+          <button onclick="applyCombo(${cJson}, ${dJson})" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2 py-0.5 rounded text-[11px] font-bold">套用</button>
+        </div>
+        <div class="text-slate-300 text-[11px]">${change}</div>
+        <div class="text-slate-500 text-[11px]">加倍：${escHtml(name(o.boost))}</div>
+      </div>`;
+  };
+  const section = (title, list) => `<div class="text-[11px] text-slate-400 mt-1">${title}</div>` + list.map(row).join('');
+  box.innerHTML = `<div class="text-[11px] text-slate-400">檢查了 ${res.checked} 種組合；目前陣容預期約 ${res.current.scores.blend.toFixed(0)} 分（加倍給 ${escHtml(name(res.current.boost))}）</div>` +
+    section('平均增益最高', EpLogic.top(res.options, 3, 'mean')) +
+    section('最差情況增益最高（最穩）', EpLogic.top(res.options, 3, 'min')) +
+    `<div class="text-[10px] text-slate-500">增益是相對目前陣容、用四種估法各算一次；小於 5 分不必看得太重。要在遊戲裡實際換人才算數。</div>`;
+}
+
 function runOptimizer() {
+  const modeSel = document.getElementById('optModeSelect');
+  if (modeSel && modeSel.value === 'ep') return runEpOptimizer();
   const budget = getBudget();
   const maxSwapsVal = document.getElementById('maxSwapsSelect').value;
   const maxSwaps = maxSwapsVal === 'unlimited' ? 99 : parseInt(maxSwapsVal, 10);
@@ -994,6 +1229,7 @@ async function quickSync() {
   const old = btn.textContent;
   btn.disabled = true; btn.textContent = '⏳ 同步中...';
   const ok = await fetchRemoteJson(false);
+  await fetchPredictions(false);
   btn.disabled = false;
   btn.textContent = ok ? '✅ 已更新' : '❌ 失敗,再試一次';
   setTimeout(() => { btn.textContent = old; }, 2000);
@@ -1163,6 +1399,7 @@ function resetToDefaultData() {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+  loadEpCache();
   document.getElementById('maxSwapsSelect').addEventListener('change', saveCurrentProfile);
   renderProfileSelect();
   if (profileStore.profiles[profileStore.active]) applyProfile(profileStore.active);
@@ -1171,6 +1408,7 @@ window.addEventListener('DOMContentLoaded', () => {
   renderProfileSelect();
   initCloud();
   if (isAutoSync()) fetchRemoteJson(false);
+  fetchPredictions(false);
 });
 </script>
 </body>
