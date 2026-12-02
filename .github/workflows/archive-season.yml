@@ -1,0 +1,46 @@
+name: archive-season
+
+# Run once when a season is over (after the last race, before the feed starts the next season).
+# Keeps the game's own table of the season, with player keys that match across seasons, as the prior for the first
+# races of the next season, and lists it as one more earlier season for the deduction scale.
+#   writes data/history/game_events_<year>.csv and updates config/history_sources.json
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: "The season that just ended (example: 2026)"
+        required: true
+        default: "2026"
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YEAR: ${{ github.event.inputs.year }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python -m unittest tests.test_history_events
+
+      - name: Archive the season
+        run: |
+          python tools/history_events.py --archive-year "$YEAR" \
+            --canonical data/game/tidy/player_events.csv --players data/game/raw/players.json \
+            --out data/history --config config/history_sources.json
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/history config/history_sources.json
+          git diff --cached --quiet || git commit -m "archive season $YEAR as the prior of the next one"
+          git push

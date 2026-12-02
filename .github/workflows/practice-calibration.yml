@@ -1,0 +1,58 @@
+name: practice-calibration
+
+# Measures how much practice pace explains of the forecast error, on every race weekend of 2023-2026 instead of one.
+# Needs the internet (OpenF1), so it runs here. Weekends already fetched are skipped, run it again until it says that
+# nothing new was fetched (max_new limits one run). The result is data/practice/calibration.json and the printed table;
+# the nudge strength lam in tools/practice_adjust.py (now 0.25, a judgment) can then be set from data.
+on:
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "Seasons, comma separated"
+        required: true
+        default: "2023,2024,2025,2026"
+      max_new:
+        description: "Most new weekends to fetch in this run"
+        required: true
+        default: "40"
+
+permissions:
+  contents: write
+
+jobs:
+  calibrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      YEARS: ${{ github.event.inputs.years }}
+      MAX_NEW: ${{ github.event.inputs.max_new }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python -m unittest tests.test_practice_calibration tests.test_practice_pace tests.test_practice_adjust
+
+      - name: Fetch the practice pace of the past weekends
+        run: |
+          python tools/practice_calibration.py fetch --years "$YEARS" --history-dir data/history \
+            --schedule 2026=data/game/raw/schedule.json --cache data/practice/calibration --max-new "$MAX_NEW"
+
+      - name: Analyse
+        run: |
+          python tools/practice_calibration.py analyse \
+            --events 2023=data/history/events_2023.csv --events 2024=data/history/events_2024.csv \
+            --events 2025=data/history/events_2025.csv --events 2026=data/history/events_2026_like.csv \
+            --cache data/practice/calibration --out data/practice/calibration.json | tee data/practice/calibration_report.txt
+          cat data/practice/calibration_report.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/practice/calibration data/practice/calibration.json data/practice/calibration_report.txt
+          git diff --cached --quiet || git commit -m "practice calibration: fetched weekends and report"
+          git push
