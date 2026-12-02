@@ -1,0 +1,12 @@
+team_key,team,best_gap_pct,long_run_gap_pct,best_rank,long_run_rank,form_rank,practice_rank_avg,rank_shift
+mercedes,Mercedes,0.152,0.449,1,1,1,1.0,0.0
+mclaren,McLaren,0.853,1.3695,3,2,4,2.5,1.5
+racing_bulls,Racing Bulls,1.8365,1.619,5,3,5,4.0,1.0
+red_bull,Red Bull Racing,0.722,1.6745,2,4,2,3.0,-1.0
+audi,Audi,2.012,1.8255,6,5,6,5.5,0.5
+haas,Haas F1 Team,3.013,3.7145,8,6,9,7.0,2.0
+ferrari,Ferrari,1.3645,3.756,4,7,3,5.5,-2.5
+williams,Williams,3.2085,4.2165,9,8,8,8.5,-0.5
+alpine,Alpine,2.532,4.6715,7,9,7,8.0,-1.0
+cadillac,Cadillac,4.9935,9.639,11,10,10,10.5,-0.5
+aston_martin,Aston Martin,3.7725,17.695,10,11,11,10.5,0.5

@@ -1,0 +1,39 @@
+left out (not on the game's roster): Jak CRAWFORD
+sessions used: Practice 1 (11421), Practice 2 (11422), Practice 3 (11423)
+
+TEAMS (gap in percent to the best team, rank 1 = fastest)
+  Mercedes           best-lap   0.15% (#1)  long-run   0.45% (#1)  season-form rank #1  shift +0.0
+  McLaren            best-lap   0.85% (#3)  long-run   1.37% (#2)  season-form rank #4  shift +1.5
+  Racing Bulls       best-lap   1.84% (#5)  long-run   1.62% (#3)  season-form rank #5  shift +1.0
+  Red Bull Racing    best-lap   0.72% (#2)  long-run   1.67% (#4)  season-form rank #2  shift -1.0
+  Audi               best-lap   2.01% (#6)  long-run   1.83% (#5)  season-form rank #6  shift +0.5
+  Haas F1 Team       best-lap   3.01% (#8)  long-run   3.71% (#6)  season-form rank #9  shift +2.0
+  Ferrari            best-lap   1.36% (#4)  long-run   3.76% (#7)  season-form rank #3  shift -2.5
+  Williams           best-lap   3.21% (#9)  long-run   4.22% (#8)  season-form rank #8  shift -0.5
+  Alpine             best-lap   2.53% (#7)  long-run   4.67% (#9)  season-form rank #7  shift -1.0
+  Cadillac           best-lap   4.99% (#11)  long-run   9.64% (#10)  season-form rank #10  shift -0.5
+  Aston Martin       best-lap   3.77% (#10)  long-run  17.70% (#11)  season-form rank #11  shift +0.5
+
+DRIVERS
+  George RUSSELL         Mercedes         best-lap 0.304  long-run 0.278  sessions 1+2+3
+  Kimi ANTONELLI         Mercedes         best-lap 0.0  long-run 0.62  sessions 1+2+3
+  Lando NORRIS           McLaren          best-lap 0.84  long-run 1.219  sessions 1+2+3
+  Max VERSTAPPEN         Red Bull Racing  best-lap 0.708  long-run 1.51  sessions 1+2+3
+  Oscar PIASTRI          McLaren          best-lap 0.866  long-run 1.52  sessions 1+2+3
+  Liam LAWSON            Racing Bulls     best-lap 2.025  long-run 1.567  sessions 1+2+3
+  Arvid LINDBLAD         Racing Bulls     best-lap 1.648  long-run 1.671  sessions 1+2+3
+  Gabriel BORTOLETO      Audi             best-lap 1.754  long-run 1.724  sessions 1+2+3
+  Isack HADJAR           Red Bull Racing  best-lap 0.736  long-run 1.839  sessions 1+2+3
+  Nico HULKENBERG        Audi             best-lap 2.27  long-run 1.927  sessions 1+2+3
+  Oliver BEARMAN         Haas F1 Team     best-lap 2.961  long-run 3.202  sessions 1+2+3
+  Carlos SAINZ           Williams         best-lap 3.345  long-run 3.498  sessions 1+2+3
+  Charles LECLERC        Ferrari          best-lap 1.186  long-run 3.756  sessions 1+2+3
+  Franco COLAPINTO       Alpine           best-lap 2.892  long-run 4.07  sessions 1+2+3
+  Rafael CAMARA          Haas F1 Team     best-lap 3.065  long-run 4.227  sessions 1+2+3
+  Alexander ALBON        Williams         best-lap 3.072  long-run 4.935  sessions 1+2+3
+  Pierre GASLY           Alpine           best-lap 2.172  long-run 5.273  sessions 1+2+3
+  Sergio PEREZ           Cadillac         best-lap 5.149  long-run 5.284  sessions 1+2+3
+  Valtteri BOTTAS        Cadillac         best-lap 4.838  long-run 13.994  sessions 1+2+3
+  Lance STROLL           Aston Martin     best-lap 4.122  long-run 17.695  sessions 1+2+3
+  Lewis HAMILTON         Ferrari          best-lap 1.543  long-run None  sessions 1+2+3
+  Fernando ALONSO        Aston Martin     best-lap 3.423  long-run None  sessions 2+3
