@@ -1,0 +1,745 @@
+{
+ "Value": {
+  "PlayerId": 28,
+  "PlayerSkill": 2,
+  "GamedayWiseStats": [
+   {
+    "GamedayId": 1,
+    "PlayerValue": 29.3,
+    "OldPlayerValue": 29.3,
+    "IsPlayed": 1,
+    "IsActive": 1,
+    "StatsWise": [
+     {
+      "Frequency": "-",
+      "Event": "Total",
+      "Value": 96
+     },
+     {
+      "Frequency": "-",
+      "Event": "Race Position",
+      "Value": 43
+     },
+     {
+      "Frequency": "-",
+      "Event": "Qualifying Position",
+      "Value": 19
+     },
+     {
+      "Frequency": "-",
+      "Event": "Both Driver Q3",
+      "Value": 10
+     },
+     {
+      "Frequency": "-",
+      "Event": "Fastest Pitstop",
+      "Value": 10
+     },
+     {
+      "Frequency": "-",
+      "Event": "2nd Fastest Pitstop",
+      "Value": 5
+     },
+     {
+      "Frequency": "9",
+      "Event": "race overtake bonus",
+      "Value": 9
+     }
+    ]
+   },
+   {
+    "GamedayId": 2,
+    "PlayerValue": 29.6,
+    "OldPlayerValue": 29.3,
+    "IsPlayed": 1,
+    "IsActive": 1,
+    "StatsWise": [
+     {
+      "Frequency": "-",
+      "Event": "Total",
+      "Value": 115
+     },
+     {
+      "Frequency": "3",
+      "Event": "Sprint Position lost",
+      "Value": -3
+     },
+     {
+      "Frequency": "14",
+      "Event": "Sprint overtake bonus",
+      "Value": 14
+     },
+     {
+      "Frequency": "-",
+      "Event": "Race Position",
+      "Value": 43
+     },
+     {
+      "Frequency": "-",
+      "Event": "Qualifying Position",
+      "Value": 19
+     },
+     {
+      "Frequency": "-",
+      "Event": "Sprint Position",
+      "Value": 12
+     },
+     {
+      "Frequency": "-",
+      "Event": "Both Driver Q3",
+      "Value": 10
+     },
+     {
+      "Frequency": "-",
+      "Event": "Race Fastest lap",
+      "Value": 10
+     },
+     {
+      "Frequency": "-",
+      "Event": "Fastest Pitstop",
+      "Value": 2
+     },
+     {
+      "Frequency": "8",
+      "Event": "race overtake bonus",
+      "Value": 8
+     }
+    ]
+   },
+   {
+    "GamedayId": 3,
+    "PlayerValue": 29.9,
+    "OldPlayerValue": 29.6,
+    "IsPlayed": 1,
+    "IsActive": 1,
+    "StatsWise": [
+     {
+      "Frequency": "-",
+      "Event": "Total",
+      "Value": 92
+     },
+     {
+      "Frequency": "-",
+      "Event": "Race Position",
+      "Value": 37
+     },
+     {
+      "Frequency": "-",
+      "Event": "Qualifying Position",
+      "Value": 19
+     },
+     {
+      "Frequency": "-",
+      "Event": "Both Driver Q3",
+      "Value": 10
+     },
+     {
+      "Frequency": "2",
+      "Event": "Race Position lost",
+      "Value": -2
+     },
+     {
+      "Frequency": "-",
+      "Event": "Race Fastest lap",
+      "Value": 10
+     },
+     {
+      "Frequency": "-",
+      "Event": "Fastest Pitstop",
+      "Value": 5
+     },
+     {
+      "Frequency": "13",
+      "Event": "race overtake bonus",
+      "Value": 13
+     }
+    ]
+   }
+  ],
+  "TourWiseStats": [
+   {
+    "TourId": 4,
+    "PlayerValue": 34.0,
+    "OldPlayerValue": 34.0,
+    "IsPlayed": 1,
+    "IsActive": 1,
+    "StatsWise": [
+     {
+      "Frequency": "-",
+      "Event": "Total",
+      "Value": 1724
+     },
+     {
+      "Frequency": "-",
+      "Event": "Sprint Fastest lap",
+      "Value": 10
+     },
+     {
+      "Frequency": "6",
+      "Event": "Sprint Position lost",
+      "Value": -6
+     },
+     {
+      "Frequency": "6",
+      "Event": "Sprint position gained",
+      "Value": 6
+     },
+     {
+      "Frequency": "34",
+      "Event": "Sprint overtake bonus",
+      "Value": 34
+     },
+     {
+      "Frequency": "-",
+      "Event": "Race Position",
+      "Value": 644
+     },
+     {
+      "Frequency": "-",
+      "Event": "Qualifying Position",
+      "Value": 347
+     },
+     {
+      "Frequency": "-",
+      "Event": "Sprint Position",
+      "Value": 65
+     },
+     {
+      "Frequency": "-",
+      "Event": "Race not classified ",
+      "Value": -40
+     },
+     {
+      "Frequency": "-",
+      "Event": "Both Driver Q3",
+      "Value": 210
+     },
+     {
+      "Frequency": "-",
+      "Event": "One Driver Q3",
+      "Value": 5
+     },
+     {
+      "Frequency": "48",
+      "Event": "Race position gained",
+      "Value": 48
+     },
+     {
+      "Frequency": "56",
+      "Event": "Race Position lost",
+      "Value": -56
+     },
+     {
+      "Frequency": "-",
+      "Event": "Race Fastest lap",
+      "Value": 110
+     },
+     {
+      "Frequency": "-",
+      "Event": "Fastest Pitstop",
+      "Value": 123
+     },
+     {
+      "Frequency": "-",
+      "Event": "2nd Fastest Pitstop",
+      "Value": 25
+     },
+     {
+      "Frequency": "209",
+      "Event": "race overtake bonus",
+      "Value": 209
+     },
+     {
+      "Frequency": "-",
+      "Event": "Sprint Not Classified",
+      "Value": -10
+     }
+    ]
+   }
+  ],
+  "FixtureWiseStats": [
+   {
+    "GamedayId": 1,
+    "TourId": 4,
+    "RaceDayWise": [
+     {
+      "PlayerValue": 29.3,
+      "OldPlayerValue": 29.3,
+      "RaceDayId": 7307,
+      "TeamId": 28,
+      "DateTime": "03/06/2026 00:00:00",
+      "MatchStatus": "4",
+      "MeetingLocation": "Melbourne",
+      "MeetingNumber": 1,
+      "MeetingName": "Australian Grand Prix",
+      "CountryId": 6,
+      "CountryName": "Australia",
+      "CircuitOfficialName": "Albert Park Grand Prix Circuit",
+      "SessionName": "Qualifying",
+      "SessionType": "Qualifying",
+      "SessionNumber": "0",
+      "SessionStartDate": "2026-03-07T16:00:00+11:00",
+      "Season": "2026",
+      "SelectedPercentage": "24",
+      "CapSelectedPercentage": "0"
+     },
+     {
+      "PlayerValue": 29.3,
+      "OldPlayerValue": 29.3,
+      "RaceDayId": 7308,
+      "TeamId": 28,
+      "DateTime": "03/06/2026 00:00:00",
+      "MatchStatus": "4",
+      "MeetingLocation": "Melbourne",
+      "MeetingNumber": 1,
+      "MeetingName": "Australian Grand Prix",
+      "CountryId": 6,
+      "CountryName": "Australia",
+      "CircuitOfficialName": "Albert Park Grand Prix Circuit",
+      "SessionName": "Race",
+      "SessionType": "Race",
+      "SessionNumber": "0",
+      "SessionStartDate": "2026-03-08T15:00:00+11:00",
+      "Season": "2026",
+      "SelectedPercentage": "24",
+      "CapSelectedPercentage": "0"
+     }
+    ]
+   },
+   {
+    "GamedayId": 2,
+    "TourId": 4,
+    "RaceDayWise": [
+     {
+      "PlayerValue": 29.6,
+      "OldPlayerValue": 29.3,
+      "RaceDayId": 7311,
+      "TeamId": 28,
+      "DateTime": "03/13/2026 00:00:00",
+      "MatchStatus": "4",
+      "MeetingLocation": "Shanghai",
+      "MeetingNumber": 2,
+      "MeetingName": "Chinese Grand Prix",
+      "CountryId": 54,
+      "CountryName": "China",
+      "CircuitOfficialName": "Shanghai International Circuit",
+      "SessionName": "Sprint Qualifying",
+      "SessionType": "Sprint Qualifying",
+      "SessionNumber": "0",
+      "SessionStartDate": "2026-03-14T11:00:00+08:00",
+      "Season": "2026",
+      "SelectedPercentage": "31",
+      "CapSelectedPercentage": "0"
+     },
+     {
+      "PlayerValue": 29.6,
+      "OldPlayerValue": 29.3,
+      "RaceDayId": 7312,
+      "TeamId": 28,
+      "DateTime": "03/13/2026 00:00:00",
+      "MatchStatus": "4",
+      "MeetingLocation": "Shanghai",
+      "MeetingNumber": 2,
+      "MeetingName": "Chinese Grand Prix",
+      "CountryId": 54,
+      "CountryName": "China",
+      "CircuitOfficialName": "Shanghai International Circuit",
+      "SessionName": "Qualifying",
+      "SessionType": "Qualifying",
+      "SessionNumber": "0",
+      "SessionStartDate": "2026-03-14T15:00:00+08:00",
+      "Season": "2026",
+      "SelectedPercentage": "31",
+      "CapSelectedPercentage": "0"
+     },
+     {
+      "PlayerValue": 29.6,
+      "OldPlayerValue": 29.3,
+      "RaceDayId": 7313,
+      "TeamId": 28,
+      "DateTime": "03/13/2026 00:00:00",
+      "MatchStatus": "4",
+      "MeetingLocation": "Shanghai",
+      "MeetingNumber": 2,
+      "MeetingName": "Chinese Grand Prix",
+      "CountryId": 54,
+      "CountryName": "China",
+      "CircuitOfficialName": "Shanghai International Circuit",
+      "SessionName": "Race",
+      "SessionType": "Race",
+      "SessionNumber": "0",
+      "SessionStartDate": "2026-03-15T15:00:00+08:00",
+      "Season": "2026",
+      "SelectedPercentage": "31",
+      "CapSelectedPercentage": "0"
+     }
+    ]
+   },
+   {
+    "GamedayId": 3,
+    "TourId": 4,
+    "RaceDayWise": [
+     {
+      "PlayerValue": 29.9,
+      "OldPlayerValue": 29.6,
+      "RaceDayId": 7318,
+      "TeamId": 28,
+      "DateTime": "03/27/2026 00:00:00",
+      "MatchStatus": "4",
+      "MeetingLocation": "Suzuka",
+      "MeetingNumber": 3,
+      "MeetingName": "Japanese Grand Prix",
+      "CountryId": 5,
+      "CountryName": "Japan",
+      "CircuitOfficialName": "Suzuka Circuit",
+      "SessionName": "Qualifying",
+      "SessionType": "Qualifying",
+      "SessionNumber": "0",
+      "SessionStartDate": "2026-03-28T15:00:00+09:00",
+      "Season": "2026",
+      "SelectedPercentage": "33",
+      "CapSelectedPercentage": "0"
+     },
+     {
+      "PlayerValue": 29.9,
+      "OldPlayerValue": 29.6,
+      "RaceDayId": 7316,
+      "TeamId": 28,
+      "DateTime": "03/27/2026 00:00:00",
+      "MatchStatus": "4",
+      "MeetingLocation": "Suzuka",
+      "MeetingNumber": 3,
+      "MeetingName": "Japanese Grand Prix",
+      "CountryId": 5,
+      "CountryName": "Japan",
+      "CircuitOfficialName": "Suzuka Circuit",
+      "SessionName": "Race",
+      "SessionType": "Race",
+      "SessionNumber": "0",
+      "SessionStartDate": "2026-03-29T14:00:00+09:00",
+      "Season": "2026",
+      "SelectedPercentage": "33",
+      "CapSelectedPercentage": "0"
+     }
+    ]
+   }
+  ],
+  "MatchWiseStats": [
+   {
+    "GamedayId": 1,
+    "TourId": 4,
+    "RaceDayWise": [
+     {
+      "PlayerValue": 29.3,
+      "OldPlayerValue": 29.3,
+      "RaceDayId": 7307,
+      "DateTime": "03/06/2026 00:00:00",
+      "MatchStatus": "4",
+      "MeetingLocation": "Melbourne",
+      "MeetingNumber": 1,
+      "MeetingName": "Australian Grand Prix",
+      "CountryId": 6,
+      "CountryName": "Australia",
+      "CircuitOfficialName": "Albert Park Grand Prix Circuit",
+      "SessionName": "Qualifying",
+      "SessionType": "Qualifying",
+      "SessionNumber": "0",
+      "SessionStartDate": "2026-03-07T16:00:00+11:00",
+      "Season": "2026",
+      "IsPlayed": 1,
+      "StatsWise": [
+       {
+        "Frequency": "-",
+        "Event": "Total",
+        "Value": 29
+       },
+       {
+        "Frequency": "-",
+        "Event": "Qualifying Position",
+        "Value": 19
+       },
+       {
+        "Frequency": "-",
+        "Event": "Both Driver Q3",
+        "Value": 10
+       }
+      ]
+     },
+     {
+      "PlayerValue": 29.3,
+      "OldPlayerValue": 29.3,
+      "RaceDayId": 7308,
+      "DateTime": "03/06/2026 00:00:00",
+      "MatchStatus": "4",
+      "MeetingLocation": "Melbourne",
+      "MeetingNumber": 1,
+      "MeetingName": "Australian Grand Prix",
+      "CountryId": 6,
+      "CountryName": "Australia",
+      "CircuitOfficialName": "Albert Park Grand Prix Circuit",
+      "SessionName": "Race",
+      "SessionType": "Race",
+      "SessionNumber": "0",
+      "SessionStartDate": "2026-03-08T15:00:00+11:00",
+      "Season": "2026",
+      "IsPlayed": 1,
+      "StatsWise": [
+       {
+        "Frequency": "-",
+        "Event": "Total",
+        "Value": 67
+       },
+       {
+        "Frequency": "-",
+        "Event": "Race Position",
+        "Value": 43
+       },
+       {
+        "Frequency": "-",
+        "Event": "Fastest Pitstop",
+        "Value": 10
+       },
+       {
+        "Frequency": "-",
+        "Event": "2nd Fastest Pitstop",
+        "Value": 5
+       },
+       {
+        "Frequency": "9",
+        "Event": "race overtake bonus",
+        "Value": 9
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "GamedayId": 2,
+    "TourId": 4,
+    "RaceDayWise": [
+     {
+      "PlayerValue": 29.6,
+      "OldPlayerValue": 29.3,
+      "RaceDayId": 7311,
+      "DateTime": "03/13/2026 00:00:00",
+      "MatchStatus": "4",
+      "MeetingLocation": "Shanghai",
+      "MeetingNumber": 2,
+      "MeetingName": "Chinese Grand Prix",
+      "CountryId": 54,
+      "CountryName": "China",
+      "CircuitOfficialName": "Shanghai International Circuit",
+      "SessionName": "Sprint Qualifying",
+      "SessionType": "Sprint Qualifying",
+      "SessionNumber": "0",
+      "SessionStartDate": "2026-03-14T11:00:00+08:00",
+      "Season": "2026",
+      "IsPlayed": 1,
+      "StatsWise": [
+       {
+        "Frequency": "-",
+        "Event": "Total",
+        "Value": 23
+       },
+       {
+        "Frequency": "3",
+        "Event": "Sprint Position lost",
+        "Value": -3
+       },
+       {
+        "Frequency": "14",
+        "Event": "Sprint overtake bonus",
+        "Value": 14
+       },
+       {
+        "Frequency": "-",
+        "Event": "Sprint Position",
+        "Value": 12
+       }
+      ]
+     },
+     {
+      "PlayerValue": 29.6,
+      "OldPlayerValue": 29.3,
+      "RaceDayId": 7312,
+      "DateTime": "03/13/2026 00:00:00",
+      "MatchStatus": "4",
+      "MeetingLocation": "Shanghai",
+      "MeetingNumber": 2,
+      "MeetingName": "Chinese Grand Prix",
+      "CountryId": 54,
+      "CountryName": "China",
+      "CircuitOfficialName": "Shanghai International Circuit",
+      "SessionName": "Qualifying",
+      "SessionType": "Qualifying",
+      "SessionNumber": "0",
+      "SessionStartDate": "2026-03-14T15:00:00+08:00",
+      "Season": "2026",
+      "IsPlayed": 1,
+      "StatsWise": [
+       {
+        "Frequency": "-",
+        "Event": "Total",
+        "Value": 29
+       },
+       {
+        "Frequency": "-",
+        "Event": "Qualifying Position",
+        "Value": 19
+       },
+       {
+        "Frequency": "-",
+        "Event": "Both Driver Q3",
+        "Value": 10
+       }
+      ]
+     },
+     {
+      "PlayerValue": 29.6,
+      "OldPlayerValue": 29.3,
+      "RaceDayId": 7313,
+      "DateTime": "03/13/2026 00:00:00",
+      "MatchStatus": "4",
+      "MeetingLocation": "Shanghai",
+      "MeetingNumber": 2,
+      "MeetingName": "Chinese Grand Prix",
+      "CountryId": 54,
+      "CountryName": "China",
+      "CircuitOfficialName": "Shanghai International Circuit",
+      "SessionName": "Race",
+      "SessionType": "Race",
+      "SessionNumber": "0",
+      "SessionStartDate": "2026-03-15T15:00:00+08:00",
+      "Season": "2026",
+      "IsPlayed": 1,
+      "StatsWise": [
+       {
+        "Frequency": "-",
+        "Event": "Total",
+        "Value": 63
+       },
+       {
+        "Frequency": "-",
+        "Event": "Race Position",
+        "Value": 43
+       },
+       {
+        "Frequency": "-",
+        "Event": "Race Fastest lap",
+        "Value": 10
+       },
+       {
+        "Frequency": "-",
+        "Event": "Fastest Pitstop",
+        "Value": 2
+       },
+       {
+        "Frequency": "8",
+        "Event": "race overtake bonus",
+        "Value": 8
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "GamedayId": 3,
+    "TourId": 4,
+    "RaceDayWise": [
+     {
+      "PlayerValue": 29.9,
+      "OldPlayerValue": 29.6,
+      "RaceDayId": 7318,
+      "DateTime": "03/27/2026 00:00:00",
+      "MatchStatus": "4",
+      "MeetingLocation": "Suzuka",
+      "MeetingNumber": 3,
+      "MeetingName": "Japanese Grand Prix",
+      "CountryId": 5,
+      "CountryName": "Japan",
+      "CircuitOfficialName": "Suzuka Circuit",
+      "SessionName": "Qualifying",
+      "SessionType": "Qualifying",
+      "SessionNumber": "0",
+      "SessionStartDate": "2026-03-28T15:00:00+09:00",
+      "Season": "2026",
+      "IsPlayed": 1,
+      "StatsWise": [
+       {
+        "Frequency": "-",
+        "Event": "Total",
+        "Value": 29
+       },
+       {
+        "Frequency": "-",
+        "Event": "Qualifying Position",
+        "Value": 19
+       },
+       {
+        "Frequency": "-",
+        "Event": "Both Driver Q3",
+        "Value": 10
+       }
+      ]
+     },
+     {
+      "PlayerValue": 29.9,
+      "OldPlayerValue": 29.6,
+      "RaceDayId": 7316,
+      "DateTime": "03/27/2026 00:00:00",
+      "MatchStatus": "4",
+      "MeetingLocation": "Suzuka",
+      "MeetingNumber": 3,
+      "MeetingName": "Japanese Grand Prix",
+      "CountryId": 5,
+      "CountryName": "Japan",
+      "CircuitOfficialName": "Suzuka Circuit",
+      "SessionName": "Race",
+      "SessionType": "Race",
+      "SessionNumber": "0",
+      "SessionStartDate": "2026-03-29T14:00:00+09:00",
+      "Season": "2026",
+      "IsPlayed": 1,
+      "StatsWise": [
+       {
+        "Frequency": "-",
+        "Event": "Total",
+        "Value": 63
+       },
+       {
+        "Frequency": "-",
+        "Event": "Race Position",
+        "Value": 37
+       },
+       {
+        "Frequency": "2",
+        "Event": "Race Position lost",
+        "Value": -2
+       },
+       {
+        "Frequency": "-",
+        "Event": "Race Fastest lap",
+        "Value": 10
+       },
+       {
+        "Frequency": "-",
+        "Event": "Fastest Pitstop",
+        "Value": 5
+       },
+       {
+        "Frequency": "13",
+        "Event": "race overtake bonus",
+        "Value": 13
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "FeedTime": {
+  "UTCTime": "12/1/2026 12:10:00 PM",
+  "ISTTime": "12/1/2026 5:40:00 PM",
+  "CESTTime": "12/1/2026 1:10:00 PM"
+ }
+}
