@@ -1,0 +1,155 @@
+import os
+import sys
+import unittest
+from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
+import practice_pace as pp  # noqa: E402
+
+
+def lap(driver, number, seconds, pit_out=False):
+    return {"driver_number": driver, "lap_number": number, "lap_duration": seconds, "is_pit_out_lap": pit_out}
+
+
+class SessionTests(unittest.TestCase):
+    def test_practice_number(self):
+        self.assertEqual(pp.practice_number("Practice 2"), 2)
+        self.assertIsNone(pp.practice_number("Qualifying"))
+        self.assertIsNone(pp.practice_number("Race"))
+
+    def test_pick_sessions_by_meeting_and_end_time(self):
+        now = datetime(2026, 12, 4, 20, 0, tzinfo=timezone.utc)
+        sessions = [
+            {"session_key": 1, "session_name": "Practice 1", "meeting_key": 7, "location": "Yas Island",
+             "date_start": "2026-12-04T09:30:00+00:00", "date_end": "2026-12-04T10:30:00+00:00"},
+            {"session_key": 2, "session_name": "Practice 2", "meeting_key": 7, "location": "Yas Island",
+             "date_start": "2026-12-04T13:00:00+00:00", "date_end": "2026-12-04T14:00:00+00:00"},
+            {"session_key": 3, "session_name": "Practice 3", "meeting_key": 7, "location": "Yas Island",
+             "date_start": "2026-12-05T10:30:00+00:00", "date_end": "2026-12-05T11:30:00+00:00"},
+            {"session_key": 4, "session_name": "Qualifying", "meeting_key": 7, "location": "Yas Island",
+             "date_start": "2026-12-05T14:00:00+00:00", "date_end": "2026-12-05T15:00:00+00:00"},
+            {"session_key": 5, "session_name": "Practice 1", "meeting_key": 6, "location": "Lusail",
+             "date_start": "2026-11-27T09:30:00+00:00", "date_end": "2026-11-27T10:30:00+00:00"},
+        ]
+        finished = pp.pick_sessions(sessions, meeting_text="yas", now=now)
+        self.assertEqual([s["session_key"] for s in finished], [1, 2])
+        everything = pp.pick_sessions(sessions, meeting_key=7, only_finished=False, now=now)
+        self.assertEqual([s["session_key"] for s in everything], [1, 2, 3])
+
+
+class PaceTests(unittest.TestCase):
+    def test_best_laps_skip_out_laps_and_missing_times(self):
+        laps = [lap(1, 1, 80.0, pit_out=True), lap(1, 2, 85.0), lap(1, 3, None), lap(2, 1, 84.0)]
+        self.assertEqual(pp.best_laps(laps), {1: 85.0, 2: 84.0})
+
+    def test_long_run_removes_out_lap_in_lap_and_outlier(self):
+        times = [90.0, 90.2, 90.1, 99.0, 90.3, 90.2, 90.1]       # laps 3 to 9, lap 5 is an outlier
+        laps = [lap(1, 2, 100.0, pit_out=True)] + [lap(1, 3 + i, t) for i, t in enumerate(times)]
+        laps.append(lap(1, 10, 95.0))                            # in lap, not used
+        stints = [{"driver_number": 1, "lap_start": 2, "lap_end": 10, "compound": "MEDIUM"}]
+        runs = pp.long_runs(laps, stints)
+        self.assertEqual(runs[1]["laps"], 6)
+        self.assertAlmostEqual(runs[1]["median"], 90.15)
+        self.assertEqual(runs[1]["compound"], "MEDIUM")
+
+    def test_short_stints_are_ignored(self):
+        laps = [lap(2, n, 91.0) for n in range(2, 6)]
+        stints = [{"driver_number": 2, "lap_start": 2, "lap_end": 6, "compound": "SOFT"}]
+        self.assertEqual(pp.long_runs(laps, stints), {})
+
+    def test_gap_percent(self):
+        gaps = pp.gap_percent({1: 80.0, 2: 80.8})
+        self.assertAlmostEqual(gaps[1], 0.0)
+        self.assertAlmostEqual(gaps[2], 1.0)
+
+    def test_session_weights_favour_later_sessions(self):
+        per_session = {
+            1: {7: {"best_gap_pct": 0.5, "long_run_gap_pct": None}},
+            2: {7: {"best_gap_pct": 0.2, "long_run_gap_pct": 0.4}},
+        }
+        combined = pp.combine_sessions(per_session)
+        self.assertAlmostEqual(combined[7]["best_gap_pct"], (0.5 * 0.5 + 1.0 * 0.2) / 1.5)
+        self.assertAlmostEqual(combined[7]["long_run_gap_pct"], 0.4)
+        self.assertEqual(combined[7]["sessions"], [1, 2])
+
+
+class TeamTests(unittest.TestCase):
+    def test_team_key(self):
+        self.assertEqual(pp.team_key("Red Bull Racing"), "red_bull")
+        self.assertEqual(pp.team_key("Racing Bulls"), "racing_bulls")
+        self.assertEqual(pp.team_key("RB"), "racing_bulls")
+        self.assertEqual(pp.team_key("Haas F1 Team"), "haas")
+        self.assertEqual(pp.team_key("Kick Sauber"), "audi")
+        self.assertEqual(pp.team_key("Audi"), "audi")
+        self.assertEqual(pp.team_key("Aston Martin"), "aston_martin")
+
+    def test_team_table_and_comparison(self):
+        drivers = [
+            {"team": "Mercedes", "best_gap_pct": 0.0, "long_run_gap_pct": 0.3},
+            {"team": "Mercedes", "best_gap_pct": 0.2, "long_run_gap_pct": 0.1},
+            {"team": "McLaren", "best_gap_pct": 0.1, "long_run_gap_pct": 0.0},
+            {"team": "McLaren", "best_gap_pct": 0.3, "long_run_gap_pct": 0.2},
+        ]
+        teams = pp.team_table(drivers)
+        by = {t["team_key"]: t for t in teams}
+        self.assertEqual(by["mercedes"]["best_rank"], 1)       # mean 0.1 against 0.2
+        self.assertEqual(by["mclaren"]["long_run_rank"], 1)    # mean 0.1 against 0.2
+        baseline = [
+            {"type": "constructor", "name": "Mercedes", "form": "72.8"},
+            {"type": "constructor", "name": "McLaren", "form": "56.6"},
+            {"type": "driver", "name": "Someone", "form": "30"},
+        ]
+        compared = {t["team_key"]: t for t in pp.compare_with_baseline(teams, baseline)}
+        self.assertEqual(compared["mercedes"]["form_rank"], 1)
+        self.assertEqual(compared["mclaren"]["form_rank"], 2)
+        self.assertEqual(compared["mclaren"]["practice_rank_avg"], 1.5)
+        self.assertEqual(compared["mclaren"]["rank_shift"], 0.5)
+
+
+class EndToEndTests(unittest.TestCase):
+    def test_main_with_stubbed_api(self):
+        import csv as csvmod
+        import io
+        import tempfile
+        from contextlib import redirect_stdout
+
+        def fake_get(path, params=None, **_):
+            key = (params or {}).get("session_key")
+            if path == "sessions":
+                return [{"session_key": 11, "session_name": "Practice 1", "meeting_key": 7, "location": "Yas Island",
+                         "date_start": "2026-12-04T09:30:00+00:00", "date_end": "2026-12-04T10:30:00+00:00"}]
+            if path == "drivers":
+                return [{"driver_number": 1, "full_name": "Driver One", "team_name": "Mercedes", "name_acronym": "ONE"},
+                        {"driver_number": 2, "full_name": "Driver Two", "team_name": "McLaren", "name_acronym": "TWO"}]
+            if path == "laps" and key == 11:
+                laps = []
+                for n, base in ((1, 90.0), (2, 90.5)):
+                    laps += [lap(n, i, base + 0.05 * i) for i in range(2, 10)]
+                    laps.append(lap(n, 11, base - 5.0))     # one fast lap each
+                return laps
+            if path == "stints" and key == 11:
+                return [{"driver_number": 1, "lap_start": 2, "lap_end": 10, "compound": "MEDIUM"},
+                        {"driver_number": 2, "lap_start": 2, "lap_end": 10, "compound": "MEDIUM"}]
+            return []
+
+        original = pp.get
+        pp.get = fake_get
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                buf = io.StringIO()
+                with redirect_stdout(buf):
+                    code = pp.main(["--year", "2026", "--meeting", "Yas", "--out", tmp, "--include-unfinished"])
+                with open(os.path.join(tmp, "driver_pace.csv"), encoding="utf-8") as f:
+                    drivers = list(csvmod.DictReader(f))
+                with open(os.path.join(tmp, "team_pace.csv"), encoding="utf-8") as f:
+                    teams = list(csvmod.DictReader(f))
+        finally:
+            pp.get = original
+        self.assertEqual(code, 0)
+        self.assertEqual(drivers[0]["name"], "Driver One")            # faster long run comes first
+        self.assertEqual(teams[0]["team"], "Mercedes")
+        self.assertIn("TEAMS", buf.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()
