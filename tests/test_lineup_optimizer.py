@@ -76,5 +76,22 @@ class TrimTests(unittest.TestCase):
                       {(tuple(o["out"]), tuple(o["in"])) for o in trimmed})
 
 
+class GrowthInputsTests(unittest.TestCase):
+    def test_no_file_or_no_season_means_no_growth_value(self):
+        import json
+        import tempfile
+        self.assertEqual(lo.growth_inputs(None, [], None, {"budget": 100}), ({}, 0.0))
+        self.assertEqual(lo.growth_inputs("/does/not/exist.json", [], None, {"budget": 100}), ({}, 0.0))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "web.json")
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump({"players": [{"name": "A", "price_next": {"expected_change": 0.3}}]}, f)    # no season block
+            self.assertEqual(lo.growth_inputs(path, [], None, {"budget": 100}), ({}, 0.0))
+
+    def test_only_half_of_the_value_is_counted(self):
+        import budget_model
+        self.assertEqual(budget_model.DEFAULT_WEIGHT, 0.5)
+
+
 if __name__ == "__main__":
     unittest.main()

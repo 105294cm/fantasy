@@ -168,21 +168,37 @@ class SimulationTests(unittest.TestCase):
         b = ch.simulate_gains(self.h, self.ep, self.teams, *self.lineup, n=300, lam=0.5, seed=7)
         self.assertEqual(a, b)
 
-    def test_sprint_ratio_is_read_from_the_events(self):
+    def test_sprint_ratio_is_the_sprint_session_over_the_expected_points_of_the_drivers_that_matter(self):
+        import baseline_form as bf
         path = os.path.join(self.tmp.name, "events.csv")
-        sprint, normal = 0.0, 0.0
+        pts = bf.weekend_points(path)
         with open(path, encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
-        sprint_keys = {(r["player_id"], r["gameday_id"]) for r in rows if r["session_type"] == "Sprint Qualifying"}
+        num = den = 0.0
         for r in rows:
-            key = (r["player_id"], r["gameday_id"])
-            if r["event"] != "Total" or key not in sprint_keys:
+            if r["session_type"] != "Sprint Qualifying":
                 continue
-            if r["session_type"] == "Sprint Qualifying":
-                sprint += float(r["value"])
-            else:
-                normal += float(r["value"])
-        self.assertAlmostEqual(self.h.sprint_ratio, sprint / normal, places=6)
+            pid, g = r["player_id"], int(r["gameday_id"])
+            earlier = {k: v for k, v in pts[pid].items() if k < g}
+            if len(earlier) < mc.MIN_HISTORY:
+                continue
+            s_ = bf.form_stats(earlier)
+            expected = (s_["form"] + s_["season_mean"]) / 2
+            if expected < mc.RELEVANT_EXPECTED_POINTS:
+                continue
+            num += float(r["value"])
+            den += expected
+        self.assertGreater(den, 0)
+        self.assertAlmostEqual(self.h.sprint_ratio, num / den, places=9)
+
+    def test_no_sprint_weekend_means_no_uplift(self):
+        path = os.path.join(self.tmp.name, "nosprint.csv")
+        with open(path, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=FIELDS)
+            w.writeheader()
+            for g in range(1, 6):
+                w.writerow({"player_id": "d1", "skill": 1, "gameday_id": g, "session_type": "Race", "event": "Total", "value": 20})
+        self.assertEqual(mc.read_sessions(path)[2], 0.0)
 
 
 if __name__ == "__main__":
