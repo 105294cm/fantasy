@@ -131,6 +131,12 @@ def team_practice_rank(rows):
     return out
 
 
+def racing_rows(rows, pts, g):
+    """Drop the drivers who did not take part in the race that weekend (a reserve in practice 1): they would distort
+    the team averages, the same as filter_to_roster does in production."""
+    return [r for r in rows if r.get("name") and g in pts.get(he.canonical_key(1, r["name"]), {})]
+
+
 def team_signals(pts, skill, g, rows):
     """{canonical team key: signal in points}, the nudge at lam = 1 before the caps (practice_adjust)."""
     forms = {}
@@ -152,9 +158,11 @@ def team_signals(pts, skill, g, rows):
 
 def weekend_samples(pts, skill, g, rows, weekend_id):
     """One sample per constructor and per driver that has a forecast and a result: error and the signal of its team."""
+    rows = racing_rows(rows, pts, g)
     signals = team_signals(pts, skill, g, rows)
     if not signals:
         return []
+    fp1_only = pa.sessions_in(rows) == 1
     team_of_driver = {he.canonical_key(1, r["name"]): he.canonical_key(2, r["team"]) for r in rows if r.get("name") and r.get("team")}
     out = []
     for key, by_g in pts.items():
@@ -167,7 +175,7 @@ def weekend_samples(pts, skill, g, rows, weekend_id):
         team = key if kind == 2 else team_of_driver.get(key)
         if team in signals:
             out.append({"kind": "constructor" if kind == 2 else "driver", "key": key, "weekend": weekend_id,
-                        "residual": by_g[g] - e, "signal": signals[team]})
+                        "residual": by_g[g] - e, "signal": signals[team], "fp1_only": fp1_only})
     return out
 
 
@@ -218,6 +226,9 @@ def load_events(path):
 def collect_samples(events_by_year, cache_dir):
     samples, weekends = [], 0
     for year, path in events_by_year.items():
+        if not os.path.exists(path):
+            print(f"{year}: {path} is not in the repo, this season is left out of the analysis")
+            continue
         pts, skill = load_events(path)
         for file in sorted(glob.glob(os.path.join(cache_dir, f"{year}_R*.json"))):
             with open(file, encoding="utf-8") as f:
@@ -235,12 +246,18 @@ def report(samples, weekends):
     cons = [s for s in samples if s["kind"] == "constructor"]
     drivers = [s for s in samples if s["kind"] == "driver"]
     c, d = slope(cons), slope(drivers)
+    # the signal of a weekend with only practice 1 is already halved (practice_adjust): if halving is right, the slope of the
+    # error on that halved signal is the same as on the full signal of the other weekends
+    split = {}
+    for label, flag in (("only_practice_1", True), ("practice_2_or_3_too", False)):
+        part = slope([s for s in cons if s.get("fp1_only") == flag])
+        split[label] = part
     grid = grid_mae(samples)
     best = min(grid, key=lambda lam: grid[lam]["constructor"] * len(cons) + grid[lam]["driver"] * len(drivers))
     significant = c["se"] == c["se"] and c["slope"] > 2 * c["se"]
     return {
         "weekends": weekends, "constructor_samples": len(cons), "driver_samples": len(drivers),
-        "constructor_slope": c, "driver_slope": d,
+        "constructor_slope": c, "driver_slope": d, "constructor_slope_by_sessions": split,
         "implied_driver_share": (d["slope"] / c["slope"]) if c["slope"] and c["slope"] == c["slope"] and c["slope"] > 0 else None,
         "mae": {str(lam): v for lam, v in grid.items()},
         "best_lam_by_mae": best,
@@ -292,6 +309,10 @@ def main(argv=None):
     print(f"constructors: slope of the forecast error on the practice signal {c['slope']:.2f} +- {c['se']:.2f} (production lam {pa.LAM})")
     print(f"drivers:      slope {d['slope']:.2f} +- {d['se']:.2f}"
           + (f", implied driver share {rep['implied_driver_share']:.2f} (production {pa.DRIVER_SHARE})" if rep["implied_driver_share"] else ""))
+    sp = rep["constructor_slope_by_sessions"]
+    print(f"constructor slope on weekends with practice 2 or 3: {sp['practice_2_or_3_too']['slope']:.2f} +- {sp['practice_2_or_3_too']['se']:.2f} "
+          f"({sp['practice_2_or_3_too'].get('weekends', 0)} weekends); with only practice 1 (signal already halved): "
+          f"{sp['only_practice_1']['slope']:.2f} +- {sp['only_practice_1']['se']:.2f} ({sp['only_practice_1'].get('weekends', 0)} weekends)")
     print("mean absolute error of the forecast with the nudge at strength lam (constructors, drivers):")
     for lam, v in rep["mae"].items():
         print(f"  lam {float(lam):4.2f}: {v['constructor']:6.2f}  {v['driver']:6.2f}")

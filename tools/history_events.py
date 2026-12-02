@@ -99,15 +99,20 @@ TEAM_ALIASES = {"rb": "bulls", "alphatauri": "bulls", "racingbulls": "bulls", "b
 
 
 def canonical_key(skill, name):
-    """The same key for the same player in the history (ids like max_verstappen, red_bull) and in the game
-    (names like Max Verstappen, Red Bull Racing): drivers by last name, constructors by a team key where the renamed teams
-    (AlphaTauri, RB, Racing Bulls; Alfa Romeo, Sauber, Audi) share one."""
+    """The same key for the same player in the history (ids like max_verstappen, red_bull), in the game (names like Max
+    Verstappen, Red Bull Racing) and in OpenF1 (names like Max VERSTAPPEN, ZHOU Guanyu): drivers by last name, constructors
+    by a team key where the renamed teams (AlphaTauri, RB, Racing Bulls; Alfa Romeo, Sauber, Audi) share one.
+    OpenF1 writes the family name in capitals, and for some drivers it comes first (ZHOU Guanyu), so when a name has capitalised
+    words the last of them is the family name."""
     import re
     import unicodedata
-    text = unicodedata.normalize("NFKD", str(name)).encode("ascii", "ignore").decode().lower()
+    plain = unicodedata.normalize("NFKD", str(name)).encode("ascii", "ignore").decode()
     if int(skill) == 1:
-        tokens = [t for t in re.split(r"[^a-z]+", text) if t]
-        return tokens[-1] if tokens else text
+        tokens = [t for t in re.split(r"[^A-Za-z]+", plain) if t]
+        capitals = [t for t in tokens if len(t) > 1 and t.isupper()]
+        pick = capitals or tokens
+        return pick[-1].lower() if pick else plain.lower()
+    text = plain.lower()
     letters = re.sub(r"[^a-z]", "", re.sub(r"\b(racing|f1|team)\b", "", text.replace("_", " ")))
     return TEAM_ALIASES.get(letters, letters)
 
