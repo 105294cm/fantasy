@@ -1,0 +1,92 @@
+{
+ "races": 40,
+ "counts": {
+  "2024": {
+   "dry": 20,
+   "wet": 3,
+   "some rain": 1
+  },
+  "2023": {
+   "dry": 18,
+   "some rain": 3,
+   "wet": 1
+  }
+ },
+ "groups": {
+  "dry": {
+   "races": 32,
+   "dnf_rate": 0.15440288877788877,
+   "mobility": 2.249951610889111,
+   "grid_link": 0.6291863865927488,
+   "driver_error_sd": 10.827366863220032,
+   "constructor_error_sd": 16.364341735234373,
+   "driver_error_mean": -0.3094037583198223
+  },
+  "some rain": {
+   "races": 4,
+   "dnf_rate": 0.1581439393939394,
+   "mobility": 1.5074810606060607,
+   "grid_link": 0.6229158515568359,
+   "driver_error_sd": 10.540293337685918,
+   "constructor_error_sd": 15.806348936945952,
+   "driver_error_mean": -0.04520504163726052
+  },
+  "wet": {
+   "races": 4,
+   "dnf_rate": 0.266025641025641,
+   "mobility": 2.25,
+   "grid_link": 0.6275488027309085,
+   "driver_error_sd": 15.398240006642691,
+   "constructor_error_sd": 25.784339939027557,
+   "driver_error_mean": -1.6051594865269723
+  }
+ },
+ "spread_ratio_drivers": {
+  "ratio": 1.2179510203897819,
+  "low": 0.9952269179655261,
+  "high": 1.4332360446078012,
+  "wet_races": 8,
+  "dry_races": 32
+ },
+ "spread_ratio_constructors": {
+  "ratio": 1.3108056134445842,
+  "low": 0.9304953842080679,
+  "high": 1.6526883071593772,
+  "wet_races": 8,
+  "dry_races": 32
+ },
+ "compression_drivers": {
+  "dry": {
+   "slope": -0.09438724715557555,
+   "se": 0.034240609057669964,
+   "n": 627,
+   "races": 32
+  },
+  "wet-ish": {
+   "slope": -0.2283158592298924,
+   "se": 0.08934270551148156,
+   "n": 156,
+   "races": 8
+  }
+ },
+ "compression_constructors": {
+  "dry": {
+   "slope": -0.05407782196486123,
+   "se": 0.031013368374693682,
+   "n": 320,
+   "races": 32
+  },
+  "wet-ish": {
+   "slope": -0.276943110926491,
+   "se": 0.10537764756991908,
+   "n": 80,
+   "races": 8
+  }
+ },
+ "wet_specialists": {
+  "slope": 0.4585410832400154,
+  "se": 0.15944309543529891,
+  "n": 154,
+  "races": 8
+ }
+}
