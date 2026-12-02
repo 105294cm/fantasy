@@ -42,7 +42,9 @@ jobs:
           python tools/baseline_form.py --events data/game/tidy/player_events.csv \
             --players data/game/raw/players.json --out data/predictions/baseline_latest.csv
           python tools/export_web.py --baseline data/predictions/baseline_latest.csv \
-            --adjustments config/adjustments.json --out data/predictions/web_predictions.json
+            --adjustments config/adjustments.json \
+            --events data/game/tidy/player_events.csv --players data/game/raw/players.json \
+            --out data/predictions/web_predictions.json
 
       - name: Commit results
         run: |
