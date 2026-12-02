@@ -1,0 +1,10 @@
+{
+  "drivers": ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"],
+  "constructors": ["Mercedes", "Red Bull Racing"],
+  "budget": 134.4,
+  "free_transfers": 2,
+  "transfer_penalty": 10,
+  "max_transfers": 3,
+  "min_races": 8,
+  "exclude": []
+}
