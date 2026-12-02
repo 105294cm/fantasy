@@ -307,7 +307,7 @@
     ((payload && payload.players) || []).forEach(p => {
       const list = p.type === 'constructor' ? db.constructors : db.drivers;
       const item = findMatchingItem(list, p.name);
-      if (item && p.ep) byId[item.id] = { ep: p.ep, races: p.races || 0, adjustment: p.adjustment || 0 };
+      if (item && p.ep) byId[item.id] = { ep: p.ep, races: p.races || 0, adjustment: p.adjustment || 0, price_next: p.price_next || null };
     });
     return byId;
   }
@@ -1355,7 +1355,8 @@ function epValue(id) { return epById[id] ? EpLogic.meanEp(epById, id) : null; }
 function epBadge(id) {
   const e = epById[id];
   if (!e) return '';
-  const tip = EpLogic.MODELS.map(m => `${m} ${e.ep[m]}`).join(' / ') + (e.adjustment ? `｜已含調整 ${e.adjustment > 0 ? '+' : ''}${e.adjustment}` : '');
+  const tip = EpLogic.MODELS.map(m => `${m} ${e.ep[m]}`).join(' / ') + (e.adjustment ? `｜已含調整 ${e.adjustment > 0 ? '+' : ''}${e.adjustment}` : '') +
+    (e.price_next ? `｜這站後預期價格 ${e.price_next.expected_change >= 0 ? '+' : ''}${e.price_next.expected_change.toFixed(2)}M（上漲機率 ${(e.price_next.p_up * 100).toFixed(0)}%）` : '');
   return ` · <span class="text-fuchsia-400 font-semibold" title="${escHtml(tip)}">EP ${epValue(id).toFixed(1)}</span>`;
 }
 function refreshEpMap() {
@@ -1461,7 +1462,10 @@ function runEpOptimizer() {
   };
   const section = (title, list) => `<div class="text-[11px] text-slate-400 mt-1">${title}</div>` + list.map(row).join('');
   const dist = mc ? mc.out.summary.base : null;
+  const curIds = [...selectedConstructors, ...selectedDrivers];
+  const growth = curIds.every(id => epById[id] && epById[id].price_next) ? curIds.reduce((s, id) => s + epById[id].price_next.expected_change, 0) : null;
   box.innerHTML = `<div class="text-[11px] text-slate-400">檢查了 ${res.checked} 種組合；目前陣容預期約 ${res.current.scores.blend.toFixed(0)} 分（加倍給 ${escHtml(name(res.current.boost))}）</div>` +
+    (growth !== null ? `<div class="text-[11px] text-slate-400">這一站之後，目前陣容的價格預期變動 ${growth >= 0 ? '+' : ''}${growth.toFixed(1)}M（團隊總值，賣出沒有手續費；規則：最近三站平均得分 ÷ 價格）</div>` : '') +
     (dist ? `<div class="text-[11px] text-slate-400">單站結果有多不確定：目前陣容平均 ${dist.mean.toFixed(0)}、標準差 ${dist.sd.toFixed(0)}、90% 的情況落在 ${dist.p5.toFixed(0)} ~ ${dist.p95.toFixed(0)} 分之間（用今年 ${riskMap.c.length} 站的真實預測誤差模擬 10000 次）</div>` : '') +
     section('平均增益最高', topMean) +
     section('最差情況增益最高（最穩）', topMin) +
