@@ -92,7 +92,8 @@
             { "max_exclusive": 3.0, "points": 2 },
             { "max_exclusive": null, "points": 0 }
           ],
-          "scored_per_stop": true,
+          "scored_stops": "fastest_stop_only",
+          "_scored_stops_note": "Game data (22 races, 242 team-races) shows one pit stop item per team per race with values only 2, 5, 10 or 20, never sums, so the tier is applied to the team's fastest stop only. The 5 point bonus is awarded once per race. Set to every_stop to sum all stops.",
           "fastest_pitstop": 5,
           "world_record_bonus": 15,
           "world_record_seconds": 1.8
