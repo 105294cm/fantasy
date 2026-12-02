@@ -131,15 +131,55 @@ def canonicalize(events_csv, out_csv, players_json=None):
     return n
 
 
+DEFAULT_SOURCES = {"prior_events": None, "deduction_history": []}
+
+
+def load_sources(path):
+    """config/history_sources.json: where the earlier seasons are. prior_events is the previous season's table (for the
+    start of a season prior), deduction_history lists the tables of all earlier seasons (for the deduction scale).
+    A missing file or a missing key means nothing is available."""
+    out = dict(DEFAULT_SOURCES, deduction_history=[])
+    if path and os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        out["prior_events"] = data.get("prior_events") or None
+        out["deduction_history"] = list(data.get("deduction_history") or [])
+    return out
+
+
+def archive_season(year, events_csv, players_json, config_path, out_dir):
+    """At the end of a season: keep the game's own table of the season, with canonical player keys, as the prior of the
+    next season and as one more earlier season for the deduction scale. Updates the sources config."""
+    os.makedirs(out_dir, exist_ok=True)
+    target = os.path.join(out_dir, f"game_events_{year}.csv")
+    rows = canonicalize(events_csv, target, players_json)
+    config = load_sources(config_path)
+    config["prior_events"] = target.replace(os.sep, "/")
+    if config["prior_events"] not in config["deduction_history"]:
+        config["deduction_history"].append(config["prior_events"])
+    os.makedirs(os.path.dirname(config_path) or ".", exist_ok=True)
+    with open(config_path, "w", encoding="utf-8") as f:
+        json.dump(config, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    return rows, config
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--history", help="folder with R*.json of one season")
     ap.add_argument("--like-history", help="the game's player_events.csv, written without the items the history lacks")
     ap.add_argument("--canonical", help="events table to rewrite with canonical player keys (so seasons can be matched)")
-    ap.add_argument("--players", help="the game's players feed, for the numeric ids of --canonical")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--players", help="the game's players feed, for the numeric ids of --canonical and --archive-year")
+    ap.add_argument("--archive-year", type=int, help="end of a season: keep the game's table (--canonical) as the prior of the next season")
+    ap.add_argument("--config", default="config/history_sources.json")
+    ap.add_argument("--out", required=True, help="output file (a folder for --archive-year)")
     args = ap.parse_args(argv)
-    if args.canonical:
+    if args.archive_year:
+        if not args.canonical:
+            raise SystemExit("--archive-year needs --canonical <the season's player_events.csv>")
+        rows, config = archive_season(args.archive_year, args.canonical, args.players, args.config, args.out)
+        print(f"{rows} rows archived, prior_events is now {config['prior_events']}, {len(config['deduction_history'])} earlier seasons listed")
+    elif args.canonical:
         print(f"{canonicalize(args.canonical, args.out, args.players)} rows written to {args.out}")
     elif args.like_history:
         print(f"{like_history(args.like_history, args.out)} item rows written to {args.out}")

@@ -48,7 +48,8 @@ def build_estimates(rows, adjustments=None):
         d = adj.get(r["name"], 0.0)
         estimates[r["name"]] = {"form": form + d, "season_mean": season + d, "last5": last5 + d,
                                 "blend": (form + season) / 2 + d}
-        meta[r["name"]] = {"type": r["type"], "price": float(r["price"]), "races": int(r["races"])}
+        meta[r["name"]] = {"type": r["type"], "price": float(r["price"]), "races": int(r["races"]),
+                           "source": r.get("source") or "season"}
     return estimates, meta
 
 

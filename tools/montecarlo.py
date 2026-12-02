@@ -65,6 +65,8 @@ class History:
         self.neg = {}            # (player_id, gameday) -> sum of the deduction items of that weekend (qualifying + race), <= 0
         self.race = {}           # player_id -> {gameday: race session points}
         self.sprint_ratio = 0.0  # sprint session points as a share of the expected qualifying + race points (sprint_uplift)
+        self.spread_factor = 1.0  # widening of every spread early in a season (early_spread_factor)
+        self.neg_scale = 1.0      # scale of the deduction items, see deduction_scale
 
 
 RELEVANT_EXPECTED_POINTS = 12.0
@@ -175,8 +177,8 @@ def build_history(events_csv, players_json=None, start=8):
 def sd_of(h, pid):
     """Spread of a player, falls back to the average of his type for players without history."""
     if pid in h.sd:
-        return h.sd[pid]
-    return h.type_sd.get(h.skill.get(pid, 1), 10.0)
+        return h.sd[pid] * h.spread_factor
+    return h.type_sd.get(h.skill.get(pid, 1), 10.0) * h.spread_factor
 
 
 def teams_from_baseline(baseline_rows):
@@ -317,7 +319,46 @@ def run(baseline_rows, lineup, events_csv, players_json, adjustments, n=20000, t
     return report
 
 
-def export_risk(h, baseline_rows, n_calibrate=3000):
+def early_spread_factor(races_played, widen=0.15, over=8):
+    """Widen every spread a little at the start of a season, back to 1 after `over` races. Checked on 2023-2025 and 2026:
+    forecast errors early in a season were not larger on average (ratio to the late season 0.64, 0.93, 1.10, 1.44),
+    only the first year of new regulations was clearly harder, so this is a small insurance, not a correction."""
+    return 1.0 + widen * max(0.0, (over - races_played) / over)
+
+
+def deduction_levels(events_csv):
+    """Mean deduction items (negative points of qualifying and race) per player and weekend: {1: drivers, 2: constructors}."""
+    series, neg, _ = read_sessions(events_csv)
+    skill = {}
+    with open(events_csv, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            skill[r["player_id"]] = int(r["skill"])
+    acc = {1: [0.0, 0], 2: [0.0, 0]}
+    for pid, by_g in series["Race"].items():
+        kind = skill.get(pid)
+        if kind not in acc:
+            continue
+        for g in by_g:
+            acc[kind][0] += neg.get((pid, g), 0.0)
+            acc[kind][1] += 1
+    return {k: (v[0] / v[1] if v[1] else 0.0) for k, v in acc.items()}
+
+
+def deduction_scale(current, priors, races_played, prior_weight=22.0, slots=(6, 2)):
+    """How much to scale this season's deduction items so that earlier seasons count too. The deductions of 2026 were
+    25-30% heavier than in 2023-2025 (new regulations, more retirements), the No Negative chip would be overvalued if a
+    season like that were assumed to repeat. current / priors are deduction_levels; the earlier seasons count like one
+    season of `prior_weight` races. slots: the 6 driver slots (5 drivers and the boost) and 2 constructors of a lineup.
+    Returns 1.0 when there is nothing to compare with."""
+    if not priors or races_played <= 0 or not (current.get(1) and current.get(2)):
+        return 1.0
+    prior = {k: statistics.mean(p[k] for p in priors) for k in (1, 2)}
+    blended = {k: (races_played * current[k] + prior_weight * prior[k]) / (races_played + prior_weight) for k in (1, 2)}
+    den = slots[0] * current[1] + slots[1] * current[2]
+    return (slots[0] * blended[1] + slots[1] * blended[2]) / den if den else 1.0
+
+
+def export_risk(h, baseline_rows, n_calibrate=3000, spread_factor=1.0, neg_scale=1.0):
     """The error data the web page needs to run the same simulation in the browser.
     Small (a few hundred numbers) and public: it contains no lineup or any personal data."""
     teams = teams_from_baseline(baseline_rows)
@@ -345,6 +386,7 @@ def export_risk(h, baseline_rows, n_calibrate=3000):
         "teams": [names(t) for t in teams if len(names(t)) > 0],
         "type_sd": {"driver": round(h.type_sd.get(1, 10.0), 4), "constructor": round(h.type_sd.get(2, 15.0), 4)},
         "sprint_ratio": round(h.sprint_ratio, 3),
+        "spread_factor": round(spread_factor, 4), "neg_scale": round(neg_scale, 4),
     }
 
 

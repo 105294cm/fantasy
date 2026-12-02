@@ -27,7 +27,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from lineup_optimizer import MODELS, build_estimates, load_adjustments, load_baseline  # noqa: E402
 
 
-def export(baseline_rows, adjustments=None, note="", risk=None, chips=None, season=None):
+def export(baseline_rows, adjustments=None, note="", risk=None, chips=None, season=None, budget=None):
     estimates, meta = build_estimates(baseline_rows, adjustments)
     totals = {}
     for a in adjustments or []:
@@ -41,6 +41,7 @@ def export(baseline_rows, adjustments=None, note="", risk=None, chips=None, seas
             "races": meta[name]["races"],
             "ep": {m: round(ep[m], 2) for m in MODELS},
             "adjustment": round(totals.get(name, 0.0), 2),
+            "source": meta[name].get("source", "season"),
         })
     players.sort(key=lambda p: (p["type"], -p["ep"]["blend"]))
     payload = {
@@ -57,6 +58,8 @@ def export(baseline_rows, adjustments=None, note="", risk=None, chips=None, seas
         payload["chips"] = chips
     if season:
         payload["season"] = season
+    if budget:
+        payload["budget"] = budget
     return payload
 
 
@@ -110,12 +113,22 @@ def price_block(baseline_rows, payload_players, events_csv, h=None, sprint_ratio
     return out
 
 
-def chips_block(events_csv, players_json, budget=120.0, prices_csv=None):
+def budget_block(events_csv, players_json, prices_csv):
+    """How the budget grows for a well managed team that holds the best expected-points lineup through the price
+    changes, by race number (used as the growth path at the start of a season)."""
+    import budget_model
+    if not prices_csv or not os.path.exists(prices_csv):
+        return None
+    profile = budget_model.policy_profile(events_csv, players_json, prices_csv)
+    return {"start": 100.0, "profile": {str(g): v for g, v in sorted(profile.items())}} if profile else None
+
+
+def chips_block(events_csv, players_json, budget=120.0, prices_csv=None, neg_scale=1.0):
     """The gains the chips would have had in the weekends already played, for the typical lineup."""
     import chips
     import backtest
     prices = backtest.load_prices(prices_csv) if prices_csv and os.path.exists(prices_csv) else None
-    history, h = chips.history_gains(events_csv, players_json, budget=budget, prices=prices)
+    history, h = chips.history_gains(events_csv, players_json, budget=budget, prices=prices, neg_scale=neg_scale)
     curve = chips.limitless_curve(events_csv, players_json, prices=prices)
     pts = sorted((b, g) for b, g in curve.items() if g is not None)
     return {
@@ -135,6 +148,8 @@ def main(argv=None):
     ap.add_argument("--players", default="data/game/raw/players.json")
     ap.add_argument("--schedule", help="game schedule feed (data/game/raw/schedule.json), adds the season information")
     ap.add_argument("--prices", help="player_prices.csv, makes the chip history use the real prices")
+    ap.add_argument("--history-config", default="config/history_sources.json",
+                    help="earlier seasons: their deductions set the deduction scale (see montecarlo.deduction_scale)")
     ap.add_argument("--chip-budget", type=float, default=120.0, help="budget of the typical lineup in the chip history")
     ap.add_argument("--note", default="Prediction for the next race. Expected points have a typical error of about 10 points per driver weekend.")
     args = ap.parse_args(argv)
@@ -150,18 +165,27 @@ def main(argv=None):
     if args.events and os.path.exists(args.events):
         import montecarlo
         h = montecarlo.build_history(args.events, args.players)
+        races_played = len({g for by in __import__("baseline_form").weekend_points(args.events).values() for g in by})
+        spread_factor = montecarlo.early_spread_factor(races_played)
+        import history_events
+        priors = [montecarlo.deduction_levels(p) for p in history_events.load_sources(args.history_config)["deduction_history"]
+                  if os.path.exists(p)]
+        neg_scale = montecarlo.deduction_scale(montecarlo.deduction_levels(args.events), priors, races_played)
         # at the start of a season there are too few weekends to measure the errors: keep the last good ones
         if len(h.weekends) >= MIN_WEEKENDS_FOR_RISK:
-            risk = montecarlo.export_risk(h, rows)
-            chips = chips_block(args.events, args.players, args.chip_budget, args.prices)
+            risk = montecarlo.export_risk(h, rows, spread_factor=spread_factor, neg_scale=neg_scale)
+            chips = chips_block(args.events, args.players, args.chip_budget, args.prices, neg_scale)
             if not any(chips["history"].values()):
                 chips = None
         if risk is None and previous.get("risk"):
-            risk = dict(previous["risk"], carried_over=True)
+            risk = dict(previous["risk"], carried_over=True, spread_factor=round(spread_factor, 4))
         if chips is None and previous.get("chips"):
             chips = dict(previous["chips"], carried_over=True)
     season = season_info(args.schedule) if args.schedule and os.path.exists(args.schedule) else None
-    payload = export(rows, load_adjustments(args.adjustments), args.note, risk, chips, season)
+    budget = None
+    if args.events and os.path.exists(args.events):
+        budget = budget_block(args.events, args.players, args.prices) or previous.get("budget")
+    payload = export(rows, load_adjustments(args.adjustments), args.note, risk, chips, season, budget)
     if args.events and os.path.exists(args.events):
         sprint_next = bool(season and season["sprint_flags"] and season["sprint_flags"][0])
         ratio = (chips or {}).get("sprint_ratio", 0.0)

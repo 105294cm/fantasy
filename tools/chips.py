@@ -85,6 +85,7 @@ def simulate_gains(h, ep, teams, constructors, drivers, n=10000, lam=0.6, seed=1
                     w, ng = h.w[(p, j)], h.neg.get((p, j), 0.0)
                 else:
                     w, ng = rng.choice(h.w_pool), 0.0
+                ng *= h.neg_scale
                 outcome[p] = ep[p] + spread[p] * (common + w - h.wmean.get(p, 0.0))
                 negs[p] = ng
         out["x3_boost"][i] = outcome[top] + outcome[second]
@@ -242,11 +243,12 @@ def season_gain_function(now, future, sprint_flags, sprint_ratio, race_number):
     return gain
 
 
-def history_gains(events_csv, players_json, start=9, budget=100.0, prices=None, n=1500, seed=5, free=2):
+def history_gains(events_csv, players_json, start=9, budget=100.0, prices=None, n=1500, seed=5, free=2, neg_scale=1.0):
     """The gains the chips would have had in each weekend already played, for a representative lineup: the
     best expected-points lineup under the budget (prices from the price file, else today's prices)."""
     pts = bf.weekend_points(events_csv)
     h = mc.build_history(events_csv, players_json)
+    h.neg_scale = neg_scale
     skill = h.skill
     players = bf.load_players(players_json)
     current_price = {pid: i["price"] for pid, i in players.items()}
@@ -285,7 +287,8 @@ def history_gains(events_csv, players_json, start=9, budget=100.0, prices=None, 
 
 
 def chip_report(baseline_rows, lineup, events_csv, players_json, adjustments=None, n=10000, history=None,
-                sprint_flags=(False,), used=(), race_number=2, growth=None, lam=None, profile=None, table_n=3000):
+                sprint_flags=(False,), used=(), race_number=2, growth=None, lam=None, profile=None, table_n=3000,
+                spread_factor=1.0, neg_scale=1.0):
     """Everything the page shows for the lineup in `lineup`. sprint_flags: one flag per race left, the first is the
     current race. growth: budget growth after each race (a number, or a list), default see budget_model.growth_path."""
     est, _ = lo.build_estimates(baseline_rows, adjustments)
@@ -301,6 +304,7 @@ def chip_report(baseline_rows, lineup, events_csv, players_json, adjustments=Non
     ep = {pid_of[nm]: est[nm]["blend"] for nm in est}
     teams = mc.teams_from_baseline(baseline_rows)
     lam_value = lam if lam is not None else _lam(h, baseline_rows)
+    h.spread_factor, h.neg_scale = spread_factor, neg_scale          # after the calibration, which uses the raw spreads
     sim = simulate_gains(h, ep, teams, [pid_of[x] for x in lineup["constructors"]],
                          [pid_of[x] for x in lineup["drivers"]], n=n, lam=lam_value)
     ratio = h.sprint_ratio
