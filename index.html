@@ -638,6 +638,11 @@
     return { total: best[races][final], plan };
   }
 
+  function defaultGrowth(budget, raceNumber) {
+    if (raceNumber < 4) return 1.5;
+    return Math.min(3.0, Math.max(0.5, (budget - 100) / (raceNumber - 1)));
+  }
+
   function chipReport(p) {
     const { db, byId, riskMap, chips, season, constructors, drivers, budget, freeTransfers = 2, used = [], n = 10000, seed = 1 } = p;
     const eps = {}, drv = {}, cons = {}, types = {};
@@ -656,23 +661,45 @@
     const sim = simulateChips({ risk: riskMap, ep: eps, types, constructors, drivers, n, seed });
     const ratio = chips.sprint_ratio || 0, flags = season.sprint_flags, raceNumber = season.current;
     const multNow = 1 + (flags[0] ? ratio : 0);
-    const now = {}, spread = {};
+    const unscaled = {}, now = {}, spread = {};
     CHIPS.forEach(c => {
       if (SPRINT_SCALED.includes(c)) {
         const s = stats(sim[c]);
+        unscaled[c] = s.mean;
         spread[c] = { mean: s.mean * multNow, p5: s.p5 * multNow, p95: s.p95 * multNow };
         now[c] = s.mean * multNow;
       } else now[c] = det[c] || 0;
     });
-    const growth = raceNumber > 1 ? (budget - 100) / (raceNumber - 1) : 1.5;
+    const growth = p.growth !== undefined ? p.growth : defaultGrowth(budget, raceNumber);
+    const topUnlimited = unlimitedScore(drv, cons);
+    const future = {};
+    SPRINT_SCALED.forEach(c => { future[c] = () => unscaled[c]; });
+    future.limitless = i => { const best = bestScoreUnderBudget(drv, cons, budget + growth * i); return best === null ? now.limitless : Math.max(0, topUnlimited - best); };
+    const wildcardTypical = chips.base && chips.base.wildcard !== undefined ? chips.base.wildcard : now.wildcard;
+    future.wildcard = () => wildcardTypical;
+    future.final_fix = () => 0;
+
     const available = CHIPS.filter(c => !used.includes(c));
     const gain = (chip, i) => {
       if (raceNumber + i < (FROM_RACE[chip] || 1)) return -Infinity;
       if (i === 0) return now[chip];
-      if (chip === 'limitless') return chips.limitless_curve ? interpolate(chips.limitless_curve, budget + growth * i) : chips.base[chip];
-      return chips.base[chip] * (1 + (flags[i] && SPRINT_SCALED.includes(chip) ? ratio : 0));
+      return future[chip](i) * (1 + (flags[i] && SPRINT_SCALED.includes(chip) ? ratio : 0));
     };
     const { total, plan } = planChips(gain, available, flags.length);
+    const byRace = {};
+    Object.keys(plan).forEach(c => { byRace[plan[c]] = c; });
+    const schedule = flags.map((f, i) => ({ race: raceNumber + i, sprint: !!f, chip: byRace[i] || null, gain: byRace[i] ? gain(byRace[i], i) : null }));
+
+    // where the value of a chip comes from in this lineup
+    const byEp = [...drivers].sort((a, b) => eps[b] - eps[a]);
+    const negMean = {};
+    cur.forEach(id => {
+      const r = riskMap.byId[id];
+      if (!r || !r.neg) return;
+      const v = r.neg.filter((x, g) => x !== null && x !== undefined && r.w[g] !== null && r.w[g] !== undefined);
+      if (v.length) negMean[id] = -v.reduce((s, x) => s + x, 0) / v.length;
+    });
+    const negTop = Object.keys(negMean).sort((a, b) => negMean[b] - negMean[a]).slice(0, 3);
     const rows = {};
     CHIPS.forEach(c => {
       const row = { mean: now[c], plannedRace: plan[c] === undefined ? null : plan[c] };
@@ -684,11 +711,12 @@
       else row.action = 'optional';
       rows[c] = row;
     });
-    return { sprint: !!flags[0], sprintRatio: ratio, racesLeft: flags.length, planTotal: total, chips: rows, raceNumber };
+    return { sprint: !!flags[0], sprintRatio: ratio, racesLeft: flags.length, planTotal: total, chips: rows, raceNumber, growth,
+             schedule, drivers: { x3_boost: byEp.slice(0, 2), autopilot: byEp.slice(0, 1), no_negative: negTop } };
   }
 
   root.EpLogic = { MODELS, combinations, mapPredictions, meanEp, bestBoost, lineupScores, optimize, top, mulberry32, mapRisk, monteCarlo,
-                   CHIPS, bestScoreUnderBudget, unlimitedScore, bestKTransfers, simulateChips, planChips, interpolate, chipReport };
+                   CHIPS, bestScoreUnderBudget, unlimitedScore, bestKTransfers, simulateChips, planChips, interpolate, chipReport, defaultGrowth };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 
@@ -1512,11 +1540,25 @@ function runChips() {
     return `<tr class="border-t border-slate-800"><td class="py-1 pr-2 font-semibold text-white">${CHIP_LABELS[c]}</td><td class="py-1 pr-2 text-fuchsia-400">${f1(r.mean)}${range}</td><td class="py-1">${advice(c, r)}</td></tr>`;
   }).join('');
   const lock = season.lock ? new Date(season.lock).toLocaleString() : '';
+  const nm = id => escHtml((findItemById(id) || {}).name || id);
+  const calendar = season.calendar || [];
+  const planRows = res.schedule.filter((r, i) => r.chip || i === 0).map(r => {
+    const cal = calendar.find(c => c.gameday === r.race) || {};
+    return `<tr class="border-t border-slate-800"><td class="py-1 pr-2 text-slate-300">第 ${r.race} 站${cal.meeting ? ' ' + escHtml(cal.meeting.replace(' Grand Prix', '')) : ''}${r.sprint ? ' <span class="text-amber-300">（衝刺賽）</span>' : ''}</td><td class="py-1 pr-2 ${r.chip ? 'text-emerald-400 font-semibold' : 'text-slate-500'}">${r.chip ? CHIP_LABELS[r.chip] : '不用晶片'}</td><td class="py-1 text-fuchsia-400">${r.gain === null ? '' : f1(r.gain)}</td></tr>`;
+  }).join('');
+  const source = [
+    `x3 Boost 的價值主要來自 ${res.drivers.x3_boost.map(nm).join('、')}（陣容裡預期得分最高的兩位車手）`,
+    `Autopilot 要和 ${res.drivers.autopilot.map(nm).join('、')}（加倍的車手）比，看誰這站實際得分更高`,
+    res.drivers.no_negative.length ? `No Negative 補回最多分的是 ${res.drivers.no_negative.map(nm).join('、')}（他們平均每站被扣最多）` : ''
+  ].filter(Boolean).map(x => `<div>${x}</div>`).join('');
   box.innerHTML = `<div class="text-[11px] text-slate-400">第 ${season.current} 站（共 ${season.gamedays} 站），還剩 ${season.remaining} 站；本站${res.sprint ? '是衝刺賽' : '不是衝刺賽'}${lock ? '；鎖定陣容：' + escHtml(lock) : ''}</div>
     <table class="w-full text-[11px]"><thead><tr class="text-slate-500 text-left"><th class="font-normal pb-1">晶片</th><th class="font-normal pb-1">這站預期增益（分）</th><th class="font-normal pb-1">建議</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="text-[11px] text-slate-300 font-bold mt-2">逐站排程（依你目前的陣容；總價值約 ${res.planTotal.toFixed(0)} 分）</div>
+    <table class="w-full text-[11px]"><tbody>${planRows}</tbody></table>
+    <div class="text-[10px] text-slate-400 space-y-0.5">${source}</div>
     <div class="text-[10px] text-slate-500 space-y-0.5">
       <div>增益 = 用這個晶片比不用多拿的分數（模擬 10000 次的平均，括號是 90% 的情況）。x3 Boost、Autopilot、No Negative 在衝刺賽週末約多 ${(res.sprintRatio * 100).toFixed(0)}%。</div>
-      <div>排程：一站只能用一個晶片，所以是把你還沒用的晶片，分配到剩下的比賽（含衝刺賽與預算成長），找出整季最划算的組合；排到本站的就是建議用的。</div>
+      <div>排程：一站只能用一個晶片，所以是把你還沒用的晶片，分配到剩下的比賽，找出整季最划算的組合；排到本站的就是建議用的。未來每一站假設你大致維持目前的陣容（仍可用免費換人微調），所以陣容改了，排程就會跟著變，請重新計算。預算每站預期增加約 ${res.growth.toFixed(1)}M，Limitless 隨預算增加而變得沒那麼值錢。</div>
       <div>Limitless 在預算越少時越值錢，越早用越划算。Wildcard 如果每站都有認真換人，額外價值很小。Final Fix：今年資料裡找不到排位結果能預測正賽得分的證據，只當保險。</div>
       <div>估計值有誤差，僅供參考。</div>
     </div>`;
