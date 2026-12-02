@@ -62,6 +62,12 @@ def lineup_scores(drivers, constructors, estimates, boost):
     return out
 
 
+# The gains are picked as the best of thousands of lineups and are overstated: on the user's 12 comparable races of 2026 the model's
+# lineups were expected to score 30.3 points more than the user's and scored 4.5 (+-10.7) more; in 130 simulated transfers the
+# expected and the real gain were unrelated (slope 0.28 +-0.81). Taken together about 0.2, very uncertain, 0.25 is shown as a cautious figure.
+TRACK_RECORD_FACTOR = 0.25
+
+
 def default_min_races(meta):
     """Races a player must have played to be a candidate: 8 normally, but at the start of a season nobody has played 8,
     so it is the number of races of the player who has played the most."""
@@ -175,7 +181,8 @@ def write_summary(path, result, adjustments, lineup, top=5):
         lines += [f"- {a['name']}: {a['delta']:+.1f}（{a.get('reason', '')}）" for a in adjustments]
     else:
         lines.append("- 沒有")
-    lines += ["", "增益是相對於目前陣容、依四種預期得分估法計算；單站誤差約 10 分，增益小於 5 分不必看得太重。"]
+    lines += ["", "增益是相對於目前陣容、依四種預期得分估法計算。它是從上萬種組合裡挑出「預期最高」的，會被高估："
+              f"在使用者的 12 站，模型預期多 30 分、實際只多 4.5 分（誤差 ±10.7）；保守可乘上 {TRACK_RECORD_FACTOR}（很不確定），小的增益分不出和運氣的差別。"]
     if result.get("growth_value"):
         lines.append(f"增益已包含預算增值（權重 0.5，證據偏弱）：預期價格變動 × 每 1M 團隊總值約值 {result['growth_value']:.1f} 分。整季模擬顯示它會穩定增加預算，但得分改善在誤差範圍內。")
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)

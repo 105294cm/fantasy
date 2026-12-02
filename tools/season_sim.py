@@ -51,15 +51,47 @@ def load_world(events_csv, prices_csv):
             "sprint_ratio": mc.read_sessions(events_csv)[2]}
 
 
+def price_line(world, kind, g):
+    """Line from the price to the qualifying + race points of that weekend, fitted on the weekends 4 to g-1 (the price in force
+    at the time). Returns (intercept, slope) or None when there are too few points."""
+    cache = world.setdefault("_price_lines", {})
+    if (kind, g) not in cache:
+        xs, ys = [], []
+        for pid, by_g in world["pts"].items():
+            if world["skill"].get(pid) != kind:
+                continue
+            for gg, v in by_g.items():
+                if 4 <= gg < g and (pid, gg) in world["prices"]:
+                    xs.append(world["prices"][(pid, gg)])
+                    ys.append(v)
+        line = None
+        if len(xs) >= 40 and statistics.pstdev(xs) > 0:
+            mx, my = statistics.mean(xs), statistics.mean(ys)
+            b = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)
+            line = (my - b * mx, b)
+        cache[(kind, g)] = line
+    return cache[(kind, g)]
+
+
 def pool_at(world, g):
-    """{player_id: (kind, price, expected points)} of the players that can be bought for race g."""
+    """{player_id: (kind, price, expected points)} of the players that can be bought for race g.
+    world["price_mix"] = {"d": w, "c": w} mixes the price-implied points into the expected points with that weight (the
+    price is the opinion of all the players of the game and predicted about as well as the expected points did)."""
     out = {}
+    mix = world.get("price_mix") or {}
     for pid, by_g in world["pts"].items():
         if (g - 1) not in by_g or (pid, g) not in world["prices"]:
             continue
         e = bt.estimates_before(by_g, g)
         if e:
-            out[pid] = ("d" if world["skill"].get(pid) == 1 else "c", world["prices"][(pid, g)], e["blend"])
+            kind = "d" if world["skill"].get(pid) == 1 else "c"
+            ep = e["blend"]
+            w = mix.get(kind, 0.0)
+            if w:
+                line = price_line(world, world["skill"].get(pid), g)
+                if line:
+                    ep = (1 - w) * ep + w * (line[0] + line[1] * world["prices"][(pid, g)])
+            out[pid] = (kind, world["prices"][(pid, g)], ep)
     return out
 
 
@@ -123,7 +155,7 @@ def simulate(world, weight=0.0, oracle=False, start=4, end=22, budget0=100.0, ma
     held_d, held_c = None, None
     free = 2
     total_pts = total_pen = 0.0
-    per_race, transfers = [], 0
+    per_race, transfers, decisions = [], 0, []
     for g in range(start, end + 1):
         pool = pool_at(world, g)
         if held_d is None:                                     # first lineup: the best expected-points lineup, same for all
@@ -148,8 +180,14 @@ def simulate(world, weight=0.0, oracle=False, start=4, end=22, budget0=100.0, ma
                 for x, (kind, price, ep) in pool.items():
                     ch = real_change(world, x, g) if oracle else expected_change(world, x, g, price, ep)
                     extra[x] = weight * m * ch
+            base_score = score_lineup(held_d, held_c, pool, extra)
+            before = race_points(world, held_d, held_c, g, pool)
             s, d, c, k_used = best_change(held_d, held_c, pool, extra, budget, free, penalty, max_k)
             pen = penalty * max(0, k_used - free)
+            if k_used:
+                # what the optimizer promised for this change (expected points, net of the penalty) and what it delivered
+                decisions.append({"race": g, "k": k_used, "claimed": s - base_score,
+                                  "realized": race_points(world, list(d), list(c), g, pool) - pen - before})
             held_d, held_c = list(d), list(c)
             budget_state["cash"] = budget - sum(pool[x][1] for x in held_d + held_c)
         pts = race_points(world, held_d, held_c, g, pool)
@@ -176,7 +214,7 @@ def simulate(world, weight=0.0, oracle=False, start=4, end=22, budget0=100.0, ma
     final_budget = budget_state["cash"] + sum(world["prices"].get((x, end + 1), world["prices"][(x, end)])
                                               for x in held_d + held_c)
     return {"points": total_pts, "penalties": total_pen, "budget": final_budget, "per_race": per_race,
-            "transfers": transfers}
+            "transfers": transfers, "decisions": decisions}
 
 
 def curve_multiplier(world, pool, g, budget, races_left, start, curves):
