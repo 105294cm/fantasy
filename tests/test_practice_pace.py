@@ -179,5 +179,48 @@ class NoSessionTests(unittest.TestCase):
         self.assertIn("Lusail / Qatar / Lusail", status["available_places"])
 
 
+class AliasTests(unittest.TestCase):
+    def test_abu_dhabi_matches_yas_marina(self):
+        sessions = [
+            {"session_key": 1, "session_name": "Practice 1", "meeting_key": 9, "location": "Yas Marina",
+             "country_name": "United Arab Emirates", "circuit_short_name": "Yas Marina Circuit",
+             "date_start": "2026-12-04T09:30:00+00:00", "date_end": "2026-12-04T10:30:00+00:00"},
+            {"session_key": 2, "session_name": "Practice 1", "meeting_key": 8, "location": "Lusail",
+             "country_name": "Qatar", "circuit_short_name": "Lusail",
+             "date_start": "2026-11-27T13:30:00+00:00", "date_end": "2026-11-27T14:30:00+00:00"},
+        ]
+        got = pp.pick_sessions(sessions, meeting_text="Abu Dhabi", only_finished=False)
+        self.assertEqual([s["session_key"] for s in got], [1])
+        got = pp.pick_sessions(sessions, meeting_text="Qatar", only_finished=False)
+        self.assertEqual([s["session_key"] for s in got], [2])
+
+    def test_status_says_when_sessions_match_but_have_not_ended(self):
+        import io
+        import json as jsonmod
+        import tempfile
+        from contextlib import redirect_stdout
+
+        def fake_get(path, params=None, **_):
+            if path == "sessions":
+                return [{"session_key": 1, "session_name": "Practice 1", "meeting_key": 9, "location": "Yas Marina",
+                         "country_name": "United Arab Emirates", "circuit_short_name": "Yas Marina Circuit",
+                         "date_start": "2999-12-04T09:30:00+00:00", "date_end": "2999-12-04T10:30:00+00:00"}]
+            return []
+
+        original = pp.get
+        pp.get = fake_get
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                with redirect_stdout(io.StringIO()):
+                    code = pp.main(["--year", "2026", "--meeting", "Abu Dhabi", "--out", tmp])
+                with open(os.path.join(tmp, "status.json"), encoding="utf-8") as f:
+                    status = jsonmod.load(f)
+        finally:
+            pp.get = original
+        self.assertEqual(code, 1)
+        self.assertIn("none has ended yet", status["result"])
+        self.assertEqual(len(status["matched_sessions"]), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
