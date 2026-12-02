@@ -23,7 +23,9 @@ follows the price changes of the players held. Standard library only.
 import argparse
 import csv
 import itertools
+import json
 import os
+import random
 import statistics
 import sys
 
@@ -47,8 +49,66 @@ def load_world(events_csv, prices_csv):
             if r["session_type"] == "Sprint Qualifying":
                 sprint_weekends.add(int(r["gameday_id"]))
     prices = bt.load_prices(prices_csv)
-    return {"pts": pts, "totals": totals, "skill": skill, "prices": prices, "sprint": sprint_weekends,
+    active = {}
+    with open(prices_csv, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            try:
+                active[(r["player_id"], int(r["gameday_id"]))] = int(float(r.get("active", 1) or 1)) == 1
+            except ValueError:
+                continue
+    return {"pts": pts, "totals": totals, "skill": skill, "prices": prices, "sprint": sprint_weekends, "active": active,
             "sprint_ratio": mc.read_sessions(events_csv)[2]}
+
+
+def level_offsets(events_csv):
+    """Points per weekend that the rebuilt history cannot produce (overtakes, driver of the day, pit stops) as a mean per player
+    and weekend, for drivers and for constructors, from the game's own 2026 table. Added to a prior built from the history so
+    that it is on the scale of the game's points."""
+    import tempfile
+    import history_events as he
+    with tempfile.TemporaryDirectory() as tmp:
+        like = os.path.join(tmp, "like.csv")
+        he.like_history(events_csv, like)
+        full, light = bf.weekend_points(events_csv), bf.weekend_points(like)
+    skill = {}
+    with open(events_csv, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            skill[r["player_id"]] = int(r["skill"])
+    acc = {1: [], 2: []}
+    for pid, by_g in full.items():
+        for g, v in by_g.items():
+            if g in light.get(pid, {}):
+                acc[skill.get(pid, 1)].append(v - light[pid][g])
+    return {k: (statistics.mean(v) if v else 0.0) for k, v in acc.items()}
+
+
+def load_prior(world, prior_events_csv, players_json, offsets):
+    """world["prior"] = {player_id: expected points per weekend from last season on the scale of the game's points}.
+    Players are matched by canonical key (last name for drivers, team key for constructors); a player without a prior is not in it."""
+    import history_events as he
+    with open(players_json, encoding="utf-8") as f:
+        feed = json.load(f)["Data"]["Value"]
+    estimates = bf.prior_estimates(prior_events_csv)
+    prior = {}
+    for e in feed:
+        key = (int(e["Skill"]), he.canonical_key(e["Skill"], e["FUllName"]))
+        if key in estimates:
+            prior[str(e["PlayerId"])] = estimates[key]["p0"] + offsets.get(int(e["Skill"]), 0.0)
+    world["prior"] = prior
+    # the entries of one driver (a driver who changes team is a new player in the game) share their weekends, as in baseline_form
+    groups = {}
+    for e in feed:
+        if int(e["Skill"]) == 1:
+            groups.setdefault(he.canonical_key(e["Skill"], e["FUllName"]), []).append(str(e["PlayerId"]))
+    for ids in groups.values():
+        if len(ids) > 1:
+            merged = {}
+            for pid in ids:
+                for g, v in world["pts"].get(pid, {}).items():
+                    merged[g] = merged.get(g, 0.0) + v
+            for pid in ids:
+                world["pts"][pid] = merged
+    return prior
 
 
 def price_line(world, kind, g):
@@ -73,25 +133,62 @@ def price_line(world, kind, g):
     return cache[(kind, g)]
 
 
+PRIOR_WEIGHT = bf.prior_weight_for          # the weight of the prior by the number of races played, as in the baseline
+PRIOR_ALONE_BELOW = bf.PRIOR_ALONE_BELOW    # the prior alone only before the first race
+
+
 def pool_at(world, g):
     """{player_id: (kind, price, expected points)} of the players that can be bought for race g.
     world["price_mix"] = {"d": w, "c": w} mixes the price-implied points into the expected points with that weight (the
-    price is the opinion of all the players of the game and predicted about as well as the expected points did)."""
+    price is the opinion of all the players of the game and predicted about as well as the expected points did).
+    world["prior"] (see load_prior): from the first race on, with fewer than three races played the prior alone, then six
+    races of prior and the races played; a player without a prior is expected to score as many points as his price in
+    millions (the price rule treats that as neutral). world["ep_noise"] = (sd, seed) adds a fixed random error to every expected
+    value, to play many managers that judge the same players a little differently."""
     out = {}
     mix = world.get("price_mix") or {}
-    for pid, by_g in world["pts"].items():
-        if (g - 1) not in by_g or (pid, g) not in world["prices"]:
+    prior = world.get("prior")
+    noise = world.get("ep_noise")
+    players = world["skill"] if prior is not None else world["pts"]
+    for pid in players:
+        by_g = world["pts"].get(pid, {})
+        if (pid, g) not in world["prices"]:
             continue
-        e = bt.estimates_before(by_g, g)
-        if e:
-            kind = "d" if world["skill"].get(pid) == 1 else "c"
+        kind = "d" if world["skill"].get(pid) == 1 else "c"
+        if prior is not None:
+            if not world["active"].get((pid, g), True):
+                continue
+            n = len([k for k in by_g if k < g])
+            p0 = prior.get(pid)
+            alone_below = world.get("prior_alone_below", PRIOR_ALONE_BELOW)
+            weight = world.get("prior_weight", PRIOR_WEIGHT)
+            e = None
+            if n >= alone_below:
+                earlier = {k: v for k, v in by_g.items() if k < g}
+                st_ = bf.form_stats(earlier) if earlier else None
+                e = {"blend": (st_["form"] + st_["season_mean"]) / 2} if st_ else None
+            if e:
+                k_now = weight(n) if callable(weight) else weight
+                ep = e["blend"] if p0 is None else (k_now * p0 + n * e["blend"]) / (k_now + n)
+            elif p0 is not None:
+                ep = p0
+            else:
+                ep = world["prices"][(pid, g)]
+        else:
+            if (g - 1) not in by_g:
+                continue
+            e = bt.estimates_before(by_g, g)
+            if not e:
+                continue
             ep = e["blend"]
-            w = mix.get(kind, 0.0)
-            if w:
-                line = price_line(world, world["skill"].get(pid), g)
-                if line:
-                    ep = (1 - w) * ep + w * (line[0] + line[1] * world["prices"][(pid, g)])
-            out[pid] = (kind, world["prices"][(pid, g)], ep)
+        w = mix.get(kind, 0.0)
+        if w:
+            line = price_line(world, world["skill"].get(pid), g)
+            if line:
+                ep = (1 - w) * ep + w * (line[0] + line[1] * world["prices"][(pid, g)])
+        if noise:
+            ep += random.Random(f"{noise[1]}-{pid}-{g}").gauss(0.0, noise[0])
+        out[pid] = (kind, world["prices"][(pid, g)], ep)
     return out
 
 
