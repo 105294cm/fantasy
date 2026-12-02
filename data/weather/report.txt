@@ -1,15 +1,17 @@
-40 races with weather
+80 races with weather
   2023: dry 18, some rain 3, wet 1
   2024: dry 20, some rain 1, wet 3
+  2025: dry 19, some rain 3, wet 2
+  2026: dry 18, some rain 3, wet 1
 
   group      races  not finishing  places moved  qual->race  driver error sd  constructor sd
-  dry           32            15%          2.25        0.63            10.83           16.36
-  some rain      4            16%          1.51        0.62            10.54           15.81
-  wet            4            27%          2.25        0.63            15.40           25.78
+  dry           64            16%          2.24        0.69            11.55           17.87
+  some rain     10            19%          2.13        0.69            11.97           18.17
+  wet            6            19%          2.44        0.72            13.81           23.09
 
-  spread of the forecast errors, wet-ish over dry races, drivers: x1.22 (90% interval 1.00 to 1.43; 8 wet-ish and 32 dry races)
+  spread of the forecast errors, wet-ish over dry races, drivers: x1.10 (90% interval 0.97 to 1.22; 16 wet-ish and 64 dry races)
 
-  spread of the forecast errors, wet-ish over dry races, constructors: x1.31 (90% interval 0.93 to 1.65; 8 wet-ish and 32 dry races)
-  order compression, drivers: slope of the error on (forecast - race mean): dry -0.09 +- 0.03, wet-ish -0.23 +- 0.09
-  order compression, constructors: slope of the error on (forecast - race mean): dry -0.05 +- 0.03, wet-ish -0.28 +- 0.11
-  drivers who beat their forecast in other wet races: slope +0.46 +- 0.16 (154 samples)
+  spread of the forecast errors, wet-ish over dry races, constructors: x1.13 (90% interval 0.93 to 1.33; 16 wet-ish and 64 dry races)
+  order compression, drivers: slope of the error on (forecast - race mean): dry -0.13 +- 0.03, wet-ish -0.17 +- 0.07
+  order compression, constructors: slope of the error on (forecast - race mean): dry -0.09 +- 0.03, wet-ish -0.18 +- 0.07
+  drivers who beat their forecast in other wet races: slope +0.21 +- 0.17 (320 samples)
