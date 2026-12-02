@@ -222,5 +222,53 @@ class AliasTests(unittest.TestCase):
         self.assertEqual(len(status["matched_sessions"]), 1)
 
 
+class EmptyDataTests(unittest.TestCase):
+    def test_sessions_found_but_no_laps_leaves_a_summary_and_fails(self):
+        import io
+        import json as jsonmod
+        import tempfile
+        from contextlib import redirect_stdout
+
+        def fake_get(path, params=None, **_):
+            if path == "sessions":
+                return [{"session_key": 5, "session_name": "Practice 1", "meeting_key": 8, "location": "Lusail",
+                         "country_name": "Qatar", "circuit_short_name": "Lusail",
+                         "date_start": "2026-11-27T13:30:00+00:00", "date_end": "2026-11-27T14:30:00+00:00"}]
+            if path == "laps":
+                raise RuntimeError("giving up on laps")
+            return []
+
+        original = pp.get
+        pp.get = fake_get
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                with redirect_stdout(io.StringIO()):
+                    code = pp.main(["--year", "2026", "--meeting", "Qatar", "--out", tmp])
+                with open(os.path.join(tmp, "run_summary.json"), encoding="utf-8") as f:
+                    summary = jsonmod.load(f)
+        finally:
+            pp.get = original
+        self.assertEqual(code, 1)
+        info = summary["per_session_counts"]["Practice 1 (5)"]
+        self.assertEqual(info["laps"], 0)
+        self.assertIn("giving up on laps", info["errors"][0])
+
+
+class RosterTests(unittest.TestCase):
+    def test_rookie_outside_the_roster_is_left_out_of_team_averages(self):
+        rows = [
+            {"name": "Lance STROLL", "team": "Aston Martin", "best_gap_pct": 4.0, "long_run_gap_pct": 6.0},
+            {"name": "Jak CRAWFORD", "team": "Aston Martin", "best_gap_pct": 3.7, "long_run_gap_pct": 1.3},
+            {"name": "Rafael CAMARA", "team": "Haas F1 Team", "best_gap_pct": 3.0, "long_run_gap_pct": 4.0},
+        ]
+        baseline = [{"type": "driver", "name": "Lance Stroll"}, {"type": "driver", "name": "Rafael Câmara"},
+                    {"type": "constructor", "name": "Aston Martin"}]
+        kept, dropped = pp.filter_to_roster(rows, baseline)
+        self.assertEqual([r["name"] for r in kept], ["Lance STROLL", "Rafael CAMARA"])
+        self.assertEqual(dropped, ["Jak CRAWFORD"])
+        teams = {t["team_key"]: t for t in pp.team_table(kept)}
+        self.assertAlmostEqual(teams["aston_martin"]["long_run_gap_pct"], 6.0)
+
+
 if __name__ == "__main__":
     unittest.main()
