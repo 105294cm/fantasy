@@ -46,5 +46,104 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(names, ["T", "A", "B"])          # constructor first (type sorts before driver), then by blend
 
 
+class SeasonAndCarryOverTests(unittest.TestCase):
+    def schedule(self, tmp, statuses):
+        import json
+        fixtures = []
+        for g, (status, sprint) in enumerate(statuses, start=1):
+            fixtures.append({"GamedayId": g, "GDStatus": status, "SessionType": "Qualifying", "SessionStartDateISO8601": f"2027-03-{g:02d}T05:00:00+00:00", "MeetingName": f"GP {g}"})
+            fixtures.append({"GamedayId": g, "GDStatus": status, "SessionType": "Race", "SessionStartDateISO8601": f"2027-03-{g:02d}T14:00:00+00:00", "MeetingName": f"GP {g}"})
+            if sprint:
+                fixtures.append({"GamedayId": g, "GDStatus": status, "SessionType": "Sprint Qualifying", "SessionStartDateISO8601": f"2027-03-{g:02d}T01:00:00+00:00", "MeetingName": f"GP {g}"})
+        path = os.path.join(tmp, "schedule.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({"Data": {"fixtures": fixtures}}, f)
+        return path
+
+    def test_season_info(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            info = ew.season_info(self.schedule(tmp, [(4, False), (4, True), (1, False), (1, True), (1, False)]))
+        self.assertEqual(info["gamedays"], 5)
+        self.assertEqual(info["current"], 3)
+        self.assertEqual(info["remaining"], 3)
+        self.assertEqual(info["sprint_gamedays"], [2, 4])
+        self.assertEqual(info["sprint_flags"], [False, True, False])
+        self.assertTrue(info["lock"].startswith("2027-03-03T05"))
+        self.assertEqual(info["meeting"], "GP 3")
+
+    def test_season_info_after_the_last_race(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            info = ew.season_info(self.schedule(tmp, [(4, False), (4, True)]))
+        self.assertEqual(info["current"], 2)
+        self.assertEqual(info["remaining"], 1)
+
+    def test_error_data_is_carried_over_when_the_new_season_has_too_few_weekends(self):
+        import csv as _csv
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            events = os.path.join(tmp, "events.csv")
+            with open(events, "w", newline="", encoding="utf-8") as f:
+                w = _csv.writer(f)
+                w.writerow(["player_id", "skill", "gameday_id", "session_type", "event", "value"])
+                for g in (1, 2, 3):
+                    w.writerow(["d1", 1, g, "Race", "Total", 10 + g])
+            baseline = os.path.join(tmp, "baseline.csv")
+            with open(baseline, "w", newline="", encoding="utf-8") as f:
+                w = _csv.writer(f)
+                w.writerow(["type", "name", "team", "price", "races", "form", "season_mean", "last5", "sd", "form_per_million", "selected_pct", "player_id"])
+                w.writerow(["driver", "A", "T", 10, 3, 11, 11, 11, 1, 1, 5, "d1"])
+            out = os.path.join(tmp, "web.json")
+            with open(out, "w", encoding="utf-8") as f:
+                json.dump({"risk": {"lam": 0.6, "weekends": [8], "c": [0.0], "players": {}, "teams": []},
+                           "chips": {"base": {"x3_boost": 50}, "history": {"x3_boost": [50]}}}, f)
+            code = ew.main(["--baseline", baseline, "--events", events, "--players", os.path.join(tmp, "none.json"), "--out", out])
+            with open(out, encoding="utf-8") as f:
+                result = json.load(f)
+        self.assertEqual(code, 0)
+        self.assertTrue(result["risk"]["carried_over"])
+        self.assertTrue(result["chips"]["carried_over"])
+        self.assertEqual(result["chips"]["base"]["x3_boost"], 50)
+
+
+class PriceBlockTests(unittest.TestCase):
+    def test_expected_change_from_last_two_races_and_the_error_spread(self):
+        import csv as _csv
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            events = os.path.join(tmp, "events.csv")
+            with open(events, "w", newline="", encoding="utf-8") as f:
+                w = _csv.writer(f)
+                w.writerow(["player_id", "skill", "gameday_id", "session_type", "event", "value"])
+                for g, pts in ((1, 40), (2, 40), (3, 40)):
+                    w.writerow(["a", 1, g, "Race", "Total", pts])
+                    w.writerow(["b", 1, g, "Race", "Total", 2])
+            rows = [{"name": "A", "player_id": "a"}, {"name": "B", "player_id": "b"}]
+            players = [{"name": "A", "price": 30.0, "ep": {"blend": 40.0}}, {"name": "B", "price": 5.0, "ep": {"blend": 2.0}}]
+            out = ew.price_block(rows, players, events)
+        self.assertEqual(out["A"], {"expected_change": 0.3, "p_up": 1.0})   # ppm 1.33 for a big player
+        self.assertLess(out["B"]["expected_change"], 0.0)                    # 2 points on 5M is a fall
+
+    def test_sprint_weekend_scales_the_next_result(self):
+        import csv as _csv
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            events = os.path.join(tmp, "events.csv")
+            with open(events, "w", newline="", encoding="utf-8") as f:
+                w = _csv.writer(f)
+                w.writerow(["player_id", "skill", "gameday_id", "session_type", "event", "value"])
+                for g in (1, 2):
+                    w.writerow(["a", 1, g, "Race", "Total", 20])
+            rows = [{"name": "A", "player_id": "a"}]
+            players = [{"name": "A", "price": 30.0, "ep": {"blend": 20.0}}]
+            plain = ew.price_block(rows, players, events)["A"]["expected_change"]
+            sprint = ew.price_block(rows, players, events, sprint_ratio=2.0, sprint_next=True)["A"]["expected_change"]
+        # next result 20 -> avg 20, ppm 0.67, -0.1; scaled to 60 -> avg 33.3, ppm 1.11, +0.1
+        self.assertEqual(plain, -0.1)
+        self.assertEqual(sprint, 0.1)
+
+
 if __name__ == "__main__":
     unittest.main()
