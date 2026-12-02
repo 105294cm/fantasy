@@ -13,9 +13,10 @@
    "q1": null,
    "q2": null,
    "q3": null,
-   "reached_q2": false,
-   "reached_q3": false,
-   "no_time": true
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false,
+   "estimated": true
   },
   {
    "driver_id": "norris",
@@ -24,9 +25,10 @@
    "q1": null,
    "q2": null,
    "q3": null,
-   "reached_q2": false,
-   "reached_q3": false,
-   "no_time": true
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false,
+   "estimated": true
   },
   {
    "driver_id": "antonelli",
@@ -35,9 +37,10 @@
    "q1": null,
    "q2": null,
    "q3": null,
-   "reached_q2": false,
-   "reached_q3": false,
-   "no_time": true
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false,
+   "estimated": true
   },
   {
    "driver_id": "piastri",
@@ -46,9 +49,10 @@
    "q1": null,
    "q2": null,
    "q3": null,
-   "reached_q2": false,
-   "reached_q3": false,
-   "no_time": true
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false,
+   "estimated": true
   },
   {
    "driver_id": "russell",
@@ -57,9 +61,10 @@
    "q1": null,
    "q2": null,
    "q3": null,
-   "reached_q2": false,
-   "reached_q3": false,
-   "no_time": true
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false,
+   "estimated": true
   },
   {
    "driver_id": "sainz",
@@ -68,9 +73,10 @@
    "q1": null,
    "q2": null,
    "q3": null,
-   "reached_q2": false,
-   "reached_q3": false,
-   "no_time": true
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false,
+   "estimated": true
   },
   {
    "driver_id": "albon",
@@ -79,9 +85,10 @@
    "q1": null,
    "q2": null,
    "q3": null,
-   "reached_q2": false,
-   "reached_q3": false,
-   "no_time": true
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false,
+   "estimated": true
   },
   {
    "driver_id": "leclerc",
@@ -90,9 +97,10 @@
    "q1": null,
    "q2": null,
    "q3": null,
-   "reached_q2": false,
-   "reached_q3": false,
-   "no_time": true
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false,
+   "estimated": true
   },
   {
    "driver_id": "ocon",
@@ -101,9 +109,10 @@
    "q1": null,
    "q2": null,
    "q3": null,
-   "reached_q2": false,
-   "reached_q3": false,
-   "no_time": true
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false,
+   "estimated": true
   },
   {
    "driver_id": "tsunoda",
@@ -112,9 +121,10 @@
    "q1": null,
    "q2": null,
    "q3": null,
-   "reached_q2": false,
-   "reached_q3": false,
-   "no_time": true
+   "reached_q2": true,
+   "reached_q3": true,
+   "no_time": false,
+   "estimated": true
   },
   {
    "driver_id": "hadjar",
@@ -123,9 +133,10 @@
    "q1": null,
    "q2": null,
    "q3": null,
-   "reached_q2": false,
+   "reached_q2": true,
    "reached_q3": false,
-   "no_time": true
+   "no_time": false,
+   "estimated": true
   },
   {
    "driver_id": "hamilton",
@@ -134,9 +145,10 @@
    "q1": null,
    "q2": null,
    "q3": null,
-   "reached_q2": false,
+   "reached_q2": true,
    "reached_q3": false,
-   "no_time": true
+   "no_time": false,
+   "estimated": true
   },
   {
    "driver_id": "bortoleto",
@@ -145,9 +157,10 @@
    "q1": null,
    "q2": null,
    "q3": null,
-   "reached_q2": false,
+   "reached_q2": true,
    "reached_q3": false,
-   "no_time": true
+   "no_time": false,
+   "estimated": true
   },
   {
    "driver_id": "doohan",
@@ -156,9 +169,10 @@
    "q1": null,
    "q2": null,
    "q3": null,
-   "reached_q2": false,
+   "reached_q2": true,
    "reached_q3": false,
-   "no_time": true
+   "no_time": false,
+   "estimated": true
   },
   {
    "driver_id": "lawson",
@@ -167,9 +181,10 @@
    "q1": null,
    "q2": null,
    "q3": null,
-   "reached_q2": false,
+   "reached_q2": true,
    "reached_q3": false,
-   "no_time": true
+   "no_time": false,
+   "estimated": true
   },
   {
    "driver_id": "hulkenberg",
@@ -180,7 +195,8 @@
    "q3": null,
    "reached_q2": false,
    "reached_q3": false,
-   "no_time": true
+   "no_time": false,
+   "estimated": true
   },
   {
    "driver_id": "alonso",
@@ -191,7 +207,8 @@
    "q3": null,
    "reached_q2": false,
    "reached_q3": false,
-   "no_time": true
+   "no_time": false,
+   "estimated": true
   },
   {
    "driver_id": "gasly",
@@ -202,7 +219,8 @@
    "q3": null,
    "reached_q2": false,
    "reached_q3": false,
-   "no_time": true
+   "no_time": false,
+   "estimated": true
   },
   {
    "driver_id": "stroll",
@@ -213,7 +231,8 @@
    "q3": null,
    "reached_q2": false,
    "reached_q3": false,
-   "no_time": true
+   "no_time": false,
+   "estimated": true
   },
   {
    "driver_id": "bearman",
@@ -224,7 +243,8 @@
    "q3": null,
    "reached_q2": false,
    "reached_q3": false,
-   "no_time": true
+   "no_time": false,
+   "estimated": true
   }
  ],
  "sprint": [
@@ -903,5 +923,7 @@
   "results": "jolpica-f1",
   "pit_stops": "jolpica-f1 (pit lane time only)"
  },
- "notes": []
+ "notes": [
+  "qualifying_times_missing_positions_used_q2_q3_estimated"
+ ]
 }

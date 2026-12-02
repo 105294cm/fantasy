@@ -214,6 +214,18 @@
    "reached_q2": false,
    "reached_q3": false,
    "no_time": false
+  },
+  {
+   "driver_id": "bortoleto",
+   "constructor_id": "sauber",
+   "position": null,
+   "q1": null,
+   "q2": null,
+   "q3": null,
+   "reached_q2": false,
+   "reached_q3": false,
+   "no_time": true,
+   "added": true
   }
  ],
  "sprint": [
@@ -1044,5 +1056,7 @@
   "results": "jolpica-f1",
   "pit_stops": "jolpica-f1 (pit lane time only)"
  },
- "notes": []
+ "notes": [
+  "no_qualifying_row_treated_as_no_time: bortoleto"
+ ]
 }

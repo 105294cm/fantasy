@@ -4,8 +4,7 @@
 2025-04 Bahrain Grand Prix           quali 20 race 20 classified 18 pitlane 0 sprint - stops  42
 2025-05 Saudi Arabian Grand Prix     quali 20 race 20 classified 18 pitlane 0 sprint - stops  19
 2025-06 Miami Grand Prix             quali 20 race 20 classified 16 pitlane 0 sprint Y stops  18
-    WARNING: 20 of 20 drivers have no qualifying time
-    WARNING: 0 drivers reached Q3 (expected about 10)
+    WARNING: qualifying_times_missing_positions_used_q2_q3_estimated
 2025-07 Emilia Romagna Grand Prix    quali 20 race 20 classified 18 pitlane 0 sprint - stops  37
 2025-08 Monaco Grand Prix            quali 20 race 20 classified 18 pitlane 0 sprint - stops  40
 2025-09 Spanish Grand Prix           quali 20 race 19 classified 17 pitlane 0 sprint - stops  54
@@ -20,9 +19,10 @@
 2025-18 Singapore Grand Prix         quali 20 race 20 classified 20 pitlane 0 sprint - stops  23
 2025-19 United States Grand Prix     quali 20 race 20 classified 19 pitlane 0 sprint Y stops  21
 2025-20 Mexico City Grand Prix       quali 20 race 20 classified 17 pitlane 0 sprint - stops  27
-2025-21 São Paulo Grand Prix         quali 19 race 20 classified 17 pitlane 0 sprint Y stops  37
+2025-21 São Paulo Grand Prix         quali 20 race 20 classified 17 pitlane 0 sprint Y stops  37
+    WARNING: no_qualifying_row_treated_as_no_time: bortoleto
 2025-22 Las Vegas Grand Prix         quali 20 race 20 classified 15 pitlane 0 sprint - stops  23
 2025-23 Qatar Grand Prix             quali 20 race 20 classified 18 pitlane 0 sprint Y stops  41
 2025-24 Abu Dhabi Grand Prix         quali 20 race 20 classified 20 pitlane 0 sprint - stops  27
 
-24 races, 1 with warnings
+24 races, 2 with warnings

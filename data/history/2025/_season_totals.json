@@ -2,11 +2,11 @@
  "races": 24,
  "drivers": {
   "norris@mclaren": {
-   "total": 629,
-   "total_no_negative": 697,
+   "total": 643,
+   "total_no_negative": 706,
    "items": {
-    "qualifying.position": 184,
-    "qualifying.no_time_nc_dsq": -5,
+    "qualifying.position": 193,
+    "qualifying.no_time_nc_dsq": 0,
     "race.result": 394,
     "race.not_classified_dsq": -20,
     "race.positions_gained": 18,
@@ -25,11 +25,11 @@
    "constructor_id": "mclaren"
   },
   "piastri@mclaren": {
-   "total": 586,
-   "total_no_negative": 665,
+   "total": 598,
+   "total_no_negative": 672,
    "items": {
-    "qualifying.position": 184,
-    "qualifying.no_time_nc_dsq": -5,
+    "qualifying.position": 191,
+    "qualifying.no_time_nc_dsq": 0,
     "race.result": 381,
     "race.not_classified_dsq": -40,
     "race.positions_gained": 10,
@@ -48,11 +48,11 @@
    "constructor_id": "mclaren"
   },
   "max_verstappen@red_bull": {
-   "total": 609,
-   "total_no_negative": 661,
+   "total": 624,
+   "total_no_negative": 671,
    "items": {
-    "qualifying.position": 175,
-    "qualifying.no_time_nc_dsq": -5,
+    "qualifying.position": 185,
+    "qualifying.no_time_nc_dsq": 0,
     "race.result": 389,
     "race.not_classified_dsq": -20,
     "race.positions_gained": 25,
@@ -71,11 +71,11 @@
    "constructor_id": "red_bull"
   },
   "russell@mercedes": {
-   "total": 503,
-   "total_no_negative": 529,
+   "total": 514,
+   "total_no_negative": 535,
    "items": {
-    "qualifying.position": 156,
-    "qualifying.no_time_nc_dsq": -5,
+    "qualifying.position": 162,
+    "qualifying.no_time_nc_dsq": 0,
     "race.result": 289,
     "race.not_classified_dsq": 0,
     "race.positions_gained": 17,
@@ -117,11 +117,11 @@
    "constructor_id": "rb"
   },
   "albon@williams": {
-   "total": 71,
-   "total_no_negative": 172,
+   "total": 80,
+   "total_no_negative": 176,
    "items": {
-    "qualifying.position": 20,
-    "qualifying.no_time_nc_dsq": -10,
+    "qualifying.position": 24,
+    "qualifying.no_time_nc_dsq": -5,
     "race.result": 70,
     "race.not_classified_dsq": -80,
     "race.positions_gained": 66,
@@ -140,11 +140,11 @@
    "constructor_id": "williams"
   },
   "leclerc@ferrari": {
-   "total": 319,
-   "total_no_negative": 414,
+   "total": 327,
+   "total_no_negative": 417,
    "items": {
-    "qualifying.position": 130,
-    "qualifying.no_time_nc_dsq": -5,
+    "qualifying.position": 133,
+    "qualifying.no_time_nc_dsq": 0,
     "race.result": 225,
     "race.not_classified_dsq": -60,
     "race.positions_gained": 24,
@@ -163,11 +163,11 @@
    "constructor_id": "ferrari"
   },
   "hamilton@ferrari": {
-   "total": 259,
+   "total": 264,
    "total_no_negative": 335,
    "items": {
     "qualifying.position": 79,
-    "qualifying.no_time_nc_dsq": -5,
+    "qualifying.no_time_nc_dsq": 0,
     "race.result": 135,
     "race.not_classified_dsq": -60,
     "race.positions_gained": 64,
@@ -186,11 +186,11 @@
    "constructor_id": "ferrari"
   },
   "gasly@alpine": {
-   "total": -19,
+   "total": -14,
    "total_no_negative": 91,
    "items": {
     "qualifying.position": 21,
-    "qualifying.no_time_nc_dsq": -5,
+    "qualifying.no_time_nc_dsq": 0,
     "race.result": 20,
     "race.not_classified_dsq": -60,
     "race.positions_gained": 24,
@@ -209,11 +209,11 @@
    "constructor_id": "alpine"
   },
   "sainz@williams": {
-   "total": 20,
-   "total_no_negative": 149,
+   "total": 30,
+   "total_no_negative": 154,
    "items": {
-    "qualifying.position": 43,
-    "qualifying.no_time_nc_dsq": -10,
+    "qualifying.position": 48,
+    "qualifying.no_time_nc_dsq": -5,
     "race.result": 54,
     "race.not_classified_dsq": -80,
     "race.positions_gained": 32,
@@ -232,11 +232,11 @@
    "constructor_id": "williams"
   },
   "hadjar@rb": {
-   "total": 24,
+   "total": 29,
    "total_no_negative": 133,
    "items": {
     "qualifying.position": 54,
-    "qualifying.no_time_nc_dsq": -10,
+    "qualifying.no_time_nc_dsq": -5,
     "race.result": 50,
     "race.not_classified_dsq": -40,
     "race.positions_gained": 23,
@@ -255,11 +255,11 @@
    "constructor_id": "rb"
   },
   "alonso@aston_martin": {
-   "total": -34,
+   "total": -29,
    "total_no_negative": 117,
    "items": {
     "qualifying.position": 41,
-    "qualifying.no_time_nc_dsq": -5,
+    "qualifying.no_time_nc_dsq": 0,
     "race.result": 51,
     "race.not_classified_dsq": -100,
     "race.positions_gained": 19,
@@ -278,11 +278,11 @@
    "constructor_id": "aston_martin"
   },
   "stroll@aston_martin": {
-   "total": 62,
+   "total": 67,
    "total_no_negative": 121,
    "items": {
     "qualifying.position": 8,
-    "qualifying.no_time_nc_dsq": -10,
+    "qualifying.no_time_nc_dsq": -5,
     "race.result": 29,
     "race.not_classified_dsq": -20,
     "race.positions_gained": 66,
@@ -301,11 +301,11 @@
    "constructor_id": "aston_martin"
   },
   "doohan@alpine": {
-   "total": -42,
+   "total": -37,
    "total_no_negative": 10,
    "items": {
     "qualifying.position": 0,
-    "qualifying.no_time_nc_dsq": -5,
+    "qualifying.no_time_nc_dsq": 0,
     "race.result": 0,
     "race.not_classified_dsq": -40,
     "race.positions_gained": 9,
@@ -347,11 +347,11 @@
    "constructor_id": "sauber"
   },
   "antonelli@mercedes": {
-   "total": 184,
-   "total_no_negative": 304,
+   "total": 197,
+   "total_no_negative": 312,
    "items": {
-    "qualifying.position": 81,
-    "qualifying.no_time_nc_dsq": -5,
+    "qualifying.position": 89,
+    "qualifying.no_time_nc_dsq": 0,
     "race.result": 135,
     "race.not_classified_dsq": -80,
     "race.positions_gained": 37,
@@ -370,11 +370,11 @@
    "constructor_id": "mercedes"
   },
   "hulkenberg@sauber": {
-   "total": 26,
+   "total": 31,
    "total_no_negative": 143,
    "items": {
     "qualifying.position": 1,
-    "qualifying.no_time_nc_dsq": -5,
+    "qualifying.no_time_nc_dsq": 0,
     "race.result": 51,
     "race.not_classified_dsq": -80,
     "race.positions_gained": 88,
@@ -416,11 +416,11 @@
    "constructor_id": "red_bull"
   },
   "ocon@haas": {
-   "total": 75,
-   "total_no_negative": 123,
+   "total": 82,
+   "total_no_negative": 125,
    "items": {
-    "qualifying.position": 6,
-    "qualifying.no_time_nc_dsq": -10,
+    "qualifying.position": 8,
+    "qualifying.no_time_nc_dsq": -5,
     "race.result": 34,
     "race.not_classified_dsq": -20,
     "race.positions_gained": 70,
@@ -439,11 +439,11 @@
    "constructor_id": "haas"
   },
   "bearman@haas": {
-   "total": 63,
+   "total": 68,
    "total_no_negative": 142,
    "items": {
     "qualifying.position": 13,
-    "qualifying.no_time_nc_dsq": -10,
+    "qualifying.no_time_nc_dsq": -5,
     "race.result": 39,
     "race.not_classified_dsq": -60,
     "race.positions_gained": 79,
@@ -462,11 +462,11 @@
    "constructor_id": "haas"
   },
   "lawson@rb": {
-   "total": -16,
+   "total": -11,
    "total_no_negative": 95,
    "items": {
     "qualifying.position": 31,
-    "qualifying.no_time_nc_dsq": -5,
+    "qualifying.no_time_nc_dsq": 0,
     "race.result": 38,
     "race.not_classified_dsq": -80,
     "race.positions_gained": 15,
@@ -485,11 +485,11 @@
    "constructor_id": "rb"
   },
   "tsunoda@red_bull": {
-   "total": 76,
-   "total_no_negative": 130,
+   "total": 82,
+   "total_no_negative": 131,
    "items": {
-    "qualifying.position": 15,
-    "qualifying.no_time_nc_dsq": -10,
+    "qualifying.position": 16,
+    "qualifying.no_time_nc_dsq": -5,
     "race.result": 21,
     "race.not_classified_dsq": -20,
     "race.positions_gained": 53,
@@ -533,12 +533,12 @@
  },
  "constructors": {
   "mclaren": {
-   "total": 1394,
-   "total_no_negative": 1582,
+   "total": 1431,
+   "total_no_negative": 1608,
    "items": {
-    "qualifying.q2_q3_bonus": 220,
-    "qualifying.drivers.position": 368,
-    "qualifying.drivers.no_time_nc_dsq": -10,
+    "qualifying.q2_q3_bonus": 230,
+    "qualifying.drivers.position": 384,
+    "qualifying.drivers.no_time_nc_dsq": 0,
     "race.drivers.result": 775,
     "race.drivers.not_classified_dsq": -60,
     "race.drivers.positions_gained": 28,
@@ -551,17 +551,16 @@
     "sprint.drivers.positions_lost": -3,
     "sprint.drivers.overtakes": 0,
     "sprint.drivers.fastest_lap": 10,
-    "qualifying.neither_q2": -1,
     "race.dsq_per_driver": -40
    }
   },
   "red_bull": {
-   "total": 811,
-   "total_no_negative": 939,
+   "total": 843,
+   "total_no_negative": 960,
    "items": {
-    "qualifying.q2_q3_bonus": 135,
-    "qualifying.drivers.position": 190,
-    "qualifying.drivers.no_time_nc_dsq": -15,
+    "qualifying.q2_q3_bonus": 145,
+    "qualifying.drivers.position": 201,
+    "qualifying.drivers.no_time_nc_dsq": -5,
     "race.drivers.result": 410,
     "race.drivers.not_classified_dsq": -60,
     "race.drivers.positions_gained": 86,
@@ -574,16 +573,16 @@
     "sprint.drivers.positions_lost": -11,
     "sprint.drivers.overtakes": 0,
     "sprint.drivers.fastest_lap": 5,
-    "qualifying.neither_q2": -2
+    "qualifying.neither_q2": -1
    }
   },
   "mercedes": {
-   "total": 870,
-   "total_no_negative": 1018,
+   "total": 905,
+   "total_no_negative": 1042,
    "items": {
-    "qualifying.q2_q3_bonus": 185,
-    "qualifying.drivers.position": 237,
-    "qualifying.drivers.no_time_nc_dsq": -10,
+    "qualifying.q2_q3_bonus": 195,
+    "qualifying.drivers.position": 251,
+    "qualifying.drivers.no_time_nc_dsq": 0,
     "race.drivers.result": 424,
     "race.drivers.not_classified_dsq": -80,
     "race.drivers.positions_gained": 54,
@@ -596,16 +595,16 @@
     "sprint.drivers.positions_lost": -6,
     "sprint.drivers.overtakes": 0,
     "sprint.drivers.fastest_lap": 0,
-    "qualifying.neither_q2": -2
+    "qualifying.neither_q2": -1
    }
   },
   "rb": {
-   "total": 141,
-   "total_no_negative": 377,
+   "total": 155,
+   "total_no_negative": 380,
    "items": {
-    "qualifying.q2_q3_bonus": 136,
+    "qualifying.q2_q3_bonus": 139,
     "qualifying.drivers.position": 93,
-    "qualifying.drivers.no_time_nc_dsq": -15,
+    "qualifying.drivers.no_time_nc_dsq": -5,
     "race.drivers.result": 88,
     "race.drivers.not_classified_dsq": -120,
     "race.drivers.positions_gained": 38,
@@ -618,16 +617,16 @@
     "sprint.drivers.positions_lost": -2,
     "sprint.drivers.overtakes": 0,
     "sprint.drivers.fastest_lap": 0,
-    "qualifying.neither_q2": -2
+    "qualifying.neither_q2": -1
    }
   },
   "williams": {
-   "total": 187,
-   "total_no_negative": 419,
+   "total": 217,
+   "total_no_negative": 438,
    "items": {
-    "qualifying.q2_q3_bonus": 98,
-    "qualifying.drivers.position": 63,
-    "qualifying.drivers.no_time_nc_dsq": -20,
+    "qualifying.q2_q3_bonus": 108,
+    "qualifying.drivers.position": 72,
+    "qualifying.drivers.no_time_nc_dsq": -10,
     "race.drivers.result": 124,
     "race.drivers.not_classified_dsq": -160,
     "race.drivers.positions_gained": 98,
@@ -640,16 +639,16 @@
     "sprint.drivers.positions_lost": -14,
     "sprint.drivers.overtakes": 0,
     "sprint.drivers.fastest_lap": 0,
-    "qualifying.neither_q2": -2
+    "qualifying.neither_q2": -1
    }
   },
   "ferrari": {
-   "total": 723,
-   "total_no_negative": 935,
+   "total": 742,
+   "total_no_negative": 943,
    "items": {
-    "qualifying.q2_q3_bonus": 186,
-    "qualifying.drivers.position": 209,
-    "qualifying.drivers.no_time_nc_dsq": -10,
+    "qualifying.q2_q3_bonus": 191,
+    "qualifying.drivers.position": 212,
+    "qualifying.drivers.no_time_nc_dsq": 0,
     "race.drivers.result": 360,
     "race.drivers.not_classified_dsq": -120,
     "race.drivers.positions_gained": 88,
@@ -662,24 +661,23 @@
     "sprint.drivers.positions_gained": 24,
     "sprint.drivers.positions_lost": -5,
     "sprint.drivers.overtakes": 0,
-    "sprint.drivers.fastest_lap": 10,
-    "qualifying.neither_q2": -1
+    "sprint.drivers.fastest_lap": 10
    }
   },
   "alpine": {
-   "total": -50,
-   "total_no_negative": 187,
+   "total": -38,
+   "total_no_negative": 188,
    "items": {
-    "qualifying.q2_q3_bonus": 58,
+    "qualifying.q2_q3_bonus": 59,
     "qualifying.drivers.position": 21,
-    "qualifying.drivers.no_time_nc_dsq": -10,
+    "qualifying.drivers.no_time_nc_dsq": 0,
     "race.drivers.result": 20,
     "race.drivers.not_classified_dsq": -120,
     "race.drivers.positions_gained": 57,
     "race.drivers.positions_lost": -55,
     "race.drivers.overtakes": 0,
     "race.drivers.fastest_lap": 0,
-    "qualifying.neither_q2": -8,
+    "qualifying.neither_q2": -7,
     "race.dsq_per_driver": -20,
     "sprint.drivers.result": 2,
     "sprint.drivers.not_classified_dsq": -20,
@@ -690,12 +688,12 @@
    }
   },
   "aston_martin": {
-   "total": 118,
+   "total": 128,
    "total_no_negative": 330,
    "items": {
     "qualifying.q2_q3_bonus": 92,
     "qualifying.drivers.position": 49,
-    "qualifying.drivers.no_time_nc_dsq": -15,
+    "qualifying.drivers.no_time_nc_dsq": -5,
     "race.drivers.result": 80,
     "race.drivers.not_classified_dsq": -120,
     "race.drivers.positions_gained": 85,
@@ -712,12 +710,12 @@
    }
   },
   "sauber": {
-   "total": -10,
-   "total_no_negative": 263,
+   "total": -3,
+   "total_no_negative": 264,
    "items": {
-    "qualifying.q2_q3_bonus": 45,
+    "qualifying.q2_q3_bonus": 46,
     "qualifying.drivers.position": 16,
-    "qualifying.drivers.no_time_nc_dsq": -10,
+    "qualifying.drivers.no_time_nc_dsq": -5,
     "race.drivers.result": 70,
     "race.drivers.not_classified_dsq": -180,
     "race.drivers.positions_gained": 114,
@@ -730,24 +728,24 @@
     "sprint.drivers.positions_lost": -25,
     "sprint.drivers.overtakes": 0,
     "sprint.drivers.fastest_lap": 0,
-    "qualifying.neither_q2": -5,
+    "qualifying.neither_q2": -4,
     "race.dsq_per_driver": -20
    }
   },
   "haas": {
-   "total": 190,
-   "total_no_negative": 323,
+   "total": 208,
+   "total_no_negative": 330,
    "items": {
-    "qualifying.neither_q2": -6,
-    "qualifying.drivers.position": 19,
-    "qualifying.drivers.no_time_nc_dsq": -20,
+    "qualifying.neither_q2": -5,
+    "qualifying.drivers.position": 21,
+    "qualifying.drivers.no_time_nc_dsq": -10,
     "race.drivers.result": 73,
     "race.drivers.not_classified_dsq": -80,
     "race.drivers.positions_gained": 149,
     "race.drivers.positions_lost": -14,
     "race.drivers.overtakes": 0,
     "race.drivers.fastest_lap": 0,
-    "qualifying.q2_q3_bonus": 58,
+    "qualifying.q2_q3_bonus": 63,
     "sprint.drivers.result": 6,
     "sprint.drivers.not_classified_dsq": -10,
     "sprint.drivers.positions_gained": 18,
