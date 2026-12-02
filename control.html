@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F1 Fantasy 控制面板</title>
+<style>
+  :root { --bg:#f6f6f7; --card:#fff; --text:#1d1d1f; --muted:#666; --line:#dcdcde; --accent:#d90429; --ok:#1a7f37; --warn:#b26a00; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16171a; --card:#1f2024; --text:#ececee; --muted:#9a9aa2; --line:#33353b; --accent:#ff4d6d; --ok:#4ac26b; --warn:#e0a84a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,"Noto Sans TC",sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 22px; margin: 8px 0 4px; }
+  h2 { font-size: 17px; margin: 0 0 10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; margin:12px 0; }
+  .muted { color:var(--muted); font-size:13px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:6px 0 2px; }
+  input, select, textarea, button { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:6px 8px; }
+  input[type=text], input[type=password], input[type=number], select { width:100%; }
+  button { cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:8px 12px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th, td { text-align:left; padding:5px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  .ok { color:var(--ok); } .warn { color:var(--warn); } .bad { color:var(--accent); }
+  .tag { display:inline-block; padding:1px 7px; border-radius:10px; border:1px solid var(--line); font-size:12px; margin:1px 2px; }
+  #log { font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace; white-space:pre-wrap; max-height:180px; overflow:auto; background:var(--bg); border-radius:6px; padding:8px; }
+  details { margin-top:8px; } summary { cursor:pointer; color:var(--muted); }
+  .scroll { overflow-x:auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>F1 Fantasy 控制面板</h1>
+  <div class="muted">在這裡改陣容、處罰和手動調整，存到 repo，並觸發重新計算換人建議。這個頁面只是遙控器：真正的換人要自己去遊戲裡操作。</div>
+
+  <section class="card" id="connect">
+    <h2>1. 連線</h2>
+    <div class="grid">
+      <div><label for="owner">GitHub 帳號</label><input type="text" id="owner" value="105294cm"></div>
+      <div><label for="repo">Repo 名稱</label><input type="text" id="repo" value="fantasy"></div>
+      <div><label for="token">存取權杖（token）</label><input type="password" id="token" placeholder="github_pat_..." autocomplete="off"></div>
+    </div>
+    <div class="row">
+      <label style="margin:0"><input type="checkbox" id="remember"> 記住在這個瀏覽器（只存在本機，不要在共用電腦上勾）</label>
+    </div>
+    <div class="row">
+      <button id="btnTest">測試連線</button>
+      <button id="btnLoad" class="primary">載入資料</button>
+      <span id="connState" class="muted"></span>
+    </div>
+    <details>
+      <summary>怎麼取得 token（只做一次）</summary>
+      <ol class="muted">
+        <li>GitHub 右上角頭像 → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token。</li>
+        <li>Repository access 選 <b>Only select repositories</b>，只選這一個 repo。</li>
+        <li>Permissions 設定：<b>Contents: Read and write</b>、<b>Actions: Read and write</b>（Metadata 會自動是唯讀）。</li>
+        <li>Expiration 建議選 30 天，過期再產生一個。</li>
+        <li>把產生的 token 貼到上面。token 等於這個 repo 的寫入權限，不要貼到別處，也不要寫進 repo。</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>2. 陣容與預算</h2>
+    <div class="grid" id="driverSelects"></div>
+    <div class="grid" id="constructorSelects" style="margin-top:8px"></div>
+    <div class="grid" style="margin-top:8px">
+      <div><label for="budget">預算上限 (M)</label><input type="number" step="0.1" id="budget"></div>
+      <div><label for="free">這站免費換人次數</label>
+        <select id="free"><option>0</option><option>1</option><option>2</option><option>3</option></select></div>
+      <div><label for="penaltyPts">超額換人每次扣分</label><input type="number" step="1" id="penaltyPts"></div>
+      <div><label for="maxTransfers">最多考慮換幾人</label><input type="number" step="1" min="0" max="4" id="maxTransfers"></div>
+    </div>
+    <div id="costInfo" class="row"></div>
+    <div class="muted">每站結束後，記得更新這裡：陣容（你實際換的人）、預算（團隊總值加現金）、免費換人次數（這站有沒有用滿：用滿下一站是 2 次，沒用滿是 3 次）。</div>
+  </section>
+
+  <section class="card">
+    <h2>3. 發車處罰</h2>
+    <div class="muted">被罰退的前段車手，預期得分反而會增加（位置增益與超車分）。每一筆會自動換算成車手與車隊的調整值。</div>
+    <div class="row">
+      <select id="penPlayer" style="max-width:260px"></select>
+      <input type="number" id="penPlaces" min="1" max="30" value="10" style="width:90px"> 格
+      <label style="margin:0"><input type="checkbox" id="penPit"> 維修區起跑</label>
+      <button id="btnAddPen">加入</button>
+      <button id="btnClearPen">全部清除</button>
+    </div>
+    <div id="penList" class="row"></div>
+  </section>
+
+  <section class="card">
+    <h2>4. 手動調整</h2>
+    <div class="muted">自己掌握的消息（傷病、升級、練習賽觀察）。加分或扣分會套用到所有預期得分估法。每站結束後記得清掉不再適用的。</div>
+    <div class="row">
+      <select id="adjName" style="max-width:260px"></select>
+      <input type="number" id="adjDelta" step="0.5" placeholder="±分數" style="width:110px">
+      <input type="text" id="adjReason" placeholder="理由" style="flex:1; min-width:160px">
+      <button id="btnAddAdj">加入</button>
+    </div>
+    <div class="scroll"><table id="adjTable"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>5. 儲存與重新計算</h2>
+    <div class="row">
+      <button id="btnSave">只儲存設定</button>
+      <button id="btnSaveRun" class="primary">儲存並重新計算</button>
+      <button id="btnRefresh">重新整理結果</button>
+      <span id="runState" class="muted"></span>
+    </div>
+    <div class="muted">重新計算會啟動 weekend 流程（大約一兩分鐘），完成後這裡會自動更新。自動流程在練習賽結束後也會自己跑，用的是儲存在 repo 裡的這些設定。</div>
+    <div id="log" style="margin-top:8px"></div>
+  </section>
+
+  <section class="card">
+    <h2>6. 換人建議</h2>
+    <div id="results" class="muted">按「載入資料」。</div>
+  </section>
+</main>
+
+<script id="logic">
+// Pure logic, no DOM. Tested with node.
+(function (root) {
+  "use strict";
+
+  const PATHS = {
+    lineup: "config/my_lineup.json",
+    adjustments: "config/adjustments.json",
+    penalties: "config/penalties.json",
+    options: "data/predictions/lineup_options.json",
+    baselines: ["data/predictions/baseline_latest.csv", "data/predictions/baseline_gameday23.csv"],
+    workflow: "weekend.yml",
+  };
+
+  function parseCsv(text) {
+    const rows = []; let row = [], field = "", inQ = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (inQ) {
+        if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else inQ = false; } else field += c;
+      } else if (c === '"') inQ = true;
+      else if (c === ",") { row.push(field); field = ""; }
+      else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+      else if (c !== "\r") field += c;
+    }
+    if (field !== "" || row.length) { row.push(field); rows.push(row); }
+    const head = rows.shift() || [];
+    return rows.filter(r => r.length === head.length).map(r => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+  }
+
+  function toB64(str) {
+    const bytes = new TextEncoder().encode(str); let bin = "";
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return btoa(bin);
+  }
+  function fromB64(b64) {
+    const bin = atob(String(b64).replace(/\s/g, ""));
+    return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+  }
+
+  const priceMap = rows => Object.fromEntries(rows.map(r => [r.name, parseFloat(r.price)]));
+  const typeMap = rows => Object.fromEntries(rows.map(r => [r.name, r.type]));
+
+  function squadCost(lineup, prices) {
+    return [...lineup.drivers, ...lineup.constructors].reduce((s, n) => s + (prices[n] || 0), 0);
+  }
+
+  function normalizeLineup(raw) {
+    const l = Object.assign({ drivers: [], constructors: [], budget: 100, free_transfers: 2, transfer_penalty: 10,
+                              max_transfers: 3, min_races: 8, exclude: [] }, raw || {});
+    return l;
+  }
+
+  function validateLineup(lineup, rows) {
+    const errors = [], warnings = [];
+    const types = typeMap(rows), prices = priceMap(rows);
+    const uniq = a => new Set(a).size === a.length;
+    if (lineup.drivers.length !== 5 || !uniq(lineup.drivers) || lineup.drivers.some(n => types[n] !== "driver"))
+      errors.push("需要 5 位不重複的車手");
+    if (lineup.constructors.length !== 2 || !uniq(lineup.constructors) || lineup.constructors.some(n => types[n] !== "constructor"))
+      errors.push("需要 2 支不重複的車隊");
+    if (!(lineup.budget > 0)) errors.push("預算必須大於 0");
+    if (!Number.isInteger(lineup.free_transfers) || lineup.free_transfers < 0 || lineup.free_transfers > 3)
+      errors.push("免費換人次數必須是 0 到 3");
+    const cost = squadCost(lineup, prices);
+    if (cost > lineup.budget + 1e-9) warnings.push(`總價 ${cost.toFixed(1)}M 超過預算 ${lineup.budget}M`);
+    return { errors, warnings, cost, cashLeft: lineup.budget - cost };
+  }
+
+  function resultingLineup(lineup, option, types) {
+    const out = new Set(option.out);
+    const drivers = lineup.drivers.filter(n => !out.has(n)).concat(option.in.filter(n => types[n] === "driver"));
+    const constructors = lineup.constructors.filter(n => !out.has(n)).concat(option.in.filter(n => types[n] === "constructor"));
+    return { drivers, constructors };
+  }
+
+  function penaltyLine(name, places, pit) { return `${name}=${pit ? "pit" : parseInt(places, 10)}`; }
+  function parsePenaltyLine(line) {
+    const i = line.lastIndexOf("=");
+    return i < 0 ? { name: line.trim(), value: "" } : { name: line.slice(0, i).trim(), value: line.slice(i + 1).trim() };
+  }
+
+  async function apiError(res) {
+    let msg = res.statusText || "";
+    try { const j = await res.json(); if (j && j.message) msg = j.message; } catch (e) { /* no body */ }
+    return new Error(`GitHub ${res.status}: ${msg}`);
+  }
+
+  function makeApi({ owner, repo, token, fetchFn }) {
+    const base = `https://api.github.com/repos/${owner}/${repo}`;
+    const headers = json => {
+      const h = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+      if (token) h.Authorization = `Bearer ${token}`;
+      if (json) h["Content-Type"] = "application/json";
+      return h;
+    };
+    const call = (method, url, body) => fetchFn(url, {
+      method, headers: headers(!!body), body: body ? JSON.stringify(body) : undefined, cache: "no-store" });
+
+    return {
+      async info() {
+        const res = await call("GET", base);
+        if (!res.ok) throw await apiError(res);
+        return res.json();
+      },
+      async getFile(path, branch) {
+        const res = await call("GET", `${base}/contents/${path}${branch ? `?ref=${encodeURIComponent(branch)}` : ""}`);
+        if (res.status === 404) return null;
+        if (!res.ok) throw await apiError(res);
+        const j = await res.json();
+        if (j.content === undefined || j.encoding !== "base64") throw new Error(`${path}: 檔案太大或格式不支援`);
+        return { text: fromB64(j.content), sha: j.sha };
+      },
+      async putFile(path, text, message, sha, branch) {
+        const body = { message, content: toB64(text) };
+        if (sha) body.sha = sha;
+        if (branch) body.branch = branch;
+        const res = await call("PUT", `${base}/contents/${path}`, body);
+        if (!res.ok) throw await apiError(res);
+        return (await res.json()).content.sha;
+      },
+      async dispatch(workflow, ref, inputs) {
+        const res = await call("POST", `${base}/actions/workflows/${workflow}/dispatches`, { ref, inputs: inputs || {} });
+        if (res.status !== 204 && !res.ok) throw await apiError(res);
+      },
+      async runs(workflow) {
+        const res = await call("GET", `${base}/actions/workflows/${workflow}/runs?per_page=3`);
+        if (!res.ok) throw await apiError(res);
+        return (await res.json()).workflow_runs || [];
+      },
+    };
+  }
+
+  root.Logic = { PATHS, parseCsv, toB64, fromB64, priceMap, typeMap, squadCost, normalizeLineup, validateLineup,
+                 resultingLineup, penaltyLine, parsePenaltyLine, makeApi };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+
+<script id="app">
+(function () {
+  "use strict";
+  if (typeof document === "undefined") return;
+  const L = window.Logic;
+  const $ = id => document.getElementById(id);
+  const state = { api: null, branch: "main", rows: [], lineupRaw: null, lineup: null, penalties: [], adjustments: [],
+                  shas: {}, loaded: {}, options: null };
+
+  function el(tag, props, ...kids) {
+    const e = document.createElement(tag);
+    Object.entries(props || {}).forEach(([k, v]) => { if (k === "class") e.className = v; else e[k] = v; });
+    kids.flat().forEach(k => e.append(k && k.nodeType ? k : document.createTextNode(k == null ? "" : String(k))));
+    return e;
+  }
+  function log(msg, cls) {
+    const line = `${new Date().toLocaleTimeString()}  ${msg}\n`;
+    const box = $("log"); box.append(el("span", { class: cls || "" }, line)); box.scrollTop = box.scrollHeight;
+  }
+
+  // ---- settings kept in this browser only
+  function loadSettings() {
+    try {
+      const s = JSON.parse(localStorage.getItem("f1ctl") || "{}");
+      if (s.owner) $("owner").value = s.owner;
+      if (s.repo) $("repo").value = s.repo;
+      if (s.token) { $("token").value = s.token; $("remember").checked = true; }
+    } catch (e) { /* ignore */ }
+  }
+  function saveSettings() {
+    const s = { owner: $("owner").value.trim(), repo: $("repo").value.trim() };
+    if ($("remember").checked) s.token = $("token").value.trim();
+    localStorage.setItem("f1ctl", JSON.stringify(s));
+  }
+  function makeApi() {
+    return L.makeApi({ owner: $("owner").value.trim(), repo: $("repo").value.trim(),
+                       token: $("token").value.trim(), fetchFn: (u, o) => fetch(u, o) });
+  }
+
+  // ---- lineup form
+  function fillOptions(select, rows, type, selected) {
+    select.innerHTML = "";
+    rows.filter(r => r.type === type).sort((a, b) => parseFloat(b.price) - parseFloat(a.price)).forEach(r => {
+      const o = el("option", { value: r.name }, `${r.name}  (${r.price}M)`);
+      if (r.name === selected) o.selected = true;
+      select.append(o);
+    });
+  }
+  function buildSelects() {
+    const d = $("driverSelects"), c = $("constructorSelects");
+    d.innerHTML = ""; c.innerHTML = "";
+    for (let i = 0; i < 5; i++) { const s = el("select", { id: `d${i}` }); d.append(el("div", {}, el("label", {}, `車手 ${i + 1}`), s)); s.onchange = refreshCost; }
+    for (let i = 0; i < 2; i++) { const s = el("select", { id: `c${i}` }); c.append(el("div", {}, el("label", {}, `車隊 ${i + 1}`), s)); s.onchange = refreshCost; }
+  }
+  function showLineup(lineup) {
+    for (let i = 0; i < 5; i++) fillOptions($(`d${i}`), state.rows, "driver", lineup.drivers[i]);
+    for (let i = 0; i < 2; i++) fillOptions($(`c${i}`), state.rows, "constructor", lineup.constructors[i]);
+    $("budget").value = lineup.budget; $("free").value = String(lineup.free_transfers);
+    $("penaltyPts").value = lineup.transfer_penalty; $("maxTransfers").value = lineup.max_transfers;
+    refreshCost();
+  }
+  function readLineup() {
+    return Object.assign({}, state.lineupRaw || {}, {
+      drivers: [0, 1, 2, 3, 4].map(i => $(`d${i}`).value),
+      constructors: [0, 1].map(i => $(`c${i}`).value),
+      budget: parseFloat($("budget").value), free_transfers: parseInt($("free").value, 10),
+      transfer_penalty: parseFloat($("penaltyPts").value), max_transfers: parseInt($("maxTransfers").value, 10),
+    });
+  }
+  function refreshCost() {
+    if (!state.rows.length) return;
+    const v = L.validateLineup(readLineup(), state.rows);
+    const box = $("costInfo"); box.innerHTML = "";
+    box.append(el("span", {}, `總價 ${v.cost.toFixed(1)}M，剩餘現金 `), el("b", { class: v.cashLeft < -1e-9 ? "bad" : "ok" }, `${v.cashLeft.toFixed(1)}M`));
+    v.errors.forEach(e => box.append(el("span", { class: "bad tag" }, e)));
+    v.warnings.forEach(e => box.append(el("span", { class: "warn tag" }, e)));
+  }
+
+  // ---- penalties and adjustments
+  function playerOptions(select, rows, types) {
+    select.innerHTML = "";
+    rows.filter(r => types.includes(r.type)).sort((a, b) => a.name.localeCompare(b.name)).forEach(r => select.append(el("option", { value: r.name }, r.name)));
+  }
+  function renderPenalties() {
+    const box = $("penList"); box.innerHTML = "";
+    if (!state.penalties.length) box.append(el("span", { class: "muted" }, "目前沒有處罰"));
+    state.penalties.forEach((line, i) => {
+      const p = L.parsePenaltyLine(line);
+      box.append(el("span", { class: "tag" }, `${p.name}：${p.value === "pit" ? "維修區起跑" : `${p.value} 格`} `,
+        el("a", { href: "#", onclick: e => { e.preventDefault(); state.penalties.splice(i, 1); renderPenalties(); } }, "✕")));
+    });
+  }
+  function renderAdjustments() {
+    const t = $("adjTable"); t.innerHTML = "";
+    t.append(el("tr", {}, el("th", {}, "對象"), el("th", {}, "調整"), el("th", {}, "理由"), el("th", {}, "")));
+    state.adjustments.forEach((a, i) => t.append(el("tr", {}, el("td", {}, a.name),
+      el("td", { class: a.delta >= 0 ? "ok" : "bad" }, (a.delta >= 0 ? "+" : "") + a.delta), el("td", {}, a.reason || ""),
+      el("td", {}, el("a", { href: "#", onclick: e => { e.preventDefault(); state.adjustments.splice(i, 1); renderAdjustments(); } }, "移除")))));
+    if (!state.adjustments.length) t.append(el("tr", {}, el("td", { colSpan: 4, class: "muted" }, "目前沒有手動調整")));
+  }
+
+  // ---- results
+  function optionTable(title, opts, key) {
+    const sorted = opts.slice().sort(key).slice(0, 6);
+    const t = el("table", {});
+    t.append(el("tr", {}, ["平均增益", "最差增益", "換人", "換出", "換入", "總價", "加倍", ""].map(h => el("th", {}, h))));
+    sorted.forEach(o => t.append(el("tr", {},
+      el("td", { class: o.mean_gain >= 0 ? "ok" : "bad" }, (o.mean_gain >= 0 ? "+" : "") + o.mean_gain.toFixed(1)),
+      el("td", { class: o.min_gain >= 0 ? "ok" : "bad" }, (o.min_gain >= 0 ? "+" : "") + o.min_gain.toFixed(1)),
+      el("td", {}, o.transfers), el("td", {}, o.out.join("、") || "-"), el("td", {}, o.in.join("、") || "-"),
+      el("td", {}, o.cost), el("td", {}, o.boost),
+      el("td", {}, el("a", { href: "#", onclick: e => { e.preventDefault(); applyOption(o); } }, "套用到表單")))));
+    return el("div", {}, el("h3", { style: "font-size:15px;margin:12px 0 4px" }, title), el("div", { class: "scroll" }, t));
+  }
+  function applyOption(o) {
+    const base = state.lineup, types = L.typeMap(state.rows);
+    const res = L.resultingLineup(base, o, types);
+    showLineup(Object.assign({}, readLineup(), res));
+    log(`已把「換出 ${o.out.join("、") || "無"} / 換入 ${o.in.join("、") || "無"}」套用到表單，還沒有儲存。` +
+        `換了 ${o.transfers} 人，免費 ${base.free_transfers} 次，下一站免費換人建議填 ${o.transfers >= base.free_transfers ? 2 : 3}。`);
+  }
+  function renderResults() {
+    const box = $("results"); box.innerHTML = "";
+    const r = state.options;
+    if (!r) { box.append(el("span", { class: "muted" }, "還沒有結果。按「儲存並重新計算」，或等練習賽結束後自動產生。")); return; }
+    const cur = r.current;
+    box.append(el("div", {}, `目前陣容總價 ${cur.cost}M，剩餘現金 ${cur.cash_left}M，加倍給 `, el("b", {}, cur.boost),
+      `。檢查了 ${r.options_checked} 種組合。`));
+    box.append(el("div", { class: "muted" }, "目前陣容的預期得分（四種估法）：" +
+      Object.entries(cur.expected_by_model).map(([k, v]) => `${k} ${v}`).join("、")));
+    box.append(optionTable("平均增益最高", r.options, (a, b) => b.mean_gain - a.mean_gain || b.min_gain - a.min_gain));
+    box.append(optionTable("最差情況增益最高（最穩）", r.options, (a, b) => b.min_gain - a.min_gain || b.mean_gain - a.mean_gain));
+    const adj = r.adjustments_applied || [];
+    box.append(el("h3", { style: "font-size:15px;margin:12px 0 4px" }, `這次套用的調整（${adj.length} 筆）`));
+    const t = el("table", {});
+    adj.forEach(a => t.append(el("tr", {}, el("td", {}, a.name), el("td", { class: a.delta >= 0 ? "ok" : "bad" }, (a.delta >= 0 ? "+" : "") + a.delta), el("td", {}, a.reason || ""))));
+    box.append(adj.length ? el("div", { class: "scroll" }, t) : el("div", { class: "muted" }, "沒有"));
+    box.append(el("div", { class: "muted", style: "margin-top:8px" },
+      "增益是相對於目前陣容、依四種估法算的；單站誤差約 10 分，增益小於 5 分不必看得太重。"));
+  }
+
+  // ---- loading and saving
+  async function readJson(path, fallback) {
+    const f = await state.api.getFile(path, state.branch);
+    state.shas[path] = f ? f.sha : null; state.loaded[path] = f ? f.text : null;
+    if (!f) return fallback;
+    try { return JSON.parse(f.text); } catch (e) { log(`${path} 不是有效的 JSON`, "bad"); return fallback; }
+  }
+  async function loadAll() {
+    saveSettings(); state.api = makeApi();
+    try {
+      const info = await state.api.info(); state.branch = info.default_branch;
+      const canWrite = info.permissions ? info.permissions.push : undefined;
+      $("connState").textContent = `已連線：${info.full_name}，預設分支 ${info.default_branch}` + (canWrite === false ? "（沒有寫入權限）" : "");
+    } catch (e) { $("connState").textContent = ""; log(e.message, "bad"); return; }
+    try {
+      let csv = null;
+      for (const p of L.PATHS.baselines) { const f = await state.api.getFile(p, state.branch); if (f) { csv = f.text; log(`球員資料：${p}`); break; } }
+      if (!csv) { log("找不到基準預測檔 (data/predictions/baseline_*.csv)", "bad"); return; }
+      state.rows = L.parseCsv(csv).filter(r => r.name && r.type);
+      state.lineupRaw = await readJson(L.PATHS.lineup, null);
+      state.lineup = L.normalizeLineup(state.lineupRaw);
+      state.adjustments = await readJson(L.PATHS.adjustments, []);
+      state.penalties = await readJson(L.PATHS.penalties, []);
+      state.options = await readJson(L.PATHS.options, null);
+      buildSelects(); showLineup(state.lineup);
+      playerOptions($("penPlayer"), state.rows, ["driver"]); playerOptions($("adjName"), state.rows, ["driver", "constructor"]);
+      renderPenalties(); renderAdjustments(); renderResults(); await showRun();
+      log("資料已載入");
+    } catch (e) { log(e.message, "bad"); }
+  }
+  async function putIfChanged(path, value, label) {
+    const text = JSON.stringify(value, null, 2) + "\n";
+    let same = state.loaded[path] === text;
+    if (!same && state.loaded[path] != null) {          // same content, only the formatting differs: do not commit
+      try { same = JSON.stringify(JSON.parse(state.loaded[path])) === JSON.stringify(value); } catch (e) { same = false; }
+    }
+    if (same) { log(`${label}：沒有變動`); return false; }
+    state.shas[path] = await state.api.putFile(path, text, `settings: ${label} (control page)`, state.shas[path], state.branch);
+    state.loaded[path] = text; log(`${label}：已儲存`, "ok"); return true;
+  }
+  async function saveAll() {
+    if (!state.rows.length) { log("請先載入資料", "bad"); return false; }
+    const lineup = readLineup(), v = L.validateLineup(lineup, state.rows);
+    if (v.errors.length) { log(v.errors.join("；"), "bad"); return false; }
+    if (v.warnings.length) log(v.warnings.join("；"), "warn");
+    try {
+      await putIfChanged(L.PATHS.lineup, lineup, "陣容與預算");
+      await putIfChanged(L.PATHS.adjustments, state.adjustments, "手動調整");
+      await putIfChanged(L.PATHS.penalties, state.penalties, "發車處罰");
+      state.lineupRaw = lineup; state.lineup = L.normalizeLineup(lineup);
+      return true;
+    } catch (e) { log(e.message, "bad"); return false; }
+  }
+  async function showRun() {
+    try {
+      const runs = await state.api.runs(L.PATHS.workflow);
+      if (!runs.length) { $("runState").textContent = "weekend 流程還沒有執行紀錄"; return null; }
+      const r = runs[0];
+      const st = r.status === "completed" ? (r.conclusion === "success" ? "完成" : `結束（${r.conclusion}）`) : "執行中…";
+      $("runState").textContent = `最近一次 weekend：${st}，${new Date(r.created_at).toLocaleString()}`;
+      return r;
+    } catch (e) { $("runState").textContent = ""; return null; }
+  }
+  async function saveAndRun() {
+    if (!(await saveAll())) return;
+    try {
+      await state.api.dispatch(L.PATHS.workflow, state.branch, { force: "true" });
+      log("已啟動重新計算，完成後會自動更新結果…", "ok");
+    } catch (e) { log(e.message, "bad"); return; }
+    for (let i = 0; i < 30; i++) {
+      await new Promise(r => setTimeout(r, 10000));
+      const r = await showRun();
+      if (r && r.status === "completed") { await refreshResults(); return; }
+    }
+    log("等待逾時，請稍後按「重新整理結果」", "warn");
+  }
+  async function refreshResults() {
+    try { state.options = await readJson(L.PATHS.options, null); renderResults(); await showRun(); log("結果已更新"); }
+    catch (e) { log(e.message, "bad"); }
+  }
+
+  // ---- wiring
+  $("btnTest").onclick = async () => {
+    saveSettings(); state.api = makeApi();
+    try { const i = await state.api.info(); $("connState").textContent = `連線成功：${i.full_name}` + (i.permissions && !i.permissions.push ? "（沒有寫入權限）" : ""); }
+    catch (e) { $("connState").textContent = ""; log(e.message, "bad"); }
+  };
+  $("btnLoad").onclick = loadAll;
+  $("btnSave").onclick = saveAll;
+  $("btnSaveRun").onclick = saveAndRun;
+  $("btnRefresh").onclick = refreshResults;
+  ["budget", "free", "penaltyPts", "maxTransfers"].forEach(id => { $(id).oninput = refreshCost; $(id).onchange = refreshCost; });
+  $("btnAddPen").onclick = () => {
+    const name = $("penPlayer").value; if (!name) return;
+    const line = L.penaltyLine(name, $("penPlaces").value, $("penPit").checked);
+    state.penalties = state.penalties.filter(l => L.parsePenaltyLine(l).name !== name).concat(line); renderPenalties();
+  };
+  $("btnClearPen").onclick = () => { state.penalties = []; renderPenalties(); };
+  $("btnAddAdj").onclick = () => {
+    const name = $("adjName").value, delta = parseFloat($("adjDelta").value);
+    if (!name || !Number.isFinite(delta)) { log("請選對象並填入分數", "warn"); return; }
+    state.adjustments.push({ name, delta, reason: $("adjReason").value.trim() || "手動" });
+    $("adjDelta").value = ""; $("adjReason").value = ""; renderAdjustments();
+  };
+  loadSettings(); buildSelects(); renderPenalties(); renderAdjustments();
+})();
+</script>
+</body>
+</html>
