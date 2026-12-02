@@ -8,8 +8,9 @@ name: weekend
 #   4. recomputes the transfer options for your lineup  -> data/predictions/lineup_summary.md
 # The summary is also shown on the page of the run (Summary tab). Nothing is committed when nothing is new.
 #
-# By hand: Run workflow, optionally fill in `penalties` (one per line, "Driver Name=places" or "Driver Name=pit")
-# and tick `force` to recompute even without a new session.
+# Grid penalties live in config/penalties.json (the control page writes it, one "Driver Name=places" or
+# "Driver Name=pit" per entry) so they survive the automatic runs. By hand you can still type extra ones
+# into `penalties`, and tick `force` to recompute even without a new session.
 on:
   schedule:
     - cron: "*/30 * * * 5,6,0"
@@ -74,15 +75,23 @@ jobs:
         if: steps.pace.outputs.code == '0' || github.event_name == 'workflow_dispatch'
         run: |
           rm -f data/predictions/adjustments_penalties.json
-          if [ -n "$PENALTIES" ]; then
-            echo '[]' > data/predictions/adjustments_penalties.json
-            while IFS= read -r line; do
-              line="$(echo "$line" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
-              [ -z "$line" ] && continue
-              python tools/penalty_model.py adjust --table config/penalty_table.json --baseline "$BASELINE" \
-                --penalty "$line" --append data/predictions/adjustments_penalties.json
-            done <<< "$PENALTIES"
-          fi
+          python - <<'PY'
+          import json, os, subprocess, sys
+          items = []
+          if os.path.exists("config/penalties.json"):
+              with open("config/penalties.json", encoding="utf-8") as f:
+                  items = list(json.load(f))
+          items += [l.strip() for l in os.environ.get("PENALTIES", "").splitlines() if l.strip()]
+          if items:
+              out = "data/predictions/adjustments_penalties.json"
+              os.makedirs(os.path.dirname(out), exist_ok=True)
+              with open(out, "w", encoding="utf-8") as f:
+                  f.write("[]")
+              for item in items:
+                  subprocess.run([sys.executable, "tools/penalty_model.py", "adjust",
+                                  "--table", "config/penalty_table.json", "--baseline", os.environ["BASELINE"],
+                                  "--penalty", item, "--append", out], check=True)
+          PY
 
       - name: Transfer options
         if: steps.pace.outputs.code == '0' || github.event_name == 'workflow_dispatch'
