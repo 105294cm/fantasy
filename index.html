@@ -497,6 +497,9 @@
   const GRID = [90, 100, 110, 120, 130, 140, 150, 160, 170];
   // 預算增值只算一半：整季模擬裡，預算穩定變多，但得分改善在誤差範圍內（權重 1 平均 -14.5，0.5 平均 +6，誤差約 ±16），權重 2 明顯變差
   const GROWTH_WEIGHT = 0.5;
+  // 模型預期的換人增益被高估：在使用者自己的 12 站，模型的陣容預期多 30.3 分，實際只多 4.5 分（誤差 ±10.7）；整季模擬的 130 次換人，
+  // 預期增益和實際增益沒有看得出的關係（斜率 0.28 ±0.81）。合起來約 0.2 倍，很不確定（0 到 0.8 都有可能），顯示用 0.25 當保守估計。
+  const TRACK_RECORD = { factor: 0.25, races: 12, claimed: 30.3, delivered: 4.5, error: 10.7 };
 
   function pavNonincreasing(values) {
     const blocks = [];
@@ -851,7 +854,7 @@
   }
 
   root.EpLogic = { MODELS, combinations, mapPredictions, meanEp, bestBoost, lineupScores, optimize, top, mulberry32, mapRisk, monteCarlo,
-                   CHIPS, GRID, GROWTH_WEIGHT, defaultMinRaces, bestScoreUnderBudget, bestLineupUnderBudget, unlimitedScore, bestKTransfers, simulateChips, planChips, interpolate,
+                   CHIPS, GRID, GROWTH_WEIGHT, TRACK_RECORD, defaultMinRaces, bestScoreUnderBudget, bestLineupUnderBudget, unlimitedScore, bestKTransfers, simulateChips, planChips, interpolate,
                    chipReport, defaultGrowth, pavNonincreasing, valueCurve, slopeAt, growthMultiplier, growthPath };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -1628,7 +1631,7 @@ function runEpOptimizer() {
     return `
       <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs space-y-1">
         <div class="flex items-center justify-between">
-          <span class="font-bold text-fuchsia-400">平均 ${sign(o.mean_gain)} · 最差 ${sign(o.min_gain)} <span class="text-slate-500 font-normal">($${o.cost.toFixed(1)}M，換 ${o.transfers} 人)</span></span>
+          <span class="font-bold text-fuchsia-400">平均 ${sign(o.mean_gain)} <span class="text-slate-400 font-normal">(保守 ${sign(o.mean_gain * EpLogic.TRACK_RECORD.factor)})</span> · 最差 ${sign(o.min_gain)} <span class="text-slate-500 font-normal">($${o.cost.toFixed(1)}M，換 ${o.transfers} 人)</span></span>
           <button onclick="applyCombo(${cJson}, ${dJson})" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2 py-0.5 rounded text-[11px] font-bold">套用</button>
         </div>
         <div class="text-slate-300 text-[11px]">${change}</div>
@@ -1647,9 +1650,10 @@ function runEpOptimizer() {
     (dist ? `<div class="text-[11px] text-slate-400">單站結果有多不確定：目前陣容平均 ${dist.mean.toFixed(0)}、標準差 ${dist.sd.toFixed(0)}、90% 的情況落在 ${dist.p5.toFixed(0)} ~ ${dist.p95.toFixed(0)} 分之間（用今年 ${riskMap.c.length} 站的真實預測誤差模擬 10000 次）</div>` : '') +
     section('平均增益最高', topMean) +
     section('最差情況增益最高（最穩）', topMin) +
+    `<div class="text-[11px] text-amber-300/90">提醒：這些增益是從上萬種組合裡挑出「預期最高」的，會被高估。過去 ${EpLogic.TRACK_RECORD.races} 站，模型挑的陣容預期比你自己的多 ${EpLogic.TRACK_RECORD.claimed.toFixed(0)} 分，實際只多 ${EpLogic.TRACK_RECORD.delivered.toFixed(1)} 分（誤差 ±${EpLogic.TRACK_RECORD.error.toFixed(0)}），所以旁邊的「保守」是把增益乘上 ${EpLogic.TRACK_RECORD.factor}（這個比例很不確定）。小的增益分不出和運氣的差別。</div>` +
     `<div class="text-[10px] text-slate-500">增益是相對目前陣容、用四種估法各算一次；` +
       (mc ? `勝率只有五成多代表這是小優勢，要靠多站累積。` : '') +
-      `小於 5 分不必看得太重。要在遊戲裡實際換人才算數。</div>`;
+      `要在遊戲裡實際換人才算數。</div>`;
 }
 
 // ===== 晶片建議：每個晶片這一站值多少分，以及整季怎麼分配最划算 =====
