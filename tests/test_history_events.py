@@ -189,6 +189,16 @@ class ValidationTests(unittest.TestCase):
         blended = rows["blend prior weight 4"]["4-7"][0]
         self.assertLessEqual(blended, max(prior, in_season) + 1e-9)
 
+    def test_early_weights_cover_one_two_and_later_races(self):
+        tab = vs.early_weights(vs.load(self.a), vs.load(self.b), ks=(1, 4))
+        self.assertEqual(set(tab), {"prior alone", "in-season alone", "k = 1", "k = 4"})
+        for groups in tab.values():
+            self.assertEqual(set(groups), {1, 2, "3-6"})
+            self.assertTrue(all(len(v) > 0 for v in groups.values()))
+        # stable players: last season is a good guide, so a heavy prior beats the single race of this season
+        import statistics as st
+        self.assertLess(st.mean(tab["k = 4"][1]), st.mean(tab["in-season alone"][1]) + 1e-9)
+
 
 class SourcesTests(unittest.TestCase):
     def test_missing_config_means_nothing_available(self):
@@ -222,6 +232,7 @@ class SourcesTests(unittest.TestCase):
         self.assertEqual(len(cfg["deduction_history"]), 2)
         self.assertEqual(len(again["deduction_history"]), 2)
         self.assertEqual(on_disk["prior_events"], cfg["prior_events"])
+
 
 
 if __name__ == "__main__":
