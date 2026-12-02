@@ -65,10 +65,10 @@ globalThis.__t = {
   get db() { return db; }, get epById() { return epById; }, get epPayload() { return epPayload; },
   get selC() { return selectedConstructors; }, set selC(v) { selectedConstructors = v; },
   get selD() { return selectedDrivers; }, set selD(v) { selectedDrivers = v; },
-  get locked() { return lockedIds; }, get store() { return profileStore; },
+  get store() { return profileStore; },
   updateUI, runOptimizer, applyCombo, saveCurrentProfile, applyProfile, fetchPredictions, fetchRemoteJson,
   openPicker, closePicker, pickItem, removeFromPicker, setPickerSort, comparePick, renderPicker, setAdviceTab,
-  get pickerTarget() { return pickerTarget; }, toggleLock, toggleSelect,
+  get pickerTarget() { return pickerTarget; }, toggleSelect, teamStyle, teamOf, teamCardStyle,
   findItemById, getJsonUrl, runChips, usedChips, epBadge, refreshEpMap,
 };`);
 const T = globalThis.__t;
@@ -153,16 +153,6 @@ test("applying an option fills the lineup", () => {
   T.applyCombo(cIds, dIds);
   assert.deepStrictEqual(T.selC, cIds);
   assert.deepStrictEqual(T.selD, dIds);
-});
-
-test("locked players are never swapped", () => {
-  T.selC = ["Mercedes", "Red Bull Racing"].map(idByName);
-  T.selD = ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName);
-  T.locked.add(idByName("Fernando Alonso"));
-  T.runOptimizer();
-  const best = $("optimizerResults").innerHTML;
-  assert.ok(!/換出[^<]*Fernando Alonso/.test(best), "Alonso stays");
-  T.locked.clear();
 });
 
 test("per-user settings are saved with the profile and restored", () => {
@@ -400,16 +390,14 @@ test("picker: a player already in the lineup and a player over the budget cannot
   T.closePicker();
 });
 
-test("picker: replacing a locked player drops the lock, removing leaves an empty slot, Escape closes", () => {
+test("picker: replacing a player, removing leaves an empty slot, Escape closes", () => {
   T.selC = ["Mercedes", "Red Bull Racing"].map(idByName);
   T.selD = ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName);
-  T.locked.clear(); T.locked.add(idByName("Fernando Alonso"));
   $("budgetInput").value = "134.4"; T.updateUI();
-  assert.ok($("selectedDriversGrid").innerHTML.includes("🔒"), "the lock is shown on the slot");
   T.openPicker("driver", 2);
   assert.ok(!$("pickerFooter").classList.contains("hidden"), "a filled slot offers to remove the player");
   T.pickItem(idByName("Lance Stroll"));
-  assert.ok(!T.locked.has(idByName("Fernando Alonso")), "the lock of the replaced player is gone");
+  assert.strictEqual(T.selD[2], idByName("Lance Stroll"));
   T.openPicker("driver", 2);
   T.removeFromPicker();
   assert.strictEqual(T.selD.length, 4);
@@ -437,6 +425,54 @@ test("advice tabs switch between the transfer and the chip panel", () => {
   assert.ok(!$("panelTransfer").classList.contains("hidden") && $("panelChips").classList.contains("hidden"));
 });
 
-test("the page no longer has the PPM mode or the pool lists", () => {
+test("the page no longer has the PPM mode, the pool lists or the lock", () => {
   assert.ok(!html.includes("optModeSelect") && !html.includes("PPM") && !html.includes("driverPoolList") && !html.includes("statPoints"));
+  assert.ok(!html.includes("toggleLock") && !html.includes("lockedIds") && !html.includes("🔒") && !html.includes("🔓"));
+  T.selC = ["Mercedes", "Red Bull Racing"].map(idByName);
+  T.selD = ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName);
+  T.updateUI();
+  assert.ok(!$("selectedDriversGrid").innerHTML.includes("鎖定"), "no lock button on a slot");
+  assert.ok(!("locked" in T.store.profiles[T.store.active]), "no lock in the saved profile");
+});
+
+test("team colours: the usual colour and a three letter code for every team, neutral for an unknown one", () => {
+  const colours = {};
+  for (const [team, color, code] of [["Mercedes", "#27F4D2", "MER"], ["Ferrari", "#E8002D", "FER"], ["McLaren", "#FF8000", "MCL"],
+    ["Red Bull Racing", "#3671C6", "RBR"], ["Racing Bulls", "#8B9DFF", "RB"], ["Aston Martin", "#229971", "AMR"], ["Alpine", "#FF87BC", "ALP"],
+    ["Williams", "#64C4FF", "WIL"], ["Haas F1 Team", "#9CA3AF", "HAA"], ["Audi", "#E5E7EB", "AUD"], ["Cadillac", "#D4AF37", "CAD"]]) {
+    const s = T.teamStyle(team);
+    assert.strictEqual(s.color, color, team); assert.strictEqual(s.code, code, team);
+    colours[color] = true;
+  }
+  assert.strictEqual(Object.keys(colours).length, 11, "eleven different colours");
+  assert.strictEqual(T.teamStyle("Red Bull").code, "RBR", "a shorter name still matches");
+  assert.strictEqual(T.teamStyle("Visa Cash App Racing Bulls").code, "RB", "Racing Bulls is not mistaken for Red Bull");
+  assert.strictEqual(T.teamStyle("TGR Haas F1 Team").code, "HAA");
+  assert.strictEqual(T.teamStyle("Some New Team").code, "");
+  assert.strictEqual(T.teamStyle("").color, "#64748b");
+});
+
+test("team colours: slots and the picker show the colour and the code, the team comes from the prediction file or the fallback", () => {
+  T.selC = ["Mercedes", "Red Bull Racing"].map(idByName);
+  T.selD = ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName);
+  T.updateUI();
+  const grid = $("selectedDriversGrid").innerHTML, cgrid = $("selectedConstructorsGrid").innerHTML;
+  assert.ok(grid.includes("border-left: 4px solid #27F4D2") && grid.includes("MER"), "Antonelli: Mercedes");
+  assert.ok(grid.includes("#FF8000") && grid.includes("MCL"), "Piastri: McLaren");
+  assert.ok(grid.includes("#229971") && grid.includes("AMR"), "Alonso: Aston Martin");
+  assert.ok(grid.includes("#D4AF37") && grid.includes("CAD"), "Perez: Cadillac");
+  assert.ok(grid.includes("#E5E7EB") && grid.includes("AUD"), "Bortoleto: Audi");
+  assert.ok(cgrid.includes("#27F4D2") && cgrid.includes("#3671C6"), "the constructors have their colours");
+  assert.strictEqual(T.teamOf(T.findItemById(idByName("Sergio Perez")), "driver"), "Cadillac");
+  // the team in the prediction file wins over the built in list
+  const p = T.epPayload.players.find(x => x.name === "Sergio Perez"); const was = p.team;
+  p.team = "Williams"; T.updateUI();
+  assert.strictEqual(T.teamOf(T.findItemById(idByName("Sergio Perez")), "driver"), "Williams");
+  assert.ok($("selectedDriversGrid").innerHTML.includes("#64C4FF"));
+  p.team = was; T.updateUI();
+  // the picker rows are coloured too, and the code is written next to the price
+  T.openPicker("driver", 4);
+  const rows = $("pickerList").innerHTML;
+  assert.ok(rows.includes("#E8002D") && rows.includes("FER") && rows.includes("#3671C6"), "Ferrari and Red Bull drivers in their colours");
+  T.closePicker();
 });
