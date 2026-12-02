@@ -270,5 +270,67 @@ class RosterTests(unittest.TestCase):
         self.assertAlmostEqual(teams["aston_martin"]["long_run_gap_pct"], 6.0)
 
 
+class AutoTests(unittest.TestCase):
+    SESSIONS = [
+        {"session_key": 1, "session_name": "Practice 1", "meeting_key": 7, "location": "Lusail", "country_name": "Qatar",
+         "circuit_short_name": "Lusail", "date_start": "2026-11-27T13:30:00+00:00", "date_end": "2026-11-27T14:30:00+00:00"},
+        {"session_key": 2, "session_name": "Race", "meeting_key": 7, "location": "Lusail", "country_name": "Qatar",
+         "circuit_short_name": "Lusail", "date_start": "2026-11-29T16:00:00+00:00", "date_end": "2026-11-29T18:00:00+00:00"},
+        {"session_key": 3, "session_name": "Practice 1", "meeting_key": 8, "location": "Yas Marina",
+         "country_name": "United Arab Emirates", "circuit_short_name": "Yas Marina Circuit",
+         "date_start": "2026-12-04T09:30:00+00:00", "date_end": "2026-12-04T10:30:00+00:00"},
+        {"session_key": 4, "session_name": "Race", "meeting_key": 8, "location": "Yas Marina",
+         "country_name": "United Arab Emirates", "circuit_short_name": "Yas Marina Circuit",
+         "date_start": "2026-12-06T13:00:00+00:00", "date_end": "2026-12-06T15:00:00+00:00"},
+    ]
+
+    def test_auto_meeting_picks_the_weekend_in_progress(self):
+        at = datetime(2026, 12, 5, 8, 0, tzinfo=timezone.utc)
+        self.assertEqual(pp.auto_meeting_key(self.SESSIONS, now=at), 8)
+        qatar = datetime(2026, 11, 28, 12, 0, tzinfo=timezone.utc)
+        self.assertEqual(pp.auto_meeting_key(self.SESSIONS, now=qatar), 7)
+
+    def test_auto_meeting_is_none_between_weekends(self):
+        quiet = datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc)
+        self.assertIsNone(pp.auto_meeting_key(self.SESSIONS, now=quiet))
+
+    def test_only_new_gate_and_state(self):
+        import io
+        import json as jsonmod
+        import tempfile
+        from contextlib import redirect_stdout
+
+        def fake_get(path, params=None, **_):
+            key = (params or {}).get("session_key")
+            if path == "sessions":
+                return [dict(self.SESSIONS[0])]
+            if path == "drivers":
+                return [{"driver_number": 1, "full_name": "Driver One", "team_name": "Mercedes", "name_acronym": "ONE"}]
+            if path == "laps" and key == 1:
+                return [lap(1, i, 90.0 + 0.05 * i) for i in range(2, 10)] + [lap(1, 11, 85.0)]
+            if path == "stints" and key == 1:
+                return [{"driver_number": 1, "lap_start": 2, "lap_end": 10, "compound": "MEDIUM"}]
+            return []
+
+        original = pp.get
+        pp.get = fake_get
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                state = os.path.join(tmp, "state.json")
+                args = ["--year", "2026", "--meeting-key", "7", "--meeting", "", "--only-new", "--state", state,
+                        "--out", tmp, "--include-unfinished"]
+                with redirect_stdout(io.StringIO()):
+                    first = pp.main(args)
+                with open(state, encoding="utf-8") as f:
+                    saved = jsonmod.load(f)
+                with redirect_stdout(io.StringIO()):
+                    second = pp.main(args[:-1])        # without --include-unfinished
+        finally:
+            pp.get = original
+        self.assertEqual(first, 0)
+        self.assertEqual(saved["processed"]["7"], [1])
+        self.assertEqual(second, 3)                    # nothing new (and the session is long over anyway)
+
+
 if __name__ == "__main__":
     unittest.main()
