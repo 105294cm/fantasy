@@ -215,7 +215,34 @@ def expected_change(world, pid, g, price, ep):
     scale = 1.0 + (world["sprint_ratio"] if g in world["sprint"] else 0.0)
     spread = max(abs(ep) * 0.6, 6.0)                       # a rough spread of a result, the real one is wider for stars
     outcomes = [(ep + spread * z) * scale for z in Z]
-    return pm.expected_next_change(price, last, outcomes)[0]
+    horizon = int(world.get("price_horizon", 1))
+    if horizon <= 1:
+        return pm.expected_next_change(price, last, outcomes)[0]
+    return multi_race_change(world, g, price, last, ep, spread, horizon, world.get("price_discount", 1.0))
+
+
+Z3 = (-1.0, 0.0, 1.0)                                      # a coarser grid for the later races of the horizon
+
+
+def multi_race_change(world, g, price, last, ep, spread, horizon, discount=1.0):
+    """Expected price change summed over the next `horizon` races (the player is held that long), the later races
+    discounted by `discount` per race (the chance that he is still held). The expected result stays ep for every race,
+    the results of the later races are independent. Paths are enumerated on a coarse grid."""
+    def sc(k):
+        return 1.0 + (world["sprint_ratio"] if k in world["sprint"] else 0.0)
+
+    def walk(h, price_now, hist):
+        grid = Z if h == 0 else Z3
+        total = 0.0
+        for z in grid:
+            x = (ep + spread * z) * sc(g + h)
+            new = pm.price_after(price_now, statistics.mean((hist + [x])[-3:]))
+            step = new - price_now
+            if h + 1 < horizon:
+                step += discount * walk(h + 1, new, (hist + [x])[-2:]) * 1.0
+            total += step
+        return total / len(grid)
+    return walk(0, price, list(last))
 
 
 def real_change(world, pid, g):
