@@ -70,8 +70,8 @@ globalThis.__t = {
   openPicker, closePicker, pickItem, removeFromPicker, setPickerSort, comparePick, renderPicker, setAdviceTab,
   get pickerTarget() { return pickerTarget; }, toggleSelect, teamStyle, teamOf, teamCardStyle,
   findItemById, getJsonUrl, runChips, usedChips, epBadge, refreshEpMap,
-  setPendingChip, confirmLineup, renderConfirmButton, raceEntry, swapPairs, unmarkChip, openChipModal, closeChipModal, applyChipLineup, renderChipButtons, currentSeason, chipEntry,
-  get chipLog() { return chipLog; }, set chipLog(v) { chipLog = v; }, get chipModalChip() { return chipModalChip; }, get pendingChip() { return pendingChip; }, get raceLog() { return raceLog; }, set raceLog(v) { raceLog = v; },
+  cloudPayload, mergeStores, hasUnsyncedChanges, get pushRequests() { return pushRequests; }, setPendingChip, revertChipLineup, get chipUndo() { return chipUndo; }, confirmLineup, plannedFree, transferStatus, renderFreeInfo, previousEntry, renderConfirmButton, raceEntry, swapPairs, unmarkChip, openChipModal, closeChipModal, applyChipLineup, renderChipButtons, currentSeason, chipEntry,
+  get chipLog() { return chipLog; }, set chipLog(v) { chipLog = v; }, get chipModalChip() { return chipModalChip; }, get lastChipRes() { return lastChipRes; }, get pendingChip() { return pendingChip; }, get raceLog() { return raceLog; }, set raceLog(v) { raceLog = v; },
 };`);
 const T = globalThis.__t;
 const $ = id => document.getElementById(id);
@@ -212,7 +212,7 @@ test("chip panel: values, plan and advice for the lineup", () => {
 });
 
 test("chip panel: a used chip is greyed out and cannot be clicked, it is excluded from the advice and saved with the profile", () => {
-  T.chipLog = [];
+  T.chipLog = []; T.raceLog = [];
   T.selC = [idByName("Mercedes"), idByName("Red Bull Racing")];
   T.selD = ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName);
   T.updateUI();
@@ -224,7 +224,10 @@ test("chip panel: a used chip is greyed out and cannot be clicked, it is exclude
   assert.strictEqual(T.pendingChip, "limitless");
   assert.ok($("confirmLineupBtn").textContent.includes("Limitless"), "the button at the top right says which chip comes with the lineup");
   assert.ok(T.usedChips().length === 0, "choosing a chip does not use it yet");
+  const thisRace = T.epPayload.season.current;
+  T.epPayload.season.current = thisRace - 1;          // Limitless in the race before, x3 Boost in this one (one chip per race)
   T.confirmLineup();
+  T.epPayload.season.current = thisRace;
   T.setPendingChip("x3_boost"); T.confirmLineup();
   btn = $("chipButtons").innerHTML;
   assert.strictEqual((btn.match(/onclick="openChipModal/g) || []).length, 4, "two chips are no longer clickable");
@@ -243,6 +246,7 @@ test("chip panel: a used chip is greyed out and cannot be clicked, it is exclude
   assert.deepStrictEqual(T.usedChips().sort(), ["limitless", "x3_boost"], "restored from the saved profile");
   T.unmarkChip("limitless"); T.unmarkChip("x3_boost");
   assert.deepStrictEqual(T.usedChips(), []);
+  T.raceLog = [];
   T.saveCurrentProfile();
 });
 
@@ -274,10 +278,11 @@ test("chip panel: clicking a chip opens a window with the lineup for that chip, 
   T.setPendingChip("autopilot");
   assert.strictEqual(T.pendingChip, null, "choosing it again cancels");
   T.setPendingChip("autopilot");
+  const held2 = { c: T.selC.slice(), d: T.selD.slice() };      // cancelling put the lineup from before the advice back
   assert.ok(T.confirmLineup());
   const e = T.chipEntry("autopilot");
   assert.ok(e && e.race === 23 && e.season === 2026);
-  assert.deepStrictEqual(e.drivers, held.d); assert.deepStrictEqual(e.constructors, held.c);
+  assert.deepStrictEqual(e.drivers, held2.d); assert.deepStrictEqual(e.constructors, held2.c);
   assert.ok(e.names.drivers.length === 5 && typeof e.names.drivers[0] === "string");
   const r = T.raceEntry();
   assert.ok(r && r.chip === "autopilot" && r.race === 23);
@@ -285,6 +290,7 @@ test("chip panel: clicking a chip opens a window with the lineup for that chip, 
   assert.ok($("chipLogBox").innerHTML.includes("Autopilot") && $("chipLogBox").innerHTML.includes("第 23 站"), "the record is listed");
   // changing the lineup afterwards asks for a new confirmation, which replaces the record of the race
   const swapIn = ["Lewis Hamilton", "Lando Norris", "Charles Leclerc"].map(idByName).find(id => !T.selD.includes(id));
+  $("budgetInput").value = "400";      // the old lineup plus an expensive driver may be over the 134.4 budget
   T.selD = [...T.selD.slice(0, 4), swapIn]; T.updateUI();
   assert.ok($("confirmLineupBtn").textContent.includes("重新確認"));
   T.confirmLineup();
@@ -320,6 +326,281 @@ test("chip window: a change is written as the old name, an arrow and the new nam
   assert.ok(body.includes("→") && body.includes("text-base font-bold"), "name, arrow, name in larger type");
   assert.ok(!body.includes("換出") && !body.includes("換入"), "no separate lists of players out and in");
   T.closeChipModal();
+});
+
+test("Limitless: no budget check, advice for other chips from the lineup before it, restore after the race time, confirm toggles", () => {
+  const base = { c: [idByName("Mercedes"), idByName("Red Bull Racing")],
+                 d: ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName) };
+  const reset = () => { T.chipLog = []; T.raceLog = []; T.selC = base.c.slice(); T.selD = base.d.slice(); $("budgetInput").value = "134.4"; T.updateUI(); };
+  const lock = T.epPayload.season.lock;
+  reset(); T.runChips();
+  // x3 Boost: the window says who gets x3 and who gets x2
+  T.openChipModal("x3_boost");
+  assert.ok(/（x3）、[^<]*（x2）/.test($("chipModalBody").innerHTML), "x3 and x2 are both named");
+  T.closeChipModal();
+  // Limitless: its lineup is far above the budget, which is fine for this race
+  T.openChipModal("limitless");
+  T.applyChipLineup();
+  assert.strictEqual(T.pendingChip, "limitless");
+  const cost = () => [...T.selC, ...T.selD].reduce((s, id) => s + T.findItemById(id).price, 0);
+  assert.ok(cost() > 134.4 + 10, "the lineup costs much more than the budget");
+  assert.ok($("budgetWarning").classList.contains("hidden"), "no red warning");
+  assert.ok(!$("budgetLimitlessNote").classList.contains("hidden"), "a note says that the budget does not count");
+  // advice for another chip is computed from the lineup before Limitless: no over-budget suggestion
+  T.openChipModal("x3_boost");
+  const x3 = T.epPayload && $("chipModalBody").innerHTML;
+  assert.ok(!x3.includes("請先選滿"), "the advice does not fail");
+  const baseCost = [...base.c, ...base.d].reduce((s, id) => s + T.findItemById(id).price, 0);
+  assert.ok(Math.abs(T.lastChipRes.lineups.current.cost - baseCost) < 1e-6, "the advice is computed from the lineup before Limitless");
+  assert.ok(Object.values(T.lastChipRes.lineups.chips).every(l => l.cost <= 134.4 + 1e-6 || l === T.lastChipRes.lineups.chips.limitless), "no other chip suggests more than the budget");
+  T.closeChipModal();
+  // confirming records the Limitless lineup and keeps it until the race time has passed
+  const limitlessLineup = T.selD.slice();
+  assert.strictEqual(T.confirmLineup(), true);
+  assert.ok(T.chipEntry("limitless") && T.raceEntry().chip === "limitless");
+  assert.deepStrictEqual(T.chipEntry("limitless").drivers, limitlessLineup);
+  assert.deepStrictEqual(T.selD, limitlessLineup, "the lineup stays as it is before the race is over");
+  assert.ok($("budgetWarning").classList.contains("hidden"), "still no budget warning");
+  assert.ok($("confirmLineupBtn").textContent.includes("已確認"));
+  assert.strictEqual(T.pendingChip, null);
+  // advice for another chip still uses the lineup before Limitless
+  T.openChipModal("autopilot");
+  assert.ok(!$("chipModalBody").innerHTML.includes("請先選滿"));
+  assert.ok(Math.abs(T.lastChipRes.lineups.current.cost - baseCost) < 1e-6, "also after confirming");
+  T.closeChipModal();
+  // a second press on the confirm button undoes the confirmation: Limitless is chosen again, nothing recorded
+  assert.strictEqual(T.confirmLineup(), "undone");
+  assert.strictEqual(T.raceEntry(), null);
+  assert.strictEqual(T.chipEntry("limitless"), null);
+  assert.strictEqual(T.pendingChip, "limitless");
+  assert.deepStrictEqual(T.selD, limitlessLineup, "the lineup is as before confirming");
+  assert.ok($("confirmLineupBtn").textContent.includes("確認陣容"));
+  // confirm again, then the race time passes (lock more than three days ago): the lineup goes back
+  assert.strictEqual(T.confirmLineup(), true);
+  T.epPayload.season.lock = new Date(Date.now() - 4 * 86400000).toISOString();
+  T.updateUI();
+  assert.deepStrictEqual(T.selD, base.d, "restored after the race time");
+  assert.deepStrictEqual(T.selC, base.c);
+  assert.ok($("confirmLineupBtn").textContent.includes("已確認"), "the race still counts as confirmed");
+  assert.ok($("budgetLimitlessNote").classList.contains("hidden"), "the note is gone");
+  assert.strictEqual(T.raceEntry().restored, true);
+  T.epPayload.season.lock = lock;
+  // choosing Limitless and then another chip: the lineup goes back, the other chip is chosen
+  reset();
+  T.runChips(); T.openChipModal("limitless"); T.applyChipLineup();
+  assert.strictEqual(T.pendingChip, "limitless");
+  T.setPendingChip("wildcard");
+  assert.strictEqual(T.pendingChip, "wildcard");
+  assert.deepStrictEqual(T.selD, base.d, "the lineup before Limitless is back");
+  // a confirmed Limitless race followed by another chip: the confirmation is undone first, one chip per race
+  reset();
+  T.runChips(); T.openChipModal("limitless"); T.applyChipLineup(); T.confirmLineup();
+  assert.ok(T.chipEntry("limitless"));
+  T.setPendingChip("autopilot");
+  assert.strictEqual(T.chipEntry("limitless"), null, "Limitless is not used any more");
+  assert.strictEqual(T.pendingChip, "autopilot");
+  assert.deepStrictEqual(T.selD, base.d);
+  // the lineup can be confirmed again without choosing a chip: the chip of the race stays
+  T.confirmLineup();
+  assert.strictEqual(T.raceEntry().chip, "autopilot");
+  T.selD = [...base.d.slice(0, 4), idByName("Lewis Hamilton")]; T.updateUI();
+  assert.ok($("confirmLineupBtn").textContent.includes("重新確認"));
+  T.confirmLineup();
+  assert.strictEqual(T.raceEntry().chip, "autopilot", "re-confirming keeps the chip of the race");
+  assert.strictEqual(T.chipLog.length, 1);
+  // without Limitless an over-budget lineup is refused
+  reset();
+  T.selC = [idByName("Mercedes"), idByName("Ferrari")]; T.selD = ["Max Verstappen", "Lewis Hamilton", "Lando Norris", "Charles Leclerc", "Kimi Antonelli"].map(idByName);
+  T.updateUI();
+  assert.ok(!$("budgetWarning").classList.contains("hidden"), "the red warning is back");
+  assert.strictEqual(T.confirmLineup(), false);
+  reset();
+});
+
+test("transfer slots: a free change left over from the last race is recorded and the third change is charged", () => {
+  const A = { c: [idByName("Mercedes"), idByName("Red Bull Racing")], d: ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName) };
+  const cur = T.epPayload.season.current;
+  const select = $("freeTransfersSelect");
+  $("budgetInput").value = "400";                       // the budget is not what is tested here
+  const fresh = () => { T.chipLog = []; T.raceLog = []; T.updateUI(); };
+  const at = (race, c, d, free) => { T.epPayload.season.current = race; select.value = String(free); T.selC = c.slice(); T.selD = d.slice(); T.updateUI(); };
+  // race 21: first lineup, no earlier record, so nothing can be counted yet
+  fresh();
+  at(cur - 2, A.c, A.d, 2);
+  assert.ok($("freeInfo").innerHTML.includes("沒有上一站的確認紀錄"));
+  T.confirmLineup();
+  assert.strictEqual(T.raceEntry().changes, null);
+  assert.strictEqual(T.raceEntry().carry, null, "unknown without an earlier lineup");
+  // race 22: one change of two free ones used, so one is left over for race 23
+  const B = { c: A.c, d: [...A.d.slice(0, 4), idByName("Lewis Hamilton")] };
+  at(cur - 1, B.c, B.d, 2);
+  assert.ok($("freeInfo").innerHTML.includes("比上一站換了") && $("freeInfo").innerHTML.includes(">1<") && $("freeInfo").innerHTML.includes("不扣分"));
+  T.confirmLineup();
+  let e = T.raceEntry();
+  assert.deepStrictEqual([e.free, e.changes, e.penalty, e.carry], [2, 1, 0, true], "one change used, one slot left");
+  assert.ok($("freeInfo").innerHTML.includes("下一站會多 1 次免費換人"), "the page says that the next race has an extra slot");
+  // race 23: three free changes, taken from the record of race 22
+  T.epPayload.season.current = cur; T.updateUI();
+  assert.deepStrictEqual(T.plannedFree(), { free: 3, extra: true });
+  assert.strictEqual(select.value, "3", "the setting follows the record");
+  assert.ok($("freeInfo").innerHTML.includes("含前一站留下的 1 次"));
+  // three changes against race 22 are free now, a fourth costs 10
+  const three = { c: [idByName("Ferrari"), idByName("McLaren")], d: [...B.d.slice(0, 4), idByName("Max Verstappen")] };
+  T.selC = three.c; T.selD = three.d; T.updateUI();
+  assert.strictEqual(T.transferStatus().changes, 3);
+  assert.strictEqual(T.transferStatus().penalty, 0, "three changes with three free ones");
+  T.selD = ["Max Verstappen", "Lando Norris", "Charles Leclerc", "Kimi Antonelli", "Gabriel Bortoleto"].map(idByName); T.updateUI();
+  assert.ok(T.transferStatus().changes >= 4, "four or more changes");
+  assert.strictEqual(T.transferStatus().penalty, 10 * Math.max(0, T.transferStatus().changes - 3));
+  // a Wildcard or Limitless race leaves no extra slot: the next race has two free changes again
+  for (const chip of ["wildcard", "limitless"]) {
+    fresh();
+    at(cur - 2, A.c, A.d, 2); T.confirmLineup();
+    at(cur - 1, B.c, B.d, 2); T.setPendingChip(chip); T.confirmLineup();
+    assert.strictEqual(T.raceEntry().carry, false, chip);
+    T.epPayload.season.current = cur; T.updateUI();
+    assert.deepStrictEqual(T.plannedFree(), { free: 2, extra: false }, chip);
+  }
+  // race 22 again but two changes used: no slot is left over and the third change costs 10
+  fresh();
+  at(cur - 2, A.c, A.d, 2); T.confirmLineup();
+  const C = { c: [idByName("Ferrari"), A.c[1]], d: [...A.d.slice(0, 4), idByName("Lewis Hamilton")] };
+  at(cur - 1, C.c, C.d, 2); T.confirmLineup();
+  assert.deepStrictEqual([T.raceEntry().changes, T.raceEntry().carry], [2, false], "both free changes used");
+  T.epPayload.season.current = cur; T.updateUI();
+  assert.deepStrictEqual(T.plannedFree(), { free: 2, extra: false });
+  assert.strictEqual(select.value, "2");
+  const D = { c: [idByName("McLaren"), idByName("Mercedes")], d: [...C.d.slice(0, 3), idByName("Max Verstappen"), idByName("Lando Norris")] };
+  T.selC = D.c; T.selD = D.d; T.updateUI();
+  const st = T.transferStatus();
+  assert.ok(st.changes >= 3 && st.penalty === 10 * (st.changes - 2), "from the third change on every change costs 10");
+  assert.ok($("freeInfo").innerHTML.includes("扣"), "and the page says so");
+  // Wildcard and Limitless: no limit, no penalty
+  T.setPendingChip("wildcard");
+  assert.strictEqual(T.transferStatus().unlimited, true);
+  assert.strictEqual(T.transferStatus().penalty, 0);
+  assert.ok($("freeInfo").innerHTML.includes("不限次數"));
+  T.setPendingChip("wildcard");
+  fresh();
+  T.epPayload.season.current = cur; select.value = "2"; T.updateUI();
+});
+
+test("after switching from Limitless to another chip the change rule still applies: the third change costs", () => {
+  const base = { c: [idByName("Mercedes"), idByName("Red Bull Racing")], d: ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName) };
+  T.chipLog = []; T.raceLog = []; T.selC = base.c.slice(); T.selD = base.d.slice(); $("budgetInput").value = "134.4"; T.updateUI();
+  T.runChips(); T.openChipModal("limitless"); T.applyChipLineup();
+  assert.strictEqual(T.pendingChip, "limitless");
+  for (const free of ["0", "1", "2"]) {
+    $("freeTransfersSelect").value = free;
+    T.setPendingChip("x3_boost");                       // drops Limitless, back to the lineup before it
+    assert.deepStrictEqual(T.selD, base.d);
+    T.runChips();
+    const L = T.lastChipRes.lineups.chips;
+    for (const k of ["x3_boost", "autopilot", "no_negative"]) {
+      assert.strictEqual(L[k].penalty, 10 * Math.max(0, L[k].transfers - Number(free)), `${k} with ${free} free changes`);
+      assert.ok(L[k].cost <= 134.4 + 1e-6, `${k} stays inside the budget`);
+    }
+    T.setPendingChip("x3_boost");                       // cancel
+    T.openChipModal("limitless"); T.applyChipLineup();
+  }
+  T.setPendingChip("limitless");
+  T.chipLog = []; T.raceLog = []; $("freeTransfersSelect").value = "2"; T.updateUI();
+});
+
+test("deciding not to use a chip puts the lineup from before the advice back", () => {
+  const A = { c: [idByName("Mercedes"), idByName("Red Bull Racing")], d: ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName) };
+  const key = (c, d) => JSON.stringify([c.slice().sort(), d.slice().sort()]);
+  const orig = key(A.c, A.d);
+  const setup = () => { T.chipLog = []; T.raceLog = []; T.setPendingChip(T.pendingChip); T.selC = A.c.slice(); T.selD = A.d.slice(); T.updateUI(); T.runChips(); };
+  T.chipLog = []; T.raceLog = []; if (T.pendingChip) T.setPendingChip(T.pendingChip);
+  // apply the advice, choose the chip, then cancel it: back to the old lineup
+  setup();
+  T.openChipModal("wildcard"); T.applyChipLineup();
+  assert.notStrictEqual(key(T.selC, T.selD), orig, "the advice changed the lineup");
+  T.openChipModal("wildcard"); T.setPendingChip("wildcard");
+  assert.strictEqual(T.pendingChip, "wildcard");
+  T.setPendingChip("wildcard");
+  assert.strictEqual(T.pendingChip, null);
+  assert.strictEqual(key(T.selC, T.selD), orig, "cancelled: the old lineup is back");
+  assert.strictEqual(T.chipUndo, null);
+  // a second advice on top keeps the very first lineup as the one to go back to
+  setup();
+  T.openChipModal("wildcard"); T.applyChipLineup(); T.setPendingChip("wildcard");
+  T.openChipModal("x3_boost"); T.applyChipLineup();
+  T.setPendingChip("x3_boost");                          // switching: the wildcard lineup goes back first
+  T.setPendingChip("x3_boost");                          // and cancelling goes back to the original
+  assert.strictEqual(T.pendingChip, null);
+  assert.strictEqual(key(T.selC, T.selD), orig);
+  // edited by hand after applying: do not touch the lineup
+  setup();
+  T.openChipModal("wildcard"); T.applyChipLineup(); T.setPendingChip("wildcard");
+  const hand = T.selD.slice(0, 4).concat([T.selD.includes(idByName("Lewis Hamilton")) ? idByName("Max Verstappen") : idByName("Lewis Hamilton")]);
+  T.selD = hand; T.updateUI();
+  T.setPendingChip("wildcard");
+  assert.deepStrictEqual(T.selD, hand, "a lineup changed by hand stays");
+  // the revert button in the window
+  setup();
+  T.openChipModal("wildcard"); T.applyChipLineup();
+  T.openChipModal("wildcard");
+  assert.ok($("chipModalFooter").innerHTML.includes("換回原本陣容"));
+  T.revertChipLineup();
+  assert.strictEqual(key(T.selC, T.selD), orig);
+  T.openChipModal("wildcard");
+  assert.ok(!$("chipModalFooter").innerHTML.includes("換回原本陣容"), "nothing to revert any more");
+  T.closeChipModal();
+  // confirming keeps the chosen lineup
+  setup();
+  T.openChipModal("wildcard"); T.applyChipLineup(); T.setPendingChip("wildcard");
+  const kept = key(T.selC, T.selD); T.confirmLineup();
+  assert.strictEqual(key(T.selC, T.selD), kept); assert.strictEqual(T.chipUndo, null);
+  T.confirmLineup(); T.chipLog = []; T.raceLog = []; T.selC = A.c.slice(); T.selD = A.d.slice(); T.updateUI();
+});
+
+test("account sync: only the lineup confirmed with the confirm button goes to the account", () => {
+  const A = { c: [idByName("Mercedes"), idByName("Red Bull Racing")], d: ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName) };
+  $("budgetInput").value = "400"; T.chipLog = []; T.raceLog = [];
+  T.selC = A.c.slice(); T.selD = A.d.slice(); T.updateUI();
+  T.confirmLineup();                                   // the confirmed version
+  const confirmed = JSON.parse(JSON.stringify(T.cloudPayload().profiles[T.store.active]));
+  assert.deepStrictEqual(confirmed.drivers, A.d);
+  assert.strictEqual(confirmed.raceLog.length, 1);
+  // ordinary edits are saved on this device only: no request to sync, and the account version does not change
+  const before = T.pushRequests;
+  const B = [...A.d.slice(0, 4), idByName("Lewis Hamilton")];
+  T.selD = B; T.updateUI(); T.saveCurrentProfile();
+  T.setPendingChip("x3_boost"); T.saveCurrentProfile();
+  assert.strictEqual(T.pushRequests, before, "editing the lineup or choosing a chip does not sync");
+  assert.deepStrictEqual(T.store.profiles[T.store.active].drivers, B, "the edit is kept on this device");
+  assert.deepStrictEqual(T.cloudPayload().profiles[T.store.active].drivers, A.d, "the account still has the confirmed lineup");
+  assert.strictEqual(T.hasUnsyncedChanges(), true);
+  // confirming sends the new version
+  T.confirmLineup();
+  assert.ok(T.pushRequests > before, "confirming asks for a sync");
+  assert.deepStrictEqual(T.cloudPayload().profiles[T.store.active].drivers, B);
+  assert.strictEqual(T.cloudPayload().profiles[T.store.active].chipLog.length, 1);
+  assert.strictEqual(T.hasUnsyncedChanges(), false);
+  // undoing the confirmation is a change of the confirmed state too
+  const n = T.pushRequests;
+  assert.strictEqual(T.confirmLineup(), "undone");
+  assert.ok(T.pushRequests > n);
+  assert.strictEqual(T.cloudPayload().profiles[T.store.active].raceLog.length, 0);
+  T.chipLog = []; T.raceLog = []; T.selC = A.c.slice(); T.selD = A.d.slice(); T.setPendingChip("x3_boost"); T.updateUI(); T.saveCurrentProfile();
+});
+
+test("account sync: a newer version from the account replaces the device version, an unchanged one keeps the unsynced edits", () => {
+  const snap = (drivers, savedAt) => ({ constructors: [], drivers, budget: 100, maxSwaps: "3", freeTransfers: "2", chipsUsed: [], chipLog: [], raceLog: [], savedAt });
+  const local = { profiles: { me: { ...snap(["local-edit"], 500), cloud: snap(["synced"], 100) } }, deleted: {} };
+  // the account still has the version this device synced: keep the unsynced edit
+  let m = T.mergeStores(local, { profiles: { me: snap(["synced"], 100) }, deleted: {} });
+  assert.deepStrictEqual(m.profiles.me.drivers, ["local-edit"]);
+  // another device confirmed a newer version: take it
+  m = T.mergeStores(local, { profiles: { me: snap(["other-device"], 300) }, deleted: {} });
+  assert.deepStrictEqual(m.profiles.me.drivers, ["other-device"]);
+  assert.strictEqual(m.profiles.me.cloud.savedAt, 300, "and that is now the synced version");
+  // a profile only the account has is taken, a profile only this device has stays
+  m = T.mergeStores({ profiles: { mine: { ...snap(["x"], 50) } }, deleted: {} }, { profiles: { theirs: snap(["y"], 60) }, deleted: {} });
+  assert.deepStrictEqual(Object.keys(m.profiles).sort(), ["mine", "theirs"]);
+  assert.deepStrictEqual(m.profiles.theirs.cloud.drivers, ["y"]);
 });
 
 test("the confirm button replaces the preset button at the top right", () => {
