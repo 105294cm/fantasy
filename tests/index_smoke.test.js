@@ -70,7 +70,7 @@ globalThis.__t = {
   openPicker, closePicker, pickItem, removeFromPicker, setPickerSort, comparePick, renderPicker, setAdviceTab,
   get pickerTarget() { return pickerTarget; }, toggleSelect, teamStyle, teamOf, teamCardStyle,
   findItemById, getJsonUrl, runChips, usedChips, epBadge, refreshEpMap,
-  cloudPayload, mergeStores, hasUnsyncedChanges, get pushRequests() { return pushRequests; }, setPendingChip, expectedPair, setRaceActual, computedActual, revertChipLineup, get chipUndo() { return chipUndo; }, get lastChipScratch() { return lastChipScratch; }, runChips, confirmLineup, plannedFree, transferStatus, renderFreeInfo, previousEntry, renderConfirmButton, raceEntry, swapPairs, unmarkChip, openChipModal, closeChipModal, applyChipLineup, renderChipButtons, currentSeason, chipEntry,
+  cloudPayload, mergeStores, hasUnsyncedChanges, get pushRequests() { return pushRequests; }, setPendingChip, restoreLastLineup, expectedPair, setRaceActual, computedActual, revertChipLineup, get chipUndo() { return chipUndo; }, get lastChipScratch() { return lastChipScratch; }, runChips, confirmLineup, plannedFree, transferStatus, renderFreeInfo, previousEntry, renderConfirmButton, raceEntry, swapPairs, unmarkChip, openChipModal, closeChipModal, applyChipLineup, renderChipButtons, currentSeason, chipEntry,
   get chipLog() { return chipLog; }, set chipLog(v) { chipLog = v; }, get chipModalChip() { return chipModalChip; }, get lastChipRes() { return lastChipRes; }, get pendingChip() { return pendingChip; }, get raceLog() { return raceLog; }, set raceLog(v) { raceLog = v; },
 };`);
 const T = globalThis.__t;
@@ -666,6 +666,69 @@ test("the top-right expected points are the estimated game score: boost, x3, chi
   T.epPayload.season.current = c0 - 1; T.chipLog = []; T.raceLog = [];
   T.selC = []; T.selD = []; T.updateUI();
   assert.strictEqual($("statEp").textContent, "-");
+});
+
+test("the restore button puts the lineup of the last confirmed race back", () => {
+  $("budgetInput").value = "400";
+  T.chipLog = []; T.raceLog = []; if (T.pendingChip) T.setPendingChip(T.pendingChip);
+  const A = { c: [idByName("Mercedes"), idByName("Red Bull Racing")], d: ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName) };
+  const key = (c, d) => JSON.stringify([c.slice().sort(), d.slice().sort()]);
+  const cur0 = T.epPayload.season.current;
+  T.selC = A.c.slice(); T.selD = A.d.slice(); T.updateUI();
+  assert.strictEqual($("restoreLineupBtn").disabled, true, "nothing to restore yet");
+  T.confirmLineup();                                           // this race's record
+  T.epPayload.season.current = cur0 + 1; T.selD = [...A.d.slice(0, 4), idByName("Lewis Hamilton")]; T.updateUI();
+  assert.strictEqual($("restoreLineupBtn").disabled, false);
+  T.restoreLastLineup();
+  assert.strictEqual(key(T.selC, T.selD), key(A.c, A.d));
+  assert.strictEqual($("restoreLineupBtn").disabled, true, "already the same lineup");
+  // after a Limitless race the lineup from before the Limitless comes back
+  T.setPendingChip("limitless");
+  T.epPayload.season.current = cur0 + 2;
+  T.restoreLastLineup();
+  assert.strictEqual(key(T.selC, T.selD), key(A.c, A.d));
+  T.epPayload.season.current = cur0; T.chipLog = []; T.raceLog = [];
+  T.selC = []; T.selD = []; T.updateUI();
+});
+
+test("the budget is recorded for every race and carried into the next one with the price changes of the lineup", () => {
+  const A = { c: [idByName("Mercedes"), idByName("Red Bull Racing")], d: ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName) };
+  const cur0 = T.epPayload.season.current;
+  const price = id => T.findItemById(id).price;
+  T.chipLog = []; T.raceLog = []; if (T.pendingChip) T.setPendingChip(T.pendingChip);
+  $("budgetInput").value = "134.4";
+  T.selC = A.c.slice(); T.selD = A.d.slice(); T.updateUI(); T.confirmLineup();
+  const e = T.raceEntry();
+  assert.strictEqual(e.budget, 134.4);
+  assert.strictEqual(e.prices[A.d[0]], price(A.d[0]));
+  // next race: the prices of the lineup move, the budget follows; a player outside the lineup does not count
+  const outside = T.db.drivers.find(d => !A.d.includes(d.id));
+  const p0 = [price(A.d[0]), price(A.d[1]), price(outside.id)];
+  T.findItemById(A.d[0]).price = Math.round((p0[0] + 0.3) * 10) / 10;
+  T.findItemById(A.d[1]).price = Math.round((p0[1] - 0.1) * 10) / 10;
+  outside.price = p0[2] + 5;
+  T.epPayload.season.current = cur0 + 1; T.updateUI();
+  assert.strictEqual($("budgetInput").value, "134.6", "134.4 + 0.3 - 0.1");
+  assert.ok($("freeInfo").innerHTML.includes("預算帶入") && $("freeInfo").innerHTML.includes("134.6M"));
+  // a price change that arrives later is taken in too, until the budget is edited by hand
+  T.findItemById(A.d[2]).price += 0.2; T.updateUI();
+  assert.strictEqual($("budgetInput").value, "134.8");
+  $("budgetInput").value = "140.0"; $("budgetInput").handlers.input();
+  T.findItemById(A.d[2]).price += 0.2; T.updateUI();
+  assert.strictEqual($("budgetInput").value, "140.0", "typed in by hand: not overwritten");
+  // after a Limitless race the budget follows the team that comes back, not the Limitless team
+  T.findItemById(A.d[0]).price = p0[0]; T.findItemById(A.d[1]).price = p0[1]; T.findItemById(A.d[2]).price -= 0.4; outside.price = p0[2];
+  T.chipLog = []; T.raceLog = []; T.epPayload.season.current = cur0 + 2;
+  $("budgetInput").value = "134.4";
+  T.selC = A.c.slice(); T.selD = A.d.slice(); T.updateUI();
+  T.setPendingChip("limitless"); T.selD = T.db.drivers.slice(0, 5).map(d => d.id); T.updateUI(); T.confirmLineup();
+  assert.ok(T.raceEntry().prices[A.d[0]] !== undefined && T.raceEntry().returnTo, "prices of the returning team are recorded");
+  T.findItemById(A.d[0]).price += 0.5;
+  T.epPayload.season.current = cur0 + 3; T.updateUI();
+  assert.strictEqual($("budgetInput").value, "134.9");
+  T.findItemById(A.d[0]).price -= 0.5;
+  T.epPayload.season.current = cur0; T.chipLog = []; T.raceLog = [];
+  $("budgetInput").value = "400"; T.selC = []; T.selD = []; T.updateUI();
 });
 
 test("deciding not to use a chip puts the lineup from before the advice back", () => {
