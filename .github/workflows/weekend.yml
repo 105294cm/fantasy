@@ -62,6 +62,9 @@ jobs:
           python tools/practice_pace.py --year "$(date -u +%Y)" --auto-meeting $EXTRA \
             --baseline "$BASELINE" --out data/practice --state data/practice/state.json 2>&1 | tee data/practice_log.txt
           code=${PIPESTATUS[0]}
+          # a forced run before the first practice session has ended is not an error: nothing to read yet,
+          # but manual adjustments and penalties can still be applied (treated like "nothing new", code 3)
+          if [ "$code" -eq 1 ] && grep -q "none has ended yet" data/practice_log.txt; then code=3; fi
           echo "code=$code" >> "$GITHUB_OUTPUT"
           # 3 = nothing new or data not published yet, try again at the next run
           if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then exit "$code"; fi
