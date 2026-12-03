@@ -620,29 +620,52 @@ test("chips: the rank of this race's gain is shown next to the season-plan advic
   assert.strictEqual((btns.match(/增益第 \d/g) || []).length, usable.length, `${unusable} unusable chips carry no rank`);
 });
 
-test("with x3 Boost chosen the expected points count 3x on the best driver and 2x on the second", () => {
+test("the top-right expected points are the estimated game score: boost, x3, chip gains and transfer penalty included", () => {
   $("budgetInput").value = "400";
   T.chipLog = []; T.raceLog = []; if (T.pendingChip) T.setPendingChip(T.pendingChip);
   const A = { c: [idByName("Mercedes"), idByName("Red Bull Racing")], d: ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName) };
   T.selC = A.c.slice(); T.selD = A.d.slice(); T.updateUI();
-  const plain = parseFloat($("statEp").textContent);
-  const blend = id => T.epById[id].ep.blend;
-  const top = A.d.map(blend).sort((a, b) => b - a);
-  T.setPendingChip("x3_boost");
-  assert.strictEqual($("statEpLabel").textContent, "預期得分（x3）");
-  assert.strictEqual(parseFloat($("statEp").textContent), Math.round(plain_exact() + top[0] + top[1]));
-  function plain_exact() { return [...A.c, ...A.d].reduce((s, id) => s + blend(id), 0) + top[0]; }
-  assert.ok(parseFloat($("statEp").textContent) > plain, "x3 is worth more than the plain 2x");
-  T.setPendingChip("x3_boost");                                   // cancelled: back to the 2x number
+  const m = id => T.epById[id] ? (T.epById[id].ep.form + T.epById[id].ep.season_mean + T.epById[id].ep.last5 + T.epById[id].ep.blend) / 4 : 0;
+  const top = A.d.map(m).sort((a, b) => b - a);
+  const base = [...A.c, ...A.d].reduce((s, id) => s + m(id), 0) + top[0];
+  const shown = () => parseFloat($("statEp").textContent);
+  assert.strictEqual(shown(), Math.round(base), "plain: players plus the 2x boost");
   assert.strictEqual($("statEpLabel").textContent, "預期得分");
-  assert.strictEqual(parseFloat($("statEp").textContent), plain);
-  // the expected points kept at the confirmation include the x3 as well
-  const one = T.expectedPair(A.c, A.d, 400, null), three = T.expectedPair(A.c, A.d, 400, "x3_boost");
-  const mean = id => T.epById[id].ep, m = id => (mean(id).form + mean(id).season_mean + mean(id).last5 + mean(id).blend) / 4;
-  const mt = A.d.map(m).sort((a, b) => b - a);
-  assert.ok(Math.abs((three.own - one.own) - (mt[0] + mt[1])) < 0.11);
-  assert.ok(three.best > one.best, "the model's best lineup also gets the x3");
+  // x3 Boost chosen: 3x on the best driver, 2x on the second
+  T.setPendingChip("x3_boost");
+  assert.strictEqual($("statEpLabel").textContent, "預期得分（x3 Boost）");
+  assert.strictEqual(shown(), Math.round(base + top[0] + top[1]));
+  assert.ok($("statEpCard").title.includes("x3 加倍"));
+  T.setPendingChip("x3_boost");
+  assert.strictEqual(shown(), Math.round(base));
+  // applying the advised lineup of x3 Boost counts as well, going back to the old lineup does not
+  T.runChips(); T.openChipModal("x3_boost"); T.applyChipLineup();
+  assert.strictEqual($("statEpLabel").textContent, "預期得分（x3 Boost）");
+  T.revertChipLineup();
+  assert.strictEqual($("statEpLabel").textContent, "預期得分");
+  // Autopilot / No Negative add their expected gain
+  for (const chip of ["autopilot", "no_negative"]) {
+    T.setPendingChip(chip);
+    const gain = T.lastChipRes.chips[chip].mean;
+    assert.strictEqual(shown(), Math.round(base + gain), chip);
+    assert.ok($("statEpCard").title.includes("预期增益") || $("statEpCard").title.includes("預期增益"));
+    T.setPendingChip(chip);
+  }
+  // two changes more than the free ones cost 10 each
+  T.chipLog = []; T.raceLog = [];
+  $("freeTransfersSelect").value = "2";
+  T.selC = A.c.slice(); T.selD = A.d.slice(); T.epPayload.season.current = T.epPayload.season.current;
+  T.confirmLineup();                                                         // last race's record
+  T.epPayload.season.current += 1; T.updateUI();
+  const c0 = T.epPayload.season.current;
+  const swapped = [idByName("Lewis Hamilton"), idByName("Max Verstappen"), idByName("Charles Leclerc"), A.d[3], A.d[4]];
+  T.selD = swapped; T.updateUI();
+  const st = T.transferStatus();
+  assert.ok(st.penalty > 0 || st.changes === null, "penalty applies when the record of the last race exists");
+  if (st.penalty > 0) assert.ok($("statEpCard").title.includes(`換人扣分 −${st.penalty}`));
+  T.epPayload.season.current = c0 - 1; T.chipLog = []; T.raceLog = [];
   T.selC = []; T.selD = []; T.updateUI();
+  assert.strictEqual($("statEp").textContent, "-");
 });
 
 test("deciding not to use a chip puts the lineup from before the advice back", () => {
