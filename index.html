@@ -24,6 +24,10 @@
     .field { background: #1a2540; border: 1px solid #2f3e63; border-radius: .5rem; color: #f1f5f9; padding: .375rem .625rem; font-size: .75rem; }
     .field:focus { outline: none; border-color: #818cf8; box-shadow: 0 0 0 3px rgba(129,140,248,.22); }
     .btn-quiet { background: #222f50; color: #f1f5f9; }
+    .chip-btn { display: flex; flex-direction: column; align-items: flex-start; gap: .125rem; padding: .5rem .75rem; border-radius: .75rem; font-size: .75rem; text-align: left; border: 1px solid #2a3858; transition: background .15s, border-color .15s; }
+    .chip-open { background: #1a2540; }
+    .chip-open:hover { background: #222f50; border-color: #818cf8; }
+    .chip-used { background: #0f1626; border-color: #1a2236; color: #5b6784; cursor: not-allowed; opacity: .75; }
     .btn-quiet:hover { background: #2c3c66; }
     :focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
     input:focus-visible { outline-offset: 0; }
@@ -137,19 +141,16 @@
       </div>
 
       <div id="panelChips" role="tabpanel" class="hidden space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div class="text-xs text-slate-400">已經用過的晶片請勾選（每個晶片一季一次，一站最多一個）</div>
-          <button onclick="runChips()" class="shrink-0 bg-fuchsia-700 hover:bg-fuchsia-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">計算晶片建議</button>
-        </div>
-        <div id="chipUsedBox" class="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-slate-300">
-          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chipUsed_x3_boost" value="x3_boost" onchange="saveCurrentProfile()" class="rounded bg-[#1a2540] border-[#3a4a73]" /> x3 Boost</label>
-          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chipUsed_autopilot" value="autopilot" onchange="saveCurrentProfile()" class="rounded bg-[#1a2540] border-[#3a4a73]" /> Autopilot</label>
-          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chipUsed_no_negative" value="no_negative" onchange="saveCurrentProfile()" class="rounded bg-[#1a2540] border-[#3a4a73]" /> No Negative</label>
-          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chipUsed_wildcard" value="wildcard" onchange="saveCurrentProfile()" class="rounded bg-[#1a2540] border-[#3a4a73]" /> Wildcard</label>
-          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chipUsed_limitless" value="limitless" onchange="saveCurrentProfile()" class="rounded bg-[#1a2540] border-[#3a4a73]" /> Limitless</label>
-          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chipUsed_final_fix" value="final_fix" onchange="saveCurrentProfile()" class="rounded bg-[#1a2540] border-[#3a4a73]" /> Final Fix</label>
-        </div>
-        <div id="chipResults" class="space-y-2"></div>
+        <div class="text-xs text-slate-400">點一個晶片，看用這個晶片時適合的陣容。用過的晶片會變灰、不能再點（每個晶片一季一次）。</div>
+        <div id="chipButtons" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        <div id="chipLogBox" class="space-y-1 text-[11px] text-slate-400"></div>
+        <details id="chipDetails" class="text-xs">
+          <summary class="cursor-pointer text-slate-400 hover:text-slate-100 select-none">詳細數據與逐站排程</summary>
+          <div class="pt-2 space-y-2">
+            <button onclick="runChips()" class="bg-fuchsia-700 hover:bg-fuchsia-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">重新計算</button>
+            <div id="chipResults" class="space-y-2"></div>
+          </div>
+        </details>
       </div>
 
       <div id="epInfo" class="text-[11px] text-slate-400 pt-2 border-t border-[#1e2a44]"></div>
@@ -178,6 +179,21 @@
       <div id="pickerFooter" class="hidden px-4 py-2.5 border-t border-[#1e2a44] text-right">
         <button onclick="removeFromPicker()" class="text-xs text-slate-400 hover:text-rose-400">移出陣容（留空位）</button>
       </div>
+    </div>
+  </div>
+
+  <!-- 晶片視窗：這個晶片適合的陣容，以及「記錄為已使用」 -->
+  <div id="chipModal" class="fixed inset-0 z-40 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4" onclick="if (event.target === this) closeChipModal()">
+    <div class="picker-sheet panel !rounded-b-none sm:!rounded-b-2xl w-full sm:max-w-lg max-h-[88vh] flex flex-col" role="dialog" aria-modal="true" aria-labelledby="chipModalTitle">
+      <div class="flex items-start justify-between gap-3 px-4 pt-3 pb-2">
+        <div class="min-w-0">
+          <h3 id="chipModalTitle" class="text-sm font-bold text-slate-100">晶片</h3>
+          <div id="chipModalSub" class="text-[11px] text-slate-400"></div>
+        </div>
+        <button onclick="closeChipModal()" aria-label="關閉" class="text-slate-400 hover:text-slate-100 text-lg px-2 -mt-1">✕</button>
+      </div>
+      <div id="chipModalBody" class="overflow-y-auto px-4 pb-3 space-y-2 flex-1 text-xs"></div>
+      <div id="chipModalFooter" class="px-4 py-3 border-t border-[#1e2a44] flex flex-wrap gap-2 justify-end"></div>
     </div>
   </div>
 
@@ -915,7 +931,7 @@
   }
 
   root.EpLogic = { MODELS, combinations, mapPredictions, meanEp, bestBoost, lineupScores, optimize, top, mulberry32, mapRisk, monteCarlo,
-                   CHIPS, GRID, GROWTH_WEIGHT, TRACK_RECORD, rosterWarnings, defaultMinRaces, bestScoreUnderBudget, bestLineupUnderBudget, unlimitedScore, bestKTransfers, simulateChips, planChips, interpolate,
+                   CHIPS, FROM_RACE, GRID, GROWTH_WEIGHT, TRACK_RECORD, rosterWarnings, defaultMinRaces, bestScoreUnderBudget, bestLineupUnderBudget, unlimitedScore, bestKTransfers, simulateChips, planChips, interpolate,
                    chipReport, chipLineups, defaultGrowth, pavNonincreasing, valueCurve, slopeAt, growthMultiplier, growthPath };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -1088,6 +1104,11 @@ let currentStoreKey = PROFILE_KEY; // 訪客存檔；登入後改為「帳號專
 if (CLOUD_ENABLED && localStorage.getItem(CLOUD_UID_KEY)) currentStoreKey = PROFILE_KEY + '_' + localStorage.getItem(CLOUD_UID_KEY);
 let profileStore = loadProfileStore(currentStoreKey);
 let profileRestoring = false;
+// 晶片紀錄：每一筆 {chip, season, race, constructors, drivers, names}，隨存檔一起存。換季（預測檔的年份不同）後，上一季的紀錄不再算已使用
+let chipLog = [];
+let lastChipRes = null;      // 最近一次晶片計算結果（按鈕上的數字和視窗裡的陣容用）
+let chipStale = true;        // 陣容改了、結果還沒重算
+let chipModalChip = null;
 
 function loadProfileStore(key) {
   try {
@@ -1107,7 +1128,7 @@ function persistProfileStore(push = true) {
 }
 
 function profileData(p) {
-  return { constructors: p.constructors || [], drivers: p.drivers || [], budget: p.budget, maxSwaps: p.maxSwaps, freeTransfers: p.freeTransfers || '2', chipsUsed: p.chipsUsed || [], includePriceValue: p.includePriceValue !== false };
+  return { constructors: p.constructors || [], drivers: p.drivers || [], budget: p.budget, maxSwaps: p.maxSwaps, freeTransfers: p.freeTransfers || '2', chipsUsed: p.chipsUsed || [], chipLog: p.chipLog || [], includePriceValue: p.includePriceValue !== false };
 }
 
 function saveCurrentProfile() {
@@ -1123,6 +1144,7 @@ function saveCurrentProfile() {
     maxSwaps: document.getElementById('maxSwapsSelect').value,
     freeTransfers: document.getElementById('freeTransfersSelect').value,
     chipsUsed: usedChips(),
+    chipLog: chipLog.map(x => ({ ...x })),
     includePriceValue: !!(document.getElementById('includePriceValue') && document.getElementById('includePriceValue').checked)
   };
   // 空陣容且從沒存過：不建立存檔（避免新裝置的空白畫面蓋掉雲端資料）
@@ -1142,15 +1164,17 @@ function applyProfile(name) {
     document.getElementById('budgetInput').value = p.budget > 0 ? p.budget : DEFAULT_BUDGET;
     if (p.maxSwaps) document.getElementById('maxSwapsSelect').value = p.maxSwaps;
     document.getElementById('freeTransfersSelect').value = p.freeTransfers || '2';
-    EpLogic.CHIPS.forEach(id => { const el = document.getElementById('chipUsed_' + id); if (el) el.checked = (p.chipsUsed || []).includes(id); });
+    chipLog = loadChipLog(p);
     const ipv = document.getElementById('includePriceValue'); if (ipv) ipv.checked = p.includePriceValue !== false;
   } else {
     // 全新的使用者：空陣容、預設預算
     selectedConstructors = [];
     selectedDrivers = [];
+    chipLog = [];
     document.getElementById('budgetInput').value = DEFAULT_BUDGET;
   }
   profileRestoring = false;
+  chipStale = true; lastChipRes = null;
   updateUI();
 }
 
@@ -1458,6 +1482,8 @@ function clearRoster() {
 
 function updateUI() {
   refreshEpMap();
+  chipStale = true;
+  if (typeof renderChipButtons === 'function') renderChipButtons();
   const budget = getBudget();
   const cItems = selectedConstructors.map(findItemById).filter(Boolean);
   const dItems = selectedDrivers.map(findItemById).filter(Boolean);
@@ -1664,6 +1690,7 @@ function setAdviceTab(tab) {
     b.setAttribute && b.setAttribute('aria-selected', name === tab ? 'true' : 'false');
     document.getElementById(panelId).classList.toggle('hidden', name !== tab);
   });
+  if (tab === 'chips') { renderChipButtons(); if (chipStale && selectedConstructors.length === 2 && selectedDrivers.length === 5) runChips(); }
 }
 
 // ===== 預期得分（EP）：讀 repo 裡的預測檔，顯示在列表上，並用來算換人建議 =====
@@ -1835,12 +1862,154 @@ function lineupWarningHtml() {
   return w.length ? `<div class="text-xs text-rose-300 bg-rose-950/40 border border-rose-800 rounded p-2.5 space-y-1">${w.map(x => `<div>⚠ ${escHtml(x)}</div>`).join('')}</div>` : '';
 }
 const CHIP_LABELS = { x3_boost: 'x3 Boost', autopilot: 'Autopilot', no_negative: 'No Negative', wildcard: 'Wildcard', limitless: 'Limitless', final_fix: 'Final Fix' };
+// 目前這一季是哪一年：預測檔的 season.year，沒有就用預測檔產生時間的年份
+function currentSeason() {
+  if (epPayload && epPayload.season && epPayload.season.year) return Number(epPayload.season.year);
+  const y = epPayload && epPayload.generated_at ? new Date(epPayload.generated_at).getFullYear() : NaN;
+  return Number.isFinite(y) ? y : new Date().getFullYear();
+}
+
+// 存檔裡的晶片紀錄；舊存檔只有「用過哪些」的名單，補成沒有站次和陣容的紀錄
+function loadChipLog(p) {
+  const log = Array.isArray(p.chipLog) ? p.chipLog.filter(x => x && EpLogic.CHIPS.includes(x.chip)).map(x => ({ ...x })) : [];
+  (p.chipsUsed || []).forEach(id => {
+    if (EpLogic.CHIPS.includes(id) && !log.some(x => x.chip === id && x.season === currentSeason()))
+      log.push({ chip: id, season: currentSeason(), race: null, constructors: null, drivers: null, names: null });
+  });
+  return log;
+}
+
+function chipEntry(chip) { return chipLog.find(x => x.chip === chip && x.season === currentSeason()) || null; }
+
 function usedChips() {
-  return EpLogic.CHIPS.filter(id => { const el = document.getElementById('chipUsed_' + id); return el && el.checked; });
+  return EpLogic.CHIPS.filter(id => chipEntry(id));
+}
+
+const CHIP_INFO = {
+  x3_boost: '加倍車手的倍數從 2 變 3（第二高分的車手改拿 2 倍）。價值來自陣容裡最強的兩位車手。',
+  autopilot: '加倍自動給這一站實際得分最高的車手。價值來自預期分數接近、起伏大的車手。',
+  no_negative: '這一站所有扣分都不算。價值來自容易被扣分（退賽、罰時、排位出局）的球員。',
+  wildcard: '這一站可以不限次數換人（預算還是有限制），不扣分。',
+  limitless: '這一站沒有預算限制，隨便選。越早用、預算越少時越值。',
+  final_fix: '排位賽後可以免費換一個人。今年資料看不出排位結果能預測正賽得分，只當作保險。'
+};
+
+function renderChipButtons() {
+  const box = document.getElementById('chipButtons');
+  if (!box) return;
+  const res = lastChipRes, season = epPayload && epPayload.season;
+  const current = season ? season.current : null;
+  box.innerHTML = EpLogic.CHIPS.map(c => {
+    const entry = chipEntry(c), row = res && res.chips ? res.chips[c] : null;
+    const label = CHIP_LABELS[c];
+    const notYet = !entry && current !== null && current < (EpLogic.FROM_RACE[c] || 1);
+    if (entry) {
+      return `<button type="button" disabled class="chip-btn chip-used" aria-label="${label}，已使用"><span class="font-bold">${label}</span><span class="text-[10px]">已使用${entry.race ? ' · 第 ' + entry.race + ' 站' : ''}</span></button>`;
+    }
+    if (notYet) {
+      return `<button type="button" disabled class="chip-btn chip-used" aria-label="${label}，第 ${EpLogic.FROM_RACE[c]} 站起才能用"><span class="font-bold">${label}</span><span class="text-[10px]">第 ${EpLogic.FROM_RACE[c]} 站起可用</span></button>`;
+    }
+    let sub = '點一下看建議', cls = 'text-slate-400';
+    if (row && !chipStale) {
+      if (row.action === 'use') { sub = `建議這站用 · ${row.mean >= 0 ? '+' : ''}${row.mean.toFixed(0)} 分`; cls = 'text-emerald-400'; }
+      else if (row.action === 'wait') { sub = `等第 ${season.current + row.plannedRace} 站 · 這站 ${row.mean >= 0 ? '+' : ''}${row.mean.toFixed(0)}`; cls = 'text-slate-300'; }
+      else { sub = `這站 ${row.mean >= 0 ? '+' : ''}${row.mean.toFixed(0)} 分`; }
+    }
+    return `<button type="button" onclick="openChipModal('${c}')" class="chip-btn chip-open"><span class="font-bold text-white">${label}</span><span class="text-[10px] ${cls}">${sub}</span></button>`;
+  }).join('');
+  const log = document.getElementById('chipLogBox');
+  if (log) {
+    const names = ids => (ids || []).map(id => (findItemById(id) || {}).name || id).join('、');
+    const entries = chipLog.filter(x => x.season === currentSeason()).sort((a, b) => (a.race || 0) - (b.race || 0));
+    log.innerHTML = entries.length
+      ? '<div class="text-slate-300 font-bold">已使用的晶片紀錄</div>' + entries.map(x =>
+        `<div class="flex items-start justify-between gap-2"><div class="min-w-0">${CHIP_LABELS[x.chip]}${x.race ? ' · 第 ' + x.race + ' 站' : ''}` +
+        (x.drivers ? `<div class="text-slate-500 truncate">車手 ${escHtml(names(x.drivers))}；車隊 ${escHtml(names(x.constructors))}</div>` : '<div class="text-slate-500">沒有記錄陣容</div>') +
+        `</div><button type="button" onclick="unmarkChip('${x.chip}')" class="shrink-0 text-slate-400 hover:text-rose-400">取消</button></div>`).join('')
+      : '';
+  }
+}
+
+function openChipModal(chip) {
+  if (chipEntry(chip)) return;                                    // 用過的晶片不能點
+  if (!lastChipRes || chipStale) runChips();
+  chipModalChip = chip;
+  document.getElementById('chipModalTitle').textContent = CHIP_LABELS[chip];
+  const season = epPayload && epPayload.season;
+  document.getElementById('chipModalSub').textContent = season ? `第 ${season.current} 站${lastChipRes && lastChipRes.sprint ? '（衝刺賽）' : ''}` : '';
+  const nm = id => escHtml((findItemById(id) || {}).name || id);
+  const names = ids => ids.map(nm).join('、');
+  const body = document.getElementById('chipModalBody');
+  const res = lastChipRes, x = res && res.lineups && res.lineups.chips[chip];
+  let html = `<div class="text-slate-300">${CHIP_INFO[chip]}</div>`;
+  if (!res) {
+    html += '<div class="text-rose-400 bg-rose-950/40 rounded p-2.5">請先選滿 2 支車隊與 5 位車手，並載入預測資料。</div>';
+  } else if (!x) {
+    html += chip === 'final_fix' ? '<div class="text-slate-400">這個晶片沒有專屬的陣容建議：照一般換人建議選，排位賽後有人出狀況再用。</div>' : '<div class="text-slate-400">這個晶片現在算不出建議陣容。</div>';
+  } else {
+    const swaps = x.out.length
+      ? `換出 ${names(x.out)} → 換入 ${names(x.in)}${x.penalty ? `<span class="text-amber-300">（換 ${x.transfers} 人，扣 ${x.penalty} 分）</span>` : ''}`
+      : '不用換人，目前的陣容就是最適合的';
+    const boostLabel = chip === 'x3_boost' ? `${nm(x.boost)}（x3）` : chip === 'autopilot' ? '自動給實際得分最高的車手' : nm(x.boost);
+    const sg = v => (v >= 0 ? '+' : '') + v.toFixed(1);
+    const detail = (chip === 'wildcard' || chip === 'limitless')
+      ? `預期分數 ${x.ep.toFixed(0)}（目前 ${res.lineups.current.ep.toFixed(0)}，${sg(x.ep_gain)}），花費 $${x.cost.toFixed(1)}M${chip === 'limitless' ? '（不限預算）' : ''}`
+      : `換人淨增益 ${sg(x.ep_gain)} + 晶片增益 ${sg(x.chip_gain)} = <span class="text-fuchsia-300 font-bold">${sg(x.total_gain)}</span>${x.keeps ? '' : `（比不換人多 ${sg(x.extra_over_keep)}）`}`;
+    html += `<div class="rounded-lg bg-[#1a2540] p-2.5 space-y-1"><div class="font-bold text-white">建議陣容</div><div class="text-slate-100">${swaps}</div>` +
+            `<div class="text-slate-300">車手 ${names(x.drivers)}</div><div class="text-slate-300">車隊 ${names(x.constructors)}</div><div class="text-slate-300">加倍 ${boostLabel}</div>` +
+            `<div class="text-slate-400">${detail}</div></div>` +
+            '<div class="text-[10px] text-slate-400">這些增益是從很多組合裡挑出來的，會被高估，差距小時請當作沒差。</div>';
+  }
+  const row = res && res.chips[chip];
+  if (row && row.action === 'wait') html += `<div class="text-slate-300">排程建議：等到第 ${season.current + row.plannedRace} 站再用比較划算。</div>`;
+  body.innerHTML = html;
+  const foot = document.getElementById('chipModalFooter');
+  foot.innerHTML = (x ? '<button type="button" onclick="applyChipLineup()" class="btn-quiet text-xs font-bold px-3 py-1.5 rounded-lg">套用這組陣容</button>' : '') +
+    '<button type="button" onclick="markChipUsed(chipModalChip)" class="bg-fuchsia-700 hover:bg-fuchsia-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">記錄為這站已使用</button>';
+  document.getElementById('chipModal').classList.remove('hidden');
+}
+
+function closeChipModal() {
+  chipModalChip = null;
+  document.getElementById('chipModal').classList.add('hidden');
+}
+
+function applyChipLineup() {
+  const x = lastChipRes && lastChipRes.lineups && chipModalChip && lastChipRes.lineups.chips[chipModalChip];
+  if (!x) return;
+  applyCombo([...x.constructors], [...x.drivers]);
+  saveCurrentProfile();
+  closeChipModal();
+}
+
+// 把晶片記成「已使用」：存下站次，和你當下選的陣容（要在比賽鎖定前，先把陣容調成你實際交出去的那組）
+function markChipUsed(chip) {
+  if (!chip || chipEntry(chip) || !EpLogic.CHIPS.includes(chip)) return;
+  const season = epPayload && epPayload.season;
+  chipLog.push({
+    chip, season: currentSeason(), race: season ? season.current : null,
+    constructors: [...selectedConstructors], drivers: [...selectedDrivers],
+    names: { constructors: selectedConstructors.map(id => (findItemById(id) || {}).name || id), drivers: selectedDrivers.map(id => (findItemById(id) || {}).name || id) }
+  });
+  chipStale = true;
+  closeChipModal();
+  saveCurrentProfile();
+  renderChipButtons();
+  if (lastChipRes) runChips();
+}
+
+function unmarkChip(chip) {
+  const i = chipLog.findIndex(x => x.chip === chip && x.season === currentSeason());
+  if (i < 0) return;
+  chipLog.splice(i, 1);
+  chipStale = true;
+  saveCurrentProfile();
+  renderChipButtons();
+  if (lastChipRes) runChips();
 }
 function runChips() {
   const box = document.getElementById('chipResults');
-  const msg = t => { box.innerHTML = lineupWarningHtml() + `<div class="text-xs text-rose-400 bg-rose-950/40 rounded p-2.5">${escHtml(t)}</div>`; };
+  const msg = t => { lastChipRes = null; renderChipButtons(); box.innerHTML = lineupWarningHtml() + `<div class="text-xs text-rose-400 bg-rose-950/40 rounded p-2.5">${escHtml(t)}</div>`; };
   if (!epPayload) return msg('還沒有載入預測資料，請先按「一鍵更新」。');
   if (!riskMap || !epPayload.chips || !epPayload.season)
     return msg('預測檔還沒有晶片需要的資料（誤差資料、晶片歷史、賽程），請稍後再按「一鍵更新」，或請網站管理者重新產生預測檔。');
@@ -1852,6 +2021,7 @@ function runChips() {
     budget: getBudget(), freeTransfers: parseInt(document.getElementById('freeTransfersSelect').value, 10) || 0,
     used: usedChips(), n: 10000, seed: 1, profile: budgetProfile(), withLineups: true
   });
+  if (!res.error) { lastChipRes = res; chipStale = false; renderChipButtons(); }
   if (res.error) return msg('這些選手沒有預測資料：' + res.missing.map(id => (findItemById(id) || {}).name || id).join('、') + '。');
   const f1 = v => (v >= 0 ? '+' : '') + v.toFixed(0);
   const advice = (chip, r) => {
@@ -1872,32 +2042,6 @@ function runChips() {
   }).join('');
   const lock = season.lock ? new Date(season.lock).toLocaleString() : '';
   const nm = id => escHtml((findItemById(id) || {}).name || id);
-  const lineupHtml = (() => {
-    const L = res.lineups;
-    if (!L) return '';
-    const names = ids => ids.map(nm).join('、');
-    const items = EpLogic.CHIPS.filter(c => L.chips[c]).sort((a, b) => res.chips[b].mean - res.chips[a].mean).map(c => {
-      const x = L.chips[c];
-      const swaps = x.out.length
-        ? `換出 ${names(x.out)} → 換入 ${names(x.in)}${x.penalty ? `<span class="text-amber-300">（換 ${x.transfers} 人，扣 ${x.penalty} 分）</span>` : ''}`
-        : '<span class="text-slate-300">不用換人，目前的陣容就是最適合的</span>';
-      const boostLabel = c === 'x3_boost' ? `${nm(x.boost)}（x3）` : c === 'autopilot' ? '自動給實際得分最高的車手' : nm(x.boost);
-      let detail;
-      if (c === 'wildcard' || c === 'limitless') {
-        detail = `預期分數 ${x.ep.toFixed(0)}（目前 ${L.current.ep.toFixed(0)}，${x.ep_gain >= 0 ? '+' : ''}${x.ep_gain.toFixed(0)}），花費 $${x.cost.toFixed(1)}M${c === 'limitless' ? '（不限預算）' : ''}`;
-      } else {
-        detail = `換人淨增益 ${x.ep_gain >= 0 ? '+' : ''}${x.ep_gain.toFixed(1)} + 晶片增益 ${x.chip_gain >= 0 ? '+' : ''}${x.chip_gain.toFixed(1)} = <span class="text-fuchsia-300 font-bold">${x.total_gain >= 0 ? '+' : ''}${x.total_gain.toFixed(1)}</span>` +
-                 (x.keeps ? '' : `（比不換人多 ${x.extra_over_keep >= 0 ? '+' : ''}${x.extra_over_keep.toFixed(1)}）`);
-      }
-      return `<div class="rounded-lg bg-[#1a2540] p-2.5 space-y-0.5"><div class="font-bold text-white">${CHIP_LABELS[c]} <span class="font-normal text-slate-400">用這個晶片時的建議陣容</span></div>` +
-             `<div class="text-slate-100">${swaps}</div>` +
-             `<div class="text-slate-300">陣容：車手 ${names(x.drivers)}；車隊 ${names(x.constructors)}；加倍 ${boostLabel}</div>` +
-             `<div class="text-slate-400">${detail}</div></div>`;
-    }).join('');
-    if (!items) return '';
-    return `<div class="text-[11px] text-slate-300 font-bold mt-2">各晶片適合的陣容（用在這一站）</div><div class="space-y-1.5 text-[11px]">${items}</div>` +
-           `<div class="text-[10px] text-slate-400">晶片價值取決於陣容，所以每個晶片各有一組建議。Wildcard 和 Limitless 不限換人次數（Limitless 還不限預算）；x3 Boost、Autopilot、No Negative 是在一般換人規則下（超過免費次數每人 -10）的 40 種預期分數最高的陣容中，挑「換人淨增益 + 晶片增益」最高的。這些增益都是從很多組合裡挑出來的，會被高估，差距小時請當作沒差。</div>`;
-  })();
   const calendar = season.calendar || [];
   const planRows = res.schedule.filter((r, i) => r.chip || i === 0).map(r => {
     const cal = calendar.find(c => c.gameday === r.race) || {};
@@ -1910,7 +2054,6 @@ function runChips() {
   ].filter(Boolean).map(x => `<div>${x}</div>`).join('');
   box.innerHTML = lineupWarningHtml() + `<div class="text-[11px] text-slate-400">第 ${season.current} 站（共 ${season.gamedays} 站），還剩 ${season.remaining} 站；本站${res.sprint ? '是衝刺賽' : '不是衝刺賽'}${lock ? '；鎖定陣容：' + escHtml(lock) : ''}</div>
     <table class="w-full text-[11px]"><thead><tr class="text-slate-400 text-left"><th class="font-normal pb-1">晶片</th><th class="font-normal pb-1">這站預期增益（分）</th><th class="font-normal pb-1">建議</th></tr></thead><tbody>${rows}</tbody></table>
-    ${lineupHtml}
     <div class="text-[11px] text-slate-300 font-bold mt-2">逐站排程（依你目前的陣容；總價值約 ${res.planTotal.toFixed(0)} 分）</div>
     <table class="w-full text-[11px]"><tbody>${planRows}</tbody></table>
     <div class="text-[10px] text-slate-400 space-y-0.5">${source}</div>
