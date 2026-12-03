@@ -603,6 +603,23 @@ test("chip details: explanation text is gone, actual points are compared with th
   $("budgetInput").value = "400";
 });
 
+test("chips: the rank of this race's gain is shown next to the season-plan advice, in the table and on the buttons", () => {
+  $("budgetInput").value = "134.4";
+  T.chipLog = []; T.raceLog = []; if (T.pendingChip) T.setPendingChip(T.pendingChip);
+  T.selC = [idByName("Mercedes"), idByName("Red Bull Racing")];
+  T.selD = ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName);
+  T.updateUI(); T.runChips();
+  const res = T.lastChipRes;
+  const usable = Object.keys(res.chips).filter(c => !["used", "not_yet"].includes(res.chips[c].action)).sort((a, b) => res.chips[b].mean - res.chips[a].mean);
+  const table = $("chipResults").innerHTML;
+  assert.ok(table.includes("這站增益排名") && table.includes("整季排程建議"));
+  assert.strictEqual((table.match(/>第 \d</g) || []).length, usable.length, "one rank for every usable chip");
+  const btns = $("chipButtons").innerHTML;
+  usable.forEach((c, i) => assert.ok(btns.includes(`增益第 ${i + 1}`), c));
+  const unusable = Object.keys(res.chips).filter(c => ["used", "not_yet"].includes(res.chips[c].action)).length;
+  assert.strictEqual((btns.match(/增益第 \d/g) || []).length, usable.length, `${unusable} unusable chips carry no rank`);
+});
+
 test("deciding not to use a chip puts the lineup from before the advice back", () => {
   const A = { c: [idByName("Mercedes"), idByName("Red Bull Racing")], d: ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName) };
   const key = (c, d) => JSON.stringify([c.slice().sort(), d.slice().sort()]);
