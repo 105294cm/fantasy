@@ -86,8 +86,8 @@
           <div class="text-[11px] text-slate-400">剩餘</div>
           <div id="statRemaining" class="tnum text-sm font-bold text-emerald-400">$133.7M</div>
         </div>
-        <div class="card px-3 py-2" title="預期得分：四種估法的平均，含 2 倍加成（給預期最高的車手）">
-          <div class="text-[11px] text-slate-400">預期得分</div>
+        <div class="card px-3 py-2" title="預期得分：含 2 倍加成（給預期最高的車手）；選了 x3 Boost 時改成最高的車手 3 倍、第二高的 2 倍">
+          <div id="statEpLabel" class="text-[11px] text-slate-400">預期得分</div>
           <div id="statEp" class="tnum text-sm font-black text-fuchsia-300">-</div>
         </div>
       </div>
@@ -1615,8 +1615,11 @@ function updateUI() {
   const epEl = document.getElementById('statEp');
   if (epEl) {
     const ids = [...selectedConstructors, ...selectedDrivers];
-    epEl.textContent = (epPayload && cItems.length === 2 && dItems.length === 5 && ids.every(id => epById[id]))
-      ? EpLogic.lineupScores(selectedConstructors, selectedDrivers, epById).scores.blend.toFixed(0) : '-';
+    const full = epPayload && cItems.length === 2 && dItems.length === 5 && ids.every(id => epById[id]);
+    const x3 = full && pendingChip === 'x3_boost';
+    epEl.textContent = full ? (EpLogic.lineupScores(selectedConstructors, selectedDrivers, epById).scores.blend + (x3 ? x3Extra(selectedDrivers, d => epById[d].ep.blend) : 0)).toFixed(0) : '-';
+    const epLbl = document.getElementById('statEpLabel');
+    if (epLbl) epLbl.textContent = x3 ? '預期得分（x3）' : '預期得分';
   }
   document.getElementById('budgetWarning').classList.toggle('hidden', !isNegativeBudget);
   const lim = document.getElementById('budgetLimitlessNote');
@@ -2294,7 +2297,7 @@ function confirmLineup() {
   const ts = transferStatus(selectedConstructors, selectedDrivers);
   const stBase = chip === 'wildcard' || chip === 'limitless' ? { changes: 0, penalty: 0 } : ts;
   entry.free = freeNow();
-  const ex = expectedPair(selectedConstructors, selectedDrivers, chip === 'limitless' ? 400 : getBudget());
+  const ex = expectedPair(selectedConstructors, selectedDrivers, chip === 'limitless' ? 400 : getBudget(), chip);
   if (ex) entry.exp = ex;
   const byEp = [...selectedDrivers].sort((a, b) => (EpLogic.meanEp(epById, b) || 0) - (EpLogic.meanEp(epById, a) || 0));
   if (byEp.length) { entry.boost = byEp[0]; if (byEp[1]) entry.second = byEp[1]; }      // 加倍的車手：預期得分最高的（x3 Boost 的 x2 給第二高）
@@ -2444,8 +2447,14 @@ function unmarkChip(chip) {
   renderChipButtons();
   if (lastChipRes) runChips();
 }
-// 預期得分（含加倍）：自己的陣容，和模型在預算內能選到的最高分。確認陣容時記在那一站，之後和實際得分比
-function expectedPair(c, d, budget) {
+// x3 Boost 比一般的 2 倍多出來的分：最高的車手再多一倍（x3），第二高的車手也算 2 倍。epOf(id) 給那位車手的預期得分
+function x3Extra(driverIds, epOf) {
+  const v = driverIds.map(id => epOf(id)).filter(e => typeof e === 'number').sort((a, b) => b - a);
+  return (v[0] || 0) + (v[1] || 0);
+}
+
+// 預期得分（含加倍，chip 是 x3_boost 時含 3 倍）：自己的陣容，和模型在預算內能選到的最高分。確認陣容時記在那一站，之後和實際得分比
+function expectedPair(c, d, budget, chip) {
   if (!epPayload || !Object.keys(epById).length) return null;
   const drv = {}, cons = {};
   const minR = EpLogic.defaultMinRaces(epById);
@@ -2454,9 +2463,11 @@ function expectedPair(c, d, budget) {
   const best = EpLogic.bestLineupUnderBudget(drv, cons, budget);
   const ids = [...c, ...d];
   const ok = c.length === 2 && d.length === 5 && ids.every(id => epById[id]);
-  const own = ok ? ids.reduce((s, id) => s + EpLogic.meanEp(epById, id), 0) + Math.max(...d.map(id => EpLogic.meanEp(epById, id))) : null;
+  const m = id => EpLogic.meanEp(epById, id);
+  const own = ok ? ids.reduce((s, id) => s + m(id), 0) + Math.max(...d.map(m)) + (chip === 'x3_boost' ? x3Extra(d, m) : 0) : null;
   if (own === null && !best) return null;
-  return { own: own === null ? null : Math.round(own * 10) / 10, best: best ? Math.round(best.score * 10) / 10 : null };
+  const bestScore = best ? best.score + (chip === 'x3_boost' ? x3Extra(best.drivers, m) : 0) : null;
+  return { own: own === null ? null : Math.round(own * 10) / 10, best: bestScore === null ? null : Math.round(bestScore * 10) / 10 };
 }
 
 // 這站陣容的實際得分，用預測檔裡每位選手每一站的得分算：各選手得分加總 + 加倍（x3 Boost：最高那位 x3、第二高 x2；
