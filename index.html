@@ -306,16 +306,30 @@
   }
 
   // 把預測檔（tools/export_web.py 產生）對應到頁面上的車手/車隊 id
+  // 預測檔裡的預期得分是「一般週末」（排位賽 + 正賽），不含衝刺賽。下一站是衝刺賽週末的話，整個乘上 1 + 衝刺賽比例，
+  // 這樣選人、換人建議、預期得分、和實際得分比較的都是含衝刺賽的數字。scale 記下乘了多少（晶片模擬要用沒乘過的）
+  function sprintScale(payload) {
+    const flags = payload && payload.season && payload.season.sprint_flags;
+    const ratio = payload && payload.chips && payload.chips.sprint_ratio;
+    return flags && flags[0] && ratio > 0 ? 1 + ratio : 1;
+  }
+
   function mapPredictions(payload, db, findMatchingItem) {
     const byId = {};
+    const k = sprintScale(payload);
     ((payload && payload.players) || []).forEach(p => {
       const list = p.type === 'constructor' ? db.constructors : db.drivers;
       const item = findMatchingItem(list, p.name);
-      if (item && p.ep) byId[item.id] = { ep: p.ep, races: p.races || 0, adjustment: p.adjustment || 0, price_next: p.price_next || null, actual: p.actual || null, source: p.source || 'season', team: p.team || null };
+      if (item && p.ep) {
+        const ep = {};
+        Object.keys(p.ep).forEach(m => { ep[m] = typeof p.ep[m] === 'number' ? p.ep[m] * k : p.ep[m]; });
+        byId[item.id] = { ep: k === 1 ? p.ep : ep, scale: k, races: p.races || 0, adjustment: p.adjustment || 0, price_next: p.price_next || null, actual: p.actual || null, source: p.source || 'season', team: p.team || null };
+      }
     });
     return byId;
   }
 
+  const baseEp = (byId, id) => (byId[id] ? meanEp(byId, id) / (byId[id].scale || 1) : null);   // 沒乘過衝刺賽的預期得分
   const meanEp = (byId, id) => (byId[id] ? mean(MODELS.map(m => byId[id].ep[m])) : null);
 
   // 2 倍加成給平均預期得分最高的車手
@@ -789,7 +803,8 @@
     const { db, byId, riskMap, types, constructors, drivers, budget, freeTransfers, minR, multNow, available, candidates = 40, n = 1500 } = p;
     // 這裡的預期得分和選人視窗、換人建議是同一個：各種估法的平均（meanEp）；加倍給平均預期最高的車手
     const eps = {}, drv = {}, cons = {};
-    Object.keys(byId).forEach(id => { eps[id] = meanEp(byId, id); });
+    const epsBase = {};      // 晶片模擬用沒乘過衝刺賽的（模擬結果之後再乘 multNow）
+    Object.keys(byId).forEach(id => { eps[id] = meanEp(byId, id); epsBase[id] = baseEp(byId, id); });
     Object.keys(p.drv).forEach(id => { drv[id] = { price: p.drv[id].price, ep: eps[id] }; });
     Object.keys(p.cons).forEach(id => { cons[id] = { price: p.cons[id].price, ep: eps[id] }; });
     const byEpDesc = d => [...d].sort((a, b) => eps[b] - eps[a]);
@@ -821,7 +836,7 @@
         if (!pool.some(o => o.transfers === 0))
           pool.push(opt.options.find(o => o.transfers === 0) || { transfers: 0, out: [], in: [], ep_mean_gain: 0, constructors, drivers });
         const scored = pool.filter(Boolean).map(o => {
-          const sim = simulateChips({ risk: riskMap, ep: eps, types, constructors: o.constructors, drivers: o.drivers, n, seed: 7 });
+          const sim = simulateChips({ risk: riskMap, ep: epsBase, types, constructors: o.constructors, drivers: o.drivers, n, seed: 7 });
           const chipMean = {};
           SPRINT_SCALED.forEach(c => { chipMean[c] = stats(sim[c]).mean * multNow; });
           return { o, chipMean };
@@ -854,7 +869,7 @@
     const cur = [...constructors, ...drivers];
     db.constructors.forEach(x => { types[x.id] = 'constructor'; });
     db.drivers.forEach(x => { types[x.id] = 'driver'; });
-    Object.keys(byId).forEach(id => { eps[id] = byId[id].ep.blend; });
+    Object.keys(byId).forEach(id => { eps[id] = byId[id].ep.blend / (byId[id].scale || 1); });      // 晶片的衝刺賽加成自己乘（multNow），這裡用沒乘過的
     const minR = defaultMinRaces(byId);
     db.drivers.forEach(x => { if (byId[x.id] && (byId[x.id].races >= minR || drivers.includes(x.id))) drv[x.id] = { price: x.price, ep: eps[x.id] }; });
     db.constructors.forEach(x => { if (byId[x.id]) cons[x.id] = { price: x.price, ep: eps[x.id] }; });
@@ -942,7 +957,7 @@
              schedule, drivers: { x3_boost: byEp.slice(0, 2), autopilot: byEp.slice(0, 1), no_negative: negTop }, lineups };
   }
 
-  root.EpLogic = { MODELS, combinations, mapPredictions, meanEp, bestBoost, lineupScores, optimize, top, mulberry32, mapRisk, monteCarlo,
+  root.EpLogic = { MODELS, combinations, mapPredictions, sprintScale, meanEp, bestBoost, lineupScores, optimize, top, mulberry32, mapRisk, monteCarlo,
                    CHIPS, FROM_RACE, GRID, GROWTH_WEIGHT, TRACK_RECORD, rosterWarnings, defaultMinRaces, bestScoreUnderBudget, bestLineupUnderBudget, unlimitedScore, bestKTransfers, simulateChips, planChips, interpolate,
                    chipReport, chipLineups, defaultGrowth, pavNonincreasing, valueCurve, slopeAt, growthMultiplier, growthPath };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -1876,6 +1891,7 @@ function renderEpInfo(err) {
     (adj.length ? `<details class="mt-1"><summary class="cursor-pointer text-slate-400">看調整內容</summary><div class="mt-1 space-y-0.5">` +
       adj.map(a => `<div>${escHtml(a.name)} <span class="${a.delta >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${a.delta >= 0 ? '+' : ''}${escHtml(a.delta)}</span> ${escHtml(a.reason || '')}</div>`).join('') +
       `</div></details>` : '') +
+    (EpLogic.sprintScale(epPayload) > 1 ? `<div class="text-amber-300 mt-1">這站是衝刺賽週末：預期得分已加上衝刺賽（×${EpLogic.sprintScale(epPayload).toFixed(2)}，依往年衝刺賽占一般週末得分的比例）。</div>` : '') +
     `<div class="text-slate-400 mt-1">EP 是估計值，單站每位車手的誤差約 10 分，僅供參考。</div>`;
 }
 
@@ -2395,6 +2411,8 @@ function gameScoreEstimate() {
   }
   const st = transferStatus();
   if (st.penalty) { score -= st.penalty; parts.push(`換人扣分 −${st.penalty}`); }
+  const k = EpLogic.sprintScale(epPayload);
+  if (k > 1) parts.unshift(`衝刺賽週末，預期得分已乘 ${k.toFixed(2)}`);
   return { score, chip, tip: '預估這站在遊戲裡的得分：' + parts.join('；') };
 }
 
