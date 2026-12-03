@@ -116,6 +116,20 @@ def price_block(baseline_rows, payload_players, events_csv, h=None, sprint_ratio
     return out
 
 
+def actual_block(rows, payload_players, events_csv):
+    """{name: {"gameday": points}}: what every player really scored in each race of the season (sprint included), so the page
+    can work out the real points of the lineups the user confirmed."""
+    import price_model
+    totals = price_model.gameday_totals(events_csv)
+    pid = {r["name"]: r["player_id"] for r in rows}
+    out = {}
+    for pl in payload_players:
+        by = totals.get(pid.get(pl["name"]), {})
+        if by:
+            out[pl["name"]] = {str(g): round(v, 1) for g, v in sorted(by.items())}
+    return out
+
+
 def budget_block(events_csv, players_json, prices_csv):
     """How the budget grows for a well managed team that holds the best expected-points lineup through the price
     changes, by race number (used as the growth path at the start of a season)."""
@@ -200,6 +214,10 @@ def main(argv=None):
             for pl in payload["players"]:
                 if pl["name"] == name:
                     pl["price_next"] = pn
+        for name, by in actual_block(rows, payload["players"], args.events).items():
+            for pl in payload["players"]:
+                if pl["name"] == name:
+                    pl["actual"] = by
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
