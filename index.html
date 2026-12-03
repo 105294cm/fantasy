@@ -66,7 +66,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 id="teamTitle" class="text-sm font-bold text-slate-100">我的陣容 <span id="statCount" class="ml-1.5 text-xs font-normal text-slate-400">0/2 · 0/5</span></h2>
         <div class="flex flex-wrap gap-1.5">
-          <button id="quickSyncBtn" onclick="quickSync()" class="text-[11px] bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-2.5 py-1 rounded-lg transition whitespace-nowrap">🔄 一鍵更新</button>
+          <button id="restoreLineupBtn" onclick="restoreLastLineup()" class="btn-quiet text-[11px] px-2.5 py-1 rounded-lg whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed" disabled>↩ 恢復上一場陣容</button>
           <button id="confirmLineupBtn" onclick="confirmLineup()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition whitespace-nowrap">確認陣容</button>
           <button onclick="clearRoster()" class="btn-quiet hover:!bg-rose-700 text-[11px] px-2.5 py-1 rounded-lg">清空</button>
         </div>
@@ -1061,7 +1061,6 @@ function saveDb(label = '已儲存') {
 }
 
 function getBudget() { return parseFloat(document.getElementById('budgetInput').value) || 0; }
-document.getElementById('budgetInput').addEventListener('input', updateUI);
 function findItemById(id) { return db.constructors.find(c => c.id === id) || db.drivers.find(d => d.id === id); }
 
 function getCurrentCost() {
@@ -1597,8 +1596,9 @@ function updateUI() {
   refreshEpMap();
   maybeRestoreLimitless();
   syncFreeTransfers();
+  syncBudget();
   chipStale = true;
-  if (typeof renderChipButtons === 'function') { renderChipButtons(); renderConfirmButton(); renderFreeInfo(); }
+  if (typeof renderChipButtons === 'function') { renderChipButtons(); renderConfirmButton(); renderRestoreButton(); renderFreeInfo(); }
   const budget = getBudget();
   const cItems = selectedConstructors.map(findItemById).filter(Boolean);
   const dItems = selectedDrivers.map(findItemById).filter(Boolean);
@@ -1868,7 +1868,7 @@ async function fetchPredictions(showMsg = true) {
 function renderEpInfo(err) {
   const box = document.getElementById('epInfo');
   if (!box) return;
-  if (!epPayload) { box.innerHTML = escHtml(err || '預測資料尚未載入，請按「一鍵更新」。'); return; }
+  if (!epPayload) { box.innerHTML = escHtml(err || '預測資料尚未載入，請重新整理網頁。'); return; }
   const adj = epPayload.adjustments || [];
   const when = epPayload.generated_at ? new Date(epPayload.generated_at).toLocaleString() : '';
   box.innerHTML = `預測更新於 ${escHtml(when)}｜${adj.length} 筆調整` +
@@ -1915,7 +1915,7 @@ function runScratchOptimizer(box, msg) {
 function runEpOptimizer() {
   const box = document.getElementById('optimizerResults');
   const msg = t => { box.innerHTML = lineupWarningHtml() + `<div class="text-xs text-rose-400 bg-rose-950/40 rounded p-2.5">${escHtml(t)}</div>`; };
-  if (!epPayload) return msg('還沒有載入預測資料，請先按「一鍵更新」。');
+  if (!epPayload) return msg('還沒有載入預測資料，請先重新整理網頁。');
   refreshEpMap();
   if (selectedConstructors.length !== 2 || selectedDrivers.length !== 5) return runScratchOptimizer(box, msg);
   const maxVal = document.getElementById('maxSwapsSelect').value;
@@ -2310,6 +2310,11 @@ function confirmLineup() {
   entry.carry = (chip === 'wildcard' || chip === 'limitless') ? false : (entry.changes === null ? null : entry.free - entry.changes > 0);
   if (pendingChip === 'limitless' && limitlessReturn) entry.returnTo = { constructors: [...limitlessReturn.constructors], drivers: [...limitlessReturn.drivers] };
   else if (!pendingChip && old && old.chip === 'limitless') { if (old.returnTo) entry.returnTo = old.returnTo; if (old.restored) entry.restored = true; }
+  // 這一站的預算和當時的價格：下一站的預算用它加上價格變動算出來（Limitless 那站只看回到的陣容）
+  entry.budget = getBudget();
+  entry.prices = {};
+  [...entry.constructors, ...entry.drivers, ...(entry.returnTo ? [...entry.returnTo.constructors, ...entry.returnTo.drivers] : [])]
+    .forEach(id => { const it = findItemById(id); if (it) entry.prices[id] = it.price; });
   if (old && old.chip && old.chip !== chip) {
     const i = chipLog.findIndex(x => x.chip === old.chip && x.season === old.season && x.race === old.race);
     if (i >= 0) chipLog.splice(i, 1);
@@ -2405,6 +2410,34 @@ function transferStatus(c = null, d = null) {
   return { chip, free, changes, penalty: 10 * Math.max(0, changes - free), unlimited: false };
 }
 
+// 本站預算 = 上一站記下的預算 + 上一站留下的陣容在這段時間的價格變動（現在的價格 − 當時記下的價格）
+function plannedBudget() {
+  const e = lastLineupEntry();
+  if (!e || typeof e.budget !== 'number' || !e.prices) return null;
+  const end = endingLineup(e);
+  let delta = 0;
+  [...(end.constructors || []), ...(end.drivers || [])].forEach(id => {
+    const it = findItemById(id);
+    if (it && typeof e.prices[id] === 'number') delta += it.price - e.prices[id];
+  });
+  delta = Math.round(delta * 10) / 10;
+  return { race: e.race, base: e.budget, delta, budget: Math.round((e.budget + delta) * 10) / 10 };
+}
+
+// 預算自動帶入（每站、每次價格變動各帶一次）；你自己改過這一站的預算，就不再蓋掉
+let lastBudgetSyncKey = null, budgetManualKey = null;
+function budgetRaceKey() { const s = epPayload && epPayload.season; return `${currentSeason()}-${s ? s.current : 'x'}`; }
+document.getElementById('budgetInput').addEventListener('input', () => { budgetManualKey = budgetRaceKey(); updateUI(); });   // 自己改過預算就不再自動帶入
+function syncBudget() {
+  const pb = plannedBudget();
+  if (!pb) return;
+  const key = `${budgetRaceKey()}-${pb.race}-${pb.budget}`;
+  if (key === lastBudgetSyncKey) return;
+  lastBudgetSyncKey = key;
+  if (budgetManualKey === budgetRaceKey()) return;
+  document.getElementById('budgetInput').value = pb.budget.toFixed(1);
+}
+
 let lastFreeSyncKey = null;
 function syncFreeTransfers() {
   const season = epPayload && epPayload.season;
@@ -2430,6 +2463,8 @@ function renderFreeInfo() {
   const st = transferStatus();
   if (st.unlimited) lines.push(`用 ${CHIP_LABELS[st.chip]}：換人不限次數、不扣分`);
   else if (st.changes !== null) lines.push(`目前比上一站換了 <b class="text-slate-200">${st.changes}</b> 人${st.penalty ? `，<span class="text-amber-300">扣 ${st.penalty} 分</span>（第 ${free + 1} 個更換起每人 −10）` : '，不扣分'}`);
+  const pb = plannedBudget();
+  if (pb) lines.push(`預算帶入：第 ${pb.race} 站 ${pb.base.toFixed(1)}M ${pb.delta >= 0 ? '+' : '−'} 價格變動 ${Math.abs(pb.delta).toFixed(1)}M = <b class="text-slate-200">${pb.budget.toFixed(1)}M</b>（要改可直接改預算欄）`);
   const e = raceEntry();
   if (e && e.free !== undefined) {
     const used = e.changes === null || e.changes === undefined ? '' : `換了 ${e.changes} 人${e.penalty ? `，扣 ${e.penalty} 分` : ''}；`;
@@ -2437,6 +2472,38 @@ function renderFreeInfo() {
     lines.push(`已確認：${used}${nextTxt}`);
   }
   box.innerHTML = lines.map(x => `<div>${x}</div>`).join('');
+}
+
+// 最近一次確認的、這一站之前的陣容（用過 Limitless 的話，是回到 Limitless 之前的那組）
+function lastLineupEntry() {
+  const season = epPayload && epPayload.season;
+  if (!season) return null;
+  return raceLog.filter(x => x.season === currentSeason() && x.race < season.current).sort((a, b) => b.race - a.race)[0] || null;
+}
+
+function renderRestoreButton() {
+  const btn = document.getElementById('restoreLineupBtn');
+  if (!btn) return;
+  const e = lastLineupEntry();
+  const end = e ? endingLineup(e) : null;
+  const same = end && lineupKeyOf(selectedConstructors, selectedDrivers) === lineupKeyOf(end.constructors, end.drivers);
+  btn.disabled = !end || same;
+  btn.title = !e ? '還沒有確認過的上一場陣容' : same ? `現在就是第 ${e.race} 站的陣容` : `把陣容換回第 ${e.race} 站確認的那一組`;
+}
+
+function restoreLastLineup() {
+  const e = lastLineupEntry();
+  if (!e) return;
+  const end = endingLineup(e);
+  if (limitlessActive()) {                       // Limitless 還在的話先結束它，預算才會回到正常檢查
+    if (limitlessEntry()) unconfirmRace();
+    restoreAfterLimitless();
+  }
+  chipUndo = null;
+  applyCombo(end.constructors.filter(id => findItemById(id)), end.drivers.filter(id => findItemById(id)));
+  saveCurrentProfile();
+  renderChipButtons();
+  renderConfirmButton();
 }
 
 function renderConfirmButton() {
@@ -2558,9 +2625,9 @@ function renderRaceGap() {
 function runChips() {
   const box = document.getElementById('chipResults');
   const msg = t => { lastChipRes = null; renderChipButtons(); box.innerHTML = lineupWarningHtml() + `<div class="text-xs text-rose-400 bg-rose-950/40 rounded p-2.5">${escHtml(t)}</div>`; };
-  if (!epPayload) return msg('還沒有載入預測資料，請先按「一鍵更新」。');
+  if (!epPayload) return msg('還沒有載入預測資料，請先重新整理網頁。');
   if (!riskMap || !epPayload.chips || !epPayload.season)
-    return msg('預測檔還沒有晶片需要的資料（誤差資料、晶片歷史、賽程），請稍後再按「一鍵更新」，或請網站管理者重新產生預測檔。');
+    return msg('預測檔還沒有晶片需要的資料（誤差資料、晶片歷史、賽程），請稍後重新整理網頁，或請網站管理者重新產生預測檔。');
   let base = baseLineup();              // 選了 Limitless 的話，其他晶片用選之前的陣容算
   refreshEpMap();
   // 陣容空白或沒選滿（例如賽季第一站）：先用預算內預期得分最高的陣容當起點，這時選人沒有換人限制，不扣分
@@ -2655,17 +2722,6 @@ function resetJsonUrl() {
 function isAutoSync() {
   // 尚未設定過時預設為開啟
   return localStorage.getItem('f1_json_autosync') !== 'false';
-}
-
-async function quickSync() {
-  const btn = document.getElementById('quickSyncBtn');
-  const old = btn.textContent;
-  btn.disabled = true; btn.textContent = '⏳ 同步中...';
-  const ok = await fetchRemoteJson(false);
-  await fetchPredictions(false);
-  btn.disabled = false;
-  btn.textContent = ok ? '✅ 已更新' : '❌ 失敗,再試一次';
-  setTimeout(() => { btn.textContent = old; }, 2000);
 }
 
 function saveSyncSettings() {
