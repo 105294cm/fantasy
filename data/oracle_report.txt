@@ -56,3 +56,10 @@ for reference: the user 5453 (22 races, with chips), the leader 6454, rank 100 6
 == calibration by phase (slope of actual on expected)
    2024: races 2-7 +1.00, races 8-24 +0.93 | 2025: +1.02, +0.86 | 2026: +0.97, +1.09
    -> the slope is below 1 in 2024 and 2025 and above 1 in 2026: no stretch is justified.
+
+== price change forecast (tested after the oracle result)
+   next-race change forecast vs real change, 660 player-races of 2026: mean +0.036 vs +0.044, slope 0.89, correlation 0.79
+   (drivers 0.73, constructors 0.86), mean abs error 0.142 vs 0.380 for a constant: already accurate and unbiased.
+   The +522..+662 of 'real price changes' mostly comes from knowing the race result (a rise means the player scored high).
+   Summed change over the next 2-4 races (world["price_horizon"], 12 managers from race 1, growth weight 0.5):
+   1 race 4875 | 2 races -18 +-55 | 3 races -98 +-63 | 4 races -93 +-63 | 3 races weight 1.0 -82 +-71 -> not adopted, default stays 1.
