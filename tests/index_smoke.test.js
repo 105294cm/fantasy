@@ -70,6 +70,8 @@ globalThis.__t = {
   openPicker, closePicker, pickItem, removeFromPicker, setPickerSort, comparePick, renderPicker, setAdviceTab,
   get pickerTarget() { return pickerTarget; }, toggleSelect, teamStyle, teamOf, teamCardStyle,
   findItemById, getJsonUrl, runChips, usedChips, epBadge, refreshEpMap,
+  markChipUsed, unmarkChip, openChipModal, closeChipModal, applyChipLineup, renderChipButtons, currentSeason, chipEntry,
+  get chipLog() { return chipLog; }, set chipLog(v) { chipLog = v; }, get chipModalChip() { return chipModalChip; },
 };`);
 const T = globalThis.__t;
 const $ = id => document.getElementById(id);
@@ -209,19 +211,91 @@ test("chip panel: values, plan and advice for the lineup", () => {
   assert.ok(out.includes("價值主要來自 Kimi Antonelli、Oscar Piastri"), "the players behind the x3 Boost value");
 });
 
-test("chip panel: used chips are excluded, saved with the profile and restored", () => {
-  $("chipUsed_limitless").checked = true; $("chipUsed_x3_boost").checked = true;
+test("chip panel: a used chip is greyed out and cannot be clicked, it is excluded from the advice and saved with the profile", () => {
+  T.chipLog = [];
+  T.selC = [idByName("Mercedes"), idByName("Red Bull Racing")];
+  T.selD = ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName);
+  T.updateUI();
+  T.setAdviceTab("chips");
+  let btn = $("chipButtons").innerHTML;
+  assert.strictEqual((btn.match(/onclick="openChipModal/g) || []).length, 6, "six chips can be clicked at first");
+  assert.ok(!btn.includes("disabled"));
+  T.markChipUsed("limitless"); T.markChipUsed("x3_boost");
+  btn = $("chipButtons").innerHTML;
+  assert.strictEqual((btn.match(/onclick="openChipModal/g) || []).length, 4, "two chips are no longer clickable");
+  assert.strictEqual((btn.match(/disabled/g) || []).length, 2, "and are disabled");
+  assert.ok(btn.includes("chip-used") && btn.includes("已使用 · 第 23 站"));
+  T.openChipModal("limitless");
+  assert.strictEqual(T.chipModalChip, null, "a used chip does not open the window");
   T.runChips();
-  const out = $("chipResults").innerHTML;
-  assert.ok((out.match(/已用過/g) || []).length === 2, "two chips marked used");
+  assert.ok(($("chipResults").innerHTML.match(/已用過/g) || []).length === 2, "the advice treats them as used");
   T.saveCurrentProfile();
   const p = T.store.profiles[T.store.active];
   assert.deepStrictEqual(p.chipsUsed.slice().sort(), ["limitless", "x3_boost"]);
-  $("chipUsed_limitless").checked = false; $("chipUsed_x3_boost").checked = false;
+  assert.strictEqual(p.chipLog.length, 2);
+  T.chipLog = [];
   T.applyProfile(T.store.active);
-  assert.deepStrictEqual(T.usedChips().sort(), ["limitless", "x3_boost"]);
-  $("chipUsed_limitless").checked = false; $("chipUsed_x3_boost").checked = false;
+  assert.deepStrictEqual(T.usedChips().sort(), ["limitless", "x3_boost"], "restored from the saved profile");
+  T.unmarkChip("limitless"); T.unmarkChip("x3_boost");
+  assert.deepStrictEqual(T.usedChips(), []);
   T.saveCurrentProfile();
+});
+
+test("chip panel: clicking a chip opens a window with the lineup for that chip, and the use can be recorded with the lineup", () => {
+  T.chipLog = [];
+  const lineupC = [idByName("Mercedes"), idByName("Red Bull Racing")];
+  const lineupD = ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName);
+  T.selC = lineupC; T.selD = lineupD; T.updateUI();
+  T.openChipModal("wildcard");
+  assert.strictEqual(T.chipModalChip, "wildcard");
+  assert.ok(!$("chipModal").classList.contains("hidden"), "the window is open");
+  assert.strictEqual($("chipModalTitle").textContent, "Wildcard");
+  const body = $("chipModalBody").innerHTML;
+  assert.ok(body.includes("建議陣容") && body.includes("換出") && body.includes("換入"), "swaps are shown");
+  assert.ok(body.includes("車手") && body.includes("車隊") && body.includes("加倍"), "and the whole lineup");
+  assert.ok($("chipModalFooter").innerHTML.includes("套用這組陣容") && $("chipModalFooter").innerHTML.includes("記錄為這站已使用"));
+  // apply the lineup: the selection becomes the recommended lineup
+  T.applyChipLineup();
+  assert.ok($("chipModal").classList.contains("hidden"));
+  assert.notDeepStrictEqual(T.selD.slice().sort(), lineupD.slice().sort(), "the lineup changed");
+  assert.strictEqual(T.selD.length, 5); assert.strictEqual(T.selC.length, 2);
+  // record the use: race number and the lineup the user holds at that moment are kept
+  const held = { c: T.selC.slice(), d: T.selD.slice() };
+  T.openChipModal("autopilot");
+  T.markChipUsed("autopilot");
+  const e = T.chipEntry("autopilot");
+  assert.ok(e && e.race === 23 && e.season === 2026);
+  assert.deepStrictEqual(e.drivers, held.d); assert.deepStrictEqual(e.constructors, held.c);
+  assert.ok(e.names.drivers.length === 5 && typeof e.names.drivers[0] === "string");
+  assert.ok($("chipModal").classList.contains("hidden"));
+  assert.ok($("chipLogBox").innerHTML.includes("Autopilot") && $("chipLogBox").innerHTML.includes("第 23 站"), "the record is listed");
+  T.markChipUsed("autopilot");
+  assert.strictEqual(T.chipLog.length, 1, "a chip is recorded only once a season");
+  // Final Fix has no lineup of its own but still opens
+  T.openChipModal("final_fix");
+  assert.ok($("chipModalBody").innerHTML.includes("沒有專屬的陣容建議"));
+  T.closeChipModal();
+  T.chipLog = [];
+});
+
+test("chip panel: a new season starts with every chip available, and an old profile with a list of used chips is converted", () => {
+  const saved = JSON.parse(JSON.stringify(T.epPayload));
+  T.chipLog = [{ chip: "wildcard", season: 2026, race: 7, constructors: [], drivers: [], names: null }];
+  assert.deepStrictEqual(T.usedChips(), ["wildcard"]);
+  T.epPayload.season.year = 2027;
+  assert.strictEqual(T.currentSeason(), 2027);
+  assert.deepStrictEqual(T.usedChips(), [], "last season's record does not count");
+  T.epPayload.season.year = 2026;
+  // an older profile only has the names of the used chips
+  const p = T.store.profiles[T.store.active];
+  p.chipLog = undefined; p.chipsUsed = ["limitless"];
+  T.applyProfile(T.store.active);
+  assert.deepStrictEqual(T.usedChips(), ["limitless"]);
+  assert.strictEqual(T.chipLog[0].race, null, "no race and no lineup were recorded back then");
+  assert.ok($("chipButtons").innerHTML.includes("已使用"));
+  p.chipsUsed = []; T.chipLog = [];
+  T.applyProfile(T.store.active);
+  Object.assign(T.epPayload, saved);
 });
 
 test("chip panel: clear messages for an incomplete lineup and for a file without chip data", () => {
