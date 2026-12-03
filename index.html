@@ -2043,11 +2043,21 @@ const CHIP_INFO = {
   final_fix: '排位賽後可以免費換一個人。今年資料看不出排位結果能預測正賽得分，只當作保險。'
 };
 
+// 這一站用各晶片的增益排名（只排還能用的）。整季排程建議是另一回事：排名第一的不一定被建議現在用
+function chipRanks(res) {
+  const out = {};
+  if (!res || !res.chips) return out;
+  EpLogic.CHIPS.filter(c => res.chips[c] && res.chips[c].action !== 'used' && res.chips[c].action !== 'not_yet')
+    .sort((a, b) => res.chips[b].mean - res.chips[a].mean).forEach((c, i) => { out[c] = i + 1; });
+  return out;
+}
+
 function renderChipButtons() {
   const box = document.getElementById('chipButtons');
   if (!box) return;
   const res = lastChipRes, season = epPayload && epPayload.season;
   const current = season ? season.current : null;
+  const ranks = res && !chipStale ? chipRanks(res) : {};
   box.innerHTML = EpLogic.CHIPS.map(c => {
     const entry = chipEntry(c), row = res && res.chips ? res.chips[c] : null;
     const label = CHIP_LABELS[c];
@@ -2063,9 +2073,10 @@ function renderChipButtons() {
     }
     let sub = '點一下看建議', cls = 'text-slate-400';
     if (row && !chipStale) {
-      if (row.action === 'use') { sub = `建議這站用 · ${row.mean >= 0 ? '+' : ''}${row.mean.toFixed(0)} 分`; cls = 'text-emerald-400'; }
-      else if (row.action === 'wait') { sub = `等第 ${season.current + row.plannedRace} 站 · 這站 ${row.mean >= 0 ? '+' : ''}${row.mean.toFixed(0)}`; cls = 'text-slate-300'; }
-      else { sub = `這站 ${row.mean >= 0 ? '+' : ''}${row.mean.toFixed(0)} 分`; }
+      const rk = ranks[c] ? `增益第 ${ranks[c]} · ` : '';
+      if (row.action === 'use') { sub = `建議這站用 · ${rk}${row.mean >= 0 ? '+' : ''}${row.mean.toFixed(0)} 分`; cls = 'text-emerald-400'; }
+      else if (row.action === 'wait') { sub = `等第 ${season.current + row.plannedRace} 站 · ${rk}這站 ${row.mean >= 0 ? '+' : ''}${row.mean.toFixed(0)}`; cls = 'text-slate-300'; }
+      else { sub = `${rk}這站 ${row.mean >= 0 ? '+' : ''}${row.mean.toFixed(0)} 分`; }
     }
     return `<button type="button" onclick="openChipModal('${c}')" class="chip-btn chip-open"><span class="font-bold text-white">${label}</span><span class="text-[10px] ${cls}">${sub}</span></button>`;
   }).join('');
@@ -2543,11 +2554,12 @@ function runChips() {
     }
     return chip === 'final_fix' ? '<span class="text-slate-400">當保險，或賽季最後一站作廢前使用</span>' : '<span class="text-slate-400">沒有哪一站比其他晶片更值得，可用可不用</span>';
   };
+  const ranks = chipRanks(res);
   const order = EpLogic.CHIPS.slice().sort((a, b) => res.chips[b].mean - res.chips[a].mean);
   const rows = order.map(c => {
     const r = res.chips[c];
     const range = r.p5 !== undefined ? ` <span class="text-slate-400">(90% ${f1(r.p5)} ~ ${f1(r.p95)})</span>` : '';
-    return `<tr class="border-t border-[#1e2a44]"><td class="py-1 pr-2 font-semibold text-white">${CHIP_LABELS[c]}</td><td class="py-1 pr-2 text-fuchsia-300">${f1(r.mean)}${range}</td><td class="py-1">${advice(c, r)}</td></tr>`;
+    return `<tr class="border-t border-[#1e2a44]"><td class="py-1 pr-2 font-semibold text-white">${CHIP_LABELS[c]}</td><td class="py-1 pr-2 text-slate-300">${ranks[c] ? '第 ' + ranks[c] : '–'}</td><td class="py-1 pr-2 text-fuchsia-300">${f1(r.mean)}${range}</td><td class="py-1">${advice(c, r)}</td></tr>`;
   }).join('');
   const lock = season.lock ? new Date(season.lock).toLocaleString() : '';
   const nm = id => escHtml((findItemById(id) || {}).name || id);
@@ -2558,7 +2570,7 @@ function runChips() {
   }).join('');
   const gap = raceGapHtml();
   box.innerHTML = lineupWarningHtml() + `<div class="text-[11px] text-slate-400">第 ${season.current} 站（共 ${season.gamedays} 站），還剩 ${season.remaining} 站；本站${res.sprint ? '是衝刺賽' : '不是衝刺賽'}${lock ? '；鎖定陣容：' + escHtml(lock) : ''}</div>
-    <table class="w-full text-[11px]"><thead><tr class="text-slate-400 text-left"><th class="font-normal pb-1">晶片</th><th class="font-normal pb-1">這站預期增益（分）</th><th class="font-normal pb-1">建議</th></tr></thead><tbody>${rows}</tbody></table>
+    <table class="w-full text-[11px]"><thead><tr class="text-slate-400 text-left"><th class="font-normal pb-1">晶片</th><th class="font-normal pb-1" title="只比這一站用各晶片多拿的分數">這站增益排名</th><th class="font-normal pb-1">這站預期增益（分）</th><th class="font-normal pb-1" title="把還沒用的晶片分配到剩下的比賽，整季總分最高的組合">整季排程建議</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="text-[11px] text-slate-300 font-bold mt-2">逐站排程（依你目前的陣容；總價值約 ${res.planTotal.toFixed(0)} 分）</div>
     <table class="w-full text-[11px]"><tbody>${planRows}</tbody></table>
     ${gap}`;
