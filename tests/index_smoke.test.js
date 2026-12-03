@@ -70,7 +70,7 @@ globalThis.__t = {
   openPicker, closePicker, pickItem, removeFromPicker, setPickerSort, comparePick, renderPicker, setAdviceTab,
   get pickerTarget() { return pickerTarget; }, toggleSelect, teamStyle, teamOf, teamCardStyle,
   findItemById, getJsonUrl, runChips, usedChips, epBadge, refreshEpMap,
-  cloudPayload, mergeStores, hasUnsyncedChanges, get pushRequests() { return pushRequests; }, setPendingChip, revertChipLineup, get chipUndo() { return chipUndo; }, get lastChipScratch() { return lastChipScratch; }, runChips, confirmLineup, plannedFree, transferStatus, renderFreeInfo, previousEntry, renderConfirmButton, raceEntry, swapPairs, unmarkChip, openChipModal, closeChipModal, applyChipLineup, renderChipButtons, currentSeason, chipEntry,
+  cloudPayload, mergeStores, hasUnsyncedChanges, get pushRequests() { return pushRequests; }, setPendingChip, setRaceActual, revertChipLineup, get chipUndo() { return chipUndo; }, get lastChipScratch() { return lastChipScratch; }, runChips, confirmLineup, plannedFree, transferStatus, renderFreeInfo, previousEntry, renderConfirmButton, raceEntry, swapPairs, unmarkChip, openChipModal, closeChipModal, applyChipLineup, renderChipButtons, currentSeason, chipEntry,
   get chipLog() { return chipLog; }, set chipLog(v) { chipLog = v; }, get chipModalChip() { return chipModalChip; }, get lastChipRes() { return lastChipRes; }, get pendingChip() { return pendingChip; }, get raceLog() { return raceLog; }, set raceLog(v) { raceLog = v; },
 };`);
 const T = globalThis.__t;
@@ -208,7 +208,7 @@ test("chip panel: values, plan and advice for the lineup", () => {
   assert.ok(out.includes("90%"), "ranges for the simulated chips");
   assert.ok(out.includes("逐站排程"), "race by race schedule shown");
   assert.ok(out.includes("Abu Dhabi") && out.includes("Limitless"), "the race name from the calendar and the chip planned for it");
-  assert.ok(out.includes("價值主要來自 Kimi Antonelli、Oscar Piastri"), "the players behind the x3 Boost value");
+  assert.ok(out.includes("實際得分 vs 模型預期"), "the actual-vs-expected table replaces the explanation text");
 });
 
 test("chip panel: a used chip is greyed out and cannot be clicked, it is excluded from the advice and saved with the profile", () => {
@@ -541,6 +541,45 @@ test("an empty lineup also gets whole-lineup suggestions in the transfer tab", (
   T.selD = ["Kimi Antonelli", "Oscar Piastri"].map(idByName); T.updateUI();     // a half-filled lineup is treated the same
   T.runOptimizer();
   assert.ok($("optimizerResults").innerHTML.includes("從零開始選"));
+  $("budgetInput").value = "400";
+});
+
+test("chip details: explanation text is gone, actual points are compared with the model's expected points race by race and in total", () => {
+  $("budgetInput").value = "134.4";
+  const A = { c: [idByName("Mercedes"), idByName("Red Bull Racing")], d: ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName) };
+  T.chipLog = []; T.raceLog = []; if (T.pendingChip) T.setPendingChip(T.pendingChip);
+  const cur = T.epPayload.season.current;
+  T.selC = A.c.slice(); T.selD = A.d.slice(); T.updateUI(); T.runChips();
+  let h = $("chipResults").innerHTML;
+  for (const gone of ["增益 = 用這個晶片", "排程：一站只能用", "估計值有誤差", "Final Fix：今年資料", "的價值主要來自"]) assert.ok(!h.includes(gone), gone);
+  assert.ok(h.includes("實際得分 vs 模型預期") && h.includes("還沒有確認過的陣容"));
+  // confirming records the expected points of the lineup and of the model's best lineup
+  T.confirmLineup();
+  const e = T.raceEntry();
+  assert.ok(e.exp && e.exp.own > 0 && e.exp.best >= e.exp.own - 0.05, "the model's best is not below the lineup");
+  // two more races with actual points
+  const put = (race, c, d, actual) => { T.epPayload.season.current = race; T.selC = c.slice(); T.selD = d.slice(); T.updateUI(); T.confirmLineup(); T.setRaceActual(race, actual); };
+  T.raceLog = []; T.chipLog = [];
+  put(cur - 1, A.c, A.d, 150);
+  put(cur, A.c, A.d, 90);
+  T.runChips();
+  h = $("chipResults").innerHTML;
+  const r1 = T.raceLog.find(x => x.race === cur - 1), r2 = T.raceLog.find(x => x.race === cur);
+  assert.strictEqual(r1.actual, 150); assert.strictEqual(r2.actual, 90);
+  const best = r1.exp.best + r2.exp.best, own = r1.exp.own + r2.exp.own;
+  assert.ok(h.includes("累積（2 站）") && h.includes("240"), "the actual points add up");
+  assert.ok(h.includes((240 - best >= 0 ? "+" : "") + (240 - best).toFixed(0)), "the cumulative gap to the model");
+  assert.ok(h.includes(own.toFixed(0)) && h.includes(best.toFixed(0)));
+  // a race without actual points is left out of the total, and confirming again keeps the points that were entered
+  T.setRaceActual(cur, "");
+  assert.strictEqual(T.raceEntry().actual, undefined);
+  T.setRaceActual(cur, "70");
+  $("budgetInput").value = "400";
+  T.selD = [...A.d.slice(0, 4), idByName("Lewis Hamilton")]; T.updateUI();       // changing the lineup asks for a new confirmation
+  T.confirmLineup();
+  assert.strictEqual(T.raceEntry().actual, 70);
+  T.chipLog = []; T.raceLog = [];
+  T.selC = []; T.selD = []; T.updateUI();
   $("budgetInput").value = "400";
 });
 
