@@ -1165,6 +1165,7 @@ let chipModalChip = null;
 // 每站確認過的陣容：{season, race, constructors, drivers, names, chip}，一站一筆（再確認會覆蓋）
 let raceLog = [];
 let limitlessReturn = null;  // 選 Limitless 之前的陣容：記錄完（或取消）就改回這組，因為遊戲在那一站之後會把陣容還原
+let lastChipScratch = false;  // 陣容還沒選滿：晶片建議是從零開始選，沒有「換人」可言
 let chipUndo = null;         // 套用晶片建議之前的陣容（{constructors, drivers, applied}）：決定不用晶片時換回這組
 let pendingChip = null;      // 這一站打算用的晶片，按「確認陣容」時一起記下
 
@@ -1806,7 +1807,7 @@ function setAdviceTab(tab) {
     b.setAttribute && b.setAttribute('aria-selected', name === tab ? 'true' : 'false');
     document.getElementById(panelId).classList.toggle('hidden', name !== tab);
   });
-  if (tab === 'chips') { renderChipButtons(); if (chipStale && selectedConstructors.length === 2 && selectedDrivers.length === 5) runChips(); }
+  if (tab === 'chips') { renderChipButtons(); if (chipStale && epPayload && epPayload.season && epPayload.chips) runChips(); }
 }
 
 // ===== 預期得分（EP）：讀 repo 裡的預測檔，顯示在列表上，並用來算換人建議 =====
@@ -1874,13 +1875,45 @@ function renderEpInfo(err) {
     `<div class="text-slate-400 mt-1">EP 是估計值，單站每位車手的誤差約 10 分，僅供參考。</div>`;
 }
 
+// 陣容空白或沒選滿（例如賽季第一站）：從零開始選人，沒有換人限制也不扣分，列出預算內預期得分最高的幾組完整陣容
+function runScratchOptimizer(box, msg) {
+  const drv = {}, cons = {};
+  const minR = EpLogic.defaultMinRaces(epById);
+  db.drivers.forEach(d => { const e = epById[d.id]; if (e && e.races >= minR) drv[d.id] = { price: d.price, ep: EpLogic.meanEp(epById, d.id) }; });
+  db.constructors.forEach(c => { const e = epById[c.id]; if (e) cons[c.id] = { price: c.price, ep: EpLogic.meanEp(epById, c.id) }; });
+  const start = EpLogic.bestLineupUnderBudget(drv, cons, getBudget());
+  if (!start) return msg('預算內選不出完整的陣容，請檢查預算和選手價格。');
+  const res = EpLogic.optimize({
+    db, byId: epById, constructors: start.constructors, drivers: start.drivers,
+    budget: getBudget(), freeTransfers: 99, penalty: 0, maxTransfers: 4, priceChange: {}, growthValue: 0
+  });
+  if (res.error) return msg('這些選手沒有預測資料：' + res.missing.join('、') + '。');
+  const name = id => escHtml((findItemById(id) || {}).name || id);
+  const baseMean = Object.values(res.current.scores).reduce((s, v) => s + v, 0) / Object.values(res.current.scores).length;
+  const options = res.options.map(o => Object.assign({}, o, { total: baseMean + o.mean_gain, totalMin: baseMean + o.min_gain }));
+  const topMean = options.slice().sort((a, b) => b.total - a.total).slice(0, 3);
+  const topMin = options.slice().sort((a, b) => b.totalMin - a.totalMin).slice(0, 3);
+  const row = (o, key) => {
+    const cJson = JSON.stringify(o.constructors).replace(/"/g, '&quot;'), dJson = JSON.stringify(o.drivers).replace(/"/g, '&quot;');
+    return `<div class="card p-3 text-xs space-y-1">
+        <div class="flex items-center justify-between"><span class="font-bold text-fuchsia-300">預期 ${o[key].toFixed(0)} 分 <span class="text-slate-400 font-normal">($${o.cost.toFixed(1)}M)</span></span>
+        <button onclick="applyCombo(${cJson}, ${dJson})" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2 py-0.5 rounded text-[11px] font-bold">套用</button></div>
+        <div class="text-slate-200 text-[11px]">車手 ${o.drivers.map(name).join('、')}</div>
+        <div class="text-slate-200 text-[11px]">車隊 ${o.constructors.map(name).join('、')}</div>
+        <div class="text-slate-400 text-[11px]">加倍：${name(o.boost)}</div></div>`;
+  };
+  box.innerHTML = lineupWarningHtml() + `<div class="text-[11px] text-slate-400">陣容還沒選滿，所以從零開始選：沒有換人限制、不扣分，預算 $${getBudget().toFixed(1)}M 內預期得分最高的完整陣容如下（檢查了 ${res.checked} 種組合）。</div>` +
+    '<div class="text-[11px] text-slate-400 mt-1">預期得分最高</div>' + topMean.map(o => row(o, 'total')).join('') +
+    '<div class="text-[11px] text-slate-400 mt-1">最差情況最好（最穩）</div>' + topMin.map(o => row(o, 'totalMin')).join('') +
+    '<div class="text-[10px] text-slate-400">這是從很多組合裡挑出預期最高的，會被高估；選好陣容之後，之後每站才會有換人建議（相對你的陣容、第三個換人起扣分）。</div>';
+}
+
 function runEpOptimizer() {
   const box = document.getElementById('optimizerResults');
   const msg = t => { box.innerHTML = lineupWarningHtml() + `<div class="text-xs text-rose-400 bg-rose-950/40 rounded p-2.5">${escHtml(t)}</div>`; };
   if (!epPayload) return msg('還沒有載入預測資料，請先按「一鍵更新」。');
-  if (selectedConstructors.length !== 2 || selectedDrivers.length !== 5)
-    return msg('「依預期得分」是從你目前的陣容出發算換人，請先選滿 2 支車隊與 5 位車手。');
   refreshEpMap();
+  if (selectedConstructors.length !== 2 || selectedDrivers.length !== 5) return runScratchOptimizer(box, msg);
   const maxVal = document.getElementById('maxSwapsSelect').value;
   // 預算增值：預期會漲價的選手，漲的錢會留在預算裡，之後每一站都用得到
   let priceChange = {}, growthValue = 0, growthPathUsed = null;
@@ -2080,24 +2113,28 @@ function openChipModal(chip) {
   const res = lastChipRes, x = res && res.lineups && res.lineups.chips[chip];
   let html = `<div class="text-slate-300">${CHIP_INFO[chip]}</div>`;
   if (!res) {
-    html += '<div class="text-rose-400 bg-rose-950/40 rounded p-2.5">請先選滿 2 支車隊與 5 位車手，並載入預測資料。</div>';
+    html += '<div class="text-rose-400 bg-rose-950/40 rounded p-2.5">請先載入預測資料。</div>';
   } else if (!x) {
     html += chip === 'final_fix' ? '<div class="text-slate-400">這個晶片沒有專屬的陣容建議：照一般換人建議選，排位賽後有人出狀況再用。</div>' : '<div class="text-slate-400">這個晶片現在算不出建議陣容。</div>';
   } else {
-    const swaps = x.out.length
+    const swaps = lastChipScratch
+      ? '<div class="text-base font-bold text-slate-100">陣容還是空的：按「套用這組陣容」就直接選好整組</div>'
+      : x.out.length
       ? swapPairs(x.out, x.in).map(([a, b]) => `<div class="text-base font-bold text-slate-100">${nm(a)} <span class="text-fuchsia-300">→</span> ${nm(b)}</div>`).join('') +
         (x.penalty ? `<div class="text-amber-300 text-xs">換 ${x.transfers} 人，扣 ${x.penalty} 分</div>` : '')
       : '<div class="text-base font-bold text-slate-100">不用換人，目前的陣容就是最適合的</div>';
     const boostLabel = chip === 'x3_boost' ? `${nm(x.boost)}（x3）、${nm(x.second)}（x2）` : chip === 'autopilot' ? '自動給實際得分最高的車手' : nm(x.boost);
     const sg = v => (v >= 0 ? '+' : '') + v.toFixed(1);
-    const detail = (chip === 'wildcard' || chip === 'limitless')
+    const detail = lastChipScratch
+      ? `預期分數 ${x.ep.toFixed(0)}，花費 $${x.cost.toFixed(1)}M${(chip === 'wildcard' || chip === 'limitless') ? '' : `，晶片增益約 ${sg(x.chip_gain)}`}`
+      : (chip === 'wildcard' || chip === 'limitless')
       ? `預期分數 ${x.ep.toFixed(0)}（目前 ${res.lineups.current.ep.toFixed(0)}，${sg(x.ep_gain)}），花費 $${x.cost.toFixed(1)}M${chip === 'limitless' ? '（不限預算）' : ''}`
       : `換人淨增益 ${sg(x.ep_gain)} + 晶片增益 ${sg(x.chip_gain)} = <span class="text-fuchsia-300 font-bold">${sg(x.total_gain)}</span>${x.keeps ? '' : `（比不換人多 ${sg(x.extra_over_keep)}）`}`;
     html += `<div class="rounded-lg bg-[#1a2540] p-3 space-y-1.5"><div class="text-sm font-bold text-white">換人</div><div class="space-y-1">${swaps}</div></div>` +
             `<div class="rounded-lg bg-[#1a2540] p-3 space-y-1 text-sm"><div class="font-bold text-white">換完的陣容</div>` +
             `<div class="text-slate-200">車手 ${names(x.drivers)}</div><div class="text-slate-200">車隊 ${names(x.constructors)}</div><div class="text-slate-200">加倍 ${boostLabel}</div>` +
             `<div class="text-slate-400 text-xs pt-0.5">${detail}</div></div>` +
-            `<div class="text-xs text-slate-300">${chip === 'wildcard' || chip === 'limitless' ? '換人規則：這個晶片不限換人次數、不扣分。' : `換人規則：本站免費換人 ${freeNow()} 次，第 ${freeNow() + 1} 個更換起每人 −10 分（已算進上面的換人淨增益）。`}</div>` +
+            `<div class="text-xs text-slate-300">${lastChipScratch ? '陣容還沒選滿：從零開始選人沒有換人限制，不扣分。' : chip === 'wildcard' || chip === 'limitless' ? '換人規則：這個晶片不限換人次數、不扣分。' : `換人規則：本站免費換人 ${freeNow()} 次，第 ${freeNow() + 1} 個更換起每人 −10 分（已算進上面的換人淨增益）。`}</div>` +
             '<div class="text-[10px] text-slate-400">這些增益是從很多組合裡挑出來的，會被高估，差距小時請當作沒差。</div>';
   }
   const row = res && res.chips[chip];
@@ -2397,13 +2434,24 @@ function runChips() {
   if (!epPayload) return msg('還沒有載入預測資料，請先按「一鍵更新」。');
   if (!riskMap || !epPayload.chips || !epPayload.season)
     return msg('預測檔還沒有晶片需要的資料（誤差資料、晶片歷史、賽程），請稍後再按「一鍵更新」，或請網站管理者重新產生預測檔。');
-  const base = baseLineup();            // 選了 Limitless 的話，其他晶片用選之前的陣容算
-  if (base.constructors.length !== 2 || base.drivers.length !== 5) return msg('請先選滿 2 支車隊與 5 位車手。');
+  let base = baseLineup();              // 選了 Limitless 的話，其他晶片用選之前的陣容算
   refreshEpMap();
+  // 陣容空白或沒選滿（例如賽季第一站）：先用預算內預期得分最高的陣容當起點，這時選人沒有換人限制，不扣分
+  const scratch = base.constructors.length !== 2 || base.drivers.length !== 5;
+  if (scratch) {
+    const drv = {}, cons = {};
+    const minR = EpLogic.defaultMinRaces(epById);
+    db.drivers.forEach(d => { const e = epById[d.id]; if (e && e.races >= minR) drv[d.id] = { price: d.price, ep: EpLogic.meanEp(epById, d.id) }; });
+    db.constructors.forEach(c => { const e = epById[c.id]; if (e) cons[c.id] = { price: c.price, ep: EpLogic.meanEp(epById, c.id) }; });
+    const b = EpLogic.bestLineupUnderBudget(drv, cons, getBudget());
+    if (!b) return msg('預算內選不出完整的陣容，請檢查預算和選手價格。');
+    base = { constructors: b.constructors, drivers: b.drivers };
+  }
+  lastChipScratch = scratch;
   const season = epPayload.season;
   const res = EpLogic.chipReport({
     db, byId: epById, riskMap, chips: epPayload.chips, season, constructors: base.constructors, drivers: base.drivers,
-    budget: getBudget(), freeTransfers: parseInt(document.getElementById('freeTransfersSelect').value, 10) || 0,
+    budget: getBudget(), freeTransfers: scratch ? 99 : (parseInt(document.getElementById('freeTransfersSelect').value, 10) || 0),
     used: usedChips(), n: 10000, seed: 1, profile: budgetProfile(), withLineups: true
   });
   if (!res.error) { lastChipRes = res; chipStale = false; renderChipButtons(); }
