@@ -70,7 +70,7 @@ globalThis.__t = {
   openPicker, closePicker, pickItem, removeFromPicker, setPickerSort, comparePick, renderPicker, setAdviceTab,
   get pickerTarget() { return pickerTarget; }, toggleSelect, teamStyle, teamOf, teamCardStyle,
   findItemById, getJsonUrl, runChips, usedChips, epBadge, refreshEpMap,
-  cloudPayload, mergeStores, hasUnsyncedChanges, get pushRequests() { return pushRequests; }, setPendingChip, setRaceActual, computedActual, revertChipLineup, get chipUndo() { return chipUndo; }, get lastChipScratch() { return lastChipScratch; }, runChips, confirmLineup, plannedFree, transferStatus, renderFreeInfo, previousEntry, renderConfirmButton, raceEntry, swapPairs, unmarkChip, openChipModal, closeChipModal, applyChipLineup, renderChipButtons, currentSeason, chipEntry,
+  cloudPayload, mergeStores, hasUnsyncedChanges, get pushRequests() { return pushRequests; }, setPendingChip, expectedPair, setRaceActual, computedActual, revertChipLineup, get chipUndo() { return chipUndo; }, get lastChipScratch() { return lastChipScratch; }, runChips, confirmLineup, plannedFree, transferStatus, renderFreeInfo, previousEntry, renderConfirmButton, raceEntry, swapPairs, unmarkChip, openChipModal, closeChipModal, applyChipLineup, renderChipButtons, currentSeason, chipEntry,
   get chipLog() { return chipLog; }, set chipLog(v) { chipLog = v; }, get chipModalChip() { return chipModalChip; }, get lastChipRes() { return lastChipRes; }, get pendingChip() { return pendingChip; }, get raceLog() { return raceLog; }, set raceLog(v) { raceLog = v; },
 };`);
 const T = globalThis.__t;
@@ -618,6 +618,31 @@ test("chips: the rank of this race's gain is shown next to the season-plan advic
   usable.forEach((c, i) => assert.ok(btns.includes(`增益第 ${i + 1}`), c));
   const unusable = Object.keys(res.chips).filter(c => ["used", "not_yet"].includes(res.chips[c].action)).length;
   assert.strictEqual((btns.match(/增益第 \d/g) || []).length, usable.length, `${unusable} unusable chips carry no rank`);
+});
+
+test("with x3 Boost chosen the expected points count 3x on the best driver and 2x on the second", () => {
+  $("budgetInput").value = "400";
+  T.chipLog = []; T.raceLog = []; if (T.pendingChip) T.setPendingChip(T.pendingChip);
+  const A = { c: [idByName("Mercedes"), idByName("Red Bull Racing")], d: ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName) };
+  T.selC = A.c.slice(); T.selD = A.d.slice(); T.updateUI();
+  const plain = parseFloat($("statEp").textContent);
+  const blend = id => T.epById[id].ep.blend;
+  const top = A.d.map(blend).sort((a, b) => b - a);
+  T.setPendingChip("x3_boost");
+  assert.strictEqual($("statEpLabel").textContent, "預期得分（x3）");
+  assert.strictEqual(parseFloat($("statEp").textContent), Math.round(plain_exact() + top[0] + top[1]));
+  function plain_exact() { return [...A.c, ...A.d].reduce((s, id) => s + blend(id), 0) + top[0]; }
+  assert.ok(parseFloat($("statEp").textContent) > plain, "x3 is worth more than the plain 2x");
+  T.setPendingChip("x3_boost");                                   // cancelled: back to the 2x number
+  assert.strictEqual($("statEpLabel").textContent, "預期得分");
+  assert.strictEqual(parseFloat($("statEp").textContent), plain);
+  // the expected points kept at the confirmation include the x3 as well
+  const one = T.expectedPair(A.c, A.d, 400, null), three = T.expectedPair(A.c, A.d, 400, "x3_boost");
+  const mean = id => T.epById[id].ep, m = id => (mean(id).form + mean(id).season_mean + mean(id).last5 + mean(id).blend) / 4;
+  const mt = A.d.map(m).sort((a, b) => b - a);
+  assert.ok(Math.abs((three.own - one.own) - (mt[0] + mt[1])) < 0.11);
+  assert.ok(three.best > one.best, "the model's best lineup also gets the x3");
+  T.selC = []; T.selD = []; T.updateUI();
 });
 
 test("deciding not to use a chip puts the lineup from before the advice back", () => {
