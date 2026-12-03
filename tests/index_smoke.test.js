@@ -70,8 +70,8 @@ globalThis.__t = {
   openPicker, closePicker, pickItem, removeFromPicker, setPickerSort, comparePick, renderPicker, setAdviceTab,
   get pickerTarget() { return pickerTarget; }, toggleSelect, teamStyle, teamOf, teamCardStyle,
   findItemById, getJsonUrl, runChips, usedChips, epBadge, refreshEpMap,
-  markChipUsed, unmarkChip, openChipModal, closeChipModal, applyChipLineup, renderChipButtons, currentSeason, chipEntry,
-  get chipLog() { return chipLog; }, set chipLog(v) { chipLog = v; }, get chipModalChip() { return chipModalChip; },
+  setPendingChip, confirmLineup, renderConfirmButton, raceEntry, swapPairs, unmarkChip, openChipModal, closeChipModal, applyChipLineup, renderChipButtons, currentSeason, chipEntry,
+  get chipLog() { return chipLog; }, set chipLog(v) { chipLog = v; }, get chipModalChip() { return chipModalChip; }, get pendingChip() { return pendingChip; }, get raceLog() { return raceLog; }, set raceLog(v) { raceLog = v; },
 };`);
 const T = globalThis.__t;
 const $ = id => document.getElementById(id);
@@ -220,7 +220,12 @@ test("chip panel: a used chip is greyed out and cannot be clicked, it is exclude
   let btn = $("chipButtons").innerHTML;
   assert.strictEqual((btn.match(/onclick="openChipModal/g) || []).length, 6, "six chips can be clicked at first");
   assert.ok(!btn.includes("disabled"));
-  T.markChipUsed("limitless"); T.markChipUsed("x3_boost");
+  T.setPendingChip("limitless");
+  assert.strictEqual(T.pendingChip, "limitless");
+  assert.ok($("confirmLineupBtn").textContent.includes("Limitless"), "the button at the top right says which chip comes with the lineup");
+  assert.ok(T.usedChips().length === 0, "choosing a chip does not use it yet");
+  T.confirmLineup();
+  T.setPendingChip("x3_boost"); T.confirmLineup();
   btn = $("chipButtons").innerHTML;
   assert.strictEqual((btn.match(/onclick="openChipModal/g) || []).length, 4, "two chips are no longer clickable");
   assert.strictEqual((btn.match(/disabled/g) || []).length, 2, "and are disabled");
@@ -251,31 +256,75 @@ test("chip panel: clicking a chip opens a window with the lineup for that chip, 
   assert.ok(!$("chipModal").classList.contains("hidden"), "the window is open");
   assert.strictEqual($("chipModalTitle").textContent, "Wildcard");
   const body = $("chipModalBody").innerHTML;
-  assert.ok(body.includes("建議陣容") && body.includes("換出") && body.includes("換入"), "swaps are shown");
-  assert.ok(body.includes("車手") && body.includes("車隊") && body.includes("加倍"), "and the whole lineup");
-  assert.ok($("chipModalFooter").innerHTML.includes("套用這組陣容") && $("chipModalFooter").innerHTML.includes("記錄為這站已使用"));
+  assert.ok(body.includes("換人") && body.includes("→"), "swaps are shown");
+  assert.ok(body.includes("換完的陣容") && body.includes("車手") && body.includes("車隊") && body.includes("加倍"), "and the whole lineup");
+  assert.ok($("chipModalFooter").innerHTML.includes("套用這組陣容") && $("chipModalFooter").innerHTML.includes("這站用這個晶片"));
   // apply the lineup: the selection becomes the recommended lineup
   T.applyChipLineup();
   assert.ok($("chipModal").classList.contains("hidden"));
   assert.notDeepStrictEqual(T.selD.slice().sort(), lineupD.slice().sort(), "the lineup changed");
   assert.strictEqual(T.selD.length, 5); assert.strictEqual(T.selC.length, 2);
-  // record the use: race number and the lineup the user holds at that moment are kept
+  // choose the chip, then confirm the lineup: the race, the lineup held at that moment and the chip are recorded together
   const held = { c: T.selC.slice(), d: T.selD.slice() };
   T.openChipModal("autopilot");
-  T.markChipUsed("autopilot");
+  T.setPendingChip("autopilot");
+  assert.ok($("chipModal").classList.contains("hidden"));
+  assert.strictEqual(T.chipEntry("autopilot"), null, "not recorded before the lineup is confirmed");
+  assert.ok($("chipButtons").innerHTML.includes("這站要用"));
+  T.setPendingChip("autopilot");
+  assert.strictEqual(T.pendingChip, null, "choosing it again cancels");
+  T.setPendingChip("autopilot");
+  assert.ok(T.confirmLineup());
   const e = T.chipEntry("autopilot");
   assert.ok(e && e.race === 23 && e.season === 2026);
   assert.deepStrictEqual(e.drivers, held.d); assert.deepStrictEqual(e.constructors, held.c);
   assert.ok(e.names.drivers.length === 5 && typeof e.names.drivers[0] === "string");
-  assert.ok($("chipModal").classList.contains("hidden"));
+  const r = T.raceEntry();
+  assert.ok(r && r.chip === "autopilot" && r.race === 23);
+  assert.ok($("confirmLineupBtn").textContent.includes("已確認"), "the button shows that the race is confirmed");
   assert.ok($("chipLogBox").innerHTML.includes("Autopilot") && $("chipLogBox").innerHTML.includes("第 23 站"), "the record is listed");
-  T.markChipUsed("autopilot");
-  assert.strictEqual(T.chipLog.length, 1, "a chip is recorded only once a season");
+  // changing the lineup afterwards asks for a new confirmation, which replaces the record of the race
+  const swapIn = ["Lewis Hamilton", "Lando Norris", "Charles Leclerc"].map(idByName).find(id => !T.selD.includes(id));
+  T.selD = [...T.selD.slice(0, 4), swapIn]; T.updateUI();
+  assert.ok($("confirmLineupBtn").textContent.includes("重新確認"));
+  T.confirmLineup();
+  assert.strictEqual(T.raceLog.length, 1, "one record per race");
+  assert.ok(T.raceEntry().drivers.includes(swapIn));
+  assert.strictEqual(T.chipLog.length, 1, "the chip stays recorded once");
+  // an incomplete lineup cannot be confirmed
+  T.selD = T.selD.slice(0, 3); T.updateUI();
+  assert.strictEqual(T.confirmLineup(), false);
+  T.selC = lineupC; T.selD = lineupD; T.updateUI(); T.runChips();
   // Final Fix has no lineup of its own but still opens
   T.openChipModal("final_fix");
   assert.ok($("chipModalBody").innerHTML.includes("沒有專屬的陣容建議"));
   T.closeChipModal();
-  T.chipLog = [];
+  T.chipLog = []; T.raceLog = [];
+});
+
+test("chip window: a change is written as the old name, an arrow and the new name, in large type", () => {
+  const out = ["Oscar Piastri", "Gabriel Bortoleto", "Red Bull Racing"].map(idByName);
+  const inn = ["Oliver Bearman", "Max Verstappen", "Ferrari"].map(idByName);
+  const pairs = T.swapPairs(out, inn);
+  assert.strictEqual(pairs.length, 3);
+  const name = id => T.findItemById(id).name;
+  const map = Object.fromEntries(pairs.map(([a, b]) => [name(a), name(b)]));
+  assert.strictEqual(map["Red Bull Racing"], "Ferrari", "constructors are swapped for constructors");
+  assert.strictEqual(map["Oscar Piastri"], "Max Verstappen", "the more expensive driver is replaced by the more expensive one");
+  assert.strictEqual(map["Gabriel Bortoleto"], "Oliver Bearman");
+  T.selC = [idByName("Mercedes"), idByName("Red Bull Racing")];
+  T.selD = ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName);
+  T.updateUI(); T.runChips();
+  T.openChipModal("wildcard");
+  const body = $("chipModalBody").innerHTML;
+  assert.ok(body.includes("→") && body.includes("text-base font-bold"), "name, arrow, name in larger type");
+  assert.ok(!body.includes("換出") && !body.includes("換入"), "no separate lists of players out and in");
+  T.closeChipModal();
+});
+
+test("the confirm button replaces the preset button at the top right", () => {
+  assert.ok(html.includes('id="confirmLineupBtn"'));
+  assert.ok(!html.includes('onclick="loadPresetRoster()"'), "the preset roster button is gone");
 });
 
 test("chip panel: a new season starts with every chip available, and an old profile with a list of used chips is converted", () => {
