@@ -127,6 +127,27 @@ class SeasonAndCarryOverTests(unittest.TestCase):
         self.assertEqual(result["chips"]["base"]["x3_boost"], 50)
 
 
+class ActualBlockTests(unittest.TestCase):
+    def test_points_of_every_race_per_player_sprint_added_to_its_gameday(self):
+        import csv as _csv
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            events = os.path.join(tmp, "events.csv")
+            with open(events, "w", newline="", encoding="utf-8") as f:
+                w = _csv.writer(f)
+                w.writerow(["player_id", "skill", "gameday_id", "session_type", "event", "value"])
+                w.writerow(["a", 1, 1, "Race", "Total", 40])
+                w.writerow(["a", 1, 2, "Sprint", "Total", 8])
+                w.writerow(["a", 1, 2, "Race", "Total", 30.5])
+                w.writerow(["b", 1, 1, "Race", "Total", -3])
+            rows = [{"name": "A", "player_id": "a"}, {"name": "B", "player_id": "b"}, {"name": "C", "player_id": "c"}]
+            players = [{"name": "A"}, {"name": "B"}, {"name": "C"}]
+            out = ew.actual_block(rows, players, events)
+        self.assertEqual(out["A"], {"1": 40.0, "2": 38.5})
+        self.assertEqual(out["B"], {"1": -3.0})
+        self.assertNotIn("C", out)
+
+
 class PriceBlockTests(unittest.TestCase):
     def test_expected_change_from_last_two_races_and_the_error_spread(self):
         import csv as _csv
