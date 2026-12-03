@@ -9,16 +9,26 @@ qualifying + race points over the season (half life 6 races). Sprint points are 
 sprint and non sprint weekends are comparable. This is a deliberately simple first model: it knows
 nothing about the circuit, the weather or penalties, those are applied on top (overrides.json).
 
+A driver who changes team is a new player in the game (Lawson 2026 had a Racing Bulls and a Red Bull entry, only one active at
+a time): the entries of one driver (same name) share their weekends, so the entry that scores now has the whole season of the
+driver behind it (column entries). Before this a new entry had no history and no forecast at all.
+
 Output columns: type, name, team, price, races, form, season_mean, last5, sd, form_per_million,
-selected_pct, player_id, source
+selected_pct, player_id, source, entries
 
 Start of a season: with last season's table (--prior-events, or prior_events in config/history_sources.json) the first
-races are not left without a forecast. Checked on 2023 to 2025 and 2026 (tools/validate_seasons.py): blending last
-season's average into the in-season estimate with a weight of 4 to 8 races cut the error of races 4 to 7 by 9 to 17%
-in every season, also in the first year of new regulations, and the prior alone is the only forecast for races 1 to 3.
-  fewer than 3 races played: the prior alone
-  from 3 races on: (6 * prior + races * in-season estimate) / (6 + races)
-Players without a prior (rookies, new teams, fewer than 6 races last season) only have their in-season estimate.
+races are not left without a forecast, and the races that have been played count from the second race on:
+  no race played yet: the prior alone
+  otherwise (prior weight * prior + races * in-season estimate) / (prior weight + races), where the prior weight is
+  1 after one race, 3 after two and 4 later (prior_weight_for)
+Checked on 2023 to 2025 and 2026 (tools/validate_seasons.py, early_weights): the error of the forecast after one race fell from
+about 17 with the prior alone to about 13 with weight 1 (the new season alone gave 12.0 on those three weekends, so the weight
+after one race could be lower still), after two races from 10.6 to 9.9, and from the third race on a weight of 4 to 6 is the
+best (9.85). The first version used the prior alone until three races had been played and a weight of 6; in the season simulation
+from race 1 (tools/season_sim.py, 2026, the first year of new regulations when last season's order was wrong) the faster rule
+gave about 520 more points over the season. Only the weight after one race rests on very few weekends (three), it points the same
+way in all three season changes. Players without a prior (rookies, new teams, fewer than 6 races last season) only have their
+in-season estimate.
 `source` says which: season, prior+season or prior.
 """
 import argparse
@@ -31,9 +41,13 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from history_events import canonical_key, load_sources  # noqa: E402
 
-PRIOR_WEIGHT = 6.0       # the prior counts like this many races
 PRIOR_MIN_RACES = 6      # a player needs this many races last season to have a prior
-PRIOR_ALONE_BELOW = 3    # below this many races of this season the prior alone is used
+PRIOR_ALONE_BELOW = 1    # the prior alone only while no race of this season has been played
+
+
+def prior_weight_for(races):
+    """How many races the prior counts for, by the number of races of this season already played."""
+    return {1: 1.0, 2: 3.0}.get(races, 4.0)
 
 
 def load_players(path):
@@ -79,6 +93,37 @@ def form_stats(by_gameday, halflife=6.0):
     }
 
 
+def merged_series(players, points):
+    """{player_id: weekends} where the entries of one driver (same name, drivers only) share their weekends, and
+    {player_id: number of entries}. Only one entry scores in a weekend, if two do (a change in the middle of a weekend) they add up."""
+    groups = {}
+    for pid, info in players.items():
+        if info["skill"] == 1:
+            groups.setdefault(canonical_key(1, info["name"]), []).append(pid)
+    series, entries = {}, {}
+    for pids in groups.values():
+        if len(pids) < 2:
+            continue
+        merged = {}
+        for pid in pids:
+            for g, v in points.get(pid, {}).items():
+                merged[g] = merged.get(g, 0.0) + v
+        for pid in pids:
+            series[pid] = merged
+            entries[pid] = len(pids)
+    return series, entries
+
+
+def roster_notes(players_json):
+    """The entries of the game that can trap a lineup: players that are not active (they score nothing, the game takes 15 points
+    off a lineup that keeps one) and names that exist twice (a driver who changed team, only one entry is active)."""
+    by_name = {}
+    for pid, info in load_players(players_json).items():
+        by_name.setdefault(info["name"], []).append({"id": pid, "team": info["team"], "active": info["active"]})
+    return {"inactive": [{"name": n, "entries": e} for n, e in sorted(by_name.items()) if not any(x["active"] for x in e)],
+            "duplicates": [{"name": n, "entries": e} for n, e in sorted(by_name.items()) if len(e) > 1]}
+
+
 def prior_estimates(prior_events_csv):
     """{(skill, key): {"p0", "sd"}} from last season's table (canonical keys, see history_events.canonicalize)."""
     skill = {}
@@ -93,14 +138,15 @@ def prior_estimates(prior_events_csv):
     return out
 
 
-def build(events_csv, players_json, halflife=6.0, prior=None, prior_weight=PRIOR_WEIGHT):
+def build(events_csv, players_json, halflife=6.0, prior=None, prior_weight=None):
     players = load_players(players_json)
     points = weekend_points(events_csv)
+    series, entries = merged_series(players, points)
     rows = []
     for pid, info in players.items():
         if not info["active"]:
             continue  # stopped players (for example the driver's old team entry) score nothing
-        stats = form_stats(points.get(pid, {}), halflife)
+        stats = form_stats(series.get(pid, points.get(pid, {})), halflife)
         p = (prior or {}).get((info["skill"], canonical_key(info["skill"], info["name"])))
         source = "season"
         if p is not None:
@@ -109,7 +155,7 @@ def build(events_csv, players_json, halflife=6.0, prior=None, prior_weight=PRIOR
                 stats = {"races": n, "form": p["p0"], "season_mean": p["p0"], "last5": p["p0"], "sd": p["sd"]}
                 source = "prior"
             else:
-                k = prior_weight
+                k = prior_weight if prior_weight is not None else prior_weight_for(n)
                 stats = dict(stats, **{key: (k * p["p0"] + n * stats[key]) / (k + n) for key in ("form", "season_mean", "last5")})
                 source = "prior+season"
         if not stats:
@@ -121,13 +167,14 @@ def build(events_csv, players_json, halflife=6.0, prior=None, prior_weight=PRIOR
             "season_mean": round(stats["season_mean"], 2), "last5": round(stats["last5"], 2),
             "sd": round(stats["sd"], 2), "form_per_million": round(stats["form"] / info["price"], 3),
             "selected_pct": info["selected_pct"], "player_id": pid, "source": source,
+            "entries": entries.get(pid, 1),
         })
     rows.sort(key=lambda r: (r["type"], -r["form"]))
     return rows
 
 
 FIELDS = ["type", "name", "team", "price", "races", "form", "season_mean", "last5", "sd",
-          "form_per_million", "selected_pct", "player_id", "source"]
+          "form_per_million", "selected_pct", "player_id", "source", "entries"]
 
 
 def main(argv=None):
