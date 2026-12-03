@@ -86,7 +86,7 @@
           <div class="text-[11px] text-slate-400">剩餘</div>
           <div id="statRemaining" class="tnum text-sm font-bold text-emerald-400">$133.7M</div>
         </div>
-        <div class="card px-3 py-2" title="預期得分：含 2 倍加成（給預期最高的車手）；選了 x3 Boost 時改成最高的車手 3 倍、第二高的 2 倍">
+        <div id="statEpCard" class="card px-3 py-2" title="預期得分">
           <div id="statEpLabel" class="text-[11px] text-slate-400">預期得分</div>
           <div id="statEp" class="tnum text-sm font-black text-fuchsia-300">-</div>
         </div>
@@ -1235,7 +1235,7 @@ function saveCurrentProfile() {
     chipsUsed: usedChips(),
     chipLog: chipLog.map(x => ({ ...x })),
     raceLog: raceLog.map(x => ({ ...x })),
-    chipUndo: chipUndo ? { constructors: [...chipUndo.constructors], drivers: [...chipUndo.drivers], applied: chipUndo.applied } : null,
+    chipUndo: chipUndo ? { constructors: [...chipUndo.constructors], drivers: [...chipUndo.drivers], applied: chipUndo.applied, chip: chipUndo.chip || null } : null,
     limitlessReturn: limitlessReturn ? { constructors: [...limitlessReturn.constructors], drivers: [...limitlessReturn.drivers] } : null,
     pendingChip: pendingChip || null,
     includePriceValue: !!(document.getElementById('includePriceValue') && document.getElementById('includePriceValue').checked)
@@ -1615,11 +1615,12 @@ function updateUI() {
   const epEl = document.getElementById('statEp');
   if (epEl) {
     const ids = [...selectedConstructors, ...selectedDrivers];
-    const full = epPayload && cItems.length === 2 && dItems.length === 5 && ids.every(id => epById[id]);
-    const x3 = full && pendingChip === 'x3_boost';
-    epEl.textContent = full ? (EpLogic.lineupScores(selectedConstructors, selectedDrivers, epById).scores.blend + (x3 ? x3Extra(selectedDrivers, d => epById[d].ep.blend) : 0)).toFixed(0) : '-';
+    const est = gameScoreEstimate();
+    epEl.textContent = est ? est.score.toFixed(0) : '-';
     const epLbl = document.getElementById('statEpLabel');
-    if (epLbl) epLbl.textContent = x3 ? '預期得分（x3）' : '預期得分';
+    if (epLbl) epLbl.textContent = est && est.chip ? `預期得分（${CHIP_LABELS[est.chip]}）` : '預期得分';
+    const epCard = document.getElementById('statEpCard');
+    if (epCard) epCard.title = est ? est.tip : '預期得分：選滿 2 支車隊與 5 位車手後顯示';
   }
   document.getElementById('budgetWarning').classList.toggle('hidden', !isNegativeBudget);
   const lim = document.getElementById('budgetLimitlessNote');
@@ -2177,7 +2178,8 @@ function applyChipLineup() {
   }
   if (chipModalChip !== 'limitless' && !chipUndo) chipUndo = { constructors: [...selectedConstructors], drivers: [...selectedDrivers] };
   applyCombo([...x.constructors], [...x.drivers]);
-  if (chipUndo) chipUndo.applied = lineupKeyOf(selectedConstructors, selectedDrivers);
+  if (chipUndo) { chipUndo.applied = lineupKeyOf(selectedConstructors, selectedDrivers); chipUndo.chip = chipModalChip; }
+  updateUI();                       // 套用的晶片記好之後，右上角的預期得分才算得到那個晶片
   saveCurrentProfile();
   closeChipModal();
   renderChipButtons();
@@ -2364,6 +2366,33 @@ function chipOfThisRace() {
 }
 
 // 這一站目前的換人狀況：相對上一站換了幾人、扣幾分（Wildcard 和 Limitless 不限次數、不扣分）
+// 右上角的預期得分 = 預估這個陣容在遊戲裡這一站會拿幾分：選手預期得分加總 + 加倍（x3 Boost：最高 3 倍、第二高 2 倍）
+// + Autopilot / No Negative 的預期增益 − 換人扣分。選了晶片、或套用了某個晶片的建議陣容，就算那個晶片
+function effectiveChip() {
+  const c = chipOfThisRace();
+  if (c) return c;
+  return chipUndo && chipUndo.chip && chipUndo.applied === lineupKeyOf(selectedConstructors, selectedDrivers) ? chipUndo.chip : null;
+}
+
+function gameScoreEstimate() {
+  const ids = [...selectedConstructors, ...selectedDrivers];
+  if (!epPayload || selectedConstructors.length !== 2 || selectedDrivers.length !== 5 || !ids.every(id => epById[id])) return null;
+  const chip = effectiveChip();
+  const pair = expectedPair(selectedConstructors, selectedDrivers, getBudget(), chip);
+  if (!pair || pair.own === null) return null;
+  let score = pair.own;
+  const parts = [`選手加總＋加倍 ${pair.own.toFixed(0)}`];
+  if (chip === 'x3_boost') parts[0] = `選手加總＋x3 加倍 ${pair.own.toFixed(0)}`;
+  if (chip === 'autopilot' || chip === 'no_negative') {
+    if (chipStale || !lastChipRes) { try { runChips(); } catch (e) {} }
+    const g = lastChipRes && lastChipRes.chips && lastChipRes.chips[chip] ? lastChipRes.chips[chip].mean : null;
+    if (g !== null && Number.isFinite(g)) { score += g; parts.push(`${CHIP_LABELS[chip]} 預期增益 ${g >= 0 ? '+' : ''}${g.toFixed(0)}`); }
+  }
+  const st = transferStatus();
+  if (st.penalty) { score -= st.penalty; parts.push(`換人扣分 −${st.penalty}`); }
+  return { score, chip, tip: '預估這站在遊戲裡的得分：' + parts.join('；') };
+}
+
 function transferStatus(c = null, d = null) {
   const p = previousEntry();
   const chip = chipOfThisRace();
