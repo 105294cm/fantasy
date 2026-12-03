@@ -7,25 +7,26 @@
 
 | 平均增益 | 最差增益 | 換人數 | 換出 | 換入 | 總價 | 加倍 |
 |---|---|---|---|---|---|---|
-| +5.4 | +1.3 | 2 | Fernando Alonso, Red Bull Racing | Carlos Sainz, Ferrari | 134.0 | Kimi Antonelli |
-| +4.3 | +1.6 | 2 | Fernando Alonso, Red Bull Racing | Nico Hulkenberg, Ferrari | 132.6 | Kimi Antonelli |
-| +3.7 | -0.6 | 2 | Fernando Alonso, Red Bull Racing | Franco Colapinto, Ferrari | 133.6 | Kimi Antonelli |
-| +3.3 | +0.2 | 2 | Oscar Piastri, Fernando Alonso | Isack Hadjar, Pierre Gasly | 133.1 | Kimi Antonelli |
-| +2.6 | +0.8 | 2 | Oscar Piastri, Fernando Alonso | Isack Hadjar, Carlos Sainz | 132.1 | Kimi Antonelli |
-| +2.1 | -5.6 | 2 | Fernando Alonso, Red Bull Racing | Arvid Lindblad, Ferrari | 133.6 | Kimi Antonelli |
+| +16.5 | +2.3 | 2 | Kimi Antonelli, Fernando Alonso | Max Verstappen, Valtteri Bottas | 134.4 | Max Verstappen |
+| +16.4 | +6.1 | 2 | Kimi Antonelli, Oscar Piastri | Max Verstappen, Isack Hadjar | 128.8 | Max Verstappen |
+| +15.0 | -1.0 | 2 | Kimi Antonelli, Fernando Alonso | Max Verstappen, Lance Stroll | 134.4 | Max Verstappen |
+| +14.0 | +3.6 | 2 | Kimi Antonelli, Gabriel Bortoleto | Max Verstappen, Oliver Bearman | 132.4 | Max Verstappen |
+| +13.8 | +2.0 | 3 | Kimi Antonelli, Oscar Piastri, Fernando Alonso | Max Verstappen, Isack Hadjar, Carlos Sainz | 133.8 | Max Verstappen |
+| +12.7 | +0.0 | 3 | Kimi Antonelli, Oscar Piastri, Fernando Alonso | Max Verstappen, Isack Hadjar, Nico Hulkenberg | 132.4 | Max Verstappen |
 
 ## 最差情況增益最高（最穩）
 
 | 平均增益 | 最差增益 | 換人數 | 換出 | 換入 | 總價 | 加倍 |
 |---|---|---|---|---|---|---|
-| +4.3 | +1.6 | 2 | Fernando Alonso, Red Bull Racing | Nico Hulkenberg, Ferrari | 132.6 | Kimi Antonelli |
-| +5.4 | +1.3 | 2 | Fernando Alonso, Red Bull Racing | Carlos Sainz, Ferrari | 134.0 | Kimi Antonelli |
-| +2.6 | +0.8 | 2 | Oscar Piastri, Fernando Alonso | Isack Hadjar, Carlos Sainz | 132.1 | Kimi Antonelli |
-| +3.3 | +0.2 | 2 | Oscar Piastri, Fernando Alonso | Isack Hadjar, Pierre Gasly | 133.1 | Kimi Antonelli |
-| +0.0 | +0.0 | 0 | - | - | 133.3 | Kimi Antonelli |
-| +3.7 | -0.6 | 2 | Fernando Alonso, Red Bull Racing | Franco Colapinto, Ferrari | 133.6 | Kimi Antonelli |
+| +16.4 | +6.1 | 2 | Kimi Antonelli, Oscar Piastri | Max Verstappen, Isack Hadjar | 128.8 | Max Verstappen |
+| +7.0 | +6.0 | 3 | Oscar Piastri, Gabriel Bortoleto, Red Bull Racing | Max Verstappen, Oliver Bearman, Ferrari | 133.0 | Max Verstappen |
+| +14.0 | +3.6 | 2 | Kimi Antonelli, Gabriel Bortoleto | Max Verstappen, Oliver Bearman | 132.4 | Max Verstappen |
+| +5.0 | +3.4 | 3 | Oscar Piastri, Gabriel Bortoleto, Red Bull Racing | Max Verstappen, Alexander Albon, Ferrari | 131.2 | Max Verstappen |
+| +9.1 | +2.4 | 2 | Kimi Antonelli, Red Bull Racing | Max Verstappen, Ferrari | 130.7 | Max Verstappen |
+| +16.5 | +2.3 | 2 | Kimi Antonelli, Fernando Alonso | Max Verstappen, Valtteri Bottas | 134.4 | Max Verstappen |
 
 ## 套用的調整
-- 沒有
+- Max Verstappen: +9.9（grid penalty 25: front_mid (average finish 3.8), 25 places, counted 12）
+- Red Bull Racing: +10.0（grid penalty of Max Verstappen: constructor part）
 
-增益是相對於目前陣容、依四種預期得分估法計算；單站誤差約 10 分，增益小於 5 分不必看得太重。
+增益是相對於目前陣容、依四種預期得分估法計算。它是從上萬種組合裡挑出「預期最高」的，會被高估：在使用者的 12 站，模型預期多 30 分、實際只多 4.5 分（誤差 ±10.7）；保守可乘上 0.25（很不確定），小的增益分不出和運氣的差別。
