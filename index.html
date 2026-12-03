@@ -2283,6 +2283,9 @@ function confirmLineup() {
   const ts = transferStatus(selectedConstructors, selectedDrivers);
   const stBase = chip === 'wildcard' || chip === 'limitless' ? { changes: 0, penalty: 0 } : ts;
   entry.free = freeNow();
+  const ex = expectedPair(selectedConstructors, selectedDrivers, chip === 'limitless' ? 400 : getBudget());
+  if (ex) entry.exp = ex;
+  if (old && typeof old.actual === 'number') entry.actual = old.actual;      // 重新確認不清掉已填的實際得分
   entry.changes = chip === 'limitless' ? 0 : (chip === 'wildcard' ? 0 : ts.changes);
   entry.penalty = stBase.penalty || 0;
   // Wildcard / Limitless 那一站不留名額，下一站一樣是 2 次
@@ -2428,6 +2431,59 @@ function unmarkChip(chip) {
   renderChipButtons();
   if (lastChipRes) runChips();
 }
+// 預期得分（含加倍）：自己的陣容，和模型在預算內能選到的最高分。確認陣容時記在那一站，之後和實際得分比
+function expectedPair(c, d, budget) {
+  if (!epPayload || !Object.keys(epById).length) return null;
+  const drv = {}, cons = {};
+  const minR = EpLogic.defaultMinRaces(epById);
+  db.drivers.forEach(x => { const e = epById[x.id]; if (e && e.races >= minR) drv[x.id] = { price: x.price, ep: EpLogic.meanEp(epById, x.id) }; });
+  db.constructors.forEach(x => { const e = epById[x.id]; if (e) cons[x.id] = { price: x.price, ep: EpLogic.meanEp(epById, x.id) }; });
+  const best = EpLogic.bestLineupUnderBudget(drv, cons, budget);
+  const ids = [...c, ...d];
+  const ok = c.length === 2 && d.length === 5 && ids.every(id => epById[id]);
+  const own = ok ? ids.reduce((s, id) => s + EpLogic.meanEp(epById, id), 0) + Math.max(...d.map(id => EpLogic.meanEp(epById, id))) : null;
+  if (own === null && !best) return null;
+  return { own: own === null ? null : Math.round(own * 10) / 10, best: best ? Math.round(best.score * 10) / 10 : null };
+}
+
+// 這一站你填的實際得分（確認陣容的那一站才能填）
+function setRaceActual(race, value) {
+  const e = raceLog.find(x => x.season === currentSeason() && x.race === race);
+  if (!e) return;
+  const v = parseFloat(value);
+  if (Number.isFinite(v)) e.actual = v; else delete e.actual;
+  saveCurrentProfile();
+  renderRaceGap();
+}
+
+// 實際得分 vs 模型預期，逐站和累積：你不一定會照模型最高分選，這裡看差多少
+function raceGapHtml() {
+  const rows = raceLog.filter(x => x.season === currentSeason()).sort((a, b) => (a.race || 0) - (b.race || 0));
+  const f = v => (v === null || v === undefined ? '–' : v.toFixed(0));
+  const sg = v => (v >= 0 ? '+' : '') + v.toFixed(0);
+  let cumA = 0, cumB = 0, cumO = 0, n = 0;
+  const body = rows.map(e => {
+    const ex = e.exp || {};
+    const has = typeof e.actual === 'number';
+    if (has && ex.best !== null && ex.best !== undefined) { cumA += e.actual; cumB += ex.best; cumO += ex.own || 0; n++; }
+    const diff = has && ex.best !== null && ex.best !== undefined ? e.actual - ex.best : null;
+    return `<tr class="border-t border-[#1e2a44]"><td class="py-1 pr-2 text-slate-300">第 ${e.race || '?'} 站${e.chip ? ' <span class="text-fuchsia-300">' + CHIP_LABELS[e.chip] + '</span>' : ''}</td>` +
+      `<td class="py-1 pr-2"><input type="number" step="0.1" value="${has ? e.actual : ''}" placeholder="填入" onchange="setRaceActual(${e.race}, this.value)" class="field !px-1.5 !py-0.5 w-20 text-right" aria-label="第 ${e.race} 站實際得分" /></td>` +
+      `<td class="py-1 pr-2 text-slate-300">${f(ex.own)}</td><td class="py-1 pr-2 text-slate-300">${f(ex.best)}</td>` +
+      `<td class="py-1 ${diff === null ? 'text-slate-500' : diff >= 0 ? 'text-emerald-400' : 'text-amber-300'} font-bold">${diff === null ? '–' : sg(diff)}</td></tr>`;
+  }).join('');
+  const total = n ? `<tr class="border-t-2 border-[#2a3a5c] font-bold"><td class="py-1 pr-2 text-white">累積（${n} 站）</td><td class="py-1 pr-2 text-white">${cumA.toFixed(0)}</td><td class="py-1 pr-2 text-slate-200">${cumO.toFixed(0)}</td><td class="py-1 pr-2 text-slate-200">${cumB.toFixed(0)}</td><td class="py-1 ${cumA - cumB >= 0 ? 'text-emerald-400' : 'text-amber-300'}">${sg(cumA - cumB)}</td></tr>` : '';
+  return `<div class="rounded-lg bg-[#1a2540] p-3 space-y-1.5" id="raceGapBox"><div class="text-sm font-bold text-white">實際得分 vs 模型預期（累積）</div>` +
+    (rows.length
+      ? `<table class="w-full text-[11px]"><thead><tr class="text-slate-400 text-left"><th class="font-normal pb-1">站</th><th class="font-normal pb-1">實際得分</th><th class="font-normal pb-1">你的陣容預期</th><th class="font-normal pb-1">模型最高預期</th><th class="font-normal pb-1">差距</th></tr></thead><tbody>${body}${total}</tbody></table>` +
+        '<div class="text-[10px] text-slate-400">差距 = 實際得分 − 模型最高預期（按「確認陣容」時，預算內預期得分最高的陣容）。比賽結束後在「實際得分」填入那站拿到的分數。</div>'
+      : '<div class="text-[11px] text-slate-400">還沒有確認過的陣容。按右上角「確認陣容」後，這裡會逐站記下你的陣容和模型的預期，比賽結束後填入實際得分，就能看累積的差距。</div>') + '</div>';
+}
+function renderRaceGap() {
+  const el = document.getElementById('raceGapBox');
+  if (el) el.outerHTML = raceGapHtml();
+}
+
 function runChips() {
   const box = document.getElementById('chipResults');
   const msg = t => { lastChipRes = null; renderChipButtons(); box.innerHTML = lineupWarningHtml() + `<div class="text-xs text-rose-400 bg-rose-950/40 rounded p-2.5">${escHtml(t)}</div>`; };
@@ -2480,22 +2536,12 @@ function runChips() {
     const cal = calendar.find(c => c.gameday === r.race) || {};
     return `<tr class="border-t border-[#1e2a44]"><td class="py-1 pr-2 text-slate-300">第 ${r.race} 站${cal.meeting ? ' ' + escHtml(cal.meeting.replace(' Grand Prix', '')) : ''}${r.sprint ? ' <span class="text-amber-300">（衝刺賽）</span>' : ''}</td><td class="py-1 pr-2 ${r.chip ? 'text-emerald-400 font-semibold' : 'text-slate-400'}">${r.chip ? CHIP_LABELS[r.chip] : '不用晶片'}</td><td class="py-1 text-fuchsia-300">${r.gain === null ? '' : f1(r.gain)}</td></tr>`;
   }).join('');
-  const source = [
-    `x3 Boost 的價值主要來自 ${res.drivers.x3_boost.map(nm).join('、')}（陣容裡預期得分最高的兩位車手）`,
-    `Autopilot 要和 ${res.drivers.autopilot.map(nm).join('、')}（加倍的車手）比，看誰這站實際得分更高`,
-    res.drivers.no_negative.length ? `No Negative 補回最多分的是 ${res.drivers.no_negative.map(nm).join('、')}（他們平均每站被扣最多）` : ''
-  ].filter(Boolean).map(x => `<div>${x}</div>`).join('');
+  const gap = raceGapHtml();
   box.innerHTML = lineupWarningHtml() + `<div class="text-[11px] text-slate-400">第 ${season.current} 站（共 ${season.gamedays} 站），還剩 ${season.remaining} 站；本站${res.sprint ? '是衝刺賽' : '不是衝刺賽'}${lock ? '；鎖定陣容：' + escHtml(lock) : ''}</div>
     <table class="w-full text-[11px]"><thead><tr class="text-slate-400 text-left"><th class="font-normal pb-1">晶片</th><th class="font-normal pb-1">這站預期增益（分）</th><th class="font-normal pb-1">建議</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="text-[11px] text-slate-300 font-bold mt-2">逐站排程（依你目前的陣容；總價值約 ${res.planTotal.toFixed(0)} 分）</div>
     <table class="w-full text-[11px]"><tbody>${planRows}</tbody></table>
-    <div class="text-[10px] text-slate-400 space-y-0.5">${source}</div>
-    <div class="text-[10px] text-slate-400 space-y-0.5">
-      <div>增益 = 用這個晶片比不用多拿的分數（模擬 10000 次的平均，括號是 90% 的情況）。x3 Boost、Autopilot、No Negative 在衝刺賽週末約多 ${(res.sprintRatio * 100).toFixed(0)}%。</div>
-      <div>排程：一站只能用一個晶片，所以是把你還沒用的晶片，分配到剩下的比賽，找出整季最划算的組合；排到本站的就是建議用的。本站用你目前的陣容算；之後每一站不假設陣容不變，而是用「那一站預算買得到的最佳陣容」估價，預算每站預期增加約 ${res.growthPath[0].toFixed(1)}M，Limitless 隨預算增加而變得沒那麼值錢。</div>
-      <div>Limitless 在預算越少時越值錢，越早用越划算。Wildcard 如果每站都有認真換人，額外價值很小。Final Fix：今年資料裡找不到排位結果能預測正賽得分的證據，只當保險。</div>
-      <div>估計值有誤差，僅供參考。</div>
-    </div>`;
+    ${gap}`;
 }
 
 function runOptimizer() { return runEpOptimizer(); }
