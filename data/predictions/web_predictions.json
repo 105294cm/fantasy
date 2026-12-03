@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T13:50:38Z",
+ "generated_at": "2026-12-03T13:54:13Z",
  "models": [
   "form",
   "season_mean",
@@ -57,12 +57,12 @@
    "price": 34.0,
    "races": 22,
    "ep": {
-    "form": 63.35,
-    "season_mean": 54.55,
-    "last5": 69.6,
-    "blend": 58.95
+    "form": 73.35,
+    "season_mean": 64.55,
+    "last5": 79.6,
+    "blend": 68.95
    },
-   "adjustment": 0.0,
+   "adjustment": 10.0,
    "source": "season",
    "team": "Red Bull Racing",
    "price_next": {
@@ -482,6 +482,49 @@
    }
   },
   {
+   "name": "Max Verstappen",
+   "type": "driver",
+   "price": 29.7,
+   "races": 22,
+   "ep": {
+    "form": 47.37,
+    "season_mean": 40.45,
+    "last5": 54.5,
+    "blend": 43.91
+   },
+   "adjustment": 9.9,
+   "source": "season",
+   "team": "Red Bull Racing",
+   "price_next": {
+    "expected_change": 0.26,
+    "p_up": 1.0
+   },
+   "actual": {
+    "1": 50.0,
+    "2": 14.0,
+    "3": 13.0,
+    "4": 52.0,
+    "5": 26.0,
+    "6": -11.0,
+    "7": 22.0,
+    "8": 43.0,
+    "9": -3.0,
+    "10": 26.0,
+    "11": 39.0,
+    "12": -13.0,
+    "13": 37.0,
+    "14": 38.0,
+    "15": 43.0,
+    "16": 57.0,
+    "17": 53.0,
+    "18": 27.0,
+    "19": 49.0,
+    "20": 65.0,
+    "21": 60.0,
+    "22": 22.0
+   }
+  },
+  {
    "name": "Kimi Antonelli",
    "type": "driver",
    "price": 28.0,
@@ -522,49 +565,6 @@
     "20": 26.0,
     "21": 43.0,
     "22": 47.0
-   }
-  },
-  {
-   "name": "Max Verstappen",
-   "type": "driver",
-   "price": 29.7,
-   "races": 22,
-   "ep": {
-    "form": 37.47,
-    "season_mean": 30.55,
-    "last5": 44.6,
-    "blend": 34.01
-   },
-   "adjustment": 0.0,
-   "source": "season",
-   "team": "Red Bull Racing",
-   "price_next": {
-    "expected_change": 0.22,
-    "p_up": 0.87
-   },
-   "actual": {
-    "1": 50.0,
-    "2": 14.0,
-    "3": 13.0,
-    "4": 52.0,
-    "5": 26.0,
-    "6": -11.0,
-    "7": 22.0,
-    "8": 43.0,
-    "9": -3.0,
-    "10": 26.0,
-    "11": 39.0,
-    "12": -13.0,
-    "13": 37.0,
-    "14": 38.0,
-    "15": 43.0,
-    "16": 57.0,
-    "17": 53.0,
-    "18": 27.0,
-    "19": 49.0,
-    "20": 65.0,
-    "21": 60.0,
-    "22": 22.0
    }
   },
   {
@@ -1398,7 +1398,20 @@
    }
   }
  ],
- "adjustments": [],
+ "adjustments": [
+  {
+   "name": "Max Verstappen",
+   "delta": 9.9,
+   "reason": "grid penalty 25: front_mid (average finish 3.8), 25 places, counted 12",
+   "source": "manual"
+  },
+  {
+   "name": "Red Bull Racing",
+   "delta": 10.0,
+   "reason": "grid penalty of Max Verstappen: constructor part",
+   "source": "manual"
+  }
+ ],
  "risk": {
   "lam": 0.6,
   "field_ratio_observed": 1.266,
