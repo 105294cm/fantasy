@@ -92,6 +92,11 @@
         </div>
       </div>
 
+      <div id="freeInfo" class="text-[11px] text-slate-400 space-y-0.5"></div>
+
+      <div id="budgetLimitlessNote" class="hidden text-[11px] text-amber-300 bg-amber-950/40 border border-amber-500/40 rounded-lg px-3 py-1.5">
+        這一站用 Limitless：不受預算限制。其他晶片的建議仍用你選 Limitless 之前的陣容算；比賽時間過後，頁面會自動把陣容改回原本那組。
+      </div>
       <div id="budgetWarning" class="hidden text-[11px] text-rose-400 bg-rose-950/50 border border-rose-500/40 rounded-lg px-3 py-1.5">
         剩餘預算為負值：請先替換或移除現有選手。
       </div>
@@ -117,9 +122,9 @@
       <div id="panelTransfer" role="tabpanel" class="space-y-3">
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <label for="freeTransfersSelect" class="text-slate-400">免費換人</label>
-          <select id="freeTransfersSelect" onchange="saveCurrentProfile()" class="field">
+          <select id="freeTransfersSelect" onchange="saveCurrentProfile(); renderFreeInfo()" class="field">
             <option value="2" selected>2 次</option>
-            <option value="3">3 次</option>
+            <option value="3">3 次（前一站留下 1 次）</option>
             <option value="1">1 次</option>
             <option value="0">0 次</option>
           </select>
@@ -781,7 +786,13 @@
   //  x3 Boost / Autopilot / No Negative：先列出一般換人規則（免費次數、超過每人 -10）下預期分數最高的 40 種陣容，
   //  再用同一組隨機結果算每種陣容的晶片增益，挑「換人淨增益 + 晶片增益」最高的；目前陣容（不換人）也在裡面比較
   function chipLineups(p) {
-    const { db, byId, riskMap, eps, types, drv, cons, constructors, drivers, budget, freeTransfers, minR, multNow, available, candidates = 40, n = 1500 } = p;
+    const { db, byId, riskMap, types, constructors, drivers, budget, freeTransfers, minR, multNow, available, candidates = 40, n = 1500 } = p;
+    // 這裡的預期得分和選人視窗、換人建議是同一個：各種估法的平均（meanEp）；加倍給平均預期最高的車手
+    const eps = {}, drv = {}, cons = {};
+    Object.keys(byId).forEach(id => { eps[id] = meanEp(byId, id); });
+    Object.keys(p.drv).forEach(id => { drv[id] = { price: p.drv[id].price, ep: eps[id] }; });
+    Object.keys(p.cons).forEach(id => { cons[id] = { price: p.cons[id].price, ep: eps[id] }; });
+    const byEpDesc = d => [...d].sort((a, b) => eps[b] - eps[a]);
     const cost = (d, c) => sum(d.map(id => (drv[id] || { price: priceOf(db, id) }).price)) + sum(c.map(id => (cons[id] || { price: priceOf(db, id) }).price));
     const epOf = (d, c) => sum([...d, ...c].map(id => eps[id])) + Math.max(...d.map(id => eps[id]));
     const diff = (d, c) => ({ out: [...drivers, ...constructors].filter(id => !d.includes(id) && !c.includes(id)),
@@ -792,13 +803,13 @@
       const b = bestLineupUnderBudget(drv, cons, budget);
       if (b) {
         const d = b.drivers, c = b.constructors;
-        out.wildcard = Object.assign({ drivers: d, constructors: c, boost: b.boost, ep: epOf(d, c), cost: cost(d, c) }, diff(d, c));
+        out.wildcard = Object.assign({ drivers: d, constructors: c, boost: byEpDesc(d)[0], second: byEpDesc(d)[1], ep: epOf(d, c), cost: cost(d, c) }, diff(d, c));
         out.wildcard.ep_gain = out.wildcard.ep - current.ep;
       }
     }
     if (available.includes('limitless')) {
       const d = Object.keys(drv).sort((a, b) => eps[b] - eps[a]).slice(0, 5), c = Object.keys(cons).sort((a, b) => eps[b] - eps[a]).slice(0, 2);
-      out.limitless = Object.assign({ drivers: d, constructors: c, boost: d[0], ep: epOf(d, c), cost: cost(d, c) }, diff(d, c));
+      out.limitless = Object.assign({ drivers: d, constructors: c, boost: byEpDesc(d)[0], second: byEpDesc(d)[1], ep: epOf(d, c), cost: cost(d, c) }, diff(d, c));
       out.limitless.ep_gain = out.limitless.ep - current.ep;
     }
     const simChips = SPRINT_SCALED.filter(c => available.includes(c));
@@ -821,7 +832,8 @@
           const best = scored.slice().sort((a, b) => total(b) - total(a))[0];
           const d = best.o.drivers, cc = best.o.constructors;
           const pen = 10 * Math.max(0, best.o.transfers - freeTransfers);          // 超過免費次數的每人 -10
-          out[c] = { drivers: d, constructors: cc, boost: [...d].sort((a, b) => eps[b] - eps[a])[0], ep: epOf(d, cc), cost: cost(d, cc),
+          const order = byEpDesc(d);
+          out[c] = { drivers: d, constructors: cc, boost: order[0], second: order[1], ep: epOf(d, cc), cost: cost(d, cc),
                      out: best.o.out, in: best.o.in, transfers: best.o.transfers, penalty: Math.max(0, pen),
                      ep_gain: best.o.ep_mean_gain, chip_gain: best.chipMean[c], total_gain: total(best),
                      keep_total: total(keep), extra_over_keep: total(best) - total(keep), keeps: best.o.transfers === 0 };
@@ -1059,8 +1071,49 @@ function getCurrentCost() {
     .reduce((s, x) => s + x.price, 0);
 }
 
+// Limitless：這一站沒有預算限制，所有檢查預算的地方都不擋
+function noBudgetLimit() { return limitlessActive(); }
+
+// 這一站已確認用 Limitless、比賽時間還沒過
+function limitlessEntry() {
+  const e = raceEntry();
+  return e && e.chip === 'limitless' && !e.restored ? e : null;
+}
+function limitlessActive() { return pendingChip === 'limitless' || !!limitlessEntry(); }
+
+// 其他晶片的建議，要用「選 Limitless 之前」的陣容算（Limitless 那組超過預算，沒有參考價值）
+function baseLineup() {
+  if (pendingChip === 'limitless' && limitlessReturn) return limitlessReturn;
+  const e = limitlessEntry();
+  if (e && e.returnTo) return e.returnTo;
+  return { constructors: selectedConstructors, drivers: selectedDrivers };
+}
+
+const LIMITLESS_RESTORE_MS = 72 * 3600 * 1000;      // 鎖定時間後 3 天，比賽一定結束了（賽程資料沒有比賽時間）
+// 比賽時間過後，把陣容改回用 Limitless 之前的那組（你自己改過就不動）。下一站成為目前這一站，也算比賽過了
+function maybeRestoreLimitless() {
+  const season = epPayload && epPayload.season;
+  if (!season) return false;
+  const lock = season.lock ? new Date(season.lock).getTime() : NaN;
+  const key = (c, d) => JSON.stringify([[...(c || [])].sort(), [...(d || [])].sort()]);
+  let changed = false;
+  raceLog.forEach(e => {
+    if (e.chip !== 'limitless' || !e.returnTo || e.restored || e.season !== currentSeason()) return;
+    const over = season.current > e.race || (e.race === season.current && Number.isFinite(lock) && Date.now() > lock + LIMITLESS_RESTORE_MS);
+    if (!over) return;
+    if (key(selectedConstructors, selectedDrivers) === key(e.constructors, e.drivers)) {
+      selectedConstructors = e.returnTo.constructors.filter(id => findItemById(id));
+      selectedDrivers = e.returnTo.drivers.filter(id => findItemById(id));
+    }
+    e.restored = true; changed = true;
+  });
+  if (changed) { chipStale = true; saveCurrentProfile(); }
+  return changed;
+}
+
 function canAddItem(item) {
   if (!item) return false;
+  if (noBudgetLimit()) return true;
   const remaining = getBudget() - getCurrentCost();
   if (remaining < -0.001) return false;
   return item.price <= remaining + 0.001;
@@ -1111,13 +1164,45 @@ let chipStale = true;        // 陣容改了、結果還沒重算
 let chipModalChip = null;
 // 每站確認過的陣容：{season, race, constructors, drivers, names, chip}，一站一筆（再確認會覆蓋）
 let raceLog = [];
+let limitlessReturn = null;  // 選 Limitless 之前的陣容：記錄完（或取消）就改回這組，因為遊戲在那一站之後會把陣容還原
+let chipUndo = null;         // 套用晶片建議之前的陣容（{constructors, drivers, applied}）：決定不用晶片時換回這組
 let pendingChip = null;      // 這一站打算用的晶片，按「確認陣容」時一起記下
+
+// 同步到帳號的是「上次按確認陣容時的版本」（cloud），平常的修改只存在這台裝置
+function snapshotOf(p) {
+  const { cloud, ...rest } = p;
+  return JSON.parse(JSON.stringify(rest));
+}
+
+function cloudPayload() {
+  const profiles = {};
+  Object.keys(profileStore.profiles).forEach(n => { const c = profileStore.profiles[n].cloud; if (c) profiles[n] = c; });
+  return { profiles, deleted: profileStore.deleted };
+}
+
+let pushRequests = 0;   // 要求同步的次數（測試用）
+
+// 確認陣容時：把目前的存檔記成已同步的版本，然後送到帳號
+function markSyncedAndPush() {
+  const cur = profileStore.profiles[profileStore.active];
+  if (!cur) return;
+  cur.savedAt = Date.now();
+  cur.cloud = snapshotOf(cur);
+  persistProfileStore();       // 本機存檔並要求同步
+}
+
+function hasUnsyncedChanges() {
+  const cur = profileStore.profiles[profileStore.active];
+  return !!cur && JSON.stringify(profileData(cur)) !== JSON.stringify(profileData(cur.cloud || {}));
+}
 
 function loadProfileStore(key) {
   try {
     const st = JSON.parse(localStorage.getItem(key));
     if (st && st.profiles) {
       st.deleted = st.deleted || {};
+      // 舊存檔沒有「上次同步的版本」：把現有內容當作已同步的基準
+      Object.keys(st.profiles).forEach(n => { if (!st.profiles[n].cloud) st.profiles[n].cloud = snapshotOf(st.profiles[n]); });
       if (!st.profiles[st.active]) st.active = Object.keys(st.profiles)[0] || DEFAULT_PROFILE_NAME;
       return st;
     }
@@ -1131,7 +1216,7 @@ function persistProfileStore(push = true) {
 }
 
 function profileData(p) {
-  return { constructors: p.constructors || [], drivers: p.drivers || [], budget: p.budget, maxSwaps: p.maxSwaps, freeTransfers: p.freeTransfers || '2', chipsUsed: p.chipsUsed || [], chipLog: p.chipLog || [], raceLog: p.raceLog || [], includePriceValue: p.includePriceValue !== false };
+  return { constructors: p.constructors || [], drivers: p.drivers || [], budget: p.budget, maxSwaps: p.maxSwaps, freeTransfers: p.freeTransfers || '2', chipsUsed: p.chipsUsed || [], chipLog: p.chipLog || [], raceLog: p.raceLog || [], limitlessReturn: p.limitlessReturn || null, chipUndo: p.chipUndo || null, pendingChip: p.pendingChip || null, includePriceValue: p.includePriceValue !== false };
 }
 
 function saveCurrentProfile() {
@@ -1149,14 +1234,18 @@ function saveCurrentProfile() {
     chipsUsed: usedChips(),
     chipLog: chipLog.map(x => ({ ...x })),
     raceLog: raceLog.map(x => ({ ...x })),
+    chipUndo: chipUndo ? { constructors: [...chipUndo.constructors], drivers: [...chipUndo.drivers], applied: chipUndo.applied } : null,
+    limitlessReturn: limitlessReturn ? { constructors: [...limitlessReturn.constructors], drivers: [...limitlessReturn.drivers] } : null,
+    pendingChip: pendingChip || null,
     includePriceValue: !!(document.getElementById('includePriceValue') && document.getElementById('includePriceValue').checked)
   };
   // 空陣容且從沒存過：不建立存檔（避免新裝置的空白畫面蓋掉雲端資料）
   if (!old && !data.constructors.length && !data.drivers.length) return;
   // 內容沒變就不更新時間戳（避免多裝置同步來回覆寫）
   if (old && JSON.stringify(profileData(old)) === JSON.stringify(data)) return;
-  profileStore.profiles[profileStore.active] = { ...data, savedAt: Date.now() };
-  persistProfileStore();
+  profileStore.profiles[profileStore.active] = { ...data, savedAt: Date.now(), cloud: old ? old.cloud : undefined };
+  persistProfileStore(false);       // 只存在這台裝置；按「確認陣容」才會同步到帳號
+  if (cloudUser && typeof setCloudStatus === 'function') setCloudStatus(hasUnsyncedChanges() ? '有尚未同步的變更：按「確認陣容」後同步' : '已同步');
 }
 
 function applyProfile(name) {
@@ -1170,7 +1259,10 @@ function applyProfile(name) {
     document.getElementById('freeTransfersSelect').value = p.freeTransfers || '2';
     chipLog = loadChipLog(p);
     raceLog = Array.isArray(p.raceLog) ? p.raceLog.map(x => ({ ...x })) : [];
-    pendingChip = null;
+    limitlessReturn = p.limitlessReturn || null;
+    pendingChip = EpLogic.CHIPS.includes(p.pendingChip) && !chipEntry(p.pendingChip) ? p.pendingChip : null;      // 選了晶片還沒確認就關掉頁面：回來時還是在那個狀態
+    if (pendingChip !== 'limitless') limitlessReturn = null;
+    chipUndo = pendingChip && pendingChip !== 'limitless' && p.chipUndo && p.chipUndo.applied ? p.chipUndo : null;
     const ipv = document.getElementById('includePriceValue'); if (ipv) ipv.checked = p.includePriceValue !== false;
   } else {
     // 全新的使用者：空陣容、預設預算
@@ -1178,6 +1270,8 @@ function applyProfile(name) {
     selectedDrivers = [];
     chipLog = [];
     raceLog = [];
+    limitlessReturn = null;
+    chipUndo = null;
     pendingChip = null;
     document.getElementById('budgetInput').value = DEFAULT_BUDGET;
   }
@@ -1340,11 +1434,20 @@ function mergeStores(a, b) {
   const names = new Set([...Object.keys(a.profiles || {}), ...Object.keys(b.profiles || {})]);
   for (const n of names) {
     const pa = (a.profiles || {})[n], pb = (b.profiles || {})[n];
-    const pick = !pa ? pb : !pb ? pa : ((pa.savedAt || 0) >= (pb.savedAt || 0) ? pa : pb);
+    // a 是這台裝置（可能有還沒同步的修改），b 是帳號上的版本。帳號上的版本比「這台上次同步的版本」新，才採用帳號的；否則留著這台的
+    const syncedAt = pa ? ((pa.cloud && pa.cloud.savedAt) || 0) : -1;
+    const pick = !pa ? { ...pb, cloud: snapshotOf(pb) } : !pb ? pa : ((pb.savedAt || 0) > syncedAt ? { ...pb, cloud: snapshotOf(pb) } : pa);
     if ((deleted[n] || 0) > (pick.savedAt || 0)) continue;
     profiles[n] = pick;
   }
   return { profiles, deleted };
+}
+
+// 這台裝置要送上去的內容（只含已確認的版本）和帳號上的差在哪
+function cloudSig(st) {
+  const prof = Object.keys(st.profiles || {}).sort().filter(n => st.profiles[n].cloud).map(n => [n, st.profiles[n].cloud.savedAt || 0]);
+  const del = Object.entries(st.deleted || {}).sort();
+  return JSON.stringify([prof, del]);
 }
 
 function isPresetProfile(p) {
@@ -1376,7 +1479,7 @@ function mergeFromCloud(remote, existed) {
     const guest = loadProfileStore(PROFILE_KEY);
     const extra = Object.keys(guest.profiles).filter(n => !merged.profiles[n] && !merged.deleted[n] && !isPresetProfile(guest.profiles[n]));
     if (extra.length && (!existed || confirm(`要把這台裝置上的訪客存檔（${extra.join('、')}）也上傳到你的帳號嗎？`))) {
-      extra.forEach(n => { merged.profiles[n] = guest.profiles[n]; });
+      extra.forEach(n => { merged.profiles[n] = { ...guest.profiles[n], cloud: snapshotOf(guest.profiles[n]) }; });
     }
   }
 
@@ -1391,11 +1494,12 @@ function mergeFromCloud(remote, existed) {
   const stampAfter = (profileStore.profiles[profileStore.active] || {}).savedAt;
   if (profileStore.active !== activeBefore || stampAfter !== stampBefore) applyProfile(profileStore.active);
 
-  if (storeSig(merged) !== storeSig(remote)) schedulePush(); // 本機有雲端沒有的新資料
+  if (cloudSig(merged) !== storeSig(remote)) schedulePush(); // 這台已確認的版本帳號上沒有
   else setCloudStatus('已同步 ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
 }
 
 function schedulePush() {
+  pushRequests++;
   if (!cloudUser || !fbDb) return;
   setCloudStatus(navigator.onLine ? '同步中…' : '離線，連線後自動同步');
   clearTimeout(cloudPushTimer);
@@ -1407,7 +1511,7 @@ async function pushNow() {
   if (!cloudUser || !fbDb) return;
   try {
     await fbDb.collection('users').doc(cloudUser.uid).set({
-      data: JSON.stringify({ profiles: profileStore.profiles, deleted: profileStore.deleted }),
+      data: JSON.stringify(cloudPayload()),
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     });
     setCloudStatus('已同步 ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
@@ -1490,15 +1594,17 @@ function clearRoster() {
 
 function updateUI() {
   refreshEpMap();
+  maybeRestoreLimitless();
+  syncFreeTransfers();
   chipStale = true;
-  if (typeof renderChipButtons === 'function') { renderChipButtons(); renderConfirmButton(); }
+  if (typeof renderChipButtons === 'function') { renderChipButtons(); renderConfirmButton(); renderFreeInfo(); }
   const budget = getBudget();
   const cItems = selectedConstructors.map(findItemById).filter(Boolean);
   const dItems = selectedDrivers.map(findItemById).filter(Boolean);
   const all = [...cItems, ...dItems];
   const totalCost = all.reduce((s, x) => s + x.price, 0);
   const rem = budget - totalCost;
-  const isNegativeBudget = rem < -0.001;
+  const isNegativeBudget = rem < -0.001 && !noBudgetLimit();
 
   document.getElementById('statCount').textContent = `${cItems.length}/2 · ${dItems.length}/5`;
   document.getElementById('statCost').textContent = `$${totalCost.toFixed(1)}M`;
@@ -1512,6 +1618,8 @@ function updateUI() {
       ? EpLogic.lineupScores(selectedConstructors, selectedDrivers, epById).scores.blend.toFixed(0) : '-';
   }
   document.getElementById('budgetWarning').classList.toggle('hidden', !isNegativeBudget);
+  const lim = document.getElementById('budgetLimitlessNote');
+  if (lim) lim.classList.toggle('hidden', !noBudgetLimit());
 
   renderSlots('selectedConstructorsGrid', selectedConstructors, 2, 'constructor');
   renderSlots('selectedDriversGrid', selectedDrivers, 5, 'driver');
@@ -1639,7 +1747,7 @@ function renderPicker() {
   document.getElementById('pickerList').innerHTML = list.map(item => {
     const isCurrent = current && current.id === item.id;
     const taken = !isCurrent && slots.includes(item.id);
-    const over = !isCurrent && !taken && item.price > available + 0.001;
+    const over = !noBudgetLimit() && !isCurrent && !taken && item.price > available + 0.001;
     const disabled = taken || over;
     const e = epById[item.id];
     const pc = e && e.price_next ? e.price_next.expected_change : null;
@@ -1980,7 +2088,7 @@ function openChipModal(chip) {
       ? swapPairs(x.out, x.in).map(([a, b]) => `<div class="text-base font-bold text-slate-100">${nm(a)} <span class="text-fuchsia-300">→</span> ${nm(b)}</div>`).join('') +
         (x.penalty ? `<div class="text-amber-300 text-xs">換 ${x.transfers} 人，扣 ${x.penalty} 分</div>` : '')
       : '<div class="text-base font-bold text-slate-100">不用換人，目前的陣容就是最適合的</div>';
-    const boostLabel = chip === 'x3_boost' ? `${nm(x.boost)}（x3）` : chip === 'autopilot' ? '自動給實際得分最高的車手' : nm(x.boost);
+    const boostLabel = chip === 'x3_boost' ? `${nm(x.boost)}（x3）、${nm(x.second)}（x2）` : chip === 'autopilot' ? '自動給實際得分最高的車手' : nm(x.boost);
     const sg = v => (v >= 0 ? '+' : '') + v.toFixed(1);
     const detail = (chip === 'wildcard' || chip === 'limitless')
       ? `預期分數 ${x.ep.toFixed(0)}（目前 ${res.lineups.current.ep.toFixed(0)}，${sg(x.ep_gain)}），花費 $${x.cost.toFixed(1)}M${chip === 'limitless' ? '（不限預算）' : ''}`
@@ -1989,13 +2097,15 @@ function openChipModal(chip) {
             `<div class="rounded-lg bg-[#1a2540] p-3 space-y-1 text-sm"><div class="font-bold text-white">換完的陣容</div>` +
             `<div class="text-slate-200">車手 ${names(x.drivers)}</div><div class="text-slate-200">車隊 ${names(x.constructors)}</div><div class="text-slate-200">加倍 ${boostLabel}</div>` +
             `<div class="text-slate-400 text-xs pt-0.5">${detail}</div></div>` +
+            `<div class="text-xs text-slate-300">${chip === 'wildcard' || chip === 'limitless' ? '換人規則：這個晶片不限換人次數、不扣分。' : `換人規則：本站免費換人 ${freeNow()} 次，第 ${freeNow() + 1} 個更換起每人 −10 分（已算進上面的換人淨增益）。`}</div>` +
             '<div class="text-[10px] text-slate-400">這些增益是從很多組合裡挑出來的，會被高估，差距小時請當作沒差。</div>';
   }
   const row = res && res.chips[chip];
   if (row && row.action === 'wait') html += `<div class="text-slate-300">排程建議：等到第 ${season.current + row.plannedRace} 站再用比較划算。</div>`;
   body.innerHTML = html;
   const foot = document.getElementById('chipModalFooter');
-  foot.innerHTML = (x ? '<button type="button" onclick="applyChipLineup()" class="btn-quiet text-sm font-bold px-3 py-2 rounded-lg">套用這組陣容</button>' : '') +
+  foot.innerHTML = (chipUndo && chipUndo.applied === lineupKeyOf(selectedConstructors, selectedDrivers) ? '<button type="button" onclick="revertChipLineup()" class="btn-quiet text-sm font-bold px-3 py-2 rounded-lg">換回原本陣容</button>' : '') +
+    (x ? '<button type="button" onclick="applyChipLineup()" class="btn-quiet text-sm font-bold px-3 py-2 rounded-lg">套用這組陣容</button>' : '') +
     `<button type="button" onclick="setPendingChip(chipModalChip)" class="bg-fuchsia-700 hover:bg-fuchsia-600 text-white text-sm font-bold px-3 py-2 rounded-lg transition">${pendingChip === chip ? '取消這站使用' : '這站用這個晶片'}</button>`;
   document.getElementById('chipModal').classList.remove('hidden');
 }
@@ -2008,18 +2118,70 @@ function closeChipModal() {
 function applyChipLineup() {
   const x = lastChipRes && lastChipRes.lineups && chipModalChip && lastChipRes.lineups.chips[chipModalChip];
   if (!x) return;
+  if (chipModalChip === 'limitless') { undoChipApplied(); snapshotForLimitless(); pendingChip = 'limitless'; }      // 先選晶片（並記住原本的陣容），預算檢查才會放開
+  else if (limitlessActive()) {                                                                    // 本來選了 Limitless，改套別的晶片的陣容：Limitless 的陣容先還原
+    if (limitlessEntry()) unconfirmRace();
+    restoreAfterLimitless();
+    pendingChip = chipModalChip;
+  }
+  if (chipModalChip !== 'limitless' && !chipUndo) chipUndo = { constructors: [...selectedConstructors], drivers: [...selectedDrivers] };
   applyCombo([...x.constructors], [...x.drivers]);
+  if (chipUndo) chipUndo.applied = lineupKeyOf(selectedConstructors, selectedDrivers);
   saveCurrentProfile();
-  closeChipModal();
-}
-
-// 這一站打算用這個晶片：先記著，按右上角「確認陣容」時才一起記下（再按一次就取消）
-function setPendingChip(chip) {
-  if (!chip || chipEntry(chip) || !EpLogic.CHIPS.includes(chip)) return;
-  pendingChip = pendingChip === chip ? null : chip;
   closeChipModal();
   renderChipButtons();
   renderConfirmButton();
+}
+
+// 這一站打算用這個晶片：先記著，按右上角「確認陣容」時才一起記下（再按一次就取消）
+function snapshotForLimitless() {
+  if (!limitlessReturn) limitlessReturn = { constructors: [...selectedConstructors], drivers: [...selectedDrivers] };
+}
+
+// 把陣容改回選 Limitless 之前的那組
+function restoreAfterLimitless() {
+  if (limitlessReturn) {
+    selectedConstructors = limitlessReturn.constructors.filter(id => findItemById(id));
+    selectedDrivers = limitlessReturn.drivers.filter(id => findItemById(id));
+  }
+  limitlessReturn = null;
+}
+
+// 套用過晶片建議的陣容、後來決定不用（取消或改選別的晶片）：自動換回套用之前的陣容；中間自己又改過就不動
+function undoChipApplied() {
+  const u = chipUndo;
+  chipUndo = null;
+  if (!u) return false;
+  if (u.applied !== lineupKeyOf(selectedConstructors, selectedDrivers)) return false;
+  selectedConstructors = u.constructors.filter(id => findItemById(id));
+  selectedDrivers = u.drivers.filter(id => findItemById(id));
+  return true;
+}
+
+// 彈窗裡的「換回原本陣容」：套用建議之後又不想用了
+function revertChipLineup() {
+  undoChipApplied();
+  closeChipModal();
+  updateUI();
+  saveCurrentProfile();
+}
+
+function setPendingChip(chip) {
+  if (!chip || chipEntry(chip) || !EpLogic.CHIPS.includes(chip)) return;
+  if (chip !== 'limitless' && limitlessEntry()) unconfirmRace();      // 這站已確認用 Limitless，改選別的晶片：先取消確認，下面再把陣容改回去
+  if (pendingChip === chip) {
+    pendingChip = null;
+    if (chip === 'limitless') restoreAfterLimitless();             // 取消 Limitless：陣容也改回去
+    else undoChipApplied();                                         // 取消其他晶片：套用過建議陣容的話，換回套用之前的
+  } else {
+    if (pendingChip === 'limitless') restoreAfterLimitless();      // 換成別的晶片：先把 Limitless 的陣容還原
+    else if (pendingChip) undoChipApplied();                        // 原本選的晶片套用的陣容也換回去，新晶片的建議才是從原本的陣容算
+    pendingChip = chip;
+    if (chip === 'limitless') snapshotForLimitless();
+  }
+  closeChipModal();
+  updateUI();
+  saveCurrentProfile();
 }
 
 function raceEntry() {
@@ -2028,44 +2190,182 @@ function raceEntry() {
   return raceLog.find(x => x.season === currentSeason() && x.race === season.current) || null;
 }
 
-// 確認陣容：把這一站你交出去的陣容（和這站用的晶片）記下來。比賽鎖定前，先把陣容調成你實際交出去的那組再按
+function lineupKeyOf(c, d) { return JSON.stringify([[...(c || [])].sort(), [...(d || [])].sort()]); }
+
+// 這一站已確認、而且畫面上的陣容就是確認的那組（用過 Limitless 還原後，是還原的那組）
+function confirmedSame(e) {
+  const now = lineupKeyOf(selectedConstructors, selectedDrivers);
+  return !!e && (lineupKeyOf(e.constructors, e.drivers) === now || (!!e.returnTo && lineupKeyOf(e.returnTo.constructors, e.returnTo.drivers) === now));
+}
+
+// 取消這一站的確認：紀錄和這站記下的晶片都拿掉，回到「選好晶片、還沒確認」的狀態
+function unconfirmRace() {
+  const e = raceEntry();
+  if (!e) return;
+  raceLog = raceLog.filter(x => x !== e);
+  if (e.chip) {
+    const i = chipLog.findIndex(x => x.chip === e.chip && x.season === e.season && x.race === e.race);
+    if (i >= 0) chipLog.splice(i, 1);
+  }
+  pendingChip = e.chip || null;
+  if (e.chip === 'limitless') {
+    if (e.restored) {      // 陣容已經改回去了：把確認時的 Limitless 陣容放回來，現在這組當作「之前的陣容」
+      limitlessReturn = { constructors: [...selectedConstructors], drivers: [...selectedDrivers] };
+      selectedConstructors = e.constructors.filter(id => findItemById(id));
+      selectedDrivers = e.drivers.filter(id => findItemById(id));
+    } else {
+      limitlessReturn = e.returnTo ? { constructors: [...e.returnTo.constructors], drivers: [...e.returnTo.drivers] } : null;
+    }
+  }
+  chipStale = true;
+  updateUI();
+  saveCurrentProfile();
+  markSyncedAndPush();      // 取消確認也是確認狀態的改變，同步一次
+  renderChipButtons();
+  if (lastChipRes) runChips();
+}
+
+// 確認陣容：把這一站你交出去的陣容（和這站用的晶片）記下來。比賽鎖定前，先把陣容調成你實際交出去的那組再按。已確認、陣容沒變時再按一次，就取消確認
 function confirmLineup() {
+  const e0 = raceEntry();
+  if (e0 && !pendingChip && confirmedSame(e0)) { unconfirmRace(); return 'undone'; }
   if (selectedConstructors.length !== 2 || selectedDrivers.length !== 5) { alert('請先選滿 2 支車隊與 5 位車手'); return false; }
-  if (getBudget() - getCurrentCost() < -0.001) { alert('剩餘預算是負的，請先調整陣容'); return false; }
+  if (!noBudgetLimit() && getBudget() - getCurrentCost() < -0.001) { alert('剩餘預算是負的，請先調整陣容'); return false; }
   const season = epPayload && epPayload.season;
   const race = season ? season.current : null;
   const nameOf = id => (findItemById(id) || {}).name || id;
+  const old = raceEntry();
+  // 沒有另外選晶片，重新確認就沿用這一站原本記的晶片；選了別的晶片，原本那筆晶片紀錄拿掉（一站只用一個晶片）
+  const chip = pendingChip || (old && old.chip) || null;
   const entry = {
-    season: currentSeason(), race, chip: pendingChip,
+    season: currentSeason(), race, chip,
     constructors: [...selectedConstructors], drivers: [...selectedDrivers],
     names: { constructors: selectedConstructors.map(nameOf), drivers: selectedDrivers.map(nameOf) }
   };
+  // 這一站的換人紀錄：免費名額、換了幾人、扣幾分，以及下一站會不會多 1 個名額（本站沒用完）
+  const ts = transferStatus(selectedConstructors, selectedDrivers);
+  const stBase = chip === 'wildcard' || chip === 'limitless' ? { changes: 0, penalty: 0 } : ts;
+  entry.free = freeNow();
+  entry.changes = chip === 'limitless' ? 0 : (chip === 'wildcard' ? 0 : ts.changes);
+  entry.penalty = stBase.penalty || 0;
+  // Wildcard / Limitless 那一站不留名額，下一站一樣是 2 次
+  entry.carry = (chip === 'wildcard' || chip === 'limitless') ? false : (entry.changes === null ? null : entry.free - entry.changes > 0);
+  if (pendingChip === 'limitless' && limitlessReturn) entry.returnTo = { constructors: [...limitlessReturn.constructors], drivers: [...limitlessReturn.drivers] };
+  else if (!pendingChip && old && old.chip === 'limitless') { if (old.returnTo) entry.returnTo = old.returnTo; if (old.restored) entry.restored = true; }
+  if (old && old.chip && old.chip !== chip) {
+    const i = chipLog.findIndex(x => x.chip === old.chip && x.season === old.season && x.race === old.race);
+    if (i >= 0) chipLog.splice(i, 1);
+  }
   raceLog = raceLog.filter(x => !(x.season === entry.season && x.race === entry.race));
   raceLog.push(entry);
-  if (pendingChip && !chipEntry(pendingChip)) {
-    chipLog.push({ chip: pendingChip, season: entry.season, race, constructors: entry.constructors, drivers: entry.drivers, names: entry.names });
+  if (chip) {
+    const rec = { chip, season: entry.season, race, constructors: entry.constructors, drivers: entry.drivers, names: entry.names };
+    const i = chipLog.findIndex(x => x.chip === chip && x.season === entry.season);
+    if (i >= 0 && chipLog[i].race === race) chipLog[i] = rec;      // 同一站重新確認：更新那筆晶片紀錄的陣容
+    else if (i < 0) chipLog.push(rec);
   }
+  // Limitless 的陣容先留著，等比賽時間過了才改回去（maybeRestoreLimitless）
+  if (pendingChip === 'limitless') limitlessReturn = null;
   pendingChip = null;
+  chipUndo = null;
   chipStale = true;
+  updateUI();
   saveCurrentProfile();
+  markSyncedAndPush();      // 按下確認陣容：這時才把資料同步到帳號
   renderChipButtons();
-  renderConfirmButton();
   if (lastChipRes) runChips();
   return true;
+}
+
+// ===== 換人名額：每站 2 次免費，前一站有沒用完的就多 1 次（3 次）；超過免費次數，每多換一人 -10 分 =====
+function previousEntry() {
+  const season = epPayload && epPayload.season;
+  if (!season) return null;
+  return raceLog.find(x => x.season === currentSeason() && x.race === season.current - 1) || null;
+}
+
+// 上一站結束後留下來的陣容（用過 Limitless 的話，是用之前的那組）
+function endingLineup(e) { return e.chip === 'limitless' && e.returnTo ? e.returnTo : e; }
+
+function changeCount(prev, c, d) {
+  const before = new Set([...(prev.constructors || []), ...(prev.drivers || [])]);
+  return [...c, ...d].filter(id => !before.has(id)).length;
+}
+
+// 本站有幾次免費換人：看上一站的確認紀錄（有留下名額就是 3，沒有就是 2）；沒有上一站的紀錄就回傳 null，由你自己選
+function plannedFree() {
+  const p = previousEntry();
+  if (!p || p.carry === undefined || p.carry === null) return null;
+  return { free: p.carry ? 3 : 2, extra: !!p.carry };
+}
+
+function freeNow() { return parseInt(document.getElementById('freeTransfersSelect').value, 10) || 0; }
+
+// 這一站用的晶片：選好還沒確認的，或已經確認的
+function chipOfThisRace() {
+  const e = raceEntry();
+  return pendingChip || (e && e.chip) || null;
+}
+
+// 這一站目前的換人狀況：相對上一站換了幾人、扣幾分（Wildcard 和 Limitless 不限次數、不扣分）
+function transferStatus(c = null, d = null) {
+  const p = previousEntry();
+  const chip = chipOfThisRace();
+  const free = freeNow();
+  if (chip === 'wildcard' || chip === 'limitless') return { chip, free, changes: null, penalty: 0, unlimited: true };
+  if (!p) return { chip, free, changes: null, penalty: 0, unlimited: false };
+  const base = baseLineup();
+  const end = endingLineup(p);
+  const changes = changeCount(end, c || base.constructors, d || base.drivers);
+  return { chip, free, changes, penalty: 10 * Math.max(0, changes - free), unlimited: false };
+}
+
+let lastFreeSyncKey = null;
+function syncFreeTransfers() {
+  const season = epPayload && epPayload.season;
+  if (!season) return;
+  const p = previousEntry();
+  const key = `${currentSeason()}-${season.current}-${p ? p.carry : 'x'}`;
+  if (key === lastFreeSyncKey) return;
+  lastFreeSyncKey = key;
+  const pl = plannedFree();
+  if (pl) document.getElementById('freeTransfersSelect').value = String(pl.free);
+}
+
+function renderFreeInfo() {
+  const box = document.getElementById('freeInfo');
+  if (!box) return;
+  const season = epPayload && epPayload.season;
+  if (!season) { box.innerHTML = ''; return; }
+  const pl = plannedFree(), p = previousEntry(), free = freeNow();
+  const lines = [];
+  lines.push(pl
+    ? `本站免費換人 <b class="text-slate-200">${pl.free}</b> 次${pl.extra ? '<span class="text-emerald-400">（含前一站留下的 1 次）</span>' : '（前一站沒有留下名額）'}`
+    : `本站免費換人 <b class="text-slate-200">${free}</b> 次${p ? '' : '（沒有上一站的確認紀錄，名額請在「換人建議」自己選）'}`);
+  const st = transferStatus();
+  if (st.unlimited) lines.push(`用 ${CHIP_LABELS[st.chip]}：換人不限次數、不扣分`);
+  else if (st.changes !== null) lines.push(`目前比上一站換了 <b class="text-slate-200">${st.changes}</b> 人${st.penalty ? `，<span class="text-amber-300">扣 ${st.penalty} 分</span>（第 ${free + 1} 個更換起每人 −10）` : '，不扣分'}`);
+  const e = raceEntry();
+  if (e && e.free !== undefined) {
+    const used = e.changes === null || e.changes === undefined ? '' : `換了 ${e.changes} 人${e.penalty ? `，扣 ${e.penalty} 分` : ''}；`;
+    const nextTxt = e.carry === undefined || e.carry === null ? '下一站的名額要自己選' : (e.carry ? '<span class="text-emerald-400">下一站會多 1 次免費換人（本站沒用完）</span>' : '下一站沒有額外名額');
+    lines.push(`已確認：${used}${nextTxt}`);
+  }
+  box.innerHTML = lines.map(x => `<div>${x}</div>`).join('');
 }
 
 function renderConfirmButton() {
   const btn = document.getElementById('confirmLineupBtn');
   if (!btn) return;
   const e = raceEntry();
-  const same = e && JSON.stringify([[...(e.constructors || [])].sort(), [...(e.drivers || [])].sort(), null]) === JSON.stringify([[...selectedConstructors].sort(), [...selectedDrivers].sort(), null]);
+  const same = confirmedSame(e);
   const season = epPayload && epPayload.season;
   const race = season ? `第 ${season.current} 站` : '';
   const base = 'text-[11px] font-bold px-2.5 py-1 rounded-lg transition whitespace-nowrap ';
   if (same && !pendingChip) {
     btn.textContent = `✓ 已確認${race ? ' ' + race : ''}`;
     btn.className = base + 'bg-emerald-700 hover:bg-emerald-600 text-white';
-    btn.title = e.chip ? `這站用了 ${CHIP_LABELS[e.chip]}。再按一次可以重新確認。` : '這站的陣容已記錄。再按一次可以重新確認。';
+    btn.title = e.chip ? `這站用了 ${CHIP_LABELS[e.chip]}。再按一次取消確認。` : '這站的陣容已記錄。再按一次取消確認。';
   } else {
     btn.textContent = pendingChip ? `確認陣容 · ${CHIP_LABELS[pendingChip]}` : (e ? '重新確認陣容' : '確認陣容');
     btn.className = base + 'bg-indigo-600 hover:bg-indigo-500 text-white';
@@ -2077,7 +2377,16 @@ function unmarkChip(chip) {
   const i = chipLog.findIndex(x => x.chip === chip && x.season === currentSeason());
   if (i < 0) return;
   chipLog.splice(i, 1);
+  const e = raceLog.find(x => x.chip === chip && x.season === currentSeason());
+  if (e) {
+    if (chip === 'limitless' && e.returnTo && !e.restored && lineupKeyOf(e.constructors, e.drivers) === lineupKeyOf(selectedConstructors, selectedDrivers)) {
+      selectedConstructors = e.returnTo.constructors.filter(id => findItemById(id));       // Limitless 的紀錄拿掉：陣容改回原本那組
+      selectedDrivers = e.returnTo.drivers.filter(id => findItemById(id));
+    }
+    e.chip = null; delete e.returnTo; delete e.restored;
+  }
   chipStale = true;
+  updateUI();
   saveCurrentProfile();
   renderChipButtons();
   if (lastChipRes) runChips();
@@ -2088,11 +2397,12 @@ function runChips() {
   if (!epPayload) return msg('還沒有載入預測資料，請先按「一鍵更新」。');
   if (!riskMap || !epPayload.chips || !epPayload.season)
     return msg('預測檔還沒有晶片需要的資料（誤差資料、晶片歷史、賽程），請稍後再按「一鍵更新」，或請網站管理者重新產生預測檔。');
-  if (selectedConstructors.length !== 2 || selectedDrivers.length !== 5) return msg('請先選滿 2 支車隊與 5 位車手。');
+  const base = baseLineup();            // 選了 Limitless 的話，其他晶片用選之前的陣容算
+  if (base.constructors.length !== 2 || base.drivers.length !== 5) return msg('請先選滿 2 支車隊與 5 位車手。');
   refreshEpMap();
   const season = epPayload.season;
   const res = EpLogic.chipReport({
-    db, byId: epById, riskMap, chips: epPayload.chips, season, constructors: selectedConstructors, drivers: selectedDrivers,
+    db, byId: epById, riskMap, chips: epPayload.chips, season, constructors: base.constructors, drivers: base.drivers,
     budget: getBudget(), freeTransfers: parseInt(document.getElementById('freeTransfersSelect').value, 10) || 0,
     used: usedChips(), n: 10000, seed: 1, profile: budgetProfile(), withLineups: true
   });
