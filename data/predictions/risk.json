@@ -24,199 +24,197 @@
     "min_gain": 0.0
    },
    "totals": {
-    "mean": 241.7,
+    "mean": 231.7,
     "sd": 66.1,
-    "p5": 141.1,
-    "p50": 237.5,
-    "p95": 366.6
+    "p5": 131.1,
+    "p50": 227.5,
+    "p95": 356.6
    }
   },
   "mean #1": {
    "names": {
     "in": [
-     "Max Verstappen",
-     "Valtteri Bottas"
+     "Carlos Sainz",
+     "Ferrari"
     ],
     "out": [
-     "Kimi Antonelli",
-     "Fernando Alonso"
+     "Fernando Alonso",
+     "Red Bull Racing"
     ],
-    "boost": "Max Verstappen",
+    "boost": "Kimi Antonelli",
     "transfers": 2,
-    "mean_gain": 16.53,
-    "min_gain": 2.27
+    "mean_gain": 5.4,
+    "min_gain": 1.33
    },
    "totals": {
-    "mean": 252.4,
-    "sd": 73.3,
-    "p5": 107.5,
-    "p50": 263.7,
-    "p95": 354.6
+    "mean": 237.7,
+    "sd": 65.5,
+    "p5": 137.9,
+    "p50": 234.1,
+    "p95": 361.8
    },
    "vs_current": {
-    "mean_diff": 10.65,
-    "p_better": 0.657,
-    "p_better_by_5": 0.628,
-    "p_worse_by_5": 0.316,
-    "diff_p5": -92.4,
-    "diff_p95": 86.5
+    "mean_diff": 6.02,
+    "p_better": 0.573,
+    "p_better_by_5": 0.507,
+    "p_worse_by_5": 0.365,
+    "diff_p5": -49.3,
+    "diff_p95": 61.7
    }
   },
   "mean #2": {
    "names": {
     "in": [
-     "Max Verstappen",
-     "Isack Hadjar"
+     "Nico Hulkenberg",
+     "Ferrari"
     ],
     "out": [
-     "Kimi Antonelli",
-     "Oscar Piastri"
+     "Fernando Alonso",
+     "Red Bull Racing"
     ],
-    "boost": "Max Verstappen",
+    "boost": "Kimi Antonelli",
     "transfers": 2,
-    "mean_gain": 16.36,
-    "min_gain": 6.13
+    "mean_gain": 4.29,
+    "min_gain": 1.61
    },
    "totals": {
-    "mean": 254.7,
-    "sd": 73.5,
-    "p5": 113.6,
-    "p50": 267.7,
-    "p95": 357.5
+    "mean": 237.0,
+    "sd": 64.8,
+    "p5": 138.2,
+    "p50": 233.2,
+    "p95": 360.7
    },
    "vs_current": {
-    "mean_diff": 13.02,
-    "p_better": 0.659,
-    "p_better_by_5": 0.635,
-    "p_worse_by_5": 0.316,
-    "diff_p5": -87.3,
-    "diff_p95": 88.5
+    "mean_diff": 5.3,
+    "p_better": 0.564,
+    "p_better_by_5": 0.497,
+    "p_worse_by_5": 0.371,
+    "diff_p5": -49.0,
+    "diff_p95": 59.7
    }
   },
   "mean #3": {
    "names": {
     "in": [
-     "Max Verstappen",
-     "Lance Stroll"
+     "Franco Colapinto",
+     "Ferrari"
     ],
     "out": [
-     "Kimi Antonelli",
-     "Fernando Alonso"
+     "Fernando Alonso",
+     "Red Bull Racing"
     ],
-    "boost": "Max Verstappen",
+    "boost": "Kimi Antonelli",
     "transfers": 2,
-    "mean_gain": 14.98,
-    "min_gain": -1.0
+    "mean_gain": 3.71,
+    "min_gain": -0.6
    },
    "totals": {
-    "mean": 249.7,
-    "sd": 73.6,
-    "p5": 105.7,
-    "p50": 260.9,
-    "p95": 354.1
+    "mean": 237.0,
+    "sd": 65.8,
+    "p5": 137.0,
+    "p50": 233.2,
+    "p95": 361.7
    },
    "vs_current": {
-    "mean_diff": 7.94,
-    "p_better": 0.645,
-    "p_better_by_5": 0.618,
-    "p_worse_by_5": 0.327,
-    "diff_p5": -94.9,
-    "diff_p95": 80.1
+    "mean_diff": 5.33,
+    "p_better": 0.569,
+    "p_better_by_5": 0.502,
+    "p_worse_by_5": 0.371,
+    "diff_p5": -50.6,
+    "diff_p95": 60.9
    }
   },
   "safe #1": {
    "names": {
     "in": [
-     "Max Verstappen",
-     "Isack Hadjar"
+     "Nico Hulkenberg",
+     "Ferrari"
     ],
     "out": [
-     "Kimi Antonelli",
-     "Oscar Piastri"
+     "Fernando Alonso",
+     "Red Bull Racing"
     ],
-    "boost": "Max Verstappen",
+    "boost": "Kimi Antonelli",
     "transfers": 2,
-    "mean_gain": 16.36,
-    "min_gain": 6.13
+    "mean_gain": 4.29,
+    "min_gain": 1.61
    },
    "totals": {
-    "mean": 254.7,
-    "sd": 73.5,
-    "p5": 113.6,
-    "p50": 267.7,
-    "p95": 357.5
+    "mean": 237.0,
+    "sd": 64.8,
+    "p5": 138.2,
+    "p50": 233.2,
+    "p95": 360.7
    },
    "vs_current": {
-    "mean_diff": 13.02,
-    "p_better": 0.659,
-    "p_better_by_5": 0.635,
-    "p_worse_by_5": 0.316,
-    "diff_p5": -87.3,
-    "diff_p95": 88.5
+    "mean_diff": 5.3,
+    "p_better": 0.564,
+    "p_better_by_5": 0.497,
+    "p_worse_by_5": 0.371,
+    "diff_p5": -49.0,
+    "diff_p95": 59.7
    }
   },
   "safe #2": {
    "names": {
     "in": [
-     "Max Verstappen",
-     "Oliver Bearman",
+     "Carlos Sainz",
      "Ferrari"
     ],
     "out": [
-     "Oscar Piastri",
-     "Gabriel Bortoleto",
+     "Fernando Alonso",
      "Red Bull Racing"
     ],
-    "boost": "Max Verstappen",
-    "transfers": 3,
-    "mean_gain": 6.95,
-    "min_gain": 6.05
+    "boost": "Kimi Antonelli",
+    "transfers": 2,
+    "mean_gain": 5.4,
+    "min_gain": 1.33
    },
    "totals": {
-    "mean": 259.4,
-    "sd": 67.0,
-    "p5": 144.9,
-    "p50": 262.4,
-    "p95": 366.2
+    "mean": 237.7,
+    "sd": 65.5,
+    "p5": 137.9,
+    "p50": 234.1,
+    "p95": 361.8
    },
    "vs_current": {
-    "mean_diff": 17.64,
-    "p_better": 0.681,
-    "p_better_by_5": 0.641,
-    "p_worse_by_5": 0.282,
-    "diff_p5": -53.4,
-    "diff_p95": 77.9
+    "mean_diff": 6.02,
+    "p_better": 0.573,
+    "p_better_by_5": 0.507,
+    "p_worse_by_5": 0.365,
+    "diff_p5": -49.3,
+    "diff_p95": 61.7
    }
   },
   "safe #3": {
    "names": {
     "in": [
-     "Max Verstappen",
-     "Oliver Bearman"
+     "Isack Hadjar",
+     "Carlos Sainz"
     ],
     "out": [
-     "Kimi Antonelli",
-     "Gabriel Bortoleto"
+     "Oscar Piastri",
+     "Fernando Alonso"
     ],
-    "boost": "Max Verstappen",
+    "boost": "Kimi Antonelli",
     "transfers": 2,
-    "mean_gain": 14.03,
-    "min_gain": 3.63
+    "mean_gain": 2.63,
+    "min_gain": 0.8
    },
    "totals": {
-    "mean": 252.4,
-    "sd": 73.2,
-    "p5": 110.1,
-    "p50": 264.1,
-    "p95": 355.1
+    "mean": 235.0,
+    "sd": 66.0,
+    "p5": 135.1,
+    "p50": 230.7,
+    "p95": 359.7
    },
    "vs_current": {
-    "mean_diff": 10.71,
-    "p_better": 0.664,
-    "p_better_by_5": 0.634,
-    "p_worse_by_5": 0.312,
-    "diff_p5": -89.0,
-    "diff_p95": 82.4
+    "mean_diff": 3.32,
+    "p_better": 0.548,
+    "p_better_by_5": 0.456,
+    "p_worse_by_5": 0.361,
+    "diff_p5": -33.0,
+    "diff_p95": 41.0
    }
   }
  }
