@@ -70,7 +70,7 @@ globalThis.__t = {
   openPicker, closePicker, pickItem, removeFromPicker, setPickerSort, comparePick, renderPicker, setAdviceTab,
   get pickerTarget() { return pickerTarget; }, toggleSelect, teamStyle, teamOf, teamCardStyle,
   findItemById, getJsonUrl, runChips, usedChips, epBadge, refreshEpMap,
-  cloudPayload, mergeStores, hasUnsyncedChanges, get pushRequests() { return pushRequests; }, setPendingChip, revertChipLineup, get chipUndo() { return chipUndo; }, confirmLineup, plannedFree, transferStatus, renderFreeInfo, previousEntry, renderConfirmButton, raceEntry, swapPairs, unmarkChip, openChipModal, closeChipModal, applyChipLineup, renderChipButtons, currentSeason, chipEntry,
+  cloudPayload, mergeStores, hasUnsyncedChanges, get pushRequests() { return pushRequests; }, setPendingChip, revertChipLineup, get chipUndo() { return chipUndo; }, get lastChipScratch() { return lastChipScratch; }, runChips, confirmLineup, plannedFree, transferStatus, renderFreeInfo, previousEntry, renderConfirmButton, raceEntry, swapPairs, unmarkChip, openChipModal, closeChipModal, applyChipLineup, renderChipButtons, currentSeason, chipEntry,
   get chipLog() { return chipLog; }, set chipLog(v) { chipLog = v; }, get chipModalChip() { return chipModalChip; }, get lastChipRes() { return lastChipRes; }, get pendingChip() { return pendingChip; }, get raceLog() { return raceLog; }, set raceLog(v) { raceLog = v; },
 };`);
 const T = globalThis.__t;
@@ -169,10 +169,10 @@ test("per-user settings are saved with the profile and restored", () => {
   $("freeTransfersSelect").value = "2"; $("maxSwapsSelect").value = "3"; T.saveCurrentProfile();
 });
 
-test("an incomplete lineup or missing predictions gives a clear message, not an error", () => {
+test("an incomplete lineup gives whole-lineup suggestions, not an error", () => {
   T.selC = []; T.selD = [];
   T.runOptimizer();
-  assert.ok($("optimizerResults").innerHTML.includes("請先選滿"));
+  assert.ok($("optimizerResults").innerHTML.includes("從零開始選"));
 });
 
 test("when the prediction file cannot be loaded the cached copy is kept", async () => {
@@ -507,6 +507,43 @@ test("after switching from Limitless to another chip the change rule still appli
   T.chipLog = []; T.raceLog = []; $("freeTransfersSelect").value = "2"; T.updateUI();
 });
 
+test("an empty lineup (first race of the season) still gets chip advice with a whole lineup", () => {
+  $("budgetInput").value = "100";
+  T.chipLog = []; T.raceLog = []; if (T.pendingChip) T.setPendingChip(T.pendingChip);
+  T.selC = []; T.selD = []; T.updateUI();
+  T.runChips();
+  assert.ok(T.lastChipRes, "advice exists although nothing is picked");
+  assert.ok(!$("chipResults").innerHTML.includes("請先選滿"), "no demand to pick first");
+  for (const chip of ["x3_boost", "autopilot", "no_negative"]) {
+    T.openChipModal(chip);
+    const body = $("chipModalBody").innerHTML;
+    assert.ok(body.includes("換完的陣容") && body.includes("陣容還是空的") && body.includes("不扣分"), chip);
+    assert.ok(!body.includes("→"), "no swaps from an empty lineup");
+    T.applyChipLineup();
+    assert.strictEqual(T.selD.length, 5); assert.strictEqual(T.selC.length, 2);
+    const cost = [...T.selC, ...T.selD].reduce((s, id) => s + T.findItemById(id).price, 0);
+    assert.ok(cost <= 100 + 1e-9, "inside the budget");
+    T.revertChipLineup(); T.openChipModal(chip); T.applyChipLineup(); T.setPendingChip(chip); T.setPendingChip(chip);
+    assert.strictEqual(T.selD.length, 0, "cancelling the chip empties the lineup again");
+    T.closeChipModal();
+  }
+  $("budgetInput").value = "400";
+});
+
+test("an empty lineup also gets whole-lineup suggestions in the transfer tab", () => {
+  $("budgetInput").value = "100";
+  T.selC = []; T.selD = []; T.updateUI();
+  T.runOptimizer();
+  const h = $("optimizerResults").innerHTML;
+  assert.ok(!h.includes("請先選滿") && h.includes("從零開始選") && h.includes("預期得分最高") && h.includes("最穩"));
+  assert.ok((h.match(/>套用</g) || []).length >= 3, "apply buttons");
+  assert.ok(!h.includes("換出"), "no swaps");
+  T.selD = ["Kimi Antonelli", "Oscar Piastri"].map(idByName); T.updateUI();     // a half-filled lineup is treated the same
+  T.runOptimizer();
+  assert.ok($("optimizerResults").innerHTML.includes("從零開始選"));
+  $("budgetInput").value = "400";
+});
+
 test("deciding not to use a chip puts the lineup from before the advice back", () => {
   const A = { c: [idByName("Mercedes"), idByName("Red Bull Racing")], d: ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName) };
   const key = (c, d) => JSON.stringify([c.slice().sort(), d.slice().sort()]);
@@ -628,10 +665,7 @@ test("chip panel: a new season starts with every chip available, and an old prof
   Object.assign(T.epPayload, saved);
 });
 
-test("chip panel: clear messages for an incomplete lineup and for a file without chip data", () => {
-  T.selC = []; T.selD = [];
-  T.runChips();
-  assert.ok($("chipResults").innerHTML.includes("請先選滿"));
+test("chip panel: clear message for a file without chip data", () => {
   T.selC = ["Mercedes", "Red Bull Racing"].map(idByName);
   T.selD = ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName);
   const saved = T.epPayload.chips; delete T.epPayload.chips;
