@@ -70,7 +70,7 @@ globalThis.__t = {
   openPicker, closePicker, pickItem, removeFromPicker, setPickerSort, comparePick, renderPicker, setAdviceTab,
   get pickerTarget() { return pickerTarget; }, toggleSelect, teamStyle, teamOf, teamCardStyle,
   findItemById, getJsonUrl, runChips, usedChips, epBadge, refreshEpMap,
-  cloudPayload, mergeStores, hasUnsyncedChanges, get pushRequests() { return pushRequests; }, setPendingChip, restoreLastLineup, expectedPair, setRaceActual, computedActual, revertChipLineup, get chipUndo() { return chipUndo; }, get lastChipScratch() { return lastChipScratch; }, runChips, confirmLineup, plannedFree, transferStatus, renderFreeInfo, previousEntry, renderConfirmButton, raceEntry, swapPairs, unmarkChip, openChipModal, closeChipModal, applyChipLineup, renderChipButtons, currentSeason, chipEntry,
+  cloudPayload, mergeStores, hasUnsyncedChanges, get pushRequests() { return pushRequests; }, setPendingChip, renderEpInfo, restoreLastLineup, expectedPair, setRaceActual, computedActual, revertChipLineup, get chipUndo() { return chipUndo; }, get lastChipScratch() { return lastChipScratch; }, runChips, confirmLineup, plannedFree, transferStatus, renderFreeInfo, previousEntry, renderConfirmButton, raceEntry, swapPairs, unmarkChip, openChipModal, closeChipModal, applyChipLineup, renderChipButtons, currentSeason, chipEntry,
   get chipLog() { return chipLog; }, set chipLog(v) { chipLog = v; }, get chipModalChip() { return chipModalChip; }, get lastChipRes() { return lastChipRes; }, get pendingChip() { return pendingChip; }, get raceLog() { return raceLog; }, set raceLog(v) { raceLog = v; },
 };`);
 const T = globalThis.__t;
@@ -729,6 +729,31 @@ test("the budget is recorded for every race and carried into the next one with t
   T.findItemById(A.d[0]).price -= 0.5;
   T.epPayload.season.current = cur0; T.chipLog = []; T.raceLog = [];
   $("budgetInput").value = "400"; T.selC = []; T.selD = []; T.updateUI();
+});
+
+test("sprint weekend: the expected points of the page include the sprint session, the chip gains are not counted twice", () => {
+  $("budgetInput").value = "400";
+  T.chipLog = []; T.raceLog = []; if (T.pendingChip) T.setPendingChip(T.pendingChip);
+  const A = { c: [idByName("Mercedes"), idByName("Red Bull Racing")], d: ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName) };
+  const season = T.epPayload.season, flags0 = season.sprint_flags.slice(), ratio = T.epPayload.chips.sprint_ratio;
+  assert.ok(ratio > 0);
+  const run = flag => {
+    season.sprint_flags = [flag, ...flags0.slice(1)];
+    T.selC = A.c.slice(); T.selD = A.d.slice(); T.updateUI(); T.runChips(); T.renderEpInfo();
+    return { shown: parseFloat($("statEp").textContent), pair: T.expectedPair(A.c, A.d, 400, null), res: T.lastChipRes, info: $("epInfo").innerHTML };
+  };
+  const plain = run(false), sprint = run(true);
+  assert.ok(Math.abs(sprint.pair.own - plain.pair.own * (1 + ratio)) < 0.15, "expected points of the lineup x (1 + ratio)");
+  assert.ok(Math.abs(sprint.shown - plain.shown * (1 + ratio)) < 1.01);
+  assert.ok(sprint.info.includes("衝刺賽週末") && !plain.info.includes("衝刺賽週末"));
+  assert.ok(sprint.pair.best > plain.pair.best, "the model's best lineup is scaled too");
+  // the chips were already scaled for the sprint (multNow): the same numbers as before, not scaled twice
+  for (const c of ["x3_boost", "autopilot", "no_negative"]) {
+    const a = plain.res.chips[c].mean, b = sprint.res.chips[c].mean;
+    assert.ok(Math.abs(b / a - (1 + ratio)) < 0.02, `${c}: ${b} vs ${a} x ${1 + ratio}`);
+  }
+  season.sprint_flags = flags0;
+  T.selC = []; T.selD = []; T.updateUI();
 });
 
 test("deciding not to use a chip puts the lineup from before the advice back", () => {

@@ -217,3 +217,35 @@ test("a chip that is already used gets no lineup", () => {
   assert.strictEqual(res.lineups.chips.x3_boost, undefined);
   assert.ok(res.lineups.chips.limitless);
 });
+
+test("the boost of a chip lineup follows the same expected points as the picker, and x3 Boost names the driver that gets 2x", () => {
+  const c = expected[Object.keys(expected)[0]].case;
+  const res = E.chipReport({
+    db, byId, riskMap, chips: payload.chips, season: { current: c.race_number, sprint_flags: c.sprint_flags },
+    constructors: lineupCfg.constructors, drivers: lineupCfg.drivers, budget: lineupCfg.budget,
+    freeTransfers: lineupCfg.free_transfers, used: [], n: 3000, seed: 3, growth: c.growth, tableN: 1500, withLineups: true,
+  });
+  for (const [chip, x] of Object.entries(res.lineups.chips)) {
+    assert.strictEqual(x.boost, E.bestBoost(x.drivers, byId), `${chip}: boost = highest mean of the models, like the rest of the page`);
+    const ranked = x.drivers.slice().sort((a, b) => E.meanEp(byId, b) - E.meanEp(byId, a));
+    assert.strictEqual(x.second, ranked[1], `${chip}: the second driver is the next one`);
+    assert.notStrictEqual(x.second, x.boost);
+  }
+});
+
+test("sprint weekend: expected points carry the sprint session, the chip numbers do not change", () => {
+  const sprintPayload = k => JSON.parse(JSON.stringify(Object.assign({}, payload, { season: Object.assign({}, payload.season || {}, { sprint_flags: [k] }) })));
+  const plain = E.mapPredictions(sprintPayload(false), db, find), sprint = E.mapPredictions(sprintPayload(true), db, find);
+  const ratio = payload.chips.sprint_ratio;
+  assert.ok(ratio > 0);
+  assert.strictEqual(E.sprintScale(sprintPayload(false)), 1);
+  assert.ok(Math.abs(E.sprintScale(sprintPayload(true)) - (1 + ratio)) < 1e-12);
+  const id = Object.keys(plain)[0];
+  E.MODELS.forEach(m => assert.ok(Math.abs(sprint[id].ep[m] - plain[id].ep[m] * (1 + ratio)) < 1e-9, m));
+  assert.ok(Math.abs(E.meanEp(sprint, id) - E.meanEp(plain, id) * (1 + ratio)) < 1e-9);
+  assert.strictEqual(plain[id].scale, 1);
+  // the lineup ranking does not change, only the level
+  const ids = Object.keys(plain).slice(0, 8);
+  const order = m => ids.slice().sort((a, b) => E.meanEp(m, b) - E.meanEp(m, a));
+  assert.deepStrictEqual(order(sprint), order(plain));
+});
