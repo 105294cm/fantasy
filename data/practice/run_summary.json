@@ -1,6 +1,7 @@
 {
  "sessions": [
-  "Practice 1 (11429)"
+  "Practice 1 (11429)",
+  "Practice 2 (11430)"
  ],
  "per_session_counts": {
   "Practice 1 (11429)": {
@@ -10,9 +11,17 @@
    "stints": 103,
    "drivers_with_pace": 22,
    "errors": []
+  },
+  "Practice 2 (11430)": {
+   "drivers": 22,
+   "laps": 635,
+   "clean_laps": 540,
+   "stints": 95,
+   "drivers_with_pace": 22,
+   "errors": []
   }
  },
- "driver_rows": 18,
+ "driver_rows": 22,
  "dropped_not_on_roster": [
   "Frederik VESTI",
   "Jak CRAWFORD",

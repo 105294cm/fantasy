@@ -1,86 +1,164 @@
 [
  {
+  "name": "Red Bull Racing",
+  "delta": 1.0,
+  "reason": "practice pace: season-form rank 2, practice rank 1.5 (shift +0.5, 2 sessions)",
+  "source": "practice"
+ },
+ {
   "name": "Mercedes",
-  "delta": -1.5,
-  "reason": "practice pace: season-form rank 1, practice rank 2.5 (shift -1.5, 1 sessions)",
+  "delta": -2.9,
+  "reason": "practice pace: season-form rank 1, practice rank 2.5 (shift -1.5, 2 sessions)",
   "source": "practice"
  },
  {
   "name": "Kimi Antonelli",
-  "delta": -0.6,
-  "reason": "practice pace: season-form rank 1, practice rank 2.5 (shift -1.5, 1 sessions)",
+  "delta": -1.2,
+  "reason": "practice pace: season-form rank 1, practice rank 2.5 (shift -1.5, 2 sessions)",
   "source": "practice"
  },
  {
   "name": "George Russell",
-  "delta": -0.6,
-  "reason": "practice pace: season-form rank 1, practice rank 2.5 (shift -1.5, 1 sessions)",
+  "delta": -1.2,
+  "reason": "practice pace: season-form rank 1, practice rank 2.5 (shift -1.5, 2 sessions)",
   "source": "practice"
  },
  {
   "name": "McLaren",
-  "delta": 1.5,
-  "reason": "practice pace: season-form rank 4, practice rank 2.5 (shift +1.5, 1 sessions)",
+  "delta": 3.9,
+  "reason": "practice pace: season-form rank 4, practice rank 2.0 (shift +2.0, 2 sessions)",
   "source": "practice"
  },
  {
   "name": "Lando Norris",
-  "delta": 0.6,
-  "reason": "practice pace: season-form rank 4, practice rank 2.5 (shift +1.5, 1 sessions)",
+  "delta": 1.5,
+  "reason": "practice pace: season-form rank 4, practice rank 2.0 (shift +2.0, 2 sessions)",
   "source": "practice"
  },
  {
   "name": "Oscar Piastri",
-  "delta": 0.6,
-  "reason": "practice pace: season-form rank 4, practice rank 2.5 (shift +1.5, 1 sessions)",
+  "delta": 1.5,
+  "reason": "practice pace: season-form rank 4, practice rank 2.0 (shift +2.0, 2 sessions)",
+  "source": "practice"
+ },
+ {
+  "name": "Ferrari",
+  "delta": -1.9,
+  "reason": "practice pace: season-form rank 3, practice rank 4.0 (shift -1.0, 2 sessions)",
+  "source": "practice"
+ },
+ {
+  "name": "Lewis Hamilton",
+  "delta": -0.8,
+  "reason": "practice pace: season-form rank 3, practice rank 4.0 (shift -1.0, 2 sessions)",
+  "source": "practice"
+ },
+ {
+  "name": "Charles Leclerc",
+  "delta": -0.8,
+  "reason": "practice pace: season-form rank 3, practice rank 4.0 (shift -1.0, 2 sessions)",
+  "source": "practice"
+ },
+ {
+  "name": "Audi",
+  "delta": 1.0,
+  "reason": "practice pace: season-form rank 6, practice rank 5.5 (shift +0.5, 2 sessions)",
   "source": "practice"
  },
  {
   "name": "Alpine",
-  "delta": 1.5,
-  "reason": "practice pace: season-form rank 7, practice rank 5.5 (shift +1.5, 1 sessions)",
+  "delta": 2.9,
+  "reason": "practice pace: season-form rank 7, practice rank 5.5 (shift +1.5, 2 sessions)",
   "source": "practice"
  },
  {
   "name": "Pierre Gasly",
-  "delta": 0.6,
-  "reason": "practice pace: season-form rank 7, practice rank 5.5 (shift +1.5, 1 sessions)",
+  "delta": 1.2,
+  "reason": "practice pace: season-form rank 7, practice rank 5.5 (shift +1.5, 2 sessions)",
   "source": "practice"
  },
  {
   "name": "Franco Colapinto",
-  "delta": 0.6,
-  "reason": "practice pace: season-form rank 7, practice rank 5.5 (shift +1.5, 1 sessions)",
+  "delta": 1.2,
+  "reason": "practice pace: season-form rank 7, practice rank 5.5 (shift +1.5, 2 sessions)",
+  "source": "practice"
+ },
+ {
+  "name": "Racing Bulls",
+  "delta": -3.9,
+  "reason": "practice pace: season-form rank 5, practice rank 7.0 (shift -2.0, 2 sessions)",
+  "source": "practice"
+ },
+ {
+  "name": "Liam Lawson",
+  "delta": -1.5,
+  "reason": "practice pace: season-form rank 5, practice rank 7.0 (shift -2.0, 2 sessions)",
+  "source": "practice"
+ },
+ {
+  "name": "Arvid Lindblad",
+  "delta": -1.5,
+  "reason": "practice pace: season-form rank 5, practice rank 7.0 (shift -2.0, 2 sessions)",
+  "source": "practice"
+ },
+ {
+  "name": "Aston Martin",
+  "delta": 3.9,
+  "reason": "practice pace: season-form rank 11, practice rank 9.0 (shift +2.0, 2 sessions)",
+  "source": "practice"
+ },
+ {
+  "name": "Fernando Alonso",
+  "delta": 1.5,
+  "reason": "practice pace: season-form rank 11, practice rank 9.0 (shift +2.0, 2 sessions)",
+  "source": "practice"
+ },
+ {
+  "name": "Lance Stroll",
+  "delta": 1.5,
+  "reason": "practice pace: season-form rank 11, practice rank 9.0 (shift +2.0, 2 sessions)",
   "source": "practice"
  },
  {
   "name": "Haas F1 Team",
-  "delta": 1.5,
-  "reason": "practice pace: season-form rank 9, practice rank 7.5 (shift +1.5, 1 sessions)",
-  "source": "practice"
- },
- {
-  "name": "Rafael Câmara",
-  "delta": 0.6,
-  "reason": "practice pace: season-form rank 9, practice rank 7.5 (shift +1.5, 1 sessions)",
-  "source": "practice"
- },
- {
-  "name": "Oliver Bearman",
-  "delta": 0.6,
-  "reason": "practice pace: season-form rank 9, practice rank 7.5 (shift +1.5, 1 sessions)",
-  "source": "practice"
- },
- {
-  "name": "Cadillac",
   "delta": 1.0,
-  "reason": "practice pace: season-form rank 10, practice rank 9.0 (shift +1.0, 1 sessions)",
+  "reason": "practice pace: season-form rank 9, practice rank 8.5 (shift +0.5, 2 sessions)",
   "source": "practice"
  },
  {
   "name": "Williams",
-  "delta": -1.0,
-  "reason": "practice pace: season-form rank 8, practice rank 9.0 (shift -1.0, 1 sessions)",
+  "delta": -2.9,
+  "reason": "practice pace: season-form rank 8, practice rank 9.5 (shift -1.5, 2 sessions)",
+  "source": "practice"
+ },
+ {
+  "name": "Carlos Sainz",
+  "delta": -1.2,
+  "reason": "practice pace: season-form rank 8, practice rank 9.5 (shift -1.5, 2 sessions)",
+  "source": "practice"
+ },
+ {
+  "name": "Alexander Albon",
+  "delta": -1.2,
+  "reason": "practice pace: season-form rank 8, practice rank 9.5 (shift -1.5, 2 sessions)",
+  "source": "practice"
+ },
+ {
+  "name": "Cadillac",
+  "delta": -1.9,
+  "reason": "practice pace: season-form rank 10, practice rank 11.0 (shift -1.0, 2 sessions)",
+  "source": "practice"
+ },
+ {
+  "name": "Sergio Perez",
+  "delta": -0.8,
+  "reason": "practice pace: season-form rank 10, practice rank 11.0 (shift -1.0, 2 sessions)",
+  "source": "practice"
+ },
+ {
+  "name": "Valtteri Bottas",
+  "delta": -0.8,
+  "reason": "practice pace: season-form rank 10, practice rank 11.0 (shift -1.0, 2 sessions)",
   "source": "practice"
  }
 ]
