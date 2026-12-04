@@ -1231,6 +1231,7 @@ let chipModalChip = null;
 let raceLog = [];
 let limitlessReturn = null;  // 選 Limitless 之前的陣容：記錄完（或取消）就改回這組，因為遊戲在那一站之後會把陣容還原
 let lastChipScratch = false;  // 陣容還沒選滿：晶片建議是從零開始選，沒有「換人」可言
+let swapUndo = null;         // 套用換人建議之前的陣容（{constructors, drivers, applied}）：再按一次計算時，從這組重算，不從套用後的陣容算
 let chipUndo = null;         // 套用晶片建議之前的陣容（{constructors, drivers, applied}）：決定不用晶片時換回這組
 let pendingChip = null;      // 這一站打算用的晶片，按「確認陣容」時一起記下
 
@@ -1282,7 +1283,7 @@ function persistProfileStore(push = true) {
 }
 
 function profileData(p) {
-  return { constructors: p.constructors || [], drivers: p.drivers || [], budget: p.budget, maxSwaps: p.maxSwaps, freeTransfers: p.freeTransfers || '2', chipsUsed: p.chipsUsed || [], chipLog: p.chipLog || [], raceLog: p.raceLog || [], limitlessReturn: p.limitlessReturn || null, chipUndo: p.chipUndo || null, pendingChip: p.pendingChip || null, includePriceValue: p.includePriceValue !== false };
+  return { constructors: p.constructors || [], drivers: p.drivers || [], budget: p.budget, maxSwaps: p.maxSwaps, freeTransfers: p.freeTransfers || '2', chipsUsed: p.chipsUsed || [], chipLog: p.chipLog || [], raceLog: p.raceLog || [], limitlessReturn: p.limitlessReturn || null, chipUndo: p.chipUndo || null, swapUndo: p.swapUndo || null, pendingChip: p.pendingChip || null, includePriceValue: p.includePriceValue !== false };
 }
 
 function saveCurrentProfile() {
@@ -1301,6 +1302,7 @@ function saveCurrentProfile() {
     chipLog: chipLog.map(x => ({ ...x })),
     raceLog: raceLog.map(x => ({ ...x })),
     chipUndo: chipUndo ? { constructors: [...chipUndo.constructors], drivers: [...chipUndo.drivers], applied: chipUndo.applied, chip: chipUndo.chip || null } : null,
+    swapUndo: swapUndo ? { constructors: [...swapUndo.constructors], drivers: [...swapUndo.drivers], applied: swapUndo.applied } : null,
     limitlessReturn: limitlessReturn ? { constructors: [...limitlessReturn.constructors], drivers: [...limitlessReturn.drivers] } : null,
     pendingChip: pendingChip || null,
     includePriceValue: !!(document.getElementById('includePriceValue') && document.getElementById('includePriceValue').checked)
@@ -1329,6 +1331,7 @@ function applyProfile(name) {
     pendingChip = EpLogic.CHIPS.includes(p.pendingChip) && !chipEntry(p.pendingChip) ? p.pendingChip : null;      // 選了晶片還沒確認就關掉頁面：回來時還是在那個狀態
     if (pendingChip !== 'limitless') limitlessReturn = null;
     chipUndo = pendingChip && pendingChip !== 'limitless' && p.chipUndo && p.chipUndo.applied ? p.chipUndo : null;
+    swapUndo = p.swapUndo && p.swapUndo.applied ? p.swapUndo : null;
     const ipv = document.getElementById('includePriceValue'); if (ipv) ipv.checked = p.includePriceValue !== false;
   } else {
     // 全新的使用者：空陣容、預設預算
@@ -1338,6 +1341,7 @@ function applyProfile(name) {
     raceLog = [];
     limitlessReturn = null;
     chipUndo = null;
+    swapUndo = null;
     pendingChip = null;
     document.getElementById('budgetInput').value = DEFAULT_BUDGET;
   }
@@ -2006,6 +2010,8 @@ function runEpOptimizer() {
   if (!epPayload) return msg('還沒有載入預測資料，請先重新整理網頁。');
   refreshEpMap();
   if (selectedConstructors.length !== 2 || selectedDrivers.length !== 5) return runScratchOptimizer(box, msg);
+  const baseL = swapBase();       // 剛套用過換人建議、陣容沒再動過：用套用前的陣容算，不然換人次數會越算越多
+  const swapNote = baseL.fromUndo ? `<div class="text-[11px] text-amber-300 bg-amber-950/30 border border-amber-800 rounded p-2 flex items-center justify-between gap-2"><span>這次是用套用建議之前的陣容計算（換人次數和扣分都從那組算起）。</span><button onclick="undoSwap()" class="bg-slate-700 hover:bg-slate-600 text-white px-2 py-0.5 rounded text-[11px] font-bold shrink-0">換回原本陣容</button></div>` : '';
   const maxVal = document.getElementById('maxSwapsSelect').value;
   // 預算增值：預期會漲價的選手，漲的錢會留在預算裡，之後每一站都用得到
   let priceChange = {}, growthValue = 0, growthPathUsed = null;
@@ -2017,7 +2023,7 @@ function runEpOptimizer() {
     growthValue = EpLogic.GROWTH_WEIGHT * EpLogic.growthMultiplier(getValueCurve(), getBudget(), season.remaining, growthPathUsed);
   }
   const res = EpLogic.optimize({
-    db, byId: epById, constructors: selectedConstructors, drivers: selectedDrivers,
+    db, byId: epById, constructors: baseL.constructors, drivers: baseL.drivers,
     budget: getBudget(), freeTransfers: parseInt(document.getElementById('freeTransfersSelect').value, 10) || 0,
     penalty: 10, maxTransfers: maxVal === 'unlimited' ? 4 : parseInt(maxVal, 10), priceChange, growthValue
   });
@@ -2034,7 +2040,7 @@ function runEpOptimizer() {
     db.drivers.forEach(x => { types[x.id] = 'driver'; });
     const ep = {};
     Object.keys(epById).forEach(id => { ep[id] = epById[id].ep.blend; });
-    const lineups = { base: { players: [...selectedConstructors, ...selectedDrivers], boost: res.current.boost } };
+    const lineups = { base: { players: [...baseL.constructors, ...baseL.drivers], boost: res.current.boost } };
     const keys = new Map();
     const keyOf = o => o.out.join('|') + '>' + o.in.join('|');
     [...topMean, ...topMin].forEach(o => {
@@ -2046,6 +2052,7 @@ function runEpOptimizer() {
   const row = o => {
     const cJson = JSON.stringify(o.constructors).replace(/"/g, '&quot;');
     const dJson = JSON.stringify(o.drivers).replace(/"/g, '&quot;');
+    const isApplied = lineupKeyOf(o.constructors, o.drivers) === lineupKeyOf(selectedConstructors, selectedDrivers) && o.transfers > 0;
     const change = o.transfers === 0 ? '<div class="text-base font-bold text-slate-100">不換人</div>'
       : swapPairs(o.out, o.in).map(([a, b]) => `<div class="text-base font-bold text-slate-100">${coloredName(a)} <span class="text-fuchsia-300">→</span> ${coloredName(b)}</div>`).join('');
     const m = mc && o.transfers > 0 ? mc.out.vs[mc.id(o)] : null;
@@ -2055,7 +2062,7 @@ function runEpOptimizer() {
       <div class="card p-3 text-xs space-y-1">
         <div class="flex items-center justify-between">
           <span class="font-bold text-fuchsia-300">平均 ${sign(o.mean_gain)} <span class="text-slate-400 font-normal" title="保守 = 增益乘上 ${EpLogic.TRACK_RECORD.factor}：這些增益是從很多組合裡挑出預期最高的，會被高估（過去 ${EpLogic.TRACK_RECORD.races} 站預期多 ${EpLogic.TRACK_RECORD.claimed.toFixed(0)} 分，實際多 ${EpLogic.TRACK_RECORD.delivered.toFixed(1)} 分）">(保守 ${sign(o.mean_gain * EpLogic.TRACK_RECORD.factor)})</span> · 最差 ${sign(o.min_gain)} <span class="text-slate-400 font-normal">($${o.cost.toFixed(1)}M，換 ${o.transfers} 人)</span></span>
-          <button onclick="applyCombo(${cJson}, ${dJson})" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2 py-0.5 rounded text-[11px] font-bold">套用</button>
+          ${isApplied ? '<button disabled class="bg-slate-700 text-slate-500 px-2 py-0.5 rounded text-[11px] font-bold cursor-not-allowed">已套用</button>' : `<button onclick="applySwap(${cJson}, ${dJson})" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2 py-0.5 rounded text-[11px] font-bold">套用</button>`}
         </div>
         <div class="space-y-0.5 py-0.5">${change}</div>
         ${growthValue ? `<div class="text-[11px] text-slate-400">本站得分 ${sign(o.ep_mean_gain)}｜預算增值 ${sign(o.growth_gain)}</div>` : ''}
@@ -2065,9 +2072,9 @@ function runEpOptimizer() {
   };
   const section = (title, list) => (title ? `<div class="text-[11px] text-slate-400 mt-1">${title}</div>` : '') + list.map(row).join('');
   const dist = mc ? mc.out.summary.base : null;
-  const curIds = [...selectedConstructors, ...selectedDrivers];
+  const curIds = [...baseL.constructors, ...baseL.drivers];
   const growth = curIds.every(id => epById[id] && epById[id].price_next) ? curIds.reduce((s, id) => s + epById[id].price_next.expected_change, 0) : null;
-  const info = `<div class="text-[11px] text-slate-400">檢查了 ${res.checked} 種組合；目前陣容預期約 ${res.current.scores.blend.toFixed(0)} 分（加倍給 ${escHtml(name(res.current.boost))}）</div>` +
+  const info = swapNote + `<div class="text-[11px] text-slate-400">檢查了 ${res.checked} 種組合；目前陣容預期約 ${res.current.scores.blend.toFixed(0)} 分（加倍給 ${escHtml(name(res.current.boost))}）</div>` +
     (growth !== null ? `<div class="text-[11px] text-slate-400">這一站之後，目前陣容的價格預期變動 ${growth >= 0 ? '+' : ''}${growth.toFixed(1)}M（團隊總值，賣出沒有手續費；規則：最近三站平均得分 ÷ 價格）</div>` : '') +
     (growthValue ? `<div class="text-[11px] text-slate-400">預算增值已算進排名（權重 ${EpLogic.GROWTH_WEIGHT}）：現在多 1M 團隊總值，在剩下 ${season.remaining - 1} 站裡約值 ${growthValue.toFixed(1)} 分（預算預期每站增加約 ${growthPathUsed[0].toFixed(1)}M）。證據偏弱：整季模擬顯示這會穩定增加預算，但得分改善在誤差範圍內，所以只算一半的價值。</div>` : '') +
     (dist ? `<div class="text-[11px] text-slate-400">單站結果有多不確定：目前陣容平均 ${dist.mean.toFixed(0)}、標準差 ${dist.sd.toFixed(0)}、90% 的情況落在 ${dist.p5.toFixed(0)} ~ ${dist.p95.toFixed(0)} 分之間（用今年 ${riskMap.c.length} 站的真實預測誤差模擬 10000 次）</div>` : '');
@@ -2277,7 +2284,11 @@ function applyChipLineup() {
     restoreAfterLimitless();
     pendingChip = chipModalChip;
   }
-  if (chipModalChip !== 'limitless' && !chipUndo) chipUndo = { constructors: [...selectedConstructors], drivers: [...selectedDrivers] };
+  if (chipModalChip !== 'limitless' && (!chipUndo || chipUndo.applied !== lineupKeyOf(selectedConstructors, selectedDrivers))) {
+    const o = swapBase();           // 剛套用過換人建議的話，原本的陣容是套用換人之前的那組
+    chipUndo = { constructors: [...o.constructors], drivers: [...o.drivers] };
+  }
+  swapUndo = null;
   applyCombo([...x.constructors], [...x.drivers]);
   if (chipUndo) { chipUndo.applied = lineupKeyOf(selectedConstructors, selectedDrivers); chipUndo.chip = chipModalChip; }
   updateUI();                       // 套用的晶片記好之後，右上角的預期得分才算得到那個晶片
@@ -2432,6 +2443,7 @@ function confirmLineup() {
   if (pendingChip === 'limitless') limitlessReturn = null;
   pendingChip = null;
   chipUndo = null;
+  swapUndo = null;
   chipStale = true;
   updateUI();
   saveCurrentProfile();
@@ -2603,6 +2615,7 @@ function restoreLastLineup() {
     restoreAfterLimitless();
   }
   chipUndo = null;
+  swapUndo = null;
   applyCombo(end.constructors.filter(id => findItemById(id)), end.drivers.filter(id => findItemById(id)));
   saveCurrentProfile();
   renderChipButtons();
@@ -2733,7 +2746,7 @@ function runChips() {
     return msg('預測檔還沒有晶片需要的資料（誤差資料、晶片歷史、賽程），請稍後重新整理網頁，或請網站管理者重新產生預測檔。');
   let base = baseLineup();              // 選了 Limitless 的話，其他晶片用選之前的陣容算
   // 套用過某個晶片建議的陣容：晶片建議照樣從套用之前的陣容算，不拿上一個晶片改過的陣容當起點
-  if (chipUndo && chipUndo.applied === lineupKeyOf(selectedConstructors, selectedDrivers)) base = { constructors: chipUndo.constructors, drivers: chipUndo.drivers };
+  { const o = swapBase(); if (o.fromUndo) base = { constructors: o.constructors, drivers: o.drivers }; }
   refreshEpMap();
   // 陣容空白或沒選滿（例如賽季第一站）：先用預算內預期得分最高的陣容當起點，這時選人沒有換人限制，不扣分
   const scratch = base.constructors.length !== 2 || base.drivers.length !== 5;
@@ -2790,6 +2803,30 @@ function runChips() {
 
 function runOptimizer() { return runEpOptimizer(); }
 
+// 換人建議的基準陣容：剛套用過建議、陣容沒有再手動改，就是套用之前的那組
+function swapBase() {
+  const now = lineupKeyOf(selectedConstructors, selectedDrivers);
+  // 換人建議和晶片建議共用同一個「原本陣容」：不管先套用哪一個，另一個都從原本的陣容算，才會遵守換人次數限制
+  if (swapUndo && swapUndo.applied === now) return { constructors: swapUndo.constructors, drivers: swapUndo.drivers, fromUndo: true };
+  if (chipUndo && chipUndo.applied === now) return { constructors: chipUndo.constructors, drivers: chipUndo.drivers, fromUndo: true, viaChip: true };
+  return { constructors: selectedConstructors, drivers: selectedDrivers, fromUndo: false };
+}
+function applySwap(cIds, dIds) {
+  const b = swapBase();
+  if (b.viaChip) chipUndo = null;      // 換人建議蓋掉了晶片建議的陣容：原本的陣容改由換人這邊記著
+  swapUndo = { constructors: [...b.constructors], drivers: [...b.drivers], applied: lineupKeyOf(cIds, dIds) };
+  applyCombo(cIds, dIds);
+  saveCurrentProfile();
+}
+function undoSwap() {
+  const b = swapBase();
+  if (!b.fromUndo) return;
+  swapUndo = null;
+  if (b.viaChip) chipUndo = null;
+  applyCombo([...b.constructors], [...b.drivers]);
+  saveCurrentProfile();
+  runEpOptimizer();
+}
 function applyCombo(cIds, dIds) { selectedConstructors = cIds; selectedDrivers = dIds; closeSwapModal(); updateUI(); }
 
 let swapHtml = '';
