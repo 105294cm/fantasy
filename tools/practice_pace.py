@@ -36,6 +36,10 @@ SESSION_WEIGHTS = {1: 0.5, 2: 1.0, 3: 1.0}
 
 # --------------------------------------------------------------------------- http
 
+class LiveLocked(Exception):
+    """OpenF1 answers 401 to anonymous requests while a session is live (data opens up after the session ends)."""
+
+
 def get(path, params=None, retries=5, pause=0.4):
     """GET a list of records. OpenF1 answers 404 or a {"detail": ...} object when there is no data."""
     url = f"{BASE}/{path}"
@@ -52,6 +56,8 @@ def get(path, params=None, retries=5, pause=0.4):
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return []
+            if e.code in (401, 403):
+                raise LiveLocked(f"HTTP {e.code} from {url}") from e
             if e.code in (429, 500, 502, 503, 504):
                 time.sleep(delay)
                 delay *= 2
@@ -364,6 +370,15 @@ def save_state(path, state):
 
 
 def main(argv=None):
+    try:
+        return _main(argv)
+    except LiveLocked as e:
+        # a live session locks the API for anonymous users: not an error, the next scheduled run tries again
+        print(f"OpenF1 is locked while a session is live ({e}); trying again at the next run")
+        return 3
+
+
+def _main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--year", type=int, default=datetime.now(timezone.utc).year)
     ap.add_argument("--meeting", default="Abu Dhabi", help="text matched against location, country and circuit")
