@@ -680,10 +680,15 @@
 
   // 目前陣容最多改 k 人（不扣分）能到的最高分數
   function bestKTransfers(curD, curC, drivers, constructors, budget, k) {
+    return bestKTransfersFull(curD, curC, drivers, constructors, budget, k).score;
+  }
+
+  // 同上，另外回傳那組陣容
+  function bestKTransfersFull(curD, curC, drivers, constructors, budget, k) {
     const score = (d, c) => d.reduce((s, x) => s + drivers[x].ep, 0) + c.reduce((s, x) => s + constructors[x].ep, 0) +
                             Math.max(...d.map(x => drivers[x].ep));
     const cur = [...curD, ...curC];
-    let best = score(curD, curC);
+    let best = score(curD, curC), bestD = curD, bestC = curC;
     const poolD = Object.keys(drivers).filter(x => !curD.includes(x)), poolC = Object.keys(constructors).filter(x => !curC.includes(x));
     for (let m = 1; m <= k; m++) {
       for (const removed of combinations(cur, m)) {
@@ -693,21 +698,29 @@
           const d = [...keepD, ...addD], c = [...keepC, ...addC];
           const cost = d.reduce((s, x) => s + drivers[x].price, 0) + c.reduce((s, x) => s + constructors[x].price, 0);
           if (cost > budget + 1e-9) continue;
-          best = Math.max(best, score(d, c));
+          const sc = score(d, c);
+          if (sc > best) { best = sc; bestD = d; bestC = c; }
         }
       }
     }
-    return best;
+    return { score: best, drivers: bestD, constructors: bestC };
   }
 
   // x3 Boost、Autopilot、No Negative 三個晶片的模擬增益（同一組隨機結果）
   function simulateChips(p) {
-    const { risk, ep, types, constructors, drivers, n = 10000, seed = 1 } = p;
+    const { risk, ep, types, constructors, drivers, n = 10000, seed = 1, lineups } = p;
     const rng = mulberry32(seed), W = risk.c.length;
     const randInt = k => Math.floor(rng() * k);
     const order = [...drivers].sort((a, b) => ep[b] - ep[a]);
     const top = order[0], second = order[1];
     const needed = new Set([...constructors, ...drivers]);
+    // lineups（可省略）：另外要算整組陣容分數的陣容 {名稱: {drivers, constructors}}，加倍給陣容裡預期最高的車手
+    const lineupNames = lineups ? Object.keys(lineups) : [];
+    const lineupScore = {};
+    lineupNames.forEach(k => {
+      lineups[k].drivers.concat(lineups[k].constructors).forEach(id => needed.add(id));
+      lineupScore[k] = new Float64Array(n);
+    });
     const blocks = [], covered = new Set();
     risk.teams.forEach(t => {
       const m = t.filter(id => needed.has(id));
@@ -744,8 +757,16 @@
       let neg = negs[top];
       for (const id of needed) neg += negs[id];
       noneg[i] = -neg;
+      for (const k of lineupNames) {
+        const L = lineups[k];
+        let tot = 0, bestId = L.drivers[0];
+        for (const d of L.drivers) { tot += outcome[d]; if (ep[d] > ep[bestId]) bestId = d; }
+        for (const c of L.constructors) tot += outcome[c];
+        lineupScore[k][i] = tot + outcome[bestId];
+      }
     }
-    return { x3_boost: x3, autopilot: auto, no_negative: noneg };
+    return lineupNames.length ? { x3_boost: x3, autopilot: auto, no_negative: noneg, lineupScore }
+                              : { x3_boost: x3, autopilot: auto, no_negative: noneg };
   }
 
   function stats(arr) {
@@ -876,7 +897,8 @@
     const missing = cur.filter(id => eps[id] === undefined);
     if (missing.length) return { error: 'missing', missing };
 
-    const normal = bestKTransfers(drivers, constructors, drv, cons, budget, freeTransfers);
+    const normalFull = bestKTransfersFull(drivers, constructors, drv, cons, budget, freeTransfers);
+    const normal = normalFull.score;
     const wild = bestScoreUnderBudget(drv, cons, budget);
     const det = { wildcard: wild === null ? 0 : Math.max(0, wild - normal), limitless: Math.max(0, unlimitedScore(drv, cons) - normal) };
     const sim = simulateChips({ risk: riskMap, ep: eps, types, constructors, drivers, n, seed });
@@ -890,6 +912,22 @@
         spread[c] = { mean: s.mean * multNow, p5: s.p5 * multNow, p95: s.p95 * multNow };
         now[c] = s.mean * multNow;
       } else now[c] = det[c] || 0;
+    });
+    // Wildcard / Limitless：平均還是「最佳陣容 − 一般換人後的陣容」的預期分差；
+    // 另外用同一組隨機結果模擬兩組陣容，只取分布的寬度（90% 區間），並平移到以上面的平均為中心
+    const wildLineup = wild === null ? null : bestLineupUnderBudget(drv, cons, budget);
+    const lineupsToSim = {};
+    if (wildLineup) lineupsToSim.wildcard = { drivers: wildLineup.drivers, constructors: wildLineup.constructors };
+    lineupsToSim.limitless = {
+      drivers: Object.keys(drv).sort((a, b) => drv[b].ep - drv[a].ep).slice(0, 5),
+      constructors: Object.keys(cons).sort((a, b) => cons[b].ep - cons[a].ep).slice(0, 2) };
+    lineupsToSim.normal = { drivers: normalFull.drivers, constructors: normalFull.constructors };
+    const simL = simulateChips({ risk: riskMap, ep: eps, types, constructors, drivers, n, seed: seed + 11, lineups: lineupsToSim });
+    ['wildcard', 'limitless'].forEach(c => {
+      if (!lineupsToSim[c]) return;
+      const gains = Float64Array.from(simL.lineupScore[c], (x, i) => x - simL.lineupScore.normal[i]);
+      const st = stats(gains);
+      spread[c] = { mean: now[c], p5: now[c] + (st.p5 - st.mean), p95: now[c] + (st.p95 - st.mean) };
     });
     const path = p.growth === undefined ? growthPath(profile, raceNumber, flags.length, budget)
                : Array.isArray(p.growth) ? p.growth : flags.map(() => p.growth);
