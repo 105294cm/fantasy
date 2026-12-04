@@ -1746,7 +1746,15 @@ function teamCardStyle(team, tint) {
   const n = parseInt(s.color.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
   return `background: linear-gradient(90deg, rgba(${r},${g},${b},${tint}), rgba(${r},${g},${b},${tint / 4}) 75%), #1a2540; border-left: 4px solid ${s.color};`;
 }
-function teamCodePrefix(team) { const c = teamStyle(team).code; return c ? `<span class="font-semibold text-slate-300">${c}</span> · ` : ''; }
+// 彈出視窗裡的名字：車手用他車隊的代表色，車隊用自己的代表色
+function coloredName(id) {
+  const it = findItemById(id);
+  if (!it) return escHtml(id);
+  const isCons = db.constructors.some(x => x.id === id);
+  return `<span style="color:${teamStyle(isCons ? it.name : teamOf(it, 'driver')).color}">${escHtml(it.name)}</span>`;
+}
+// 車手旁邊寫車隊縮寫；車隊自己不用寫
+function teamCodePrefix(team, type) { const c = type === 'constructor' ? '' : teamStyle(team).code; return c ? `<span class="font-semibold text-slate-300">${c}</span> · ` : ''; }
 
 // 陣容的一個位置：點整張卡片換人，右邊是移出
 function renderSlots(containerId, ids, maxCount, type) {
@@ -1764,7 +1772,7 @@ function renderSlots(containerId, ids, maxCount, type) {
       <div class="card flex items-stretch overflow-hidden" style="${teamCardStyle(team, 0.14)}">
         <button type="button" onclick="openPicker('${type}', ${i})" aria-label="更換${label}：${escHtml(item.name)}" class="card-btn flex-1 min-w-0 text-left px-3 py-2.5 hover:bg-white/5 transition">
           <div class="text-sm font-semibold text-slate-100 truncate">${escHtml(item.name)}</div>
-          <div class="tnum text-[11px] text-slate-300">${teamCodePrefix(team)}$${item.price.toFixed(1)}M${epBadge(item.id)}</div>
+          <div class="tnum text-[11px] text-slate-300">${teamCodePrefix(team, type)}$${item.price.toFixed(1)}M${epBadge(item.id)}</div>
         </button>
         <button type="button" onclick="toggleSelect('${type}', '${item.id}')" aria-label="移出陣容：${escHtml(item.name)}" class="px-2.5 text-xs text-slate-400 hover:text-rose-400 hover:bg-white/5 transition">✕</button>
       </div>`;
@@ -1828,7 +1836,7 @@ function renderPicker() {
           isCurrent ? '!border-emerald-500/70' : disabled ? 'opacity-50 cursor-not-allowed' : ''}">
         <span class="min-w-0">
           <span class="block text-sm font-semibold text-slate-100 truncate">${escHtml(item.name)}</span>
-          <span class="tnum block text-[11px] text-slate-300">${teamCodePrefix(team)}<span class="text-slate-100 font-semibold">$${item.price.toFixed(1)}M</span>${epBadge(item.id)}${
+          <span class="tnum block text-[11px] text-slate-300">${teamCodePrefix(team, type)}<span class="text-slate-100 font-semibold">$${item.price.toFixed(1)}M</span>${epBadge(item.id)}${
             pc === null ? '' : ` · <span class="${pc >= 0 ? 'text-emerald-400' : 'text-rose-400'}" title="這一站之後預期的價格變動">預期 ${pc >= 0 ? '+' : ''}${pc.toFixed(2)}M</span>`}</span>
         </span>
         <span class="shrink-0 text-[11px]">${state}</span>
@@ -2039,7 +2047,7 @@ function runEpOptimizer() {
     const cJson = JSON.stringify(o.constructors).replace(/"/g, '&quot;');
     const dJson = JSON.stringify(o.drivers).replace(/"/g, '&quot;');
     const change = o.transfers === 0 ? '<div class="text-base font-bold text-slate-100">不換人</div>'
-      : swapPairs(o.out, o.in).map(([a, b]) => `<div class="text-base font-bold text-slate-100">${escHtml(name(a))} <span class="text-fuchsia-300">→</span> ${escHtml(name(b))}</div>`).join('');
+      : swapPairs(o.out, o.in).map(([a, b]) => `<div class="text-base font-bold text-slate-100">${coloredName(a)} <span class="text-fuchsia-300">→</span> ${coloredName(b)}</div>`).join('');
     const m = mc && o.transfers > 0 ? mc.out.vs[mc.id(o)] : null;
     const pct = v => (v * 100).toFixed(0) + '%';
     const risk = m ? `<div class="text-[11px] text-slate-400" title="差距的 90% 區間：${m.diff_p5.toFixed(0)} ~ ${m.diff_p95 >= 0 ? '+' : ''}${m.diff_p95.toFixed(0)} 分">贏過目前陣容 <b class="text-slate-100">${pct(m.p_better)}</b>｜贏 5 分以上 ${pct(m.p_better_by_5)}｜輸 5 分以上 ${pct(m.p_worse_by_5)}</div>` : '';
@@ -2052,7 +2060,7 @@ function runEpOptimizer() {
         <div class="space-y-0.5 py-0.5">${change}</div>
         ${growthValue ? `<div class="text-[11px] text-slate-400">本站得分 ${sign(o.ep_mean_gain)}｜預算增值 ${sign(o.growth_gain)}</div>` : ''}
         ${risk}
-        <div class="text-slate-400 text-[11px]">加倍：${escHtml(name(o.boost))}</div>
+        <div class="text-slate-400 text-[11px]">加倍：${coloredName(o.boost)}</div>
       </div>`;
   };
   const section = (title, list) => (title ? `<div class="text-[11px] text-slate-400 mt-1">${title}</div>` : '') + list.map(row).join('');
@@ -2203,7 +2211,7 @@ function openChipModal(chip) {
   document.getElementById('chipModalTitle').textContent = CHIP_LABELS[chip];
   const season = epPayload && epPayload.season;
   document.getElementById('chipModalSub').textContent = season ? `第 ${season.current} 站${lastChipRes && lastChipRes.sprint ? '（衝刺賽）' : ''}` : '';
-  const nm = id => escHtml((findItemById(id) || {}).name || id);
+  const nm = coloredName;
   const names = ids => ids.map(nm).join('、');
   const body = document.getElementById('chipModalBody');
   const res = lastChipRes, x = res && res.lineups && res.lineups.chips[chip];
