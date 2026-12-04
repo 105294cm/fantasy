@@ -1890,13 +1890,28 @@ function escHtml(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 function epValue(id) { return epById[id] ? EpLogic.meanEp(epById, id) : null; }
+// 本站發車位罰退的車手：從預測檔的調整紀錄讀（處罰模型寫的原因以「grid penalty N」開頭；車隊的那筆是「grid penalty of …」，不算）
+function gridPenalties() {
+  const out = [];
+  ((epPayload && epPayload.adjustments) || []).forEach(a => {
+    const m = /^grid penalty (\d+)\b(\s*\(pit lane start\))?/i.exec(String(a.reason || ''));
+    if (m) out.push({ name: a.name, places: parseInt(m[1], 10), pit: !!m[2] });
+  });
+  return out;
+}
+const penaltyLabel = p => (p.pit ? '維修道起跑' : `罰退 ${p.places} 格`);
+function penaltyBadge(id) {
+  const name = ((findItemById(id) || {}).name || '').toLowerCase();
+  const p = name && gridPenalties().find(x => String(x.name).toLowerCase() === name);
+  return p ? ` · <span class="text-amber-300 font-semibold" title="${p.pit ? '本站從維修道起跑' : `本站發車位罰退 ${p.places} 格`}">${penaltyLabel(p)}</span>` : '';
+}
 function epBadge(id) {
   const e = epById[id];
   if (!e) return '';
   const tip = EpLogic.MODELS.map(m => `${m} ${e.ep[m]}`).join(' / ') + (e.adjustment ? `｜已含調整 ${e.adjustment > 0 ? '+' : ''}${e.adjustment}` : '') +
     (e.price_next ? `｜這站後預期價格 ${e.price_next.expected_change >= 0 ? '+' : ''}${e.price_next.expected_change.toFixed(2)}M（上漲機率 ${(e.price_next.p_up * 100).toFixed(0)}%）` : '') +
     (e.source === 'prior' ? '｜賽季初：只有上一季的資料，預測較不準' : e.source === 'prior+season' ? '｜賽季初：已混合上一季的資料' : '');
-  return ` · <span class="text-fuchsia-300 font-semibold" title="${escHtml(tip)}">EP ${epValue(id).toFixed(1)}</span>`;
+  return ` · <span class="text-fuchsia-300 font-semibold" title="${escHtml(tip)}">EP ${epValue(id).toFixed(1)}</span>` + penaltyBadge(id);
 }
 function refreshEpMap() {
   epById = epPayload ? EpLogic.mapPredictions(epPayload, db, findMatchingItem) : {};
@@ -1938,7 +1953,9 @@ function renderEpInfo(err) {
   if (!epPayload) { box.innerHTML = escHtml(err || '預測資料尚未載入，請重新整理網頁。'); return; }
   const adj = epPayload.adjustments || [];
   const when = epPayload.generated_at ? new Date(epPayload.generated_at).toLocaleString() : '';
-  box.innerHTML = `預測更新於 ${escHtml(when)}｜${adj.length} 筆調整` +
+  const gp = gridPenalties();
+  box.innerHTML = (gp.length ? `<div class="text-amber-300 font-bold mb-1">本站發車位罰退：${gp.map(x => `${escHtml(x.name)}（${x.pit ? '維修道起跑' : x.places + ' 格'}）`).join('、')}</div>` : '') +
+    `預測更新於 ${escHtml(when)}｜${adj.length} 筆調整` +
     (err ? ` <span class="text-rose-400">${escHtml(err)}</span>` : '') +
     (adj.length ? `<details class="mt-1"><summary class="cursor-pointer text-slate-400">看調整內容</summary><div class="mt-1 space-y-0.5">` +
       adj.map(a => `<div>${escHtml(a.name)} <span class="${a.delta >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${a.delta >= 0 ? '+' : ''}${escHtml(a.delta)}</span> ${escHtml(a.reason || '')}</div>`).join('') +
