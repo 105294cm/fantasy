@@ -1,23 +1,19 @@
 driver_number,name,acronym,team,sessions,best_gap_pct,long_run_gap_pct
-63,George RUSSELL,RUS,Mercedes,1+2+3,0.304,0.278
-12,Kimi ANTONELLI,ANT,Mercedes,1+2+3,0.0,0.62
-1,Lando NORRIS,NOR,McLaren,1+2+3,0.84,1.219
-3,Max VERSTAPPEN,VER,Red Bull Racing,1+2+3,0.708,1.51
-81,Oscar PIASTRI,PIA,McLaren,1+2+3,0.866,1.52
-30,Liam LAWSON,LAW,Racing Bulls,1+2+3,2.025,1.567
-41,Arvid LINDBLAD,LIN,Racing Bulls,1+2+3,1.648,1.671
-5,Gabriel BORTOLETO,BOR,Audi,1+2+3,1.754,1.724
-6,Isack HADJAR,HAD,Red Bull Racing,1+2+3,0.736,1.839
-27,Nico HULKENBERG,HUL,Audi,1+2+3,2.27,1.927
-87,Oliver BEARMAN,BEA,Haas F1 Team,1+2+3,2.961,3.202
-55,Carlos SAINZ,SAI,Williams,1+2+3,3.345,3.498
-16,Charles LECLERC,LEC,Ferrari,1+2+3,1.186,3.756
-43,Franco COLAPINTO,COL,Alpine,1+2+3,2.892,4.07
-51,Rafael CAMARA,CAM,Haas F1 Team,1+2+3,3.065,4.227
-23,Alexander ALBON,ALB,Williams,1+2+3,3.072,4.935
-10,Pierre GASLY,GAS,Alpine,1+2+3,2.172,5.273
-11,Sergio PEREZ,PER,Cadillac,1+2+3,5.149,5.284
-77,Valtteri BOTTAS,BOT,Cadillac,1+2+3,4.838,13.994
-18,Lance STROLL,STR,Aston Martin,1+2+3,4.122,17.695
-44,Lewis HAMILTON,HAM,Ferrari,1+2+3,1.543,
-14,Fernando ALONSO,ALO,Aston Martin,2+3,3.423,
+55,Carlos SAINZ,SAI,Williams,1,1.129,1.251
+12,Kimi ANTONELLI,ANT,Mercedes,1,0.401,1.941
+81,Oscar PIASTRI,PIA,McLaren,1,0.377,1.959
+3,Max VERSTAPPEN,VER,Red Bull Racing,1,0.0,1.998
+1,Lando NORRIS,NOR,McLaren,1,0.131,2.421
+5,Gabriel BORTOLETO,BOR,Audi,1,1.294,2.563
+41,Arvid LINDBLAD,LIN,Racing Bulls,1,1.157,2.571
+10,Pierre GASLY,GAS,Alpine,1,1.044,2.734
+27,Nico HULKENBERG,HUL,Audi,1,1.337,3.435
+43,Franco COLAPINTO,COL,Alpine,1,1.392,3.537
+30,Liam LAWSON,LAW,Racing Bulls,1,1.254,3.803
+87,Oliver BEARMAN,BEA,Haas F1 Team,1,0.994,4.014
+11,Sergio PEREZ,PER,Cadillac,1,2.732,4.362
+23,Alexander ALBON,ALB,Williams,1,1.981,8.216
+16,Charles LECLERC,LEC,Ferrari,1,0.294,
+44,Lewis HAMILTON,HAM,Ferrari,1,0.338,
+51,Rafael CAMARA,CAM,Haas F1 Team,1,2.0,
+77,Valtteri BOTTAS,BOT,Cadillac,1,5.813,

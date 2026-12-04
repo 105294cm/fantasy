@@ -1,1 +1,36 @@
-OpenF1 is locked while a session is live (HTTP 401 from https://api.openf1.org/v1/sessions?year=2026); trying again at the next run
+race weekend in progress: meeting_key 1302
+new finished sessions: Practice 1 (11429)
+left out (not on the game's roster): Frederik VESTI, Jak CRAWFORD, Stoffel VANDOORNE, Ayumu IWASA
+sessions used: Practice 1 (11429)
+
+TEAMS (gap in percent to the best team, rank 1 = fastest)
+  Mercedes           best-lap   0.40% (#4)  long-run   1.94% (#1)  season-form rank #1  shift -1.5
+  Red Bull Racing    best-lap   0.00% (#1)  long-run   2.00% (#2)  season-form rank #2  shift +0.5
+  McLaren            best-lap   0.25% (#2)  long-run   2.19% (#3)  season-form rank #4  shift +1.5
+  Audi               best-lap   1.32% (#7)  long-run   3.00% (#4)  season-form rank #6  shift +0.5
+  Alpine             best-lap   1.22% (#6)  long-run   3.14% (#5)  season-form rank #7  shift +1.5
+  Racing Bulls       best-lap   1.21% (#5)  long-run   3.19% (#6)  season-form rank #5  shift -0.5
+  Haas F1 Team       best-lap   1.50% (#8)  long-run   4.01% (#7)  season-form rank #9  shift +1.5
+  Cadillac           best-lap   4.27% (#10)  long-run   4.36% (#8)  season-form rank #10  shift +1.0
+  Williams           best-lap   1.56% (#9)  long-run   4.73% (#9)  season-form rank #8  shift -1.0
+  Ferrari            best-lap   0.32% (#3)  long-run   0.00% (#None)  season-form rank #3  shift +0.0
+
+DRIVERS
+  Carlos SAINZ           Williams         best-lap 1.129  long-run 1.251  sessions 1
+  Kimi ANTONELLI         Mercedes         best-lap 0.401  long-run 1.941  sessions 1
+  Oscar PIASTRI          McLaren          best-lap 0.377  long-run 1.959  sessions 1
+  Max VERSTAPPEN         Red Bull Racing  best-lap 0.0  long-run 1.998  sessions 1
+  Lando NORRIS           McLaren          best-lap 0.131  long-run 2.421  sessions 1
+  Gabriel BORTOLETO      Audi             best-lap 1.294  long-run 2.563  sessions 1
+  Arvid LINDBLAD         Racing Bulls     best-lap 1.157  long-run 2.571  sessions 1
+  Pierre GASLY           Alpine           best-lap 1.044  long-run 2.734  sessions 1
+  Nico HULKENBERG        Audi             best-lap 1.337  long-run 3.435  sessions 1
+  Franco COLAPINTO       Alpine           best-lap 1.392  long-run 3.537  sessions 1
+  Liam LAWSON            Racing Bulls     best-lap 1.254  long-run 3.803  sessions 1
+  Oliver BEARMAN         Haas F1 Team     best-lap 0.994  long-run 4.014  sessions 1
+  Sergio PEREZ           Cadillac         best-lap 2.732  long-run 4.362  sessions 1
+  Alexander ALBON        Williams         best-lap 1.981  long-run 8.216  sessions 1
+  Charles LECLERC        Ferrari          best-lap 0.294  long-run None  sessions 1
+  Lewis HAMILTON         Ferrari          best-lap 0.338  long-run None  sessions 1
+  Rafael CAMARA          Haas F1 Team     best-lap 2.0  long-run None  sessions 1
+  Valtteri BOTTAS        Cadillac         best-lap 5.813  long-run None  sessions 1

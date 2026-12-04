@@ -24,11 +24,11 @@
     "min_gain": 0.0
    },
    "totals": {
-    "mean": 231.7,
+    "mean": 229.6,
     "sd": 66.1,
-    "p5": 131.1,
-    "p50": 227.5,
-    "p95": 356.6
+    "p5": 129.0,
+    "p50": 225.4,
+    "p95": 354.5
    }
   },
   "mean #1": {
@@ -47,11 +47,11 @@
     "min_gain": 1.33
    },
    "totals": {
-    "mean": 237.7,
+    "mean": 235.6,
     "sd": 65.5,
-    "p5": 137.9,
-    "p50": 234.1,
-    "p95": 361.8
+    "p5": 135.8,
+    "p50": 232.0,
+    "p95": 359.7
    },
    "vs_current": {
     "mean_diff": 6.02,
@@ -63,6 +63,37 @@
    }
   },
   "mean #2": {
+   "names": {
+    "in": [
+     "Franco Colapinto",
+     "Ferrari"
+    ],
+    "out": [
+     "Fernando Alonso",
+     "Red Bull Racing"
+    ],
+    "boost": "Kimi Antonelli",
+    "transfers": 2,
+    "mean_gain": 4.31,
+    "min_gain": -0.0
+   },
+   "totals": {
+    "mean": 235.5,
+    "sd": 65.8,
+    "p5": 135.5,
+    "p50": 231.7,
+    "p95": 360.2
+   },
+   "vs_current": {
+    "mean_diff": 5.93,
+    "p_better": 0.576,
+    "p_better_by_5": 0.509,
+    "p_worse_by_5": 0.365,
+    "diff_p5": -50.0,
+    "diff_p95": 61.5
+   }
+  },
+  "mean #3": {
    "names": {
     "in": [
      "Nico Hulkenberg",
@@ -78,11 +109,11 @@
     "min_gain": 1.61
    },
    "totals": {
-    "mean": 237.0,
+    "mean": 234.9,
     "sd": 64.8,
-    "p5": 138.2,
-    "p50": 233.2,
-    "p95": 360.7
+    "p5": 136.1,
+    "p50": 231.1,
+    "p95": 358.6
    },
    "vs_current": {
     "mean_diff": 5.3,
@@ -91,37 +122,6 @@
     "p_worse_by_5": 0.371,
     "diff_p5": -49.0,
     "diff_p95": 59.7
-   }
-  },
-  "mean #3": {
-   "names": {
-    "in": [
-     "Franco Colapinto",
-     "Ferrari"
-    ],
-    "out": [
-     "Fernando Alonso",
-     "Red Bull Racing"
-    ],
-    "boost": "Kimi Antonelli",
-    "transfers": 2,
-    "mean_gain": 3.71,
-    "min_gain": -0.6
-   },
-   "totals": {
-    "mean": 237.0,
-    "sd": 65.8,
-    "p5": 137.0,
-    "p50": 233.2,
-    "p95": 361.7
-   },
-   "vs_current": {
-    "mean_diff": 5.33,
-    "p_better": 0.569,
-    "p_better_by_5": 0.502,
-    "p_worse_by_5": 0.371,
-    "diff_p5": -50.6,
-    "diff_p95": 60.9
    }
   },
   "safe #1": {
@@ -140,11 +140,11 @@
     "min_gain": 1.61
    },
    "totals": {
-    "mean": 237.0,
+    "mean": 234.9,
     "sd": 64.8,
-    "p5": 138.2,
-    "p50": 233.2,
-    "p95": 360.7
+    "p5": 136.1,
+    "p50": 231.1,
+    "p95": 358.6
    },
    "vs_current": {
     "mean_diff": 5.3,
@@ -171,11 +171,11 @@
     "min_gain": 1.33
    },
    "totals": {
-    "mean": 237.7,
+    "mean": 235.6,
     "sd": 65.5,
-    "p5": 137.9,
-    "p50": 234.1,
-    "p95": 361.8
+    "p5": 135.8,
+    "p50": 232.0,
+    "p95": 359.7
    },
    "vs_current": {
     "mean_diff": 6.02,
@@ -190,7 +190,7 @@
    "names": {
     "in": [
      "Isack Hadjar",
-     "Carlos Sainz"
+     "Pierre Gasly"
     ],
     "out": [
      "Oscar Piastri",
@@ -198,23 +198,23 @@
     ],
     "boost": "Kimi Antonelli",
     "transfers": 2,
-    "mean_gain": 2.63,
-    "min_gain": 0.8
+    "mean_gain": 3.33,
+    "min_gain": 0.2
    },
    "totals": {
-    "mean": 235.0,
-    "sd": 66.0,
-    "p5": 135.1,
-    "p50": 230.7,
-    "p95": 359.7
+    "mean": 234.2,
+    "sd": 65.7,
+    "p5": 134.5,
+    "p50": 230.5,
+    "p95": 358.9
    },
    "vs_current": {
-    "mean_diff": 3.32,
-    "p_better": 0.548,
-    "p_better_by_5": 0.456,
-    "p_worse_by_5": 0.361,
-    "diff_p5": -33.0,
-    "diff_p95": 41.0
+    "mean_diff": 4.59,
+    "p_better": 0.567,
+    "p_better_by_5": 0.472,
+    "p_worse_by_5": 0.333,
+    "diff_p5": -30.0,
+    "diff_p95": 41.2
    }
   }
  }

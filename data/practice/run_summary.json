@@ -1,37 +1,22 @@
 {
  "sessions": [
-  "Practice 1 (11421)",
-  "Practice 2 (11422)",
-  "Practice 3 (11423)"
+  "Practice 1 (11429)"
  ],
  "per_session_counts": {
-  "Practice 1 (11421)": {
+  "Practice 1 (11429)": {
    "drivers": 22,
-   "laps": 591,
-   "clean_laps": 477,
-   "stints": 114,
-   "drivers_with_pace": 22,
-   "errors": []
-  },
-  "Practice 2 (11422)": {
-   "drivers": 22,
-   "laps": 632,
-   "clean_laps": 483,
-   "stints": 120,
-   "drivers_with_pace": 22,
-   "errors": []
-  },
-  "Practice 3 (11423)": {
-   "drivers": 22,
-   "laps": 395,
-   "clean_laps": 296,
-   "stints": 98,
+   "laps": 533,
+   "clean_laps": 430,
+   "stints": 103,
    "drivers_with_pace": 22,
    "errors": []
   }
  },
- "driver_rows": 22,
+ "driver_rows": 18,
  "dropped_not_on_roster": [
-  "Jak CRAWFORD"
+  "Frederik VESTI",
+  "Jak CRAWFORD",
+  "Stoffel VANDOORNE",
+  "Ayumu IWASA"
  ]
 }
