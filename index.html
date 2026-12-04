@@ -2237,10 +2237,22 @@ function openChipModal(chip) {
   if (row && row.action === 'wait') html += `<div class="text-slate-300">排程建議：等到第 ${season.current + row.plannedRace} 站再用比較划算。</div>`;
   body.innerHTML = html;
   const foot = document.getElementById('chipModalFooter');
-  foot.innerHTML = (chipUndo && chipUndo.applied === lineupKeyOf(selectedConstructors, selectedDrivers) ? '<button type="button" onclick="revertChipLineup()" class="btn-quiet text-sm font-bold px-3 py-2 rounded-lg">換回原本陣容</button>' : '') +
-    (x ? '<button type="button" onclick="applyChipLineup()" class="btn-quiet text-sm font-bold px-3 py-2 rounded-lg">套用這組陣容</button>' : '') +
-    `<button type="button" onclick="setPendingChip(chipModalChip)" class="bg-fuchsia-700 hover:bg-fuchsia-600 text-white text-sm font-bold px-3 py-2 rounded-lg transition">${pendingChip === chip ? '取消這站使用' : '這站用這個晶片'}</button>`;
+  // 一顆按鈕：套用建議的陣容並記下這站要用這個晶片；已經選了就是「取消」（陣容也換回原本的）
+  const used = pendingChip === chip;
+  const label = used ? '取消這站使用' : x ? `套用陣容，這站用${CHIP_LABELS[chip]}` : `這站用${CHIP_LABELS[chip]}`;
+  foot.innerHTML = `<button type="button" onclick="useChip()" class="bg-fuchsia-700 hover:bg-fuchsia-600 text-white text-sm font-bold px-3 py-2 rounded-lg transition">${label}</button>`;
   document.getElementById('chipModal').classList.remove('hidden');
+}
+
+// 彈窗的主按鈕：先記下這站用這個晶片（原本選的別的晶片套用過的陣容會先換回去），再套用這個晶片建議的陣容；
+// 已經選了這個晶片就是取消
+function useChip() {
+  const chip = chipModalChip;
+  if (!chip) return;
+  if (pendingChip === chip) { setPendingChip(chip); return; }
+  setPendingChip(chip);              // 會關掉視窗
+  chipModalChip = chip;              // 套用陣容還要知道是哪個晶片
+  applyChipLineup();                 // 沒有建議的陣容（例如 Final Fix）就什麼也不套用
 }
 
 function closeChipModal() {
@@ -2712,6 +2724,8 @@ function runChips() {
   if (!riskMap || !epPayload.chips || !epPayload.season)
     return msg('預測檔還沒有晶片需要的資料（誤差資料、晶片歷史、賽程），請稍後重新整理網頁，或請網站管理者重新產生預測檔。');
   let base = baseLineup();              // 選了 Limitless 的話，其他晶片用選之前的陣容算
+  // 套用過某個晶片建議的陣容：晶片建議照樣從套用之前的陣容算，不拿上一個晶片改過的陣容當起點
+  if (chipUndo && chipUndo.applied === lineupKeyOf(selectedConstructors, selectedDrivers)) base = { constructors: chipUndo.constructors, drivers: chipUndo.drivers };
   refreshEpMap();
   // 陣容空白或沒選滿（例如賽季第一站）：先用預算內預期得分最高的陣容當起點，這時選人沒有換人限制，不扣分
   const scratch = base.constructors.length !== 2 || base.drivers.length !== 5;
