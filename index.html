@@ -178,7 +178,6 @@
           <button id="pickerSortEp" onclick="setPickerSort('ep')" class="px-2.5 py-1 rounded-md font-bold bg-indigo-600 text-white transition">預期得分</button>
           <button id="pickerSortPrice" onclick="setPickerSort('price')" class="px-2.5 py-1 rounded-md font-bold text-slate-400 hover:text-slate-100 transition">價格</button>
         </div>
-        <input id="pickerSearch" type="search" oninput="renderPicker()" placeholder="搜尋名稱" aria-label="搜尋名稱" autocomplete="off" class="field min-w-0 flex-1" />
       </div>
       <div id="pickerList" class="overflow-y-auto px-4 pb-3 space-y-1.5 flex-1"></div>
       <div id="pickerFooter" class="hidden px-4 py-2.5 border-t border-[#1e2a44] text-right">
@@ -1776,11 +1775,8 @@ function renderSlots(containerId, ids, maxCount, type) {
 // ===== 選人視窗 =====
 function openPicker(type, index) {
   pickerTarget = { type, index };
-  const search = document.getElementById('pickerSearch');
-  if (search) search.value = '';
   document.getElementById('pickerModal').classList.remove('hidden');
   renderPicker();
-  if (search) search.focus();
 }
 
 function closePicker() {
@@ -1802,7 +1798,6 @@ function renderPicker() {
   const label = TYPE_LABEL[type];
   const slots = slotsOf(type);
   const current = slots[index] ? findItemById(slots[index]) : null;
-  const q = document.getElementById('pickerSearch').value.trim().toLowerCase();
   // 換掉的人會退回他的價格，所以可用的錢是「剩餘 + 他的價格」
   const available = getBudget() - getCurrentCost() + (current ? current.price : 0);
   document.getElementById('pickerTitle').textContent = current ? `更換${label}` : `選擇${label}`;
@@ -1811,7 +1806,7 @@ function renderPicker() {
   document.getElementById('pickerFooter').classList.toggle('hidden', !current);
 
   const list = (type === 'constructor' ? db.constructors : db.drivers)
-    .filter(x => !q || x.name.toLowerCase().includes(q)).sort(comparePick);
+    .slice().sort(comparePick);
   if (!list.length) {
     document.getElementById('pickerList').innerHTML = `<div class="text-xs text-slate-400 py-6 text-center">找不到「${escHtml(q)}」，請換個關鍵字。</div>`;
     return;
