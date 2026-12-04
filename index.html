@@ -187,6 +187,20 @@
     </div>
   </div>
 
+  <!-- 換人建議視窗：平均增益最高、最差增益最高各兩個方案 -->
+  <div id="swapModal" class="fixed inset-0 z-40 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4" onclick="if (event.target === this) closeSwapModal()">
+    <div class="picker-sheet panel !rounded-b-none sm:!rounded-b-2xl w-full sm:max-w-3xl max-h-[88vh] flex flex-col" role="dialog" aria-modal="true" aria-labelledby="swapModalTitle">
+      <div class="flex items-start justify-between gap-3 px-4 pt-3 pb-2">
+        <div class="min-w-0">
+          <h3 id="swapModalTitle" class="text-base font-bold text-slate-100">換人建議</h3>
+          <div id="swapModalSub" class="text-[11px] text-slate-400"></div>
+        </div>
+        <button onclick="closeSwapModal()" aria-label="關閉" class="text-slate-400 hover:text-slate-100 text-lg px-2 -mt-1">✕</button>
+      </div>
+      <div id="swapModalBody" class="overflow-y-auto px-4 pb-4 space-y-2.5 flex-1 text-sm"></div>
+    </div>
+  </div>
+
   <!-- 晶片視窗：這個晶片適合的陣容，以及「記錄為已使用」 -->
   <div id="chipModal" class="fixed inset-0 z-40 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4" onclick="if (event.target === this) closeChipModal()">
     <div class="picker-sheet panel !rounded-b-none sm:!rounded-b-2xl w-full sm:max-w-lg max-h-[88vh] flex flex-col" role="dialog" aria-modal="true" aria-labelledby="chipModalTitle">
@@ -1990,7 +2004,7 @@ function runEpOptimizer() {
   if (res.error) return msg('這些選手沒有預測資料：' + res.missing.join('、') + '。請先換掉他們，或更新預測。');
   const name = id => (findItemById(id) || {}).name || id;
   const sign = v => (v >= 0 ? '+' : '') + v.toFixed(1);
-  const topMean = EpLogic.top(res.options, 3, 'mean'), topMin = EpLogic.top(res.options, 3, 'min');
+  const topMean = EpLogic.top(res.options, 2, 'mean'), topMin = EpLogic.top(res.options, 2, 'min');
 
   // 蒙地卡羅：每個方案和目前陣容用同一組隨機結果比較
   let mc = null;
@@ -2012,36 +2026,37 @@ function runEpOptimizer() {
   const row = o => {
     const cJson = JSON.stringify(o.constructors).replace(/"/g, '&quot;');
     const dJson = JSON.stringify(o.drivers).replace(/"/g, '&quot;');
-    const change = o.transfers === 0 ? '不換人' : `換出 ${o.out.map(name).map(escHtml).join('、')} → 換入 ${o.in.map(name).map(escHtml).join('、')}`;
+    const change = o.transfers === 0 ? '<div class="text-base font-bold text-slate-100">不換人</div>'
+      : swapPairs(o.out, o.in).map(([a, b]) => `<div class="text-base font-bold text-slate-100">${escHtml(name(a))} <span class="text-fuchsia-300">→</span> ${escHtml(name(b))}</div>`).join('');
     const m = mc && o.transfers > 0 ? mc.out.vs[mc.id(o)] : null;
     const pct = v => (v * 100).toFixed(0) + '%';
     const risk = m ? `<div class="text-[11px] text-slate-400" title="差距的 90% 區間：${m.diff_p5.toFixed(0)} ~ ${m.diff_p95 >= 0 ? '+' : ''}${m.diff_p95.toFixed(0)} 分">贏過目前陣容 <b class="text-slate-100">${pct(m.p_better)}</b>｜贏 5 分以上 ${pct(m.p_better_by_5)}｜輸 5 分以上 ${pct(m.p_worse_by_5)}</div>` : '';
     return `
       <div class="card p-3 text-xs space-y-1">
         <div class="flex items-center justify-between">
-          <span class="font-bold text-fuchsia-300">平均 ${sign(o.mean_gain)} <span class="text-slate-400 font-normal">(保守 ${sign(o.mean_gain * EpLogic.TRACK_RECORD.factor)})</span> · 最差 ${sign(o.min_gain)} <span class="text-slate-400 font-normal">($${o.cost.toFixed(1)}M，換 ${o.transfers} 人)</span></span>
+          <span class="font-bold text-fuchsia-300">平均 ${sign(o.mean_gain)} <span class="text-slate-400 font-normal" title="保守 = 增益乘上 ${EpLogic.TRACK_RECORD.factor}：這些增益是從很多組合裡挑出預期最高的，會被高估（過去 ${EpLogic.TRACK_RECORD.races} 站預期多 ${EpLogic.TRACK_RECORD.claimed.toFixed(0)} 分，實際多 ${EpLogic.TRACK_RECORD.delivered.toFixed(1)} 分）">(保守 ${sign(o.mean_gain * EpLogic.TRACK_RECORD.factor)})</span> · 最差 ${sign(o.min_gain)} <span class="text-slate-400 font-normal">($${o.cost.toFixed(1)}M，換 ${o.transfers} 人)</span></span>
           <button onclick="applyCombo(${cJson}, ${dJson})" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2 py-0.5 rounded text-[11px] font-bold">套用</button>
         </div>
-        <div class="text-slate-300 text-[11px]">${change}</div>
+        <div class="space-y-0.5 py-0.5">${change}</div>
         ${growthValue ? `<div class="text-[11px] text-slate-400">本站得分 ${sign(o.ep_mean_gain)}｜預算增值 ${sign(o.growth_gain)}</div>` : ''}
         ${risk}
         <div class="text-slate-400 text-[11px]">加倍：${escHtml(name(o.boost))}</div>
       </div>`;
   };
-  const section = (title, list) => `<div class="text-[11px] text-slate-400 mt-1">${title}</div>` + list.map(row).join('');
+  const section = (title, list) => (title ? `<div class="text-[11px] text-slate-400 mt-1">${title}</div>` : '') + list.map(row).join('');
   const dist = mc ? mc.out.summary.base : null;
   const curIds = [...selectedConstructors, ...selectedDrivers];
   const growth = curIds.every(id => epById[id] && epById[id].price_next) ? curIds.reduce((s, id) => s + epById[id].price_next.expected_change, 0) : null;
-  box.innerHTML = lineupWarningHtml() + `<div class="text-[11px] text-slate-400">檢查了 ${res.checked} 種組合；目前陣容預期約 ${res.current.scores.blend.toFixed(0)} 分（加倍給 ${escHtml(name(res.current.boost))}）</div>` +
+  const info = `<div class="text-[11px] text-slate-400">檢查了 ${res.checked} 種組合；目前陣容預期約 ${res.current.scores.blend.toFixed(0)} 分（加倍給 ${escHtml(name(res.current.boost))}）</div>` +
     (growth !== null ? `<div class="text-[11px] text-slate-400">這一站之後，目前陣容的價格預期變動 ${growth >= 0 ? '+' : ''}${growth.toFixed(1)}M（團隊總值，賣出沒有手續費；規則：最近三站平均得分 ÷ 價格）</div>` : '') +
     (growthValue ? `<div class="text-[11px] text-slate-400">預算增值已算進排名（權重 ${EpLogic.GROWTH_WEIGHT}）：現在多 1M 團隊總值，在剩下 ${season.remaining - 1} 站裡約值 ${growthValue.toFixed(1)} 分（預算預期每站增加約 ${growthPathUsed[0].toFixed(1)}M）。證據偏弱：整季模擬顯示這會穩定增加預算，但得分改善在誤差範圍內，所以只算一半的價值。</div>` : '') +
-    (dist ? `<div class="text-[11px] text-slate-400">單站結果有多不確定：目前陣容平均 ${dist.mean.toFixed(0)}、標準差 ${dist.sd.toFixed(0)}、90% 的情況落在 ${dist.p5.toFixed(0)} ~ ${dist.p95.toFixed(0)} 分之間（用今年 ${riskMap.c.length} 站的真實預測誤差模擬 10000 次）</div>` : '') +
-    section('平均增益最高', topMean) +
-    section('最差情況增益最高（最穩）', topMin) +
-    `<div class="text-[11px] text-amber-300/90">提醒：這些增益是從上萬種組合裡挑出「預期最高」的，會被高估。過去 ${EpLogic.TRACK_RECORD.races} 站，模型挑的陣容預期比你自己的多 ${EpLogic.TRACK_RECORD.claimed.toFixed(0)} 分，實際只多 ${EpLogic.TRACK_RECORD.delivered.toFixed(1)} 分（誤差 ±${EpLogic.TRACK_RECORD.error.toFixed(0)}），所以旁邊的「保守」是把增益乘上 ${EpLogic.TRACK_RECORD.factor}（這個比例很不確定）。小的增益分不出和運氣的差別。</div>` +
-    `<div class="text-[10px] text-slate-400">增益是相對目前陣容、用四種估法各算一次；` +
-      (mc ? `勝率只有五成多代表這是小優勢，要靠多站累積。` : '') +
-      `要在遊戲裡實際換人才算數。</div>`;
+    (dist ? `<div class="text-[11px] text-slate-400">單站結果有多不確定：目前陣容平均 ${dist.mean.toFixed(0)}、標準差 ${dist.sd.toFixed(0)}、90% 的情況落在 ${dist.p5.toFixed(0)} ~ ${dist.p95.toFixed(0)} 分之間（用今年 ${riskMap.c.length} 站的真實預測誤差模擬 10000 次）</div>` : '');
+  const column = (title, list) => `<div class="space-y-2 min-w-0"><div class="text-sm font-bold text-white">${title}</div>` +
+    (list.length ? list.map(row).join('') : '<div class="text-xs text-slate-400">沒有可用的方案</div>') + `</div>`;
+  swapHtml = lineupWarningHtml() + info + `<div class="grid grid-cols-2 gap-3 pt-1">` +
+    column('平均增益最高', topMean) + column('最差增益最高（最穩）', topMin) + `</div>`;
+  box.innerHTML = lineupWarningHtml();
+  openSwapModal();
 }
 
 // ===== 晶片建議：每個晶片這一站值多少分，以及整季怎麼分配最划算 =====
@@ -2741,7 +2756,16 @@ function runChips() {
 
 function runOptimizer() { return runEpOptimizer(); }
 
-function applyCombo(cIds, dIds) { selectedConstructors = cIds; selectedDrivers = dIds; updateUI(); }
+function applyCombo(cIds, dIds) { selectedConstructors = cIds; selectedDrivers = dIds; closeSwapModal(); updateUI(); }
+
+let swapHtml = '';
+function openSwapModal() {
+  document.getElementById('swapModalTitle').textContent = '換人建議';
+  document.getElementById('swapModalSub').textContent = '左邊：四種估法平均增益最高；右邊：最壞的估法下仍然增益最高';
+  document.getElementById('swapModalBody').innerHTML = swapHtml || '<div class="text-slate-400">還沒有換人建議，請先按「計算換人建議」。</div>';
+  document.getElementById('swapModal').classList.remove('hidden');
+}
+function closeSwapModal() { document.getElementById('swapModal').classList.add('hidden'); }
 
 function openDataModal(tab = 'json') {
   document.getElementById('dataModal').classList.remove('hidden');
