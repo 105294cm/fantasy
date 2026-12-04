@@ -70,12 +70,19 @@ jobs:
           if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then exit "$code"; fi
           exit 0
 
+      - name: FIA penalty documents (once, in the last 2 hours before qualifying)
+        id: fia
+        continue-on-error: true
+        run: |
+          pip install pypdf -q || true
+          python tools/fia_penalties.py --schedule data/game/raw/schedule.json --players data/game/raw/players.json
+
       - name: Practice adjustments
         if: steps.pace.outputs.code == '0'
         run: python tools/practice_adjust.py --team data/practice/team_pace.csv --drivers data/practice/driver_pace.csv --baseline "$BASELINE" --out data/predictions/adjustments_auto.json
 
       - name: Grid penalties
-        if: steps.pace.outputs.code == '0' || github.event_name == 'workflow_dispatch'
+        if: steps.pace.outputs.code == '0' || github.event_name == 'workflow_dispatch' || steps.fia.outputs.ran == 'true'
         run: |
           rm -f data/predictions/adjustments_penalties.json
           python - <<'PY'
@@ -85,6 +92,12 @@ jobs:
               with open("config/penalties.json", encoding="utf-8") as f:
                   items = list(json.load(f))
           items += [l.strip() for l in os.environ.get("PENALTIES", "").splitlines() if l.strip()]
+          # penalties read from the FIA documents; the ones typed in by hand win for the same driver
+          fia = "data/predictions/penalties_fia.json"
+          if os.path.exists(fia):
+              have = {i.partition("=")[0].strip() for i in items}
+              with open(fia, encoding="utf-8") as f:
+                  items += [i for i in json.load(f) if i.partition("=")[0].strip() not in have]
           if items:
               out = "data/predictions/adjustments_penalties.json"
               os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -97,7 +110,7 @@ jobs:
           PY
 
       - name: Transfer options
-        if: steps.pace.outputs.code == '0' || github.event_name == 'workflow_dispatch'
+        if: steps.pace.outputs.code == '0' || github.event_name == 'workflow_dispatch' || steps.fia.outputs.ran == 'true'
         run: |
           python tools/lineup_optimizer.py --baseline "$BASELINE" --lineup config/my_lineup.json \
             --adjustments config/adjustments.json \
@@ -107,7 +120,7 @@ jobs:
           cat data/predictions/lineup_summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Risk (Monte Carlo)
-        if: steps.pace.outputs.code == '0' || github.event_name == 'workflow_dispatch'
+        if: steps.pace.outputs.code == '0' || github.event_name == 'workflow_dispatch' || steps.fia.outputs.ran == 'true'
         run: |
           python tools/montecarlo.py options --baseline "$BASELINE" --lineup config/my_lineup.json \
             --events data/game/tidy/player_events.csv --players data/game/raw/players.json \
@@ -118,7 +131,7 @@ jobs:
           cat data/predictions/risk_summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Export for the web page
-        if: steps.pace.outputs.code == '0' || github.event_name == 'workflow_dispatch'
+        if: steps.pace.outputs.code == '0' || github.event_name == 'workflow_dispatch' || steps.fia.outputs.ran == 'true'
         run: |
           python tools/export_web.py --baseline "$BASELINE" \
             --adjustments config/adjustments.json \

@@ -33,7 +33,7 @@ jobs:
 
       - name: Clear last weekend's practice and penalty adjustments
         run: |
-          rm -f data/predictions/adjustments_auto.json data/predictions/adjustments_penalties.json
+          rm -f data/predictions/adjustments_auto.json data/predictions/adjustments_penalties.json data/predictions/penalties_fia.json data/predictions/fia_report.md
           echo '[]' > config/penalties.json
 
       - name: Baseline and web predictions
