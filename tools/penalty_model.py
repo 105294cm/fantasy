@@ -163,10 +163,13 @@ def penalty_effect(table, name, places):
             f"{bucket} (average finish {pace:.1f}), {places} places, counted {n}")
 
 
+PIT_WORDS = ("pit", "pitlane", "pit lane", "back")
+
+
 def parse_penalty(text, table):
     name, _, value = text.partition("=")
     value = value.strip().lower()
-    places = table["cap_places"] if value in ("pit", "pitlane", "pit lane", "back") else int(value)
+    places = table["cap_places"] if value in PIT_WORDS else int(value)
     return name.strip(), places
 
 
@@ -191,7 +194,8 @@ def adjust(penalties, table, baseline_rows):
     for text in penalties:
         name, places = parse_penalty(text, table)
         d_delta, c_delta, note = penalty_effect(table, name, places)
-        out.append({"name": name, "delta": d_delta, "reason": f"grid penalty {places}: {note}"})
+        pit = text.partition("=")[2].strip().lower() in PIT_WORDS       # the page shows a pit lane start as such
+        out.append({"name": name, "delta": d_delta, "reason": f"grid penalty {places}{' (pit lane start)' if pit else ''}: {note}"})
         cname = constructor_for(team.get(name), constructor_names)
         if cname and c_delta:
             out.append({"name": cname, "delta": c_delta, "reason": f"grid penalty of {name}: constructor part"})
