@@ -1,7 +1,8 @@
 {
  "sessions": [
   "Practice 1 (11429)",
-  "Practice 2 (11430)"
+  "Practice 2 (11430)",
+  "Practice 3 (11431)"
  ],
  "per_session_counts": {
   "Practice 1 (11429)": {
@@ -17,6 +18,14 @@
    "laps": 635,
    "clean_laps": 540,
    "stints": 95,
+   "drivers_with_pace": 22,
+   "errors": []
+  },
+  "Practice 3 (11431)": {
+   "drivers": 22,
+   "laps": 396,
+   "clean_laps": 305,
+   "stints": 91,
    "drivers_with_pace": 22,
    "errors": []
   }

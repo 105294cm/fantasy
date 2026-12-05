@@ -4,10 +4,10 @@
   "cash_left": 1.1,
   "boost": "Kimi Antonelli",
   "expected_by_model": {
-   "form": 236.0,
-   "season_mean": 224.0,
-   "last5": 247.1,
-   "blend": 230.0
+   "form": 237.2,
+   "season_mean": 225.2,
+   "last5": 248.3,
+   "blend": 231.2
   }
  },
  "options": [
@@ -25,16 +25,16 @@
    "cash_left": 1.3,
    "boost": "Kimi Antonelli",
    "gain_by_model": {
-    "form": 1.0,
-    "season_mean": 4.1,
-    "last5": -1.6,
-    "blend": 2.6
+    "form": 0.9,
+    "season_mean": 4.0,
+    "last5": -1.7,
+    "blend": 2.5
    },
-   "ep_mean_gain": 1.53,
-   "ep_min_gain": -1.6,
+   "ep_mean_gain": 1.43,
+   "ep_min_gain": -1.7,
    "growth_gain": 0.0,
-   "mean_gain": 1.53,
-   "min_gain": -1.6
+   "mean_gain": 1.43,
+   "min_gain": -1.7
   },
   {
    "transfers": 2,
@@ -50,41 +50,16 @@
    "cash_left": 0.7,
    "boost": "Kimi Antonelli",
    "gain_by_model": {
-    "form": 1.4,
-    "season_mean": 4.9,
-    "last5": -7.1,
-    "blend": 3.2
+    "form": 1.7,
+    "season_mean": 5.2,
+    "last5": -6.8,
+    "blend": 3.5
    },
-   "ep_mean_gain": 0.6,
-   "ep_min_gain": -7.1,
+   "ep_mean_gain": 0.9,
+   "ep_min_gain": -6.8,
    "growth_gain": 0.0,
-   "mean_gain": 0.6,
-   "min_gain": -7.1
-  },
-  {
-   "transfers": 2,
-   "out": [
-    "Fernando Alonso",
-    "Red Bull Racing"
-   ],
-   "in": [
-    "Franco Colapinto",
-    "Ferrari"
-   ],
-   "cost": 133.6,
-   "cash_left": 0.8,
-   "boost": "Kimi Antonelli",
-   "gain_by_model": {
-    "form": -3.7,
-    "season_mean": 7.6,
-    "last5": -3.8,
-    "blend": 2.0
-   },
-   "ep_mean_gain": 0.51,
-   "ep_min_gain": -3.8,
-   "growth_gain": 0.0,
-   "mean_gain": 0.51,
-   "min_gain": -3.8
+   "mean_gain": 0.9,
+   "min_gain": -6.8
   },
   {
    "transfers": 0,
@@ -108,77 +83,27 @@
   {
    "transfers": 2,
    "out": [
-    "Fernando Alonso",
-    "Red Bull Racing"
+    "Oscar Piastri",
+    "Fernando Alonso"
    ],
    "in": [
-    "Nico Hulkenberg",
-    "Ferrari"
+    "Isack Hadjar",
+    "Carlos Sainz"
    ],
-   "cost": 132.6,
-   "cash_left": 1.8,
+   "cost": 132.1,
+   "cash_left": 2.3,
    "boost": "Kimi Antonelli",
    "gain_by_model": {
-    "form": -2.8,
-    "season_mean": 4.1,
-    "last5": -2.4,
-    "blend": 0.7
+    "form": -1.2,
+    "season_mean": 0.9,
+    "last5": -2.6,
+    "blend": -0.2
    },
-   "ep_mean_gain": -0.11,
-   "ep_min_gain": -2.79,
+   "ep_mean_gain": -0.77,
+   "ep_min_gain": -2.6,
    "growth_gain": 0.0,
-   "mean_gain": -0.11,
-   "min_gain": -2.79
-  },
-  {
-   "transfers": 2,
-   "out": [
-    "Fernando Alonso",
-    "Red Bull Racing"
-   ],
-   "in": [
-    "Carlos Sainz",
-    "Ferrari"
-   ],
-   "cost": 134.0,
-   "cash_left": 0.4,
-   "boost": "Kimi Antonelli",
-   "gain_by_model": {
-    "form": -4.3,
-    "season_mean": 4.9,
-    "last5": -1.8,
-    "blend": 0.3
-   },
-   "ep_mean_gain": -0.2,
-   "ep_min_gain": -4.27,
-   "growth_gain": 0.0,
-   "mean_gain": -0.2,
-   "min_gain": -4.27
-  },
-  {
-   "transfers": 2,
-   "out": [
-    "Sergio Perez",
-    "Red Bull Racing"
-   ],
-   "in": [
-    "Franco Colapinto",
-    "Ferrari"
-   ],
-   "cost": 134.2,
-   "cash_left": 0.2,
-   "boost": "Kimi Antonelli",
-   "gain_by_model": {
-    "form": -3.3,
-    "season_mean": 8.4,
-    "last5": -9.3,
-    "blend": 2.5
-   },
-   "ep_mean_gain": -0.41,
-   "ep_min_gain": -9.3,
-   "growth_gain": 0.0,
-   "mean_gain": -0.41,
-   "min_gain": -9.3
+   "mean_gain": -0.77,
+   "min_gain": -2.6
   },
   {
    "transfers": 2,
@@ -194,66 +119,16 @@
    "cash_left": 2.7,
    "boost": "Kimi Antonelli",
    "gain_by_model": {
-    "form": -1.4,
-    "season_mean": 2.8,
-    "last5": -5.4,
-    "blend": 0.7
+    "form": -1.5,
+    "season_mean": 2.6,
+    "last5": -5.5,
+    "blend": 0.6
    },
-   "ep_mean_gain": -0.86,
-   "ep_min_gain": -5.4,
+   "ep_mean_gain": -0.96,
+   "ep_min_gain": -5.5,
    "growth_gain": 0.0,
-   "mean_gain": -0.86,
-   "min_gain": -5.4
-  },
-  {
-   "transfers": 2,
-   "out": [
-    "Sergio Perez",
-    "Red Bull Racing"
-   ],
-   "in": [
-    "Nico Hulkenberg",
-    "Ferrari"
-   ],
-   "cost": 133.2,
-   "cash_left": 1.2,
-   "boost": "Kimi Antonelli",
-   "gain_by_model": {
-    "form": -2.4,
-    "season_mean": 4.9,
-    "last5": -7.9,
-    "blend": 1.3
-   },
-   "ep_mean_gain": -1.03,
-   "ep_min_gain": -7.9,
-   "growth_gain": 0.0,
-   "mean_gain": -1.03,
-   "min_gain": -7.9
-  },
-  {
-   "transfers": 2,
-   "out": [
-    "Kimi Antonelli",
-    "Red Bull Racing"
-   ],
-   "in": [
-    "Max Verstappen",
-    "Ferrari"
-   ],
-   "cost": 130.7,
-   "cash_left": 3.7,
-   "boost": "Max Verstappen",
-   "gain_by_model": {
-    "form": -2.4,
-    "season_mean": -7.9,
-    "last5": 10.9,
-    "blend": -5.2
-   },
-   "ep_mean_gain": -1.16,
-   "ep_min_gain": -7.95,
-   "growth_gain": 0.0,
-   "mean_gain": -1.16,
-   "min_gain": -7.95
+   "mean_gain": -0.96,
+   "min_gain": -5.5
   },
   {
    "transfers": 2,
@@ -269,41 +144,41 @@
    "cash_left": 3.7,
    "boost": "Kimi Antonelli",
    "gain_by_model": {
-    "form": -0.6,
-    "season_mean": -0.7,
-    "last5": -4.0,
-    "blend": -0.6
+    "form": -0.2,
+    "season_mean": -0.3,
+    "last5": -3.6,
+    "blend": -0.2
    },
-   "ep_mean_gain": -1.48,
-   "ep_min_gain": -4.0,
+   "ep_mean_gain": -1.08,
+   "ep_min_gain": -3.6,
    "growth_gain": 0.0,
-   "mean_gain": -1.48,
-   "min_gain": -4.0
+   "mean_gain": -1.08,
+   "min_gain": -3.6
   },
   {
    "transfers": 2,
    "out": [
     "Oscar Piastri",
-    "Fernando Alonso"
+    "Sergio Perez"
    ],
    "in": [
     "Isack Hadjar",
     "Carlos Sainz"
    ],
-   "cost": 132.1,
-   "cash_left": 2.3,
+   "cost": 132.7,
+   "cash_left": 1.7,
    "boost": "Kimi Antonelli",
    "gain_by_model": {
-    "form": -2.0,
-    "season_mean": 0.1,
-    "last5": -3.4,
-    "blend": -1.0
+    "form": -0.5,
+    "season_mean": 2.1,
+    "last5": -7.7,
+    "blend": 0.8
    },
-   "ep_mean_gain": -1.57,
-   "ep_min_gain": -3.4,
+   "ep_mean_gain": -1.3,
+   "ep_min_gain": -7.7,
    "growth_gain": 0.0,
-   "mean_gain": -1.57,
-   "min_gain": -3.4
+   "mean_gain": -1.3,
+   "min_gain": -7.7
   },
   {
    "transfers": 2,
@@ -319,64 +194,16 @@
    "cash_left": 2.1,
    "boost": "Kimi Antonelli",
    "gain_by_model": {
-    "form": -1.0,
-    "season_mean": 3.6,
-    "last5": -10.9,
-    "blend": 1.3
+    "form": -0.8,
+    "season_mean": 3.9,
+    "last5": -10.6,
+    "blend": 1.6
    },
-   "ep_mean_gain": -1.78,
-   "ep_min_gain": -10.9,
+   "ep_mean_gain": -1.48,
+   "ep_min_gain": -10.6,
    "growth_gain": 0.0,
-   "mean_gain": -1.78,
-   "min_gain": -10.9
-  },
-  {
-   "transfers": 1,
-   "out": [
-    "Gabriel Bortoleto"
-   ],
-   "in": [
-    "Franco Colapinto"
-   ],
-   "cost": 133.9,
-   "cash_left": 0.5,
-   "boost": "Kimi Antonelli",
-   "gain_by_model": {
-    "form": -1.8,
-    "season_mean": 0.8,
-    "last5": -7.0,
-    "blend": -0.5
-   },
-   "ep_mean_gain": -2.13,
-   "ep_min_gain": -7.0,
-   "growth_gain": 0.0,
-   "mean_gain": -2.13,
-   "min_gain": -7.0
-  },
-  {
-   "transfers": 2,
-   "out": [
-    "Fernando Alonso",
-    "Gabriel Bortoleto"
-   ],
-   "in": [
-    "Nico Hulkenberg",
-    "Oliver Bearman"
-   ],
-   "cost": 134.3,
-   "cash_left": 0.1,
-   "boost": "Kimi Antonelli",
-   "gain_by_model": {
-    "form": -0.9,
-    "season_mean": -1.7,
-    "last5": -5.3,
-    "blend": -1.3
-   },
-   "ep_mean_gain": -2.31,
-   "ep_min_gain": -5.3,
-   "growth_gain": 0.0,
-   "mean_gain": -2.31,
-   "min_gain": -5.3
+   "mean_gain": -1.48,
+   "min_gain": -10.6
   },
   {
    "transfers": 2,
@@ -392,16 +219,64 @@
    "cash_left": 3.1,
    "boost": "Kimi Antonelli",
    "gain_by_model": {
-    "form": -0.2,
-    "season_mean": 0.1,
-    "last5": -9.5,
-    "blend": -0.0
+    "form": 0.6,
+    "season_mean": 0.9,
+    "last5": -8.7,
+    "blend": 0.8
    },
-   "ep_mean_gain": -2.41,
-   "ep_min_gain": -9.5,
+   "ep_mean_gain": -1.61,
+   "ep_min_gain": -8.7,
    "growth_gain": 0.0,
-   "mean_gain": -2.41,
-   "min_gain": -9.5
+   "mean_gain": -1.61,
+   "min_gain": -8.7
+  },
+  {
+   "transfers": 2,
+   "out": [
+    "Fernando Alonso",
+    "Gabriel Bortoleto"
+   ],
+   "in": [
+    "Nico Hulkenberg",
+    "Oliver Bearman"
+   ],
+   "cost": 134.3,
+   "cash_left": 0.1,
+   "boost": "Kimi Antonelli",
+   "gain_by_model": {
+    "form": -0.5,
+    "season_mean": -1.3,
+    "last5": -4.9,
+    "blend": -0.9
+   },
+   "ep_mean_gain": -1.91,
+   "ep_min_gain": -4.9,
+   "growth_gain": 0.0,
+   "mean_gain": -1.91,
+   "min_gain": -4.9
+  },
+  {
+   "transfers": 1,
+   "out": [
+    "Fernando Alonso"
+   ],
+   "in": [
+    "Alexander Albon"
+   ],
+   "cost": 132.9,
+   "cash_left": 1.5,
+   "boost": "Kimi Antonelli",
+   "gain_by_model": {
+    "form": -3.0,
+    "season_mean": -3.1,
+    "last5": 1.5,
+    "blend": -3.1
+   },
+   "ep_mean_gain": -1.92,
+   "ep_min_gain": -3.12,
+   "growth_gain": 0.0,
+   "mean_gain": -1.92,
+   "min_gain": -3.12
   },
   {
    "transfers": 2,
@@ -429,54 +304,50 @@
    "min_gain": -18.4
   },
   {
-   "transfers": 2,
+   "transfers": 1,
    "out": [
-    "Oscar Piastri",
-    "Red Bull Racing"
+    "Gabriel Bortoleto"
    ],
    "in": [
-    "Lando Norris",
-    "Ferrari"
+    "Carlos Sainz"
    ],
-   "cost": 132.5,
-   "cash_left": 1.9,
+   "cost": 134.3,
+   "cash_left": 0.1,
    "boost": "Kimi Antonelli",
    "gain_by_model": {
-    "form": -5.9,
-    "season_mean": 5.3,
-    "last5": -9.1,
-    "blend": -0.3
+    "form": -2.0,
+    "season_mean": -1.4,
+    "last5": -4.6,
+    "blend": -1.7
    },
-   "ep_mean_gain": -2.48,
-   "ep_min_gain": -9.1,
+   "ep_mean_gain": -2.44,
+   "ep_min_gain": -4.6,
    "growth_gain": 0.0,
-   "mean_gain": -2.48,
-   "min_gain": -9.1
+   "mean_gain": -2.44,
+   "min_gain": -4.6
   },
   {
-   "transfers": 2,
+   "transfers": 1,
    "out": [
-    "Oscar Piastri",
     "Sergio Perez"
    ],
    "in": [
-    "Isack Hadjar",
-    "Carlos Sainz"
+    "Alexander Albon"
    ],
-   "cost": 132.7,
-   "cash_left": 1.7,
+   "cost": 133.5,
+   "cash_left": 0.9,
    "boost": "Kimi Antonelli",
    "gain_by_model": {
-    "form": -1.6,
-    "season_mean": 0.9,
-    "last5": -8.9,
-    "blend": -0.4
+    "form": -2.2,
+    "season_mean": -1.9,
+    "last5": -3.6,
+    "blend": -2.1
    },
-   "ep_mean_gain": -2.49,
-   "ep_min_gain": -8.9,
+   "ep_mean_gain": -2.45,
+   "ep_min_gain": -3.6,
    "growth_gain": 0.0,
-   "mean_gain": -2.49,
-   "min_gain": -8.9
+   "mean_gain": -2.45,
+   "min_gain": -3.6
   },
   {
    "transfers": 2,
@@ -529,25 +400,25 @@
   {
    "transfers": 1,
    "out": [
-    "Fernando Alonso"
+    "Gabriel Bortoleto"
    ],
    "in": [
-    "Alexander Albon"
+    "Franco Colapinto"
    ],
-   "cost": 132.9,
-   "cash_left": 1.5,
+   "cost": 133.9,
+   "cash_left": 0.5,
    "boost": "Kimi Antonelli",
    "gain_by_model": {
-    "form": -3.8,
-    "season_mean": -3.9,
-    "last5": 0.7,
-    "blend": -3.9
+    "form": -2.3,
+    "season_mean": 0.3,
+    "last5": -7.5,
+    "blend": -1.0
    },
-   "ep_mean_gain": -2.72,
-   "ep_min_gain": -3.92,
+   "ep_mean_gain": -2.63,
+   "ep_min_gain": -7.5,
    "growth_gain": 0.0,
-   "mean_gain": -2.72,
-   "min_gain": -3.92
+   "mean_gain": -2.63,
+   "min_gain": -7.5
   },
   {
    "transfers": 1,
@@ -573,27 +444,29 @@
    "min_gain": -5.6
   },
   {
-   "transfers": 1,
+   "transfers": 2,
    "out": [
+    "Kimi Antonelli",
     "Gabriel Bortoleto"
    ],
    "in": [
-    "Carlos Sainz"
+    "Max Verstappen",
+    "Oliver Bearman"
    ],
-   "cost": 134.3,
-   "cash_left": 0.1,
-   "boost": "Kimi Antonelli",
+   "cost": 132.4,
+   "cash_left": 2.0,
+   "boost": "Max Verstappen",
    "gain_by_model": {
-    "form": -2.4,
-    "season_mean": -1.8,
-    "last5": -5.0,
-    "blend": -2.1
+    "form": -0.5,
+    "season_mean": -13.8,
+    "last5": 8.0,
+    "blend": -7.2
    },
-   "ep_mean_gain": -2.84,
-   "ep_min_gain": -5.0,
+   "ep_mean_gain": -3.37,
+   "ep_min_gain": -13.77,
    "growth_gain": 0.0,
-   "mean_gain": -2.84,
-   "min_gain": -5.0
+   "mean_gain": -3.37,
+   "min_gain": -13.77
   },
   {
    "transfers": 2,
@@ -609,64 +482,41 @@
    "cash_left": 0.0,
    "boost": "Max Verstappen",
    "gain_by_model": {
-    "form": -1.5,
-    "season_mean": -17.4,
-    "last5": 15.7,
-    "blend": -9.5
+    "form": -1.9,
+    "season_mean": -17.8,
+    "last5": 15.3,
+    "blend": -9.9
    },
-   "ep_mean_gain": -3.17,
-   "ep_min_gain": -17.43,
+   "ep_mean_gain": -3.57,
+   "ep_min_gain": -17.83,
    "growth_gain": 0.0,
-   "mean_gain": -3.17,
-   "min_gain": -17.43
-  },
-  {
-   "transfers": 1,
-   "out": [
-    "Sergio Perez"
-   ],
-   "in": [
-    "Alexander Albon"
-   ],
-   "cost": 133.5,
-   "cash_left": 0.9,
-   "boost": "Kimi Antonelli",
-   "gain_by_model": {
-    "form": -3.4,
-    "season_mean": -3.1,
-    "last5": -4.8,
-    "blend": -3.3
-   },
-   "ep_mean_gain": -3.65,
-   "ep_min_gain": -4.8,
-   "growth_gain": 0.0,
-   "mean_gain": -3.65,
-   "min_gain": -4.8
+   "mean_gain": -3.57,
+   "min_gain": -17.83
   },
   {
    "transfers": 2,
    "out": [
-    "Oscar Piastri",
-    "Fernando Alonso"
+    "Fernando Alonso",
+    "Red Bull Racing"
    ],
    "in": [
-    "Liam Lawson",
-    "Pierre Gasly"
+    "Carlos Sainz",
+    "Ferrari"
    ],
-   "cost": 128.3,
-   "cash_left": 6.1,
+   "cost": 134.0,
+   "cash_left": 0.4,
    "boost": "Kimi Antonelli",
    "gain_by_model": {
-    "form": -6.2,
-    "season_mean": -1.9,
-    "last5": -7.3,
-    "blend": -4.0
+    "form": -8.4,
+    "season_mean": 0.8,
+    "last5": -5.9,
+    "blend": -3.8
    },
-   "ep_mean_gain": -4.85,
-   "ep_min_gain": -7.3,
+   "ep_mean_gain": -4.3,
+   "ep_min_gain": -8.37,
    "growth_gain": 0.0,
-   "mean_gain": -4.85,
-   "min_gain": -7.3
+   "mean_gain": -4.3,
+   "min_gain": -8.37
   },
   {
    "transfers": 2,
@@ -675,23 +525,23 @@
     "Gabriel Bortoleto"
    ],
    "in": [
-    "Franco Colapinto",
+    "Carlos Sainz",
     "Alexander Albon"
    ],
-   "cost": 133.5,
-   "cash_left": 0.9,
+   "cost": 133.9,
+   "cash_left": 0.5,
    "boost": "Kimi Antonelli",
    "gain_by_model": {
-    "form": -5.6,
-    "season_mean": -3.1,
-    "last5": -6.3,
-    "blend": -4.4
+    "form": -5.1,
+    "season_mean": -4.5,
+    "last5": -3.1,
+    "blend": -4.8
    },
-   "ep_mean_gain": -4.86,
-   "ep_min_gain": -6.3,
+   "ep_mean_gain": -4.37,
+   "ep_min_gain": -5.05,
    "growth_gain": 0.0,
-   "mean_gain": -4.86,
-   "min_gain": -6.3
+   "mean_gain": -4.37,
+   "min_gain": -5.05
   },
   {
    "transfers": 2,
@@ -707,16 +557,166 @@
    "cash_left": 1.6,
    "boost": "Kimi Antonelli",
    "gain_by_model": {
-    "form": -7.7,
-    "season_mean": -6.0,
-    "last5": -0.6,
-    "blend": -6.8
+    "form": -6.9,
+    "season_mean": -5.2,
+    "last5": 0.2,
+    "blend": -6.0
    },
-   "ep_mean_gain": -5.28,
-   "ep_min_gain": -7.69,
+   "ep_mean_gain": -4.48,
+   "ep_min_gain": -6.89,
    "growth_gain": 0.0,
-   "mean_gain": -5.28,
-   "min_gain": -7.69
+   "mean_gain": -4.48,
+   "min_gain": -6.89
+  },
+  {
+   "transfers": 2,
+   "out": [
+    "Fernando Alonso",
+    "Red Bull Racing"
+   ],
+   "in": [
+    "Franco Colapinto",
+    "Ferrari"
+   ],
+   "cost": 133.6,
+   "cash_left": 0.8,
+   "boost": "Kimi Antonelli",
+   "gain_by_model": {
+    "form": -8.7,
+    "season_mean": 2.6,
+    "last5": -8.8,
+    "blend": -3.0
+   },
+   "ep_mean_gain": -4.49,
+   "ep_min_gain": -8.8,
+   "growth_gain": 0.0,
+   "mean_gain": -4.49,
+   "min_gain": -8.8
+  },
+  {
+   "transfers": 2,
+   "out": [
+    "Fernando Alonso",
+    "Gabriel Bortoleto"
+   ],
+   "in": [
+    "Franco Colapinto",
+    "Alexander Albon"
+   ],
+   "cost": 133.5,
+   "cash_left": 0.9,
+   "boost": "Kimi Antonelli",
+   "gain_by_model": {
+    "form": -5.3,
+    "season_mean": -2.8,
+    "last5": -6.0,
+    "blend": -4.1
+   },
+   "ep_mean_gain": -4.56,
+   "ep_min_gain": -6.0,
+   "growth_gain": 0.0,
+   "mean_gain": -4.56,
+   "min_gain": -6.0
+  },
+  {
+   "transfers": 2,
+   "out": [
+    "Fernando Alonso",
+    "Red Bull Racing"
+   ],
+   "in": [
+    "Nico Hulkenberg",
+    "Ferrari"
+   ],
+   "cost": 132.6,
+   "cash_left": 1.8,
+   "boost": "Kimi Antonelli",
+   "gain_by_model": {
+    "form": -7.3,
+    "season_mean": -0.4,
+    "last5": -6.9,
+    "blend": -3.8
+   },
+   "ep_mean_gain": -4.61,
+   "ep_min_gain": -7.29,
+   "growth_gain": 0.0,
+   "mean_gain": -4.61,
+   "min_gain": -7.29
+  },
+  {
+   "transfers": 2,
+   "out": [
+    "Fernando Alonso",
+    "Gabriel Bortoleto"
+   ],
+   "in": [
+    "Nico Hulkenberg",
+    "Alexander Albon"
+   ],
+   "cost": 132.5,
+   "cash_left": 1.9,
+   "boost": "Kimi Antonelli",
+   "gain_by_model": {
+    "form": -4.0,
+    "season_mean": -5.8,
+    "last5": -4.1,
+    "blend": -4.9
+   },
+   "ep_mean_gain": -4.68,
+   "ep_min_gain": -5.77,
+   "growth_gain": 0.0,
+   "mean_gain": -4.68,
+   "min_gain": -5.77
+  },
+  {
+   "transfers": 2,
+   "out": [
+    "Gabriel Bortoleto",
+    "Red Bull Racing"
+   ],
+   "in": [
+    "Carlos Sainz",
+    "McLaren"
+   ],
+   "cost": 134.2,
+   "cash_left": 0.2,
+   "boost": "Kimi Antonelli",
+   "gain_by_model": {
+    "form": -5.9,
+    "season_mean": -3.5,
+    "last5": -5.9,
+    "blend": -4.7
+   },
+   "ep_mean_gain": -5.0,
+   "ep_min_gain": -5.92,
+   "growth_gain": 0.0,
+   "mean_gain": -5.0,
+   "min_gain": -5.92
+  },
+  {
+   "transfers": 2,
+   "out": [
+    "Sergio Perez",
+    "Red Bull Racing"
+   ],
+   "in": [
+    "Alexander Albon",
+    "McLaren"
+   ],
+   "cost": 133.4,
+   "cash_left": 1.0,
+   "boost": "Kimi Antonelli",
+   "gain_by_model": {
+    "form": -6.1,
+    "season_mean": -4.0,
+    "last5": -4.9,
+    "blend": -5.0
+   },
+   "ep_mean_gain": -5.0,
+   "ep_min_gain": -6.1,
+   "growth_gain": 0.0,
+   "mean_gain": -5.0,
+   "min_gain": -6.1
   },
   {
    "transfers": 2,
@@ -744,131 +744,50 @@
    "min_gain": -6.9
   },
   {
-   "transfers": 2,
+   "transfers": 1,
    "out": [
-    "Gabriel Bortoleto",
-    "Red Bull Racing"
+    "Sergio Perez"
    ],
    "in": [
-    "Carlos Sainz",
-    "McLaren"
+    "Lance Stroll"
    ],
-   "cost": 134.2,
-   "cash_left": 0.2,
+   "cost": 133.3,
+   "cash_left": 1.1,
    "boost": "Kimi Antonelli",
    "gain_by_model": {
-    "form": -6.3,
-    "season_mean": -3.9,
-    "last5": -6.3,
-    "blend": -5.1
-   },
-   "ep_mean_gain": -5.4,
-   "ep_min_gain": -6.32,
-   "growth_gain": 0.0,
-   "mean_gain": -5.4,
-   "min_gain": -6.32
-  },
-  {
-   "transfers": 2,
-   "out": [
-    "Fernando Alonso",
-    "Gabriel Bortoleto"
-   ],
-   "in": [
-    "Nico Hulkenberg",
-    "Alexander Albon"
-   ],
-   "cost": 132.5,
-   "cash_left": 1.9,
-   "boost": "Kimi Antonelli",
-   "gain_by_model": {
-    "form": -4.8,
-    "season_mean": -6.6,
-    "last5": -4.9,
-    "blend": -5.7
-   },
-   "ep_mean_gain": -5.48,
-   "ep_min_gain": -6.57,
-   "growth_gain": 0.0,
-   "mean_gain": -5.48,
-   "min_gain": -6.57
-  },
-  {
-   "transfers": 2,
-   "out": [
-    "Fernando Alonso",
-    "Gabriel Bortoleto"
-   ],
-   "in": [
-    "Carlos Sainz",
-    "Alexander Albon"
-   ],
-   "cost": 133.9,
-   "cash_left": 0.5,
-   "boost": "Kimi Antonelli",
-   "gain_by_model": {
-    "form": -6.2,
-    "season_mean": -5.7,
-    "last5": -4.3,
-    "blend": -6.0
-   },
-   "ep_mean_gain": -5.57,
-   "ep_min_gain": -6.25,
-   "growth_gain": 0.0,
-   "mean_gain": -5.57,
-   "min_gain": -6.25
-  },
-  {
-   "transfers": 3,
-   "out": [
-    "Oscar Piastri",
-    "Gabriel Bortoleto",
-    "Red Bull Racing"
-   ],
-   "in": [
-    "Max Verstappen",
-    "Oliver Bearman",
-    "Ferrari"
-   ],
-   "cost": 133.0,
-   "cash_left": 1.4,
-   "boost": "Max Verstappen",
-   "gain_by_model": {
-    "form": -6.9,
-    "season_mean": -5.1,
-    "last5": -6.2,
-    "blend": -6.0
-   },
-   "ep_mean_gain": -6.05,
-   "ep_min_gain": -6.95,
-   "growth_gain": 0.0,
-   "mean_gain": -6.05,
-   "min_gain": -6.95
-  },
-  {
-   "transfers": 2,
-   "out": [
-    "Sergio Perez",
-    "Red Bull Racing"
-   ],
-   "in": [
-    "Alexander Albon",
-    "McLaren"
-   ],
-   "cost": 133.4,
-   "cash_left": 1.0,
-   "boost": "Kimi Antonelli",
-   "gain_by_model": {
-    "form": -7.3,
-    "season_mean": -5.2,
+    "form": -6.4,
+    "season_mean": -7.5,
     "last5": -6.1,
-    "blend": -6.2
+    "blend": -6.9
    },
-   "ep_mean_gain": -6.2,
-   "ep_min_gain": -7.3,
+   "ep_mean_gain": -6.73,
+   "ep_min_gain": -7.51,
    "growth_gain": 0.0,
-   "mean_gain": -6.2,
-   "min_gain": -7.3
+   "mean_gain": -6.73,
+   "min_gain": -7.51
+  },
+  {
+   "transfers": 1,
+   "out": [
+    "Fernando Alonso"
+   ],
+   "in": [
+    "Valtteri Bottas"
+   ],
+   "cost": 132.7,
+   "cash_left": 1.7,
+   "boost": "Kimi Antonelli",
+   "gain_by_model": {
+    "form": -7.5,
+    "season_mean": -8.2,
+    "last5": -5.9,
+    "blend": -7.8
+   },
+   "ep_mean_gain": -7.34,
+   "ep_min_gain": -8.15,
+   "growth_gain": 0.0,
+   "mean_gain": -7.34,
+   "min_gain": -8.15
   }
  ],
  "warnings": [],
@@ -897,163 +816,175 @@
   {
    "name": "Red Bull Racing",
    "delta": 1.0,
-   "reason": "practice pace: season-form rank 2, practice rank 1.5 (shift +0.5, 2 sessions)",
+   "reason": "practice pace: season-form rank 2, practice rank 1.5 (shift +0.5, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Mercedes",
    "delta": -2.9,
-   "reason": "practice pace: season-form rank 1, practice rank 2.5 (shift -1.5, 2 sessions)",
+   "reason": "practice pace: season-form rank 1, practice rank 2.5 (shift -1.5, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Kimi Antonelli",
    "delta": -1.2,
-   "reason": "practice pace: season-form rank 1, practice rank 2.5 (shift -1.5, 2 sessions)",
+   "reason": "practice pace: season-form rank 1, practice rank 2.5 (shift -1.5, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "George Russell",
    "delta": -1.2,
-   "reason": "practice pace: season-form rank 1, practice rank 2.5 (shift -1.5, 2 sessions)",
+   "reason": "practice pace: season-form rank 1, practice rank 2.5 (shift -1.5, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "McLaren",
    "delta": 3.9,
-   "reason": "practice pace: season-form rank 4, practice rank 2.0 (shift +2.0, 2 sessions)",
+   "reason": "practice pace: season-form rank 4, practice rank 2.0 (shift +2.0, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Lando Norris",
    "delta": 1.5,
-   "reason": "practice pace: season-form rank 4, practice rank 2.0 (shift +2.0, 2 sessions)",
+   "reason": "practice pace: season-form rank 4, practice rank 2.0 (shift +2.0, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Oscar Piastri",
    "delta": 1.5,
-   "reason": "practice pace: season-form rank 4, practice rank 2.0 (shift +2.0, 2 sessions)",
-   "source": "practice"
-  },
-  {
-   "name": "Ferrari",
-   "delta": -1.9,
-   "reason": "practice pace: season-form rank 3, practice rank 4.0 (shift -1.0, 2 sessions)",
-   "source": "practice"
-  },
-  {
-   "name": "Lewis Hamilton",
-   "delta": -0.8,
-   "reason": "practice pace: season-form rank 3, practice rank 4.0 (shift -1.0, 2 sessions)",
-   "source": "practice"
-  },
-  {
-   "name": "Charles Leclerc",
-   "delta": -0.8,
-   "reason": "practice pace: season-form rank 3, practice rank 4.0 (shift -1.0, 2 sessions)",
-   "source": "practice"
-  },
-  {
-   "name": "Audi",
-   "delta": 1.0,
-   "reason": "practice pace: season-form rank 6, practice rank 5.5 (shift +0.5, 2 sessions)",
+   "reason": "practice pace: season-form rank 4, practice rank 2.0 (shift +2.0, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Alpine",
-   "delta": 2.9,
-   "reason": "practice pace: season-form rank 7, practice rank 5.5 (shift +1.5, 2 sessions)",
+   "delta": 3.9,
+   "reason": "practice pace: season-form rank 7, practice rank 5.0 (shift +2.0, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Pierre Gasly",
-   "delta": 1.2,
-   "reason": "practice pace: season-form rank 7, practice rank 5.5 (shift +1.5, 2 sessions)",
+   "delta": 1.5,
+   "reason": "practice pace: season-form rank 7, practice rank 5.0 (shift +2.0, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Franco Colapinto",
-   "delta": 1.2,
-   "reason": "practice pace: season-form rank 7, practice rank 5.5 (shift +1.5, 2 sessions)",
-   "source": "practice"
-  },
-  {
-   "name": "Racing Bulls",
-   "delta": -3.9,
-   "reason": "practice pace: season-form rank 5, practice rank 7.0 (shift -2.0, 2 sessions)",
-   "source": "practice"
-  },
-  {
-   "name": "Liam Lawson",
-   "delta": -1.5,
-   "reason": "practice pace: season-form rank 5, practice rank 7.0 (shift -2.0, 2 sessions)",
-   "source": "practice"
-  },
-  {
-   "name": "Arvid Lindblad",
-   "delta": -1.5,
-   "reason": "practice pace: season-form rank 5, practice rank 7.0 (shift -2.0, 2 sessions)",
-   "source": "practice"
-  },
-  {
-   "name": "Aston Martin",
-   "delta": 3.9,
-   "reason": "practice pace: season-form rank 11, practice rank 9.0 (shift +2.0, 2 sessions)",
-   "source": "practice"
-  },
-  {
-   "name": "Fernando Alonso",
    "delta": 1.5,
-   "reason": "practice pace: season-form rank 11, practice rank 9.0 (shift +2.0, 2 sessions)",
+   "reason": "practice pace: season-form rank 7, practice rank 5.0 (shift +2.0, 3 sessions)",
    "source": "practice"
   },
   {
-   "name": "Lance Stroll",
-   "delta": 1.5,
-   "reason": "practice pace: season-form rank 11, practice rank 9.0 (shift +2.0, 2 sessions)",
+   "name": "Audi",
+   "delta": 1.9,
+   "reason": "practice pace: season-form rank 6, practice rank 5.0 (shift +1.0, 3 sessions)",
    "source": "practice"
   },
   {
-   "name": "Haas F1 Team",
-   "delta": 1.0,
-   "reason": "practice pace: season-form rank 9, practice rank 8.5 (shift +0.5, 2 sessions)",
+   "name": "Gabriel Bortoleto",
+   "delta": 0.8,
+   "reason": "practice pace: season-form rank 6, practice rank 5.0 (shift +1.0, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Nico Hulkenberg",
+   "delta": 0.8,
+   "reason": "practice pace: season-form rank 6, practice rank 5.0 (shift +1.0, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Williams",
-   "delta": -2.9,
-   "reason": "practice pace: season-form rank 8, practice rank 9.5 (shift -1.5, 2 sessions)",
+   "delta": 1.0,
+   "reason": "practice pace: season-form rank 8, practice rank 7.5 (shift +0.5, 3 sessions)",
    "source": "practice"
   },
   {
-   "name": "Carlos Sainz",
-   "delta": -1.2,
-   "reason": "practice pace: season-form rank 8, practice rank 9.5 (shift -1.5, 2 sessions)",
+   "name": "Aston Martin",
+   "delta": 4.8,
+   "reason": "practice pace: season-form rank 11, practice rank 8.5 (shift +2.5, 3 sessions)",
    "source": "practice"
   },
   {
-   "name": "Alexander Albon",
-   "delta": -1.2,
-   "reason": "practice pace: season-form rank 8, practice rank 9.5 (shift -1.5, 2 sessions)",
+   "name": "Fernando Alonso",
+   "delta": 1.9,
+   "reason": "practice pace: season-form rank 11, practice rank 8.5 (shift +2.5, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Lance Stroll",
+   "delta": 1.9,
+   "reason": "practice pace: season-form rank 11, practice rank 8.5 (shift +2.5, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Haas F1 Team",
+   "delta": 1.9,
+   "reason": "practice pace: season-form rank 9, practice rank 8.0 (shift +1.0, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Rafael Câmara",
+   "delta": 0.8,
+   "reason": "practice pace: season-form rank 9, practice rank 8.0 (shift +1.0, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Oliver Bearman",
+   "delta": 0.8,
+   "reason": "practice pace: season-form rank 9, practice rank 8.0 (shift +1.0, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Ferrari",
+   "delta": -6.8,
+   "reason": "practice pace: season-form rank 3, practice rank 6.5 (shift -3.5, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Lewis Hamilton",
+   "delta": -2.7,
+   "reason": "practice pace: season-form rank 3, practice rank 6.5 (shift -3.5, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Charles Leclerc",
+   "delta": -2.7,
+   "reason": "practice pace: season-form rank 3, practice rank 6.5 (shift -3.5, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Racing Bulls",
+   "delta": -6.8,
+   "reason": "practice pace: season-form rank 5, practice rank 8.5 (shift -3.5, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Liam Lawson",
+   "delta": -2.7,
+   "reason": "practice pace: season-form rank 5, practice rank 8.5 (shift -3.5, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Arvid Lindblad",
+   "delta": -2.7,
+   "reason": "practice pace: season-form rank 5, practice rank 8.5 (shift -3.5, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Cadillac",
    "delta": -1.9,
-   "reason": "practice pace: season-form rank 10, practice rank 11.0 (shift -1.0, 2 sessions)",
+   "reason": "practice pace: season-form rank 10, practice rank 11.0 (shift -1.0, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Sergio Perez",
    "delta": -0.8,
-   "reason": "practice pace: season-form rank 10, practice rank 11.0 (shift -1.0, 2 sessions)",
+   "reason": "practice pace: season-form rank 10, practice rank 11.0 (shift -1.0, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Valtteri Bottas",
    "delta": -0.8,
-   "reason": "practice pace: season-form rank 10, practice rank 11.0 (shift -1.0, 2 sessions)",
+   "reason": "practice pace: season-form rank 10, practice rank 11.0 (shift -1.0, 3 sessions)",
    "source": "practice"
   }
  ]

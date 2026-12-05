@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T15:30:23Z",
+ "generated_at": "2026-12-05T12:17:17Z",
  "models": [
   "form",
   "season_mean",
@@ -143,12 +143,12 @@
    "price": 29.7,
    "races": 22,
    "ep": {
-    "form": 56.31,
-    "season_mean": 57.28,
-    "last5": 60.3,
-    "blend": 56.8
+    "form": 51.41,
+    "season_mean": 52.38,
+    "last5": 55.4,
+    "blend": 51.9
    },
-   "adjustment": -1.9,
+   "adjustment": -6.8,
    "source": "season",
    "team": "Ferrari",
    "price_next": {
@@ -181,60 +181,17 @@
    }
   },
   {
-   "name": "Racing Bulls",
-   "type": "constructor",
-   "price": 19.2,
-   "races": 22,
-   "ep": {
-    "form": 25.2,
-    "season_mean": 24.92,
-    "last5": 25.3,
-    "blend": 25.06
-   },
-   "adjustment": -3.9,
-   "source": "season",
-   "team": "Racing Bulls",
-   "price_next": {
-    "expected_change": 0.19,
-    "p_up": 0.93
-   },
-   "actual": {
-    "1": 35.0,
-    "2": 50.0,
-    "3": 18.0,
-    "4": 2.0,
-    "5": 22.0,
-    "6": 42.0,
-    "7": 26.0,
-    "8": 38.0,
-    "9": 55.0,
-    "10": 15.0,
-    "11": 47.0,
-    "12": 22.0,
-    "13": 33.0,
-    "14": 13.0,
-    "15": 23.0,
-    "16": 53.0,
-    "17": 34.0,
-    "18": 31.0,
-    "19": 23.0,
-    "20": 44.0,
-    "21": 19.0,
-    "22": 29.0
-   }
-  },
-  {
    "name": "Audi",
    "type": "constructor",
    "price": 13.4,
    "races": 22,
    "ep": {
-    "form": 24.45,
-    "season_mean": 19.77,
-    "last5": 29.8,
-    "blend": 22.11
+    "form": 25.35,
+    "season_mean": 20.67,
+    "last5": 30.7,
+    "blend": 23.01
    },
-   "adjustment": 1.0,
+   "adjustment": 1.9,
    "source": "season",
    "team": "Audi",
    "price_next": {
@@ -272,12 +229,12 @@
    "price": 18.8,
    "races": 22,
    "ep": {
-    "form": 20.23,
-    "season_mean": 22.67,
-    "last5": 19.3,
-    "blend": 21.45
+    "form": 21.23,
+    "season_mean": 23.67,
+    "last5": 20.3,
+    "blend": 22.45
    },
-   "adjustment": 2.9,
+   "adjustment": 3.9,
    "source": "season",
    "team": "Alpine",
    "price_next": {
@@ -310,22 +267,65 @@
    }
   },
   {
+   "name": "Racing Bulls",
+   "type": "constructor",
+   "price": 19.2,
+   "races": 22,
+   "ep": {
+    "form": 22.3,
+    "season_mean": 22.02,
+    "last5": 22.4,
+    "blend": 22.16
+   },
+   "adjustment": -6.8,
+   "source": "season",
+   "team": "Racing Bulls",
+   "price_next": {
+    "expected_change": 0.18,
+    "p_up": 0.93
+   },
+   "actual": {
+    "1": 35.0,
+    "2": 50.0,
+    "3": 18.0,
+    "4": 2.0,
+    "5": 22.0,
+    "6": 42.0,
+    "7": 26.0,
+    "8": 38.0,
+    "9": 55.0,
+    "10": 15.0,
+    "11": 47.0,
+    "12": 22.0,
+    "13": 33.0,
+    "14": 13.0,
+    "15": 23.0,
+    "16": 53.0,
+    "17": 34.0,
+    "18": 31.0,
+    "19": 23.0,
+    "20": 44.0,
+    "21": 19.0,
+    "22": 29.0
+   }
+  },
+  {
    "name": "Haas F1 Team",
    "type": "constructor",
    "price": 11.8,
    "races": 22,
    "ep": {
-    "form": 10.81,
-    "season_mean": 12.73,
-    "last5": 7.0,
-    "blend": 11.77
+    "form": 11.71,
+    "season_mean": 13.63,
+    "last5": 7.9,
+    "blend": 12.67
    },
-   "adjustment": 1.0,
+   "adjustment": 1.9,
    "source": "season",
    "team": "Haas F1 Team",
    "price_next": {
-    "expected_change": 0.44,
-    "p_up": 0.87
+    "expected_change": 0.47,
+    "p_up": 0.93
    },
    "actual": {
     "1": 34.0,
@@ -358,17 +358,17 @@
    "price": 13.2,
    "races": 22,
    "ep": {
-    "form": 7.49,
-    "season_mean": 6.51,
-    "last5": 11.5,
-    "blend": 7.0
+    "form": 11.39,
+    "season_mean": 10.41,
+    "last5": 15.4,
+    "blend": 10.9
    },
-   "adjustment": -2.9,
+   "adjustment": 1.0,
    "source": "season",
    "team": "Williams",
    "price_next": {
-    "expected_change": -0.25,
-    "p_up": 0.2
+    "expected_change": -0.15,
+    "p_up": 0.4
    },
    "actual": {
     "1": 20.0,
@@ -401,12 +401,12 @@
    "price": 3.0,
    "races": 22,
    "ep": {
-    "form": -0.78,
-    "season_mean": -2.78,
-    "last5": -0.1,
-    "blend": -1.78
+    "form": 0.12,
+    "season_mean": -1.88,
+    "last5": 0.8,
+    "blend": -0.88
    },
-   "adjustment": 3.9,
+   "adjustment": 4.8,
    "source": "season",
    "team": "Aston Martin",
    "price_next": {
@@ -616,17 +616,17 @@
    "price": 25.5,
    "races": 22,
    "ep": {
-    "form": 22.97,
-    "season_mean": 24.02,
-    "last5": 26.2,
-    "blend": 23.5
+    "form": 21.07,
+    "season_mean": 22.12,
+    "last5": 24.3,
+    "blend": 21.6
    },
-   "adjustment": -0.8,
+   "adjustment": -2.7,
    "source": "season",
    "team": "Ferrari",
    "price_next": {
-    "expected_change": 0.05,
-    "p_up": 0.73
+    "expected_change": 0.01,
+    "p_up": 0.6
    },
    "actual": {
     "1": 25.0,
@@ -651,49 +651,6 @@
     "20": 26.0,
     "21": 33.0,
     "22": 15.0
-   }
-  },
-  {
-   "name": "Charles Leclerc",
-   "type": "driver",
-   "price": 24.8,
-   "races": 22,
-   "ep": {
-    "form": 22.34,
-    "season_mean": 21.7,
-    "last5": 24.4,
-    "blend": 22.02
-   },
-   "adjustment": -0.8,
-   "source": "season",
-   "team": "Ferrari",
-   "price_next": {
-    "expected_change": -0.15,
-    "p_up": 0.13
-   },
-   "actual": {
-    "1": 29.0,
-    "2": 51.0,
-    "3": 31.0,
-    "4": 27.0,
-    "5": 27.0,
-    "6": -13.0,
-    "7": 0.0,
-    "8": 9.0,
-    "9": 54.0,
-    "10": 39.0,
-    "11": 31.0,
-    "12": 39.0,
-    "13": -12.0,
-    "14": 19.0,
-    "15": 20.0,
-    "16": 33.0,
-    "17": 43.0,
-    "18": 53.0,
-    "19": 20.0,
-    "20": 26.0,
-    "21": 13.0,
-    "22": 14.0
    }
   },
   {
@@ -783,6 +740,49 @@
    }
   },
   {
+   "name": "Charles Leclerc",
+   "type": "driver",
+   "price": 24.8,
+   "races": 22,
+   "ep": {
+    "form": 20.44,
+    "season_mean": 19.8,
+    "last5": 22.5,
+    "blend": 20.12
+   },
+   "adjustment": -2.7,
+   "source": "season",
+   "team": "Ferrari",
+   "price_next": {
+    "expected_change": -0.15,
+    "p_up": 0.13
+   },
+   "actual": {
+    "1": 29.0,
+    "2": 51.0,
+    "3": 31.0,
+    "4": 27.0,
+    "5": 27.0,
+    "6": -13.0,
+    "7": 0.0,
+    "8": 9.0,
+    "9": 54.0,
+    "10": 39.0,
+    "11": 31.0,
+    "12": 39.0,
+    "13": -12.0,
+    "14": 19.0,
+    "15": 20.0,
+    "16": 33.0,
+    "17": 43.0,
+    "18": 53.0,
+    "19": 20.0,
+    "20": 26.0,
+    "21": 13.0,
+    "22": 14.0
+   }
+  },
+  {
    "name": "Isack Hadjar",
    "type": "driver",
    "price": 16.9,
@@ -823,57 +823,17 @@
    }
   },
   {
-   "name": "Liam Lawson",
-   "type": "driver",
-   "price": 12.1,
-   "races": 22,
-   "ep": {
-    "form": 10.0,
-    "season_mean": 9.32,
-    "last5": 10.3,
-    "blend": 9.66
-   },
-   "adjustment": -1.5,
-   "source": "season",
-   "team": "Racing Bulls",
-   "price_next": {
-    "expected_change": -0.3,
-    "p_up": 0.08
-   },
-   "actual": {
-    "1": 5.0,
-    "2": 35.0,
-    "3": 10.0,
-    "4": -12.0,
-    "5": 23.0,
-    "6": 16.0,
-    "7": 9.0,
-    "8": 7.0,
-    "9": 22.0,
-    "10": 3.0,
-    "11": 13.0,
-    "15": 3.0,
-    "16": 17.0,
-    "17": 18.0,
-    "18": 5.0,
-    "19": 27.0,
-    "20": 11.0,
-    "21": 10.0,
-    "22": 6.0
-   }
-  },
-  {
    "name": "Pierre Gasly",
    "type": "driver",
    "price": 9.6,
    "races": 21,
    "ep": {
-    "form": 8.0,
-    "season_mean": 8.58,
-    "last5": 8.4,
-    "blend": 8.29
+    "form": 8.3,
+    "season_mean": 8.88,
+    "last5": 8.7,
+    "blend": 8.59
    },
-   "adjustment": 1.2,
+   "adjustment": 1.5,
    "source": "season",
    "team": "Alpine",
    "price_next": {
@@ -905,22 +865,62 @@
    }
   },
   {
+   "name": "Liam Lawson",
+   "type": "driver",
+   "price": 12.1,
+   "races": 22,
+   "ep": {
+    "form": 8.8,
+    "season_mean": 8.12,
+    "last5": 9.1,
+    "blend": 8.46
+   },
+   "adjustment": -2.7,
+   "source": "season",
+   "team": "Racing Bulls",
+   "price_next": {
+    "expected_change": -0.33,
+    "p_up": 0.08
+   },
+   "actual": {
+    "1": 5.0,
+    "2": 35.0,
+    "3": 10.0,
+    "4": -12.0,
+    "5": 23.0,
+    "6": 16.0,
+    "7": 9.0,
+    "8": 7.0,
+    "9": 22.0,
+    "10": 3.0,
+    "11": 13.0,
+    "15": 3.0,
+    "16": 17.0,
+    "17": 18.0,
+    "18": 5.0,
+    "19": 27.0,
+    "20": 11.0,
+    "21": 10.0,
+    "22": 6.0
+   }
+  },
+  {
    "name": "Gabriel Bortoleto",
    "type": "driver",
    "price": 7.6,
    "races": 21,
    "ep": {
-    "form": 7.39,
-    "season_mean": 6.38,
-    "last5": 11.6,
-    "blend": 6.88
+    "form": 8.19,
+    "season_mean": 7.18,
+    "last5": 12.4,
+    "blend": 7.68
    },
-   "adjustment": 0.0,
+   "adjustment": 0.8,
    "source": "season",
    "team": "Audi",
    "price_next": {
-    "expected_change": 0.46,
-    "p_up": 0.86
+    "expected_change": 0.49,
+    "p_up": 0.93
    },
    "actual": {
     "1": 13.0,
@@ -952,12 +952,12 @@
    "price": 8.2,
    "races": 21,
    "ep": {
-    "form": 5.55,
-    "season_mean": 7.2,
-    "last5": 4.6,
-    "blend": 6.38
+    "form": 5.85,
+    "season_mean": 7.5,
+    "last5": 4.9,
+    "blend": 6.67
    },
-   "adjustment": 1.2,
+   "adjustment": 1.5,
    "source": "season",
    "team": "Alpine",
    "price_next": {
@@ -989,60 +989,17 @@
    }
   },
   {
-   "name": "Nico Hulkenberg",
-   "type": "driver",
-   "price": 7.2,
-   "races": 22,
-   "ep": {
-    "form": 6.43,
-    "season_mean": 3.73,
-    "last5": 6.0,
-    "blend": 5.08
-   },
-   "adjustment": 0.0,
-   "source": "season",
-   "team": "Audi",
-   "price_next": {
-    "expected_change": 0.17,
-    "p_up": 0.67
-   },
-   "actual": {
-    "1": -20.0,
-    "2": 7.0,
-    "3": 10.0,
-    "4": -29.0,
-    "5": 1.0,
-    "6": 3.0,
-    "7": -15.0,
-    "8": 5.0,
-    "9": -7.0,
-    "10": 4.0,
-    "11": 9.0,
-    "12": 5.0,
-    "13": 14.0,
-    "14": 2.0,
-    "15": 15.0,
-    "16": 19.0,
-    "17": 17.0,
-    "18": 7.0,
-    "19": 2.0,
-    "20": 4.0,
-    "21": 11.0,
-    "22": 6.0
-   }
-  },
-  {
    "name": "Carlos Sainz",
    "type": "driver",
    "price": 8.6,
    "races": 22,
    "ep": {
-    "form": 4.95,
-    "season_mean": 4.57,
-    "last5": 6.6,
-    "blend": 4.76
+    "form": 6.15,
+    "season_mean": 5.77,
+    "last5": 7.8,
+    "blend": 5.96
    },
-   "adjustment": -1.2,
+   "adjustment": 0.0,
    "source": "season",
    "team": "Williams",
    "price_next": {
@@ -1075,17 +1032,126 @@
    }
   },
   {
+   "name": "Nico Hulkenberg",
+   "type": "driver",
+   "price": 7.2,
+   "races": 22,
+   "ep": {
+    "form": 7.23,
+    "season_mean": 4.53,
+    "last5": 6.8,
+    "blend": 5.88
+   },
+   "adjustment": 0.8,
+   "source": "season",
+   "team": "Audi",
+   "price_next": {
+    "expected_change": 0.2,
+    "p_up": 0.73
+   },
+   "actual": {
+    "1": -20.0,
+    "2": 7.0,
+    "3": 10.0,
+    "4": -29.0,
+    "5": 1.0,
+    "6": 3.0,
+    "7": -15.0,
+    "8": 5.0,
+    "9": -7.0,
+    "10": 4.0,
+    "11": 9.0,
+    "12": 5.0,
+    "13": 14.0,
+    "14": 2.0,
+    "15": 15.0,
+    "16": 19.0,
+    "17": 17.0,
+    "18": 7.0,
+    "19": 2.0,
+    "20": 4.0,
+    "21": 11.0,
+    "22": 6.0
+   }
+  },
+  {
+   "name": "Oliver Bearman",
+   "type": "driver",
+   "price": 5.0,
+   "races": 21,
+   "ep": {
+    "form": 2.03,
+    "season_mean": 3.09,
+    "last5": -0.8,
+    "blend": 2.56
+   },
+   "adjustment": 0.8,
+   "source": "season",
+   "team": "Haas F1 Team",
+   "price_next": {
+    "expected_change": 0.46,
+    "p_up": 0.93
+   },
+   "actual": {
+    "1": 20.0,
+    "2": 34.0,
+    "3": -14.0,
+    "4": 6.0,
+    "5": 10.0,
+    "6": -19.0,
+    "7": 7.0,
+    "8": 1.0,
+    "9": 13.0,
+    "10": 8.0,
+    "11": 3.0,
+    "12": -13.0,
+    "13": 4.0,
+    "14": 3.0,
+    "15": 6.0,
+    "16": 7.0,
+    "17": 18.0,
+    "18": -13.0,
+    "19": -15.0,
+    "20": -3.0,
+    "21": 20.0
+   }
+  },
+  {
+   "name": "Rafael Câmara",
+   "type": "driver",
+   "price": 4.2,
+   "races": 3,
+   "ep": {
+    "form": 2.37,
+    "season_mean": 1.8,
+    "last5": 1.8,
+    "blend": 2.08
+   },
+   "adjustment": 0.8,
+   "source": "season",
+   "team": "Haas F1 Team",
+   "price_next": {
+    "expected_change": 0.2,
+    "p_up": 1.0
+   },
+   "actual": {
+    "20": -9.0,
+    "21": 6.0,
+    "22": 6.0
+   }
+  },
+  {
    "name": "Arvid Lindblad",
    "type": "driver",
    "price": 8.2,
    "races": 22,
    "ep": {
-    "form": 1.92,
-    "season_mean": 4.41,
-    "last5": -3.1,
-    "blend": 3.17
+    "form": 0.72,
+    "season_mean": 3.21,
+    "last5": -4.3,
+    "blend": 1.96
    },
-   "adjustment": -1.5,
+   "adjustment": -2.7,
    "source": "season",
    "team": "Racing Bulls",
    "price_next": {
@@ -1118,83 +1184,17 @@
    }
   },
   {
-   "name": "Oliver Bearman",
-   "type": "driver",
-   "price": 5.0,
-   "races": 21,
-   "ep": {
-    "form": 1.23,
-    "season_mean": 2.29,
-    "last5": -1.6,
-    "blend": 1.76
-   },
-   "adjustment": 0.0,
-   "source": "season",
-   "team": "Haas F1 Team",
-   "price_next": {
-    "expected_change": 0.4,
-    "p_up": 0.79
-   },
-   "actual": {
-    "1": 20.0,
-    "2": 34.0,
-    "3": -14.0,
-    "4": 6.0,
-    "5": 10.0,
-    "6": -19.0,
-    "7": 7.0,
-    "8": 1.0,
-    "9": 13.0,
-    "10": 8.0,
-    "11": 3.0,
-    "12": -13.0,
-    "13": 4.0,
-    "14": 3.0,
-    "15": 6.0,
-    "16": 7.0,
-    "17": 18.0,
-    "18": -13.0,
-    "19": -15.0,
-    "20": -3.0,
-    "21": 20.0
-   }
-  },
-  {
-   "name": "Rafael Câmara",
-   "type": "driver",
-   "price": 4.2,
-   "races": 3,
-   "ep": {
-    "form": 1.57,
-    "season_mean": 1.0,
-    "last5": 1.0,
-    "blend": 1.29
-   },
-   "adjustment": 0.0,
-   "source": "season",
-   "team": "Haas F1 Team",
-   "price_next": {
-    "expected_change": 0.2,
-    "p_up": 1.0
-   },
-   "actual": {
-    "20": -9.0,
-    "21": 6.0,
-    "22": 6.0
-   }
-  },
-  {
    "name": "Fernando Alonso",
    "type": "driver",
    "price": 3.6,
    "races": 22,
    "ep": {
-    "form": 1.18,
-    "season_mean": 1.36,
-    "last5": -1.9,
-    "blend": 1.27
+    "form": 1.58,
+    "season_mean": 1.76,
+    "last5": -1.5,
+    "blend": 1.67
    },
-   "adjustment": 1.5,
+   "adjustment": 1.9,
    "source": "season",
    "team": "Aston Martin",
    "price_next": {
@@ -1274,12 +1274,12 @@
    "price": 3.2,
    "races": 22,
    "ep": {
-    "form": -2.63,
-    "season_mean": -2.56,
-    "last5": -1.2,
-    "blend": -2.59
+    "form": -1.43,
+    "season_mean": -1.36,
+    "last5": 0.0,
+    "blend": -1.4
    },
-   "adjustment": -1.2,
+   "adjustment": 0.0,
    "source": "season",
    "team": "Williams",
    "price_next": {
@@ -1360,17 +1360,17 @@
    "price": 3.0,
    "races": 22,
    "ep": {
-    "form": -5.97,
-    "season_mean": -7.36,
-    "last5": -2.9,
-    "blend": -6.66
+    "form": -5.57,
+    "season_mean": -6.96,
+    "last5": -2.5,
+    "blend": -6.26
    },
-   "adjustment": 1.5,
+   "adjustment": 1.9,
    "source": "season",
    "team": "Aston Martin",
    "price_next": {
-    "expected_change": 0.13,
-    "p_up": 0.27
+    "expected_change": 0.17,
+    "p_up": 0.33
    },
    "actual": {
     "1": -23.0,
@@ -1402,163 +1402,175 @@
   {
    "name": "Red Bull Racing",
    "delta": 1.0,
-   "reason": "practice pace: season-form rank 2, practice rank 1.5 (shift +0.5, 2 sessions)",
+   "reason": "practice pace: season-form rank 2, practice rank 1.5 (shift +0.5, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Mercedes",
    "delta": -2.9,
-   "reason": "practice pace: season-form rank 1, practice rank 2.5 (shift -1.5, 2 sessions)",
+   "reason": "practice pace: season-form rank 1, practice rank 2.5 (shift -1.5, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Kimi Antonelli",
    "delta": -1.2,
-   "reason": "practice pace: season-form rank 1, practice rank 2.5 (shift -1.5, 2 sessions)",
+   "reason": "practice pace: season-form rank 1, practice rank 2.5 (shift -1.5, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "George Russell",
    "delta": -1.2,
-   "reason": "practice pace: season-form rank 1, practice rank 2.5 (shift -1.5, 2 sessions)",
+   "reason": "practice pace: season-form rank 1, practice rank 2.5 (shift -1.5, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "McLaren",
    "delta": 3.9,
-   "reason": "practice pace: season-form rank 4, practice rank 2.0 (shift +2.0, 2 sessions)",
+   "reason": "practice pace: season-form rank 4, practice rank 2.0 (shift +2.0, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Lando Norris",
    "delta": 1.5,
-   "reason": "practice pace: season-form rank 4, practice rank 2.0 (shift +2.0, 2 sessions)",
+   "reason": "practice pace: season-form rank 4, practice rank 2.0 (shift +2.0, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Oscar Piastri",
    "delta": 1.5,
-   "reason": "practice pace: season-form rank 4, practice rank 2.0 (shift +2.0, 2 sessions)",
-   "source": "practice"
-  },
-  {
-   "name": "Ferrari",
-   "delta": -1.9,
-   "reason": "practice pace: season-form rank 3, practice rank 4.0 (shift -1.0, 2 sessions)",
-   "source": "practice"
-  },
-  {
-   "name": "Lewis Hamilton",
-   "delta": -0.8,
-   "reason": "practice pace: season-form rank 3, practice rank 4.0 (shift -1.0, 2 sessions)",
-   "source": "practice"
-  },
-  {
-   "name": "Charles Leclerc",
-   "delta": -0.8,
-   "reason": "practice pace: season-form rank 3, practice rank 4.0 (shift -1.0, 2 sessions)",
-   "source": "practice"
-  },
-  {
-   "name": "Audi",
-   "delta": 1.0,
-   "reason": "practice pace: season-form rank 6, practice rank 5.5 (shift +0.5, 2 sessions)",
+   "reason": "practice pace: season-form rank 4, practice rank 2.0 (shift +2.0, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Alpine",
-   "delta": 2.9,
-   "reason": "practice pace: season-form rank 7, practice rank 5.5 (shift +1.5, 2 sessions)",
+   "delta": 3.9,
+   "reason": "practice pace: season-form rank 7, practice rank 5.0 (shift +2.0, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Pierre Gasly",
-   "delta": 1.2,
-   "reason": "practice pace: season-form rank 7, practice rank 5.5 (shift +1.5, 2 sessions)",
+   "delta": 1.5,
+   "reason": "practice pace: season-form rank 7, practice rank 5.0 (shift +2.0, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Franco Colapinto",
-   "delta": 1.2,
-   "reason": "practice pace: season-form rank 7, practice rank 5.5 (shift +1.5, 2 sessions)",
-   "source": "practice"
-  },
-  {
-   "name": "Racing Bulls",
-   "delta": -3.9,
-   "reason": "practice pace: season-form rank 5, practice rank 7.0 (shift -2.0, 2 sessions)",
-   "source": "practice"
-  },
-  {
-   "name": "Liam Lawson",
-   "delta": -1.5,
-   "reason": "practice pace: season-form rank 5, practice rank 7.0 (shift -2.0, 2 sessions)",
-   "source": "practice"
-  },
-  {
-   "name": "Arvid Lindblad",
-   "delta": -1.5,
-   "reason": "practice pace: season-form rank 5, practice rank 7.0 (shift -2.0, 2 sessions)",
-   "source": "practice"
-  },
-  {
-   "name": "Aston Martin",
-   "delta": 3.9,
-   "reason": "practice pace: season-form rank 11, practice rank 9.0 (shift +2.0, 2 sessions)",
-   "source": "practice"
-  },
-  {
-   "name": "Fernando Alonso",
    "delta": 1.5,
-   "reason": "practice pace: season-form rank 11, practice rank 9.0 (shift +2.0, 2 sessions)",
+   "reason": "practice pace: season-form rank 7, practice rank 5.0 (shift +2.0, 3 sessions)",
    "source": "practice"
   },
   {
-   "name": "Lance Stroll",
-   "delta": 1.5,
-   "reason": "practice pace: season-form rank 11, practice rank 9.0 (shift +2.0, 2 sessions)",
+   "name": "Audi",
+   "delta": 1.9,
+   "reason": "practice pace: season-form rank 6, practice rank 5.0 (shift +1.0, 3 sessions)",
    "source": "practice"
   },
   {
-   "name": "Haas F1 Team",
-   "delta": 1.0,
-   "reason": "practice pace: season-form rank 9, practice rank 8.5 (shift +0.5, 2 sessions)",
+   "name": "Gabriel Bortoleto",
+   "delta": 0.8,
+   "reason": "practice pace: season-form rank 6, practice rank 5.0 (shift +1.0, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Nico Hulkenberg",
+   "delta": 0.8,
+   "reason": "practice pace: season-form rank 6, practice rank 5.0 (shift +1.0, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Williams",
-   "delta": -2.9,
-   "reason": "practice pace: season-form rank 8, practice rank 9.5 (shift -1.5, 2 sessions)",
+   "delta": 1.0,
+   "reason": "practice pace: season-form rank 8, practice rank 7.5 (shift +0.5, 3 sessions)",
    "source": "practice"
   },
   {
-   "name": "Carlos Sainz",
-   "delta": -1.2,
-   "reason": "practice pace: season-form rank 8, practice rank 9.5 (shift -1.5, 2 sessions)",
+   "name": "Aston Martin",
+   "delta": 4.8,
+   "reason": "practice pace: season-form rank 11, practice rank 8.5 (shift +2.5, 3 sessions)",
    "source": "practice"
   },
   {
-   "name": "Alexander Albon",
-   "delta": -1.2,
-   "reason": "practice pace: season-form rank 8, practice rank 9.5 (shift -1.5, 2 sessions)",
+   "name": "Fernando Alonso",
+   "delta": 1.9,
+   "reason": "practice pace: season-form rank 11, practice rank 8.5 (shift +2.5, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Lance Stroll",
+   "delta": 1.9,
+   "reason": "practice pace: season-form rank 11, practice rank 8.5 (shift +2.5, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Haas F1 Team",
+   "delta": 1.9,
+   "reason": "practice pace: season-form rank 9, practice rank 8.0 (shift +1.0, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Rafael Câmara",
+   "delta": 0.8,
+   "reason": "practice pace: season-form rank 9, practice rank 8.0 (shift +1.0, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Oliver Bearman",
+   "delta": 0.8,
+   "reason": "practice pace: season-form rank 9, practice rank 8.0 (shift +1.0, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Ferrari",
+   "delta": -6.8,
+   "reason": "practice pace: season-form rank 3, practice rank 6.5 (shift -3.5, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Lewis Hamilton",
+   "delta": -2.7,
+   "reason": "practice pace: season-form rank 3, practice rank 6.5 (shift -3.5, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Charles Leclerc",
+   "delta": -2.7,
+   "reason": "practice pace: season-form rank 3, practice rank 6.5 (shift -3.5, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Racing Bulls",
+   "delta": -6.8,
+   "reason": "practice pace: season-form rank 5, practice rank 8.5 (shift -3.5, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Liam Lawson",
+   "delta": -2.7,
+   "reason": "practice pace: season-form rank 5, practice rank 8.5 (shift -3.5, 3 sessions)",
+   "source": "practice"
+  },
+  {
+   "name": "Arvid Lindblad",
+   "delta": -2.7,
+   "reason": "practice pace: season-form rank 5, practice rank 8.5 (shift -3.5, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Cadillac",
    "delta": -1.9,
-   "reason": "practice pace: season-form rank 10, practice rank 11.0 (shift -1.0, 2 sessions)",
+   "reason": "practice pace: season-form rank 10, practice rank 11.0 (shift -1.0, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Sergio Perez",
    "delta": -0.8,
-   "reason": "practice pace: season-form rank 10, practice rank 11.0 (shift -1.0, 2 sessions)",
+   "reason": "practice pace: season-form rank 10, practice rank 11.0 (shift -1.0, 3 sessions)",
    "source": "practice"
   },
   {
    "name": "Valtteri Bottas",
    "delta": -0.8,
-   "reason": "practice pace: season-form rank 10, practice rank 11.0 (shift -1.0, 2 sessions)",
+   "reason": "practice pace: season-form rank 10, practice rank 11.0 (shift -1.0, 3 sessions)",
    "source": "practice"
   }
  ],

@@ -1,23 +1,23 @@
 driver_number,name,acronym,team,sessions,best_gap_pct,long_run_gap_pct
-63,George RUSSELL,RUS,Mercedes,2,0.695,0.659
-3,Max VERSTAPPEN,VER,Red Bull Racing,1+2,0.11,0.666
-81,Oscar PIASTRI,PIA,McLaren,1+2,0.275,1.04
-1,Lando NORRIS,NOR,McLaren,1+2,0.044,1.045
-6,Isack HADJAR,HAD,Red Bull Racing,2,0.981,1.078
-12,Kimi ANTONELLI,ANT,Mercedes,1+2,0.769,1.413
-55,Carlos SAINZ,SAI,Williams,1+2,1.845,1.444
-44,Lewis HAMILTON,HAM,Ferrari,1+2,0.857,1.489
-16,Charles LECLERC,LEC,Ferrari,1+2,0.627,1.491
-5,Gabriel BORTOLETO,BOR,Audi,1+2,1.45,1.953
-43,Franco COLAPINTO,COL,Alpine,1+2,1.483,2.017
-10,Pierre GASLY,GAS,Alpine,1+2,1.19,2.044
-27,Nico HULKENBERG,HUL,Audi,1+2,1.39,2.083
-30,Liam LAWSON,LAW,Racing Bulls,1+2,1.591,2.327
-41,Arvid LINDBLAD,LIN,Racing Bulls,1+2,1.88,2.571
-14,Fernando ALONSO,ALO,Aston Martin,2,2.503,2.735
-51,Rafael CAMARA,CAM,Haas F1 Team,1+2,2.249,2.741
-87,Oliver BEARMAN,BEA,Haas F1 Team,1+2,1.35,2.986
-77,Valtteri BOTTAS,BOT,Cadillac,1+2,3.935,3.258
-11,Sergio PEREZ,PER,Cadillac,1+2,2.986,3.439
-23,Alexander ALBON,ALB,Williams,1+2,2.332,4.297
-18,Lance STROLL,STR,Aston Martin,2,3.293,
+63,George RUSSELL,RUS,Mercedes,2+3,0.442,0.659
+3,Max VERSTAPPEN,VER,Red Bull Racing,1+2+3,0.185,0.666
+81,Oscar PIASTRI,PIA,McLaren,1+2+3,0.26,1.04
+1,Lando NORRIS,NOR,McLaren,1+2+3,0.026,1.045
+6,Isack HADJAR,HAD,Red Bull Racing,2+3,0.751,1.078
+10,Pierre GASLY,GAS,Alpine,1+2+3,1.24,1.226
+12,Kimi ANTONELLI,ANT,Mercedes,1+2+3,0.647,1.413
+16,Charles LECLERC,LEC,Ferrari,1+2+3,0.645,1.491
+55,Carlos SAINZ,SAI,Williams,1+2+3,1.829,1.667
+43,Franco COLAPINTO,COL,Alpine,1+2+3,1.576,2.017
+5,Gabriel BORTOLETO,BOR,Audi,1+2+3,1.268,2.045
+27,Nico HULKENBERG,HUL,Audi,1+2+3,1.338,2.083
+30,Liam LAWSON,LAW,Racing Bulls,1+2+3,1.456,2.09
+14,Fernando ALONSO,ALO,Aston Martin,2+3,2.537,2.735
+51,Rafael CAMARA,CAM,Haas F1 Team,1+2+3,2.294,2.741
+87,Oliver BEARMAN,BEA,Haas F1 Team,1+2+3,1.545,2.986
+23,Alexander ALBON,ALB,Williams,1+2+3,2.255,3.383
+11,Sergio PEREZ,PER,Cadillac,1+2+3,3.027,3.439
+44,Lewis HAMILTON,HAM,Ferrari,1+2+3,0.732,13.74
+41,Arvid LINDBLAD,LIN,Racing Bulls,1+2+3,1.472,21.977
+77,Valtteri BOTTAS,BOT,Cadillac,1+2+3,3.567,26.772
+18,Lance STROLL,STR,Aston Martin,2+3,3.094,
