@@ -165,7 +165,7 @@
 
   <!-- 選人視窗：手機從下方滑出，電腦置中 -->
   <div id="pickerModal" class="fixed inset-0 z-40 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4" onclick="if (event.target === this) closePicker()">
-    <div class="picker-sheet panel !rounded-b-none sm:!rounded-b-2xl w-full sm:max-w-lg max-h-[88vh] flex flex-col" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+    <div class="picker-sheet panel !rounded-b-none sm:!rounded-b-2xl w-full sm:max-w-lg max-h-[88vh] flex flex-col" style="max-height:min(88vh,88dvh)" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
       <div class="flex items-start justify-between gap-3 px-4 pt-3 pb-2">
         <div class="min-w-0">
           <h3 id="pickerTitle" class="text-sm font-bold text-slate-100">選擇車手</h3>
@@ -188,7 +188,7 @@
 
   <!-- 換人建議視窗：平均增益最高、最差增益最高各兩個方案 -->
   <div id="swapModal" class="fixed inset-0 z-40 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4" onclick="if (event.target === this) closeSwapModal()">
-    <div class="picker-sheet panel !rounded-b-none sm:!rounded-b-2xl w-full sm:max-w-3xl max-h-[88vh] flex flex-col" role="dialog" aria-modal="true" aria-labelledby="swapModalTitle">
+    <div class="picker-sheet panel !rounded-b-none sm:!rounded-b-2xl w-full sm:max-w-3xl max-h-[88vh] flex flex-col" style="max-height:min(88vh,88dvh)" role="dialog" aria-modal="true" aria-labelledby="swapModalTitle">
       <div class="flex items-start justify-between gap-3 px-4 pt-3 pb-2">
         <div class="min-w-0">
           <h3 id="swapModalTitle" class="text-base font-bold text-slate-100">換人建議</h3>
@@ -196,13 +196,16 @@
         </div>
         <button onclick="closeSwapModal()" aria-label="關閉" class="text-slate-400 hover:text-slate-100 text-lg px-2 -mt-1">✕</button>
       </div>
-      <div id="swapModalBody" class="overflow-y-auto px-4 pb-4 space-y-2.5 flex-1 text-sm"></div>
+      <div id="swapModalBody" class="overflow-y-auto overscroll-contain px-4 pb-4 space-y-2.5 flex-1 text-sm"></div>
+      <div class="px-4 py-2 border-t border-[#1e2a44] shrink-0">
+        <button type="button" onclick="closeSwapModal()" class="btn-quiet w-full text-sm font-bold py-2 rounded-lg">關閉</button>
+      </div>
     </div>
   </div>
 
   <!-- 晶片視窗：這個晶片適合的陣容，以及「記錄為已使用」 -->
   <div id="chipModal" class="fixed inset-0 z-40 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4" onclick="if (event.target === this) closeChipModal()">
-    <div class="picker-sheet panel !rounded-b-none sm:!rounded-b-2xl w-full sm:max-w-lg max-h-[88vh] flex flex-col" role="dialog" aria-modal="true" aria-labelledby="chipModalTitle">
+    <div class="picker-sheet panel !rounded-b-none sm:!rounded-b-2xl w-full sm:max-w-lg max-h-[88vh] flex flex-col" style="max-height:min(88vh,88dvh)" role="dialog" aria-modal="true" aria-labelledby="chipModalTitle">
       <div class="flex items-start justify-between gap-3 px-4 pt-3 pb-2">
         <div class="min-w-0">
           <h3 id="chipModalTitle" class="text-base font-bold text-slate-100">晶片</h3>
@@ -1184,7 +1187,17 @@ function canAddItem(item) {
   return item.price <= remaining + 0.001;
 }
 
+// 這一站的陣容已確認（右上角顯示「✓ 已確認」）：車隊和車手都不能再動，要改先再按一次取消確認
+function lineupLocked() {
+  const e = typeof raceEntry === 'function' ? raceEntry() : null;
+  return !!e && !pendingChip && confirmedSame(e);
+}
+function lockedNotice() {
+  alert('這一站的陣容已確認，車隊和車手不能再更動。要修改請先再按一次右上角的「✓ 已確認」取消確認。');
+}
+
 function toggleSelect(type, id) {
+  if (lineupLocked()) { lockedNotice(); return; }
   if (type === 'constructor') {
     const idx = selectedConstructors.indexOf(id);
     if (idx > -1) {
@@ -1765,6 +1778,7 @@ function renderSlots(containerId, ids, maxCount, type) {
   const el = document.getElementById(containerId);
   const label = TYPE_LABEL[type];
   let html = '';
+  const locked = lineupLocked();
   for (let i = 0; i < maxCount; i++) {
     const item = ids[i] ? findItemById(ids[i]) : null;
     if (!item) {
@@ -1774,11 +1788,11 @@ function renderSlots(containerId, ids, maxCount, type) {
     const team = teamOf(item, type);
     html += `
       <div class="card flex items-stretch overflow-hidden" style="${teamCardStyle(team, 0.14)}">
-        <button type="button" onclick="openPicker('${type}', ${i})" aria-label="更換${label}：${escHtml(item.name)}" class="card-btn flex-1 min-w-0 text-left px-3 py-2.5 hover:bg-white/5 transition">
+        <button type="button" onclick="openPicker('${type}', ${i})" aria-label="更換${label}：${escHtml(item.name)}" class="card-btn flex-1 min-w-0 text-left px-3 py-2.5 hover:bg-white/5 transition${locked ? ' cursor-not-allowed' : ''}"${locked ? ' title="這站已確認，要更動請先取消確認"' : ''}>
           <div class="text-sm font-semibold text-slate-100 truncate">${escHtml(item.name)}</div>
           <div class="tnum text-[11px] text-slate-300">${teamCodePrefix(team, type)}$${item.price.toFixed(1)}M${epBadge(item.id)}</div>
         </button>
-        <button type="button" onclick="toggleSelect('${type}', '${item.id}')" aria-label="移出陣容：${escHtml(item.name)}" class="px-2.5 text-xs text-slate-400 hover:text-rose-400 hover:bg-white/5 transition">✕</button>
+        ${locked ? '<span class="px-2.5 text-xs text-emerald-400 flex items-center" title="這站已確認">✓</span>' : `<button type="button" onclick="toggleSelect('${type}', '${item.id}')" aria-label="移出陣容：${escHtml(item.name)}" class="px-2.5 text-xs text-slate-400 hover:text-rose-400 hover:bg-white/5 transition">✕</button>`}
       </div>`;
   }
   el.innerHTML = html;
@@ -1786,6 +1800,7 @@ function renderSlots(containerId, ids, maxCount, type) {
 
 // ===== 選人視窗 =====
 function openPicker(type, index) {
+  if (lineupLocked()) { lockedNotice(); return; }
   pickerTarget = { type, index };
   document.getElementById('pickerModal').classList.remove('hidden');
   renderPicker();
@@ -2062,7 +2077,7 @@ function runEpOptimizer() {
       <div class="card p-3 text-xs space-y-1">
         <div class="flex items-center justify-between">
           <span class="font-bold text-fuchsia-300">平均 ${sign(o.mean_gain)} <span class="text-slate-400 font-normal" title="保守 = 增益乘上 ${EpLogic.TRACK_RECORD.factor}：這些增益是從很多組合裡挑出預期最高的，會被高估（過去 ${EpLogic.TRACK_RECORD.races} 站預期多 ${EpLogic.TRACK_RECORD.claimed.toFixed(0)} 分，實際多 ${EpLogic.TRACK_RECORD.delivered.toFixed(1)} 分）">(保守 ${sign(o.mean_gain * EpLogic.TRACK_RECORD.factor)})</span> · 最差 ${sign(o.min_gain)} <span class="text-slate-400 font-normal">($${o.cost.toFixed(1)}M，換 ${o.transfers} 人)</span></span>
-          ${isApplied ? '<button disabled class="bg-slate-700 text-slate-500 px-2 py-0.5 rounded text-[11px] font-bold cursor-not-allowed">已套用</button>' : `<button onclick="applySwap(${cJson}, ${dJson})" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2 py-0.5 rounded text-[11px] font-bold">套用</button>`}
+          ${lineupLocked() ? '<button disabled title="這站已確認，要更動請先取消確認" class="bg-slate-700 text-slate-500 px-2 py-0.5 rounded text-[11px] font-bold cursor-not-allowed">已鎖定</button>' : isApplied ? '<button disabled class="bg-slate-700 text-slate-500 px-2 py-0.5 rounded text-[11px] font-bold cursor-not-allowed">已套用</button>' : `<button onclick="applySwap(${cJson}, ${dJson})" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2 py-0.5 rounded text-[11px] font-bold">套用</button>`}
         </div>
         <div class="space-y-0.5 py-0.5">${change}</div>
         ${growthValue ? `<div class="text-[11px] text-slate-400">本站得分 ${sign(o.ep_mean_gain)}｜預算增值 ${sign(o.growth_gain)}</div>` : ''}
@@ -2255,7 +2270,10 @@ function openChipModal(chip) {
   // 一顆按鈕：套用建議的陣容並記下這站要用這個晶片；已經選了就是「取消」（陣容也換回原本的）
   const used = pendingChip === chip;
   const label = used ? '取消這站使用' : x ? `套用陣容，這站用${CHIP_LABELS[chip]}` : `這站用${CHIP_LABELS[chip]}`;
-  foot.innerHTML = `<button type="button" onclick="useChip()" class="bg-fuchsia-700 hover:bg-fuchsia-600 text-white text-sm font-bold px-3 py-2 rounded-lg transition">${label}</button>`;
+  const blocked = !used && !!x && lineupLocked();
+  foot.innerHTML = blocked
+    ? `<button type="button" disabled title="這站已確認，要更動請先取消確認" class="bg-slate-700 text-slate-500 text-sm font-bold px-3 py-2 rounded-lg cursor-not-allowed">這站已確認陣容，要套用請先取消確認</button>`
+    : `<button type="button" onclick="useChip()" class="bg-fuchsia-700 hover:bg-fuchsia-600 text-white text-sm font-bold px-3 py-2 rounded-lg transition">${label}</button>`;
   document.getElementById('chipModal').classList.remove('hidden');
 }
 
@@ -2265,6 +2283,7 @@ function useChip() {
   const chip = chipModalChip;
   if (!chip) return;
   if (pendingChip === chip) { setPendingChip(chip); return; }
+  if (lineupLocked() && lastChipRes && lastChipRes.lineups && lastChipRes.lineups.chips[chip]) { lockedNotice(); return; }
   setPendingChip(chip);              // 會關掉視窗
   chipModalChip = chip;              // 套用陣容還要知道是哪個晶片
   applyChipLineup();                 // 沒有建議的陣容（例如 Final Fix）就什麼也不套用
@@ -2276,6 +2295,7 @@ function closeChipModal() {
 }
 
 function applyChipLineup() {
+  if (lineupLocked()) { lockedNotice(); return; }
   const x = lastChipRes && lastChipRes.lineups && chipModalChip && lastChipRes.lineups.chips[chipModalChip];
   if (!x) return;
   if (chipModalChip === 'limitless') { undoChipApplied(); snapshotForLimitless(); pendingChip = 'limitless'; }      // 先選晶片（並記住原本的陣容），預算檢查才會放開
@@ -2325,6 +2345,7 @@ function undoChipApplied() {
 
 // 彈窗裡的「換回原本陣容」：套用建議之後又不想用了
 function revertChipLineup() {
+  if (lineupLocked()) { lockedNotice(); return; }
   undoChipApplied();
   closeChipModal();
   updateUI();
@@ -2602,11 +2623,12 @@ function renderRestoreButton() {
   const e = lastLineupEntry();
   const end = e ? endingLineup(e) : null;
   const same = end && lineupKeyOf(selectedConstructors, selectedDrivers) === lineupKeyOf(end.constructors, end.drivers);
-  btn.disabled = !end || same;
-  btn.title = !e ? '還沒有確認過的上一場陣容' : same ? `現在就是第 ${e.race} 站的陣容` : `把陣容換回第 ${e.race} 站確認的那一組`;
+  btn.disabled = !end || same || lineupLocked();
+  btn.title = lineupLocked() ? '這站已確認，要更動請先取消確認' : !e ? '還沒有確認過的上一場陣容' : same ? `現在就是第 ${e.race} 站的陣容` : `把陣容換回第 ${e.race} 站確認的那一組`;
 }
 
 function restoreLastLineup() {
+  if (lineupLocked()) { lockedNotice(); return; }
   const e = lastLineupEntry();
   if (!e) return;
   const end = endingLineup(e);
@@ -2625,6 +2647,7 @@ function restoreLastLineup() {
 function renderConfirmButton() {
   const btn = document.getElementById('confirmLineupBtn');
   if (!btn) return;
+  if (document.getElementById('selectedDriversGrid')) { renderSlots('selectedConstructorsGrid', selectedConstructors, 2, 'constructor'); renderSlots('selectedDriversGrid', selectedDrivers, 5, 'driver'); }
   const e = raceEntry();
   const same = confirmedSame(e);
   const season = epPayload && epPayload.season;
@@ -2812,6 +2835,7 @@ function swapBase() {
   return { constructors: selectedConstructors, drivers: selectedDrivers, fromUndo: false };
 }
 function applySwap(cIds, dIds) {
+  if (lineupLocked()) { lockedNotice(); return; }
   const b = swapBase();
   if (b.viaChip) chipUndo = null;      // 換人建議蓋掉了晶片建議的陣容：原本的陣容改由換人這邊記著
   swapUndo = { constructors: [...b.constructors], drivers: [...b.drivers], applied: lineupKeyOf(cIds, dIds) };
@@ -2819,6 +2843,7 @@ function applySwap(cIds, dIds) {
   saveCurrentProfile();
 }
 function undoSwap() {
+  if (lineupLocked()) { lockedNotice(); return; }
   const b = swapBase();
   if (!b.fromUndo) return;
   swapUndo = null;
@@ -2830,6 +2855,18 @@ function undoSwap() {
 function applyCombo(cIds, dIds) { selectedConstructors = cIds; selectedDrivers = dIds; closeSwapModal(); updateUI(); }
 
 let swapHtml = '';
+// 視窗開著時，後面的頁面不要跟著捲（手機上一捲，視窗的標題和叉叉就被帶出畫面）
+function watchModalScroll() {
+  if (typeof MutationObserver === 'undefined') return;
+  const ids = ['pickerModal', 'swapModal', 'chipModal', 'dataModal', 'authModal'];
+  const els = ids.map(id => document.getElementById(id)).filter(Boolean);
+  const sync = () => { document.body.style.overflow = els.some(e => !e.classList.contains('hidden')) ? 'hidden' : ''; };
+  const mo = new MutationObserver(sync);
+  els.forEach(e => mo.observe(e, { attributes: true, attributeFilter: ['class'] }));
+  sync();
+}
+watchModalScroll();
+
 function openSwapModal() {
   document.getElementById('swapModalTitle').textContent = '換人建議';
   document.getElementById('swapModalSub').textContent = '左邊：四種估法平均增益最高；右邊：最壞的估法下仍然增益最高';
