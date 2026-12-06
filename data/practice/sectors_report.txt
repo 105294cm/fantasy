@@ -13,6 +13,13 @@ Every practice session alone (use for SESSION_WEIGHTS):
   P2  n= 592  +0.273 +- 0.046 (+5.9 standard errors)  <- clear
   P3  n= 594  +0.363 +- 0.065 (+5.6 standard errors)  <- clear
 
+Session weights compared on the same samples (mean absolute error with the best slope for each; difference to the weights now in production, negative = better):
+  now 0.5 / 1 / 1                    slope +0.317  error 13.257  difference +0.0000 +- 0.0000
+  equal 1 / 1 / 1                    slope +0.318  error 13.216  difference -0.0408 +- 0.0198  <- clear
+  by the slopes 0.65 / 0.75 / 1      slope +0.321  error 13.245  difference -0.0124 +- 0.0145
+  practice 1 off 0 / 1 / 1           slope +0.301  error 13.335  difference +0.0784 +- 0.0306  <- clear
+  late sessions 0.25 / 0.6 / 1       slope +0.318  error 13.306  difference +0.0485 +- 0.0209  <- clear
+
 Mean absolute error of the constructor forecast: no practice 13.720, lap time 13.216, lap time + anomaly 13.212
 
 Conclusion: no clear evidence that the straight speed anomaly adds to the lap time; keep the production signal as it is.
