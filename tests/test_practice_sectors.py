@@ -186,6 +186,46 @@ class FetchTests(unittest.TestCase):
             self.assertEqual(os.listdir(tmp), [])
 
 
+class WeightTests(unittest.TestCase):
+    def samples(self, seed=9, late_better=True):
+        rng = random.Random(seed)
+        out = []
+        for w in range(60):
+            for t in range(6):
+                sig = {l: rng.gauss(0, 5) for l in ("P1", "P2", "P3")}
+                truth = rng.gauss(0, 5)
+                # every session sees the truth with noise; the later, the less noise
+                noise = {"P1": 6.0, "P2": 3.0, "P3": 1.0} if late_better else {"P1": 2.0, "P2": 2.0, "P3": 2.0}
+                seen = {l: truth + rng.gauss(0, noise[l]) for l in sig}
+                row = {"weekend": w, "residual": 0.5 * truth + rng.gauss(0, 3), "sig_lap": 0.0, "anomaly": 0.0, "sig_ideal": 0.0}
+                for name, (_, ww) in ps.WEIGHT_SETS.items():
+                    num = sum(x * seen[l] for x, l in zip(ww, ("P1", "P2", "P3")))
+                    den = sum(ww)
+                    row["w_" + name] = num / den
+                out.append(row)
+        return out
+
+    def test_weights_that_trust_the_late_sessions_win_when_they_are_less_noisy(self):
+        t = ps.weight_table(self.samples())
+        self.assertEqual(set(t), set(ps.WEIGHT_SETS))
+        self.assertEqual(t["now"]["diff"], 0.0)
+        self.assertLess(t["late"]["mae"], t["equal"]["mae"])
+
+    def test_equally_good_sessions_make_no_clear_difference(self):
+        t = ps.weight_table(self.samples(seed=4, late_better=False))
+        for name, v in t.items():
+            if name != "now":
+                self.assertLess(abs(v["diff"]), 2 * v["se"] + 1e-9, name)
+
+    def test_the_report_prints_the_weight_table(self):
+        samples = self.samples()
+        for s in samples:
+            s.update({"sig_P1": 0.0, "sig_P2": 0.0, "sig_P3": 0.0})
+        text = ps.format_report(ps.report(samples, 60))
+        self.assertIn("Session weights compared", text)
+        self.assertIn("late sessions 0.25 / 0.6 / 1", text)
+
+
 class ReportTests(unittest.TestCase):
     def test_report_text_names_the_conclusion(self):
         rng = random.Random(5)
