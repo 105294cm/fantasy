@@ -429,7 +429,16 @@ def format_report(rep):
 def show(year, rnd, cache_dir):
     wk = load_weekends(cache_dir, year)
     if rnd not in wk:
-        print(f"{year} round {rnd}: no sector file in {cache_dir}")
+        path = pc.cache_path(cache_dir, year, rnd)
+        if not os.path.exists(path):
+            print(f"{year} round {rnd}: no sector file in {cache_dir}: the weekend was not fetched yet, run fetch again "
+                  f"(one run fetches at most --max-new weekends)")
+        else:
+            with open(path, encoding="utf-8") as f:
+                w = json.load(f)
+            print(f"{year} round {rnd}: the file exists but has no sessions (meeting {w.get('meeting_key')}, "
+                  f"attempt {w.get('attempts')}, errors: {w.get('errors') or 'none'}); "
+                  "it is tried again by the next fetch until 3 attempts")
         return 1
     feats = build_features(wk)
     f = feats[rnd]
