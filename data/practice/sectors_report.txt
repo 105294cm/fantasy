@@ -1,18 +1,18 @@
-Sector and speed trap analysis: 34 weekends, 340 constructor samples
+Sector and speed trap analysis: 68 weekends, 687 constructor samples
 
 Slope of the forecast error (points) on the signal, through the origin. A signal that works has a clearly positive slope.
-  lap time signal (the one in production)        +0.219 +- 0.076 (+2.9 standard errors)  <- clear
-  ideal lap (best three sectors) instead of lap  +0.224 +- 0.069 (+3.2 standard errors)  <- clear
-  with the straight speed anomaly added: lap     +0.223 +- 0.077 (+2.9 standard errors)  <- clear
-                                         anomaly +0.028 +- 0.044 (+0.6 standard errors)  (within noise)
+  lap time signal (the one in production)        +0.296 +- 0.050 (+5.9 standard errors)  <- clear
+  ideal lap (best three sectors) instead of lap  +0.306 +- 0.046 (+6.7 standard errors)  <- clear
+  with the straight speed anomaly added: lap     +0.292 +- 0.050 (+5.9 standard errors)  <- clear
+                                         anomaly -0.036 +- 0.042 (-0.9 standard errors)  (within noise)
   (anomaly = straight speed rank minus the team's own usual rank, in points; positive = slower than usual.
    A positive slope would mean: slow on the straights for one weekend, then better than the practice lap said.)
 
 Every practice session alone (use for SESSION_WEIGHTS):
-  P1  n= 335  +0.180 +- 0.061 (+3.0 standard errors)  <- clear
-  P2  n= 248  +0.197 +- 0.065 (+3.0 standard errors)  <- clear
-  P3  n= 250  +0.252 +- 0.077 (+3.3 standard errors)  <- clear
+  P1  n= 682  +0.219 +- 0.037 (+5.9 standard errors)  <- clear
+  P2  n= 482  +0.262 +- 0.048 (+5.5 standard errors)  <- clear
+  P3  n= 474  +0.356 +- 0.070 (+5.1 standard errors)  <- clear
 
-Mean absolute error of the constructor forecast: no practice 12.582, lap time 12.244, lap time + anomaly 12.235
+Mean absolute error of the constructor forecast: no practice 13.874, lap time 13.380, lap time + anomaly 13.382
 
 Conclusion: no clear evidence that the straight speed anomaly adds to the lap time; keep the production signal as it is.
