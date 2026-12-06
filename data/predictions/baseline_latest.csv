@@ -1,30 +1,30 @@
 type,name,team,price,races,form,season_mean,last5,sd,form_per_million,selected_pct,player_id,source,entries
-constructor,Mercedes,,34.0,22,72.81,73.86,70.2,20.17,2.141,36,28,season,1
-constructor,Red Bull Racing,,34.0,22,63.35,54.55,69.6,21.26,1.863,9,29,season,1
-constructor,Ferrari,,29.7,22,58.21,59.18,62.2,17.51,1.96,39,25,season,1
-constructor,McLaren,,33.9,22,56.57,49.59,65.4,27.67,1.669,10,27,season,1
-constructor,Racing Bulls,,19.2,22,29.1,28.82,29.2,11.64,1.516,33,2636,season,1
-constructor,Audi,,13.4,22,23.45,18.77,28.8,12.98,1.75,21,2640,season,1
-constructor,Alpine,,18.8,22,17.33,19.77,16.4,20.85,0.922,7,23,season,1
-constructor,Williams,,13.2,22,10.39,9.41,14.4,11.86,0.787,9,210,season,1
-constructor,Haas F1 Team,,11.8,22,9.81,11.73,6.0,12.77,0.832,23,26,season,1
-constructor,Cadillac,,3.0,22,-3.83,-4.55,-3.8,14.34,-1.278,9,2641,season,1
-constructor,Aston Martin,,3.0,22,-4.68,-6.68,-4.0,26.93,-1.56,4,24,season,1
-driver,Max Verstappen,Red Bull Racing,29.7,22,37.47,30.55,44.6,21.01,1.262,21,131,season,1
-driver,Kimi Antonelli,Mercedes,28.0,22,35.86,36.59,35.2,16.4,1.281,37,11161,season,1
-driver,Lewis Hamilton,Ferrari,25.5,22,23.77,24.82,27.0,11.95,0.932,18,110,season,1
-driver,Lando Norris,McLaren,26.6,22,23.71,20.5,27.6,15.71,0.891,9,117,season,1
-driver,Charles Leclerc,Ferrari,24.8,22,23.14,22.5,25.2,15.09,0.933,25,115,season,1
-driver,George Russell,Mercedes,27.2,22,22.19,22.14,21.2,13.39,0.816,21,124,season,1
-driver,Oscar Piastri,McLaren,23.1,22,21.53,16.91,26.4,17.43,0.932,9,1982,season,1
-driver,Isack Hadjar,Red Bull Racing,16.9,19,17.22,15.32,16.0,8.67,1.019,29,11032,season,1
-driver,Liam Lawson,Racing Bulls,12.1,22,11.5,10.82,11.8,7.61,0.95,29,114,season,2
+constructor,Mercedes,,34.0,23,67.43,71.83,64.2,24.01,1.983,36,28,season,1
+constructor,Red Bull Racing,,34.0,23,59.08,53.35,64.0,23.15,1.738,9,29,season,1
+constructor,Ferrari,,29.7,23,53.5,57.39,49.6,20.93,1.801,39,25,season,1
+constructor,McLaren,,33.9,23,52.28,48.3,57.8,28.53,1.542,10,27,season,1
+constructor,Racing Bulls,,19.2,23,27.21,28.13,25.6,12.1,1.417,33,2636,season,1
+constructor,Audi,,13.4,23,21.05,18.09,23.6,13.86,1.571,21,2640,season,1
+constructor,Alpine,,18.8,23,15.64,19.04,19.4,20.12,0.832,7,23,season,1
+constructor,Williams,,13.2,23,9.29,9.04,12.4,11.55,0.704,9,210,season,1
+constructor,Haas F1 Team,,11.8,23,8.78,11.26,6.8,12.33,0.744,23,26,season,1
+constructor,Cadillac,,3.0,23,-3.5,-4.39,-0.4,13.5,-1.167,9,2641,season,1
+constructor,Aston Martin,,3.0,23,-4.25,-6.43,-7.6,25.32,-1.416,4,24,season,1
+driver,Max Verstappen,Red Bull Racing,29.7,23,33.9,29.52,40.6,22.04,1.141,22,131,season,1
+driver,Kimi Antonelli,Mercedes,28.0,23,32.71,35.39,29.8,17.67,1.168,37,11161,season,1
+driver,Lewis Hamilton,Ferrari,25.5,23,21.57,23.96,23.4,12.74,0.846,18,110,season,1
+driver,Lando Norris,McLaren,26.6,23,21.4,19.78,24.8,16.07,0.805,9,117,season,1
+driver,Charles Leclerc,Ferrari,24.8,23,20.78,21.65,15.2,15.59,0.838,25,115,season,1
+driver,George Russell,Mercedes,27.2,23,20.52,21.52,21.0,13.38,0.754,21,124,season,1
+driver,Oscar Piastri,McLaren,23.1,23,19.71,16.43,24.6,17.12,0.853,9,1982,season,1
+driver,Isack Hadjar,Red Bull Racing,16.9,20,16.27,15.05,15.4,8.44,0.963,29,11032,season,1
+driver,Liam Lawson,Racing Bulls,12.1,23,10.27,10.39,11.0,7.91,0.848,29,114,season,2
 driver,Gabriel Bortoleto,Audi,7.6,21,7.39,6.38,11.6,8.82,0.973,33,11051,season,1
 driver,Pierre Gasly,Alpine,9.6,21,6.8,7.38,7.2,10.35,0.709,21,18,season,1
 driver,Nico Hulkenberg,Audi,7.2,22,6.43,3.73,6.0,7.67,0.893,33,111,season,1
 driver,Carlos Sainz,Williams,8.6,22,6.15,5.77,7.8,10.36,0.715,22,125,season,1
 driver,Franco Colapinto,Alpine,8.2,21,4.35,6.0,3.4,12.63,0.531,20,11059,season,1
-driver,Arvid Lindblad,Racing Bulls,8.2,22,3.42,5.91,-1.6,13.14,0.417,43,11149,season,1
+driver,Arvid Lindblad,Racing Bulls,8.2,23,3.25,5.74,-3.4,12.36,0.397,43,11149,season,1
 driver,Sergio Perez,Cadillac,3.0,20,1.59,1.35,4.4,12.83,0.529,21,121,season,1
 driver,Rafael Câmara,Haas F1 Team,4.2,3,1.57,1.0,1.0,6.85,0.373,1,11205,season,1
 driver,Oliver Bearman,Haas F1 Team,5.0,21,1.23,2.29,-1.6,11.65,0.247,52,11031,season,1
