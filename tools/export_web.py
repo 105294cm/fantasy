@@ -84,7 +84,10 @@ def season_info(schedule_path):
         opening = min(by_g[g], key=lambda x: x["SessionStartDateISO8601"])
         calendar.append({"gameday": g, "meeting": opening.get("MeetingName", ""), "sprint": g in sprint,
                          "lock": opening["SessionStartDateISO8601"]})
-    return {"gamedays": len(gamedays), "current": current, "remaining": len(remaining),
+    # The season is named after the year its first session starts, so it does not change when the calendar year does
+    # (the last race is in December, and the page keeps using this schedule until the next one is published).
+    year = int(min(x["SessionStartDateISO8601"] for x in fixtures)[:4])
+    return {"year": year, "gamedays": len(gamedays), "current": current, "remaining": len(remaining),
             "sprint_gamedays": sprint, "sprint_flags": [g in sprint for g in remaining],
             "lock": first["SessionStartDateISO8601"], "meeting": first.get("MeetingName", ""),
             "calendar": calendar}
