@@ -45,6 +45,14 @@ NORM_WEEKENDS = 6       # a team's usual straight speed rank = mean over its las
 MIN_NORM = 3
 MAX_ATTEMPTS = 3
 LABELS = {1: "P1", 2: "P2", 3: "P3"}
+# session weights to compare (practice 1, 2, 3); "now" is practice_pace.SESSION_WEIGHTS
+WEIGHT_SETS = {
+    "now": ("now 0.5 / 1 / 1", (0.5, 1.0, 1.0)),
+    "equal": ("equal 1 / 1 / 1", (1.0, 1.0, 1.0)),
+    "slopes": ("by the slopes 0.65 / 0.75 / 1", (0.65, 0.75, 1.0)),
+    "p1off": ("practice 1 off 0 / 1 / 1", (0.0, 1.0, 1.0)),
+    "late": ("late sessions 0.25 / 0.6 / 1", (0.25, 0.6, 1.0)),
+}
 
 
 # ------------------------------------------------------------------------------ pure maths
@@ -301,6 +309,14 @@ def weekend_samples(pts, skill, g, feat, rows_all, wid):
         for label in ("P1", "P2", "P3"):
             if label in per and key in per[label]["lap"]:
                 sample["sig_" + label] = (form_rank[key] - per[label]["lap"][key]) * per_rank
+        avail = [lab for lab in ("P1", "P2", "P3") if lab in per and key in per[lab]["lap"]]
+        for name, (_, w) in WEIGHT_SETS.items():
+            ww = [w[int(lab[1]) - 1] for lab in avail]
+            if avail and sum(ww) == 0:
+                ww = [1.0] * len(avail)             # a weekend with only the session that has weight 0: use it anyway
+            if avail:
+                r = sum(x * per[lab]["lap"][key] for x, lab in zip(ww, avail)) / sum(ww)
+                sample["w_" + name] = (form_rank[key] - r) * per_rank
         out.append(sample)
     return out
 
@@ -356,6 +372,38 @@ def mae(samples, columns, coef):
     return statistics.mean(errs) if errs else float("nan")
 
 
+def weight_table(samples):
+    """For every weight set: the fitted slope, the mean absolute error and the difference to the weights now in production
+    (negative = better) with a standard error that lets every weekend be one cluster."""
+    cols = {name: "w_" + name for name in WEIGHT_SETS}
+    rows = [s for s in samples if all(c in s for c in cols.values())]
+    out = {}
+    base_err = None
+    for name, col in cols.items():
+        r = regress(rows, [col])
+        b = r["coef"][0]
+        if b != b:
+            continue
+        errs = [abs(s["residual"] - b * s[col]) for s in rows]
+        out[name] = {"label": WEIGHT_SETS[name][0], "slope": b, "mae": statistics.mean(errs), "errs": errs}
+        if name == "now":
+            base_err = errs
+    for name, v in out.items():
+        if base_err is None or name == "now":
+            v["diff"], v["se"] = 0.0, 0.0
+        else:
+            clusters = {}
+            for s, e, e0 in zip(rows, v["errs"], base_err):
+                c = clusters.setdefault(s["weekend"], [0.0, 0])
+                c[0] += e - e0
+                c[1] += 1
+            n = len(rows)
+            v["diff"] = sum(c[0] for c in clusters.values()) / n
+            v["se"] = math.sqrt(sum(c[0] ** 2 for c in clusters.values())) / n
+        del v["errs"]
+    return out
+
+
 def verdict(res, i):
     c, se = res["coef"][i], res["se"][i]
     if c != c or se != se or se == 0:
@@ -397,6 +445,7 @@ def report(samples, weekends):
     out["mae"] = {"no_practice": mae(sub, ["sig_lap"], [0.0]),
                   "lap_only": mae(sub, ["sig_lap"], r0["coef"]),
                   "lap_plus_anomaly": mae(sub, cols, r1["coef"]) if r1["coef"][0] == r1["coef"][0] else float("nan")}
+    out["weights"] = weight_table(samples)
     out["anomaly_matters"] = bool(r1["se"][1] == r1["se"][1] and abs(r1["coef"][1]) > 2 * r1["se"][1])
     return out
 
@@ -416,6 +465,13 @@ def format_report(rep):
     for lab in ("P1", "P2", "P3"):
         lines.append(f"  {lab}  n={rep['sessions'][lab]['n']:4d}  {verdict(rep['sessions'][lab], 0)}")
     lines.append("")
+    if rep.get("weights"):
+        lines.append("Session weights compared on the same samples (mean absolute error with the best slope for each; difference to the weights now in production, negative = better):")
+        for name, v in rep["weights"].items():
+            z = (v["diff"] / v["se"]) if v["se"] > 1e-9 else 0.0
+            lines.append(f"  {v['label']:<34} slope {v['slope']:+.3f}  error {v['mae']:.3f}  difference {v['diff']:+.4f} +- {v['se']:.4f}"
+                         + ("  <- clear" if abs(z) >= 2 else ""))
+        lines.append("")
     m = rep["mae"]
     lines.append(f"Mean absolute error of the constructor forecast: no practice {m['no_practice']:.3f}, lap time {m['lap_only']:.3f}, "
                  f"lap time + anomaly {m['lap_plus_anomaly']:.3f}")
