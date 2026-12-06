@@ -1,1 +1,2 @@
-OpenF1 is locked while a session is live (HTTP 401 from https://api.openf1.org/v1/sessions?year=2026); trying again at the next run
+race weekend in progress: meeting_key 1302
+no new finished practice session since the last run
