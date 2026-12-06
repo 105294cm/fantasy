@@ -107,7 +107,9 @@ def policy_profile(events_csv, players_json, prices_csv, start=4, budget0=100.0)
         for r in csv.DictReader(f):
             skill[r["player_id"]] = int(r["skill"])
     prices = bt.load_prices(prices_csv)
-    end = max(g for by_g in pts.values() for g in by_g)
+    end = max((g for by_g in pts.values() for g in by_g), default=0)    # a new season has no race yet
+    if end < start:
+        return {}
     budget, profile = budget0, {}
     for g in range(start, end + 1):
         drivers, cons = {}, {}

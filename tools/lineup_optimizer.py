@@ -219,6 +219,31 @@ def write_summary(path, result, adjustments, lineup, top=5):
         f.write("\n".join(lines) + "\n")
 
 
+def sprint_scale(price_json):
+    """1 + the sprint ratio when the coming race is a sprint weekend, else 1 (the page does the same: its expected points
+    include the sprint session; the baseline is for a normal weekend). Needs the last exported prediction file."""
+    if not price_json or not os.path.exists(price_json):
+        return 1.0
+    with open(price_json, encoding="utf-8") as f:
+        data = json.load(f)
+    flags = (data.get("season") or {}).get("sprint_flags") or []
+    ratio = (data.get("chips") or {}).get("sprint_ratio") or 0.0
+    return 1.0 + float(ratio) if flags and flags[0] else 1.0
+
+
+def apply_sprint_scale(rows, adjustments, scale):
+    """Multiply the expected points (and the manual adjustments) by `scale`; returns new lists."""
+    if scale == 1.0:
+        return rows, adjustments
+    out = []
+    for r in rows:
+        r = dict(r)
+        for k in ("form", "season_mean", "last5"):
+            r[k] = str(float(r[k]) * scale)
+        out.append(r)
+    return out, [dict(a, delta=float(a["delta"]) * scale) for a in adjustments]
+
+
 def growth_inputs(price_json, rows, adjustments, lineup):
     """(expected price change by player name, points one extra million of team value is worth now), from the last
     exported prediction file (it has the expected price changes and the season information). Without them: no
@@ -260,6 +285,10 @@ def main(argv=None):
         lineup = json.load(f)
     adjustments = load_adjustments(args.adjustments)
     rows = load_baseline(args.baseline)
+    scale = sprint_scale(args.price_json)
+    if scale != 1.0:
+        print(f"sprint weekend: expected points x {scale:.3f}")
+    rows, adjustments = apply_sprint_scale(rows, adjustments, scale)
     price_change, growth_value = growth_inputs(args.price_json, rows, adjustments, lineup)
     roster = None
     if args.players and os.path.exists(args.players):

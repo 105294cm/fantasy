@@ -29,7 +29,8 @@ from race 1 (tools/season_sim.py, 2026, the first year of new regulations when l
 gave about 520 more points over the season. Only the weight after one race rests on very few weekends (three), it points the same
 way in all three season changes. Players without a prior (rookies, new teams, fewer than 6 races last season) only have their
 in-season estimate.
-`source` says which: season, prior+season or prior.
+`source` says which: season, prior+season or prior. A player with no prior (a rookie, a new team) uses the game's price
+instead (price_prior: last season's priors against the price), source price or price+season, blended the same way.
 """
 import argparse
 import csv
@@ -138,10 +139,34 @@ def prior_estimates(prior_events_csv):
     return out
 
 
+def price_prior(players, prior):
+    """{skill: (intercept, slope, sd)}: the prior of last season against the game's price, for the players who have a prior. A
+    rookie or a new team has no prior but has a price, and the game's price alone forecast about as well as the expected points
+    (tools/season_sim.py price_mix test), so the price stands in for the prior of those players."""
+    out = {}
+    for skill in (1, 2):
+        pts = [(info["price"], prior[(skill, canonical_key(skill, info["name"]))])
+               for info in players.values() if info["active"] and info["skill"] == skill
+               and (skill, canonical_key(skill, info["name"])) in prior]
+        if len(pts) < 5:
+            continue
+        mx = sum(x for x, _ in pts) / len(pts)
+        my = sum(q["p0"] for _, q in pts) / len(pts)
+        sxx = sum((x - mx) ** 2 for x, _ in pts)
+        if sxx <= 0:
+            continue
+        slope = sum((x - mx) * (q["p0"] - my) for x, q in pts) / sxx
+        icpt = my - slope * mx
+        sd = sum(q["sd"] for _, q in pts) / len(pts)
+        out[skill] = (icpt, slope, sd)
+    return out
+
+
 def build(events_csv, players_json, halflife=6.0, prior=None, prior_weight=None):
     players = load_players(players_json)
     points = weekend_points(events_csv)
     series, entries = merged_series(players, points)
+    by_price = price_prior(players, prior) if prior else {}
     rows = []
     for pid, info in players.items():
         if not info["active"]:
@@ -149,15 +174,19 @@ def build(events_csv, players_json, halflife=6.0, prior=None, prior_weight=None)
         stats = form_stats(series.get(pid, points.get(pid, {})), halflife)
         p = (prior or {}).get((info["skill"], canonical_key(info["skill"], info["name"])))
         source = "season"
+        priced = False
+        if p is None and info["skill"] in by_price:
+            icpt, slope, sd = by_price[info["skill"]]
+            p, priced = {"p0": max(icpt + slope * info["price"], 0.0), "sd": sd}, True
         if p is not None:
             n = stats["races"] if stats else 0
             if n < PRIOR_ALONE_BELOW:
                 stats = {"races": n, "form": p["p0"], "season_mean": p["p0"], "last5": p["p0"], "sd": p["sd"]}
-                source = "prior"
+                source = "price" if priced else "prior"
             else:
                 k = prior_weight if prior_weight is not None else prior_weight_for(n)
                 stats = dict(stats, **{key: (k * p["p0"] + n * stats[key]) / (k + n) for key in ("form", "season_mean", "last5")})
-                source = "prior+season"
+                source = "price+season" if priced else "prior+season"
         if not stats:
             continue
         rows.append({
@@ -194,7 +223,7 @@ def main(argv=None):
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
         w.writerows(rows)
-    by_source = {k: sum(1 for r in rows if r["source"] == k) for k in ("season", "prior+season", "prior")}
+    by_source = {k: sum(1 for r in rows if r["source"] == k) for k in ("season", "prior+season", "prior", "price+season", "price")}
     print(f"{len(rows)} active players written to {args.out}" + (f", prior from {prior_path}: {by_source}" if prior else ""))
     return 0
 
