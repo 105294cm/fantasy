@@ -29,7 +29,7 @@ function stubEl(id) {
     set(o, k, v) { o[k] = v; return true; },
   });
 }
-const defaults = { budgetInput: "133.7", maxSwapsSelect: "3", freeTransfersSelect: "2", pickerSearch: "" };
+const defaults = { budgetInput: "133.7", maxSwapsSelect: "3", freeTransfersSelect: "2" };
 global.document = {
   getElementById(id) { if (!registry[id]) { registry[id] = stubEl(id); if (defaults[id] !== undefined) registry[id].value = defaults[id]; } return registry[id]; },
   createElement: tag => stubEl(tag),
@@ -66,16 +66,21 @@ globalThis.__t = {
   get selC() { return selectedConstructors; }, set selC(v) { selectedConstructors = v; },
   get selD() { return selectedDrivers; }, set selD(v) { selectedDrivers = v; },
   get store() { return profileStore; },
-  updateUI, runOptimizer, applyCombo, saveCurrentProfile, applyProfile, fetchPredictions, fetchRemoteJson,
+  updateUI, runOptimizer, openSwapModal, applyCombo, applySwap, undoSwap, get swapUndo() { return swapUndo; }, lineupLocked, confirmLineup, restoreLastLineup, hasUnsyncedChanges, lineupKeyOf, swapBase, saveCurrentProfile, applyProfile, fetchPredictions, fetchRemoteJson,
   openPicker, closePicker, pickItem, removeFromPicker, setPickerSort, comparePick, renderPicker, setAdviceTab,
   get pickerTarget() { return pickerTarget; }, toggleSelect, teamStyle, teamOf, teamCardStyle,
   findItemById, getJsonUrl, runChips, usedChips, epBadge, refreshEpMap,
-  cloudPayload, mergeStores, hasUnsyncedChanges, get pushRequests() { return pushRequests; }, setPendingChip, renderEpInfo, restoreLastLineup, expectedPair, setRaceActual, computedActual, revertChipLineup, get chipUndo() { return chipUndo; }, get lastChipScratch() { return lastChipScratch; }, runChips, confirmLineup, plannedFree, transferStatus, renderFreeInfo, previousEntry, renderConfirmButton, raceEntry, swapPairs, unmarkChip, openChipModal, closeChipModal, applyChipLineup, renderChipButtons, currentSeason, chipEntry,
+  cloudPayload, mergeStores, hasUnsyncedChanges, get pushRequests() { return pushRequests; }, setPendingChip, renderEpInfo, restoreLastLineup, expectedPair, setRaceActual, computedActual, revertChipLineup, get chipUndo() { return chipUndo; }, get lastChipScratch() { return lastChipScratch; }, runChips, confirmLineup, plannedFree, transferStatus, renderFreeInfo, previousEntry, renderConfirmButton, raceEntry, swapPairs, unmarkChip, openChipModal, closeChipModal, applyChipLineup, useChip, coloredName, renderChipButtons, currentSeason, chipEntry,
   get chipLog() { return chipLog; }, set chipLog(v) { chipLog = v; }, get chipModalChip() { return chipModalChip; }, get lastChipRes() { return lastChipRes; }, get pendingChip() { return pendingChip; }, get raceLog() { return raceLog; }, set raceLog(v) { raceLog = v; },
 };`);
 const T = globalThis.__t;
 const $ = id => document.getElementById(id);
 const idByName = name => [...T.db.constructors, ...T.db.drivers].find(x => x.name === name).id;
+
+// the swap advice opens in a window with two columns (mean gain on the left, worst case on the right)
+function swapOut() {
+  return $("optimizerResults").innerHTML + $("swapModalBody").innerHTML;
+}
 
 test("the page still starts: profile, lineup, and a second load keeps working", async () => {
   await windowHandlers.DOMContentLoaded();
@@ -126,12 +131,22 @@ test("expected points optimizer gives the same best transfer as the Python tool"
   T.updateUI();
   assert.notStrictEqual($("statEp").textContent, "-");
   T.runOptimizer();
-  const out = $("optimizerResults").innerHTML;
+  const out = swapOut();
   assert.ok(out.includes("24389"), "same number of combinations as Python");
   assert.ok(out.includes("Carlos Sainz") && out.includes("Ferrari"), "best option swaps Alonso/Red Bull for Sainz/Ferrari");
   assert.ok(out.includes("+5.4"), "same mean gain as Python");
   assert.ok(out.includes("保守 +1.4"), "a cautious figure next to the gain (5.4 x 0.25)");
-  assert.ok(out.includes("上萬種組合") && out.includes("實際只多 4.5 分"), "the track record is stated");
+  assert.ok(out.includes("實際多 4.5 分"), "the track record is in the tooltip of the cautious figure");
+  assert.ok(!out.includes("提醒：這些增益是從上萬種組合"), "the long warning text is gone");
+  assert.ok(!out.includes("要在遊戲裡實際換人才算數"), "the closing note is gone");
+  const win = $("swapModalBody").innerHTML;
+  assert.ok(win.includes("平均增益最高") && win.includes("最差增益最高"), "two columns in the window");
+  assert.ok(win.indexOf("平均增益最高") < win.indexOf("最差增益最高"), "mean gain on the left");
+  assert.ok(win.includes("檢查了") && win.includes("單站結果有多不確定"), "the explanation is inside the window");
+  assert.ok(!$("optimizerResults").innerHTML.includes("檢查了"), "the page itself no longer carries the explanation");
+  assert.ok(!$("swapModal").classList.contains("hidden"), "the window opens by itself");
+  assert.strictEqual((win.match(/>套用</g) || []).length, 4, "two options per column");
+  assert.ok(win.includes("text-base font-bold") && win.includes("→"), "the swap is written large with an arrow");
   assert.ok(out.includes("贏過目前陣容"), "win probability shown for each option");
   assert.ok(out.includes("單站結果有多不確定"), "spread of the current lineup shown");
   assert.ok(out.includes("價格預期變動"), "expected price change of the lineup shown");
@@ -139,11 +154,137 @@ test("expected points optimizer gives the same best transfer as the Python tool"
   assert.ok(p && +p[1] >= 50 && +p[1] <= 65, "best option wins about 57% of the time, got " + (p && p[1]));
 });
 
+test("after applying a swap suggestion the next calculation starts from the lineup before it", () => {
+  $("budgetInput").value = "134.4"; $("freeTransfersSelect").value = "2"; $("maxSwapsSelect").value = "3";
+  const orig = { C: ["Mercedes", "Red Bull Racing"].map(idByName), D: ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName) };
+  T.selC = [...orig.C]; T.selD = [...orig.D];
+  T.updateUI(); T.runOptimizer();
+  const first = swapOut();
+  const m = /applySwap\((\[[^)]*?\]), (\[[^)]*?\])\)/.exec($("swapModalBody").innerHTML.replace(/&quot;/g, '"'));
+  assert.ok(m, "the window has apply buttons that go through applySwap");
+  T.applySwap(JSON.parse(m[1]), JSON.parse(m[2]));
+  assert.notDeepStrictEqual([...T.selD].sort(), [...orig.D].sort(), "the lineup did change");
+  T.runOptimizer();
+  const again = swapOut();
+  assert.ok(again.includes("套用建議之前的陣容計算"), "the page says it starts from the earlier lineup");
+  assert.ok(again.includes("24389"), "same number of combinations as from the original lineup");
+  assert.ok(again.includes("+5.4"), "same best gain as the first time, not a smaller one from the changed lineup");
+  // a hand edit forgets the old lineup
+  const d = [...T.selD]; d[0] = idByName("Max Verstappen"); T.selD = d;
+  T.runOptimizer();
+  assert.ok(!swapOut().includes("套用建議之前的陣容計算"), "after a hand edit the current lineup is the base");
+  // going back
+  T.selC = [...orig.C]; T.selD = [...orig.D]; T.updateUI(); T.runOptimizer();
+  T.applySwap(JSON.parse(m[1]), JSON.parse(m[2]));
+  T.undoSwap();
+  assert.deepStrictEqual([...T.selD].sort(), [...orig.D].sort(), "undo puts the original drivers back");
+  assert.strictEqual(T.swapUndo, null);
+});
+
+test("the applied option is greyed out, and the other kind of advice also starts from the original lineup", () => {
+  $("budgetInput").value = "134.4"; $("freeTransfersSelect").value = "2"; $("maxSwapsSelect").value = "3";
+  const orig = { C: ["Mercedes", "Red Bull Racing"].map(idByName), D: ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName) };
+  T.selC = [...orig.C]; T.selD = [...orig.D]; T.updateUI(); T.runOptimizer();
+  const m = /applySwap\((\[[^)]*?\]), (\[[^)]*?\])\)/.exec($("swapModalBody").innerHTML.replace(/&quot;/g, '"'));
+  T.applySwap(JSON.parse(m[1]), JSON.parse(m[2]));
+  T.runOptimizer();
+  const win = $("swapModalBody").innerHTML;
+  assert.ok(win.includes("已套用") && /disabled[^>]*>已套用/.test(win), "the option that is the current lineup is greyed out");
+  const greyed = (win.match(/>已套用</g) || []).length, open = (win.match(/>套用</g) || []).length;
+  assert.strictEqual(greyed + open, 4, "still two options per column; the same option can sit in both columns");
+  assert.ok(greyed >= 1 && open >= 1, "only the applied one is greyed, the others stay clickable");
+  // the chip advice starts from the lineup before the swap too
+  const b = T.swapBase();
+  assert.ok(b.fromUndo && T.lineupKeyOf(b.constructors, b.drivers) === T.lineupKeyOf(orig.C, orig.D), "the shared origin is the lineup before the swap");
+  T.runChips();
+  assert.ok(T.lastChipRes && T.lastChipRes.lineups, "chip advice was computed");
+  T.selC = [...orig.C]; T.selD = [...orig.D]; T.updateUI();
+});
+
+test("after the lineup is confirmed the teams and drivers cannot change until the confirmation is undone; trial lineups never sync", () => {
+  $("budgetInput").value = "134.4";
+  const C = ["Mercedes", "Red Bull Racing"].map(idByName);
+  const D = ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName);
+  T.selC = [...C]; T.selD = [...D]; T.updateUI();
+  const before = T.pushRequests;
+  // trial changes: the lineup moves, nothing goes to the account
+  T.toggleSelect("driver", D[0]); T.updateUI();
+  T.selD = [...D]; T.updateUI(); T.saveCurrentProfile();
+  assert.strictEqual(T.pushRequests, before, "trial lineups do not sync");
+  assert.strictEqual(T.hasUnsyncedChanges(), true);
+  assert.ok(!$("selectedDriversGrid").innerHTML.includes("✓"), "nothing is locked before the confirmation");
+  // confirm: one sync, then locked
+  assert.strictEqual(T.confirmLineup(), true);
+  const afterConfirm = T.pushRequests;
+  assert.ok(afterConfirm > before, "the confirmation syncs");
+  assert.strictEqual(T.lineupLocked(), true);
+  const alerts = []; const oldAlert = global.alert; global.alert = m => alerts.push(m);
+  try {
+    T.toggleSelect("driver", D[0]); T.openPicker("driver", 0); T.applySwap([...C], [...D]);
+    T.restoreLastLineup();
+    assert.deepStrictEqual([...T.selD].sort(), [...D].sort(), "the drivers did not move");
+    assert.deepStrictEqual([...T.selC].sort(), [...C].sort());
+    assert.ok(alerts.length >= 3, "the person is told why");
+    assert.strictEqual(T.pickerTarget, null, "the picker did not open");
+    assert.ok($("selectedDriversGrid").innerHTML.includes("✓") && !$("selectedDriversGrid").innerHTML.includes("移出陣容"), "slots show the confirmation and have no remove button");
+    // the swap window can still be read but its apply buttons are off
+    T.runOptimizer();
+    const win = $("swapModalBody").innerHTML;
+    assert.ok(win.includes("已鎖定") && !win.includes("onclick=\"applySwap"), "apply buttons are switched off");
+    // undo the confirmation: free again
+    T.confirmLineup();
+    assert.strictEqual(T.lineupLocked(), false);
+    T.toggleSelect("driver", D[0]);
+    assert.strictEqual(T.selD.length, 4, "the driver can be removed again");
+  } finally {
+    global.alert = oldAlert;
+    T.raceLog = []; T.chipLog = []; T.selC = [...C]; T.selD = [...D]; T.updateUI();
+  }
+});
+
+test("windows: the sheet height follows the visible screen, the swap window has a close button at the bottom, the page behind stays still", () => {
+  assert.strictEqual((html.match(/max-height:min\(88vh,88dvh\)/g) || []).length, 3, "the three sheets use the dynamic viewport height");
+  const m = /id="swapModal"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/.exec(html);
+  assert.ok(m && /onclick="closeSwapModal\(\)"[^>]*>關閉</.test(m[0]), "bottom close button");
+  assert.ok(html.includes("function watchModalScroll") && html.includes("document.body.style.overflow"));
+});
+
+test("when the game moves on to the next race, the confirmed lineup unlocks by itself and the team carries over", () => {
+  $("budgetInput").value = "134.4";
+  const C = ["Mercedes", "Red Bull Racing"].map(idByName);
+  const D = ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName);
+  T.selC = [...C]; T.selD = [...D]; T.updateUI();
+  const season = T.epPayload.season, was = season.current;
+  try {
+    assert.strictEqual(T.confirmLineup(), true);
+    assert.strictEqual(T.lineupLocked(), true);
+    season.current = was + 1;                      // the next prediction file says the next gameday is the current one
+    T.updateUI();
+    assert.strictEqual(T.lineupLocked(), false, "the new race has no confirmation yet");
+    assert.deepStrictEqual([...T.selD].sort(), [...D].sort(), "the team that was held carries over");
+    assert.ok($("confirmLineupBtn").textContent.includes("確認陣容") && !$("confirmLineupBtn").textContent.includes("✓"), "the button asks for a new confirmation");
+    T.toggleSelect("driver", D[0]);
+    assert.strictEqual(T.selD.length, 4, "changes are possible again");
+  } finally {
+    season.current = was; T.raceLog = []; T.chipLog = []; T.selC = [...C]; T.selD = [...D]; T.updateUI();
+  }
+});
+
+test("the season is named by season.year, not by the date the prediction file was generated", () => {
+  const season = T.epPayload.season, was = season.year, gen = T.epPayload.generated_at;
+  try {
+    season.year = 2026; T.epPayload.generated_at = "2027-01-05T00:00:00Z";
+    assert.strictEqual(T.currentSeason(), 2026);
+    delete season.year;
+    assert.strictEqual(T.currentSeason(), 2027, "without season.year it falls back to the generated date");
+  } finally { if (was === undefined) delete season.year; else season.year = was; T.epPayload.generated_at = gen; }
+});
+
 test("without error data the page still works and just leaves the probabilities out", async () => {
   const saved = JSON.parse(JSON.stringify(T.epPayload));
   delete T.epPayload.risk;
   T.updateUI(); T.runOptimizer();
-  const out = $("optimizerResults").innerHTML;
+  const out = swapOut();
   assert.ok(out.includes("Carlos Sainz") && !out.includes("贏過目前陣容"));
   Object.assign(T.epPayload, { risk: saved.risk });
   T.updateUI();
@@ -172,7 +313,7 @@ test("per-user settings are saved with the profile and restored", () => {
 test("an incomplete lineup gives whole-lineup suggestions, not an error", () => {
   T.selC = []; T.selD = [];
   T.runOptimizer();
-  assert.ok($("optimizerResults").innerHTML.includes("從零開始選"));
+  assert.ok(swapOut().includes("從零開始選"));
 });
 
 test("when the prediction file cannot be loaded the cached copy is kept", async () => {
@@ -262,7 +403,9 @@ test("chip panel: clicking a chip opens a window with the lineup for that chip, 
   const body = $("chipModalBody").innerHTML;
   assert.ok(body.includes("換人") && body.includes("→"), "swaps are shown");
   assert.ok(body.includes("換完的陣容") && body.includes("車手") && body.includes("車隊") && body.includes("加倍"), "and the whole lineup");
-  assert.ok($("chipModalFooter").innerHTML.includes("套用這組陣容") && $("chipModalFooter").innerHTML.includes("這站用這個晶片"));
+  const foot = $("chipModalFooter").innerHTML;
+  assert.ok(foot.includes("useChip()") && foot.includes("套用陣容，這站用Wildcard"), "one button applies the lineup and records the chip");
+  assert.ok(!foot.includes("applyChipLineup()") && !foot.includes("setPendingChip("), "the two old buttons are gone");
   // apply the lineup: the selection becomes the recommended lineup
   T.applyChipLineup();
   assert.ok($("chipModal").classList.contains("hidden"));
@@ -336,7 +479,7 @@ test("Limitless: no budget check, advice for other chips from the lineup before 
   reset(); T.runChips();
   // x3 Boost: the window says who gets x3 and who gets x2
   T.openChipModal("x3_boost");
-  assert.ok(/（x3）、[^<]*（x2）/.test($("chipModalBody").innerHTML), "x3 and x2 are both named");
+  assert.ok(/（x3）、.*（x2）/.test($("chipModalBody").innerHTML.replace(/<[^>]*>/g, "")), "x3 and x2 are both named");
   T.closeChipModal();
   // Limitless: its lineup is far above the budget, which is fine for this race
   T.openChipModal("limitless");
@@ -534,13 +677,13 @@ test("an empty lineup also gets whole-lineup suggestions in the transfer tab", (
   $("budgetInput").value = "100";
   T.selC = []; T.selD = []; T.updateUI();
   T.runOptimizer();
-  const h = $("optimizerResults").innerHTML;
+  const h = swapOut();
   assert.ok(!h.includes("請先選滿") && h.includes("從零開始選") && h.includes("預期得分最高") && h.includes("最穩"));
   assert.ok((h.match(/>套用</g) || []).length >= 3, "apply buttons");
   assert.ok(!h.includes("換出"), "no swaps");
   T.selD = ["Kimi Antonelli", "Oscar Piastri"].map(idByName); T.updateUI();     // a half-filled lineup is treated the same
   T.runOptimizer();
-  assert.ok($("optimizerResults").innerHTML.includes("從零開始選"));
+  assert.ok(swapOut().includes("從零開始選"));
   $("budgetInput").value = "400";
 });
 
@@ -787,15 +930,32 @@ test("deciding not to use a chip puts the lineup from before the advice back", (
   T.selD = hand; T.updateUI();
   T.setPendingChip("wildcard");
   assert.deepStrictEqual(T.selD, hand, "a lineup changed by hand stays");
-  // the revert button in the window
+  // the one button: apply the lineup and choose the chip; once chosen it cancels and puts the old lineup back
   setup();
-  T.openChipModal("wildcard"); T.applyChipLineup();
+  T.openChipModal("wildcard"); T.useChip();
+  assert.strictEqual(T.pendingChip, "wildcard");
+  assert.notStrictEqual(key(T.selC, T.selD), orig, "the advice was applied");
   T.openChipModal("wildcard");
-  assert.ok($("chipModalFooter").innerHTML.includes("換回原本陣容"));
-  T.revertChipLineup();
-  assert.strictEqual(key(T.selC, T.selD), orig);
-  T.openChipModal("wildcard");
-  assert.ok(!$("chipModalFooter").innerHTML.includes("換回原本陣容"), "nothing to revert any more");
+  assert.ok($("chipModalFooter").innerHTML.includes("取消這站使用"));
+  T.useChip();
+  assert.strictEqual(T.pendingChip, null);
+  assert.strictEqual(key(T.selC, T.selD), orig, "cancelled: the old lineup is back");
+  assert.strictEqual(T.chipUndo, null);
+  // switching to another chip: its advice is worked out from the original lineup, not from the first chip's
+  setup();
+  const adviceFromOriginal = (() => { T.runChips(); T.openChipModal("x3_boost"); const o = T.lastChipRes.lineups.chips.x3_boost; T.closeChipModal(); return o; })();
+  setup();
+  T.openChipModal("wildcard"); T.useChip();
+  const wildLineup = key(T.selC, T.selD);
+  assert.notStrictEqual(wildLineup, orig);
+  T.openChipModal("x3_boost");
+  const x3 = T.lastChipRes.lineups.chips.x3_boost;
+  assert.deepStrictEqual([x3.out, x3.in], [adviceFromOriginal.out, adviceFromOriginal.in], "same swaps as from the original lineup");
+  T.useChip();
+  assert.strictEqual(T.pendingChip, "x3_boost");
+  assert.strictEqual(key(T.selC, T.selD), key(x3.constructors, x3.drivers), "the new chip's lineup is in place");
+  T.openChipModal("x3_boost"); T.useChip();
+  assert.strictEqual(key(T.selC, T.selD), orig, "cancelling goes back to the very first lineup");
   T.closeChipModal();
   // confirming keeps the chosen lineup
   setup();
@@ -894,7 +1054,7 @@ test("price growth value: shown in the ranking when races are left, switchable, 
   T.epPayload.season = Object.assign({}, saved, { current: 14, remaining: 10, sprint_flags: new Array(10).fill(false) });
   $("includePriceValue").checked = true;
   T.updateUI(); T.runOptimizer();
-  let out = $("optimizerResults").innerHTML;
+  let out = swapOut();
   assert.ok(out.includes("預算增值已算進排名"), "the value of one million is shown");
   assert.ok(/本站得分 [+-][\d.]+｜預算增值 [+-][\d.]+/.test(out), "points part and growth part are shown for every option");
   const m = /在剩下 9 站裡約值 ([\d.]+) 分/.exec(out);
@@ -903,7 +1063,7 @@ test("price growth value: shown in the ranking when races are left, switchable, 
   // switched off: back to the points only ranking
   $("includePriceValue").checked = false;
   T.runOptimizer();
-  out = $("optimizerResults").innerHTML;
+  out = swapOut();
   assert.ok(!out.includes("預算增值") && out.includes("+5.4"), "points only: the same best swap as before");
   // saved with the profile and restored
   T.saveCurrentProfile();
@@ -917,7 +1077,7 @@ test("price growth value: shown in the ranking when races are left, switchable, 
 
 test("price growth value: not used in the last race of the season", () => {
   T.updateUI(); T.runOptimizer();
-  assert.ok(!$("optimizerResults").innerHTML.includes("預算增值已算進排名"), "no later race to benefit");
+  assert.ok(!swapOut().includes("預算增值已算進排名"), "no later race to benefit");
 });
 
 test("chip plan in the middle of a season uses the profile and shows races from the calendar", () => {
@@ -940,7 +1100,7 @@ test("early season: with only three races played there are still candidates, tra
   T.selD = ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName);
   $("budgetInput").value = "134.4"; $("includePriceValue").checked = true;
   T.updateUI(); T.runOptimizer();
-  const out = $("optimizerResults").innerHTML;
+  const out = swapOut();
   assert.ok(out.includes("檢查了") && !out.includes("檢查了 1 種組合"), "many combinations are checked: " + /檢查了 \d+ 種組合/.exec(out));
   assert.ok(out.includes("預算增值已算進排名"), "growth value with 19 later races");
   T.runChips();
@@ -981,7 +1141,7 @@ test("roster warnings are shown above the transfer and chip advice", () => {
   T.selD = ids(["Kimi Antonelli", "Oscar Piastri", "Liam Lawson", "Sergio Perez", "Gabriel Bortoleto"]);
   $("budgetInput").value = "134.4";
   T.updateUI(); T.runOptimizer();
-  let out = $("optimizerResults").innerHTML;
+  let out = swapOut();
   assert.ok(out.includes("Liam Lawson") && out.includes("兩個帳號"), "the doubled name is flagged in the transfer advice");
   assert.ok(out.indexOf("兩個帳號") < out.indexOf("檢查了"), "the warning comes first");
   T.runChips();
@@ -989,13 +1149,13 @@ test("roster warnings are shown above the transfer and chip advice", () => {
   // an inactive player has no forecast: the advice stops with the reason and the warning
   T.selD = ids(["Kimi Antonelli", "Oscar Piastri", "Esteban Ocon", "Sergio Perez", "Gabriel Bortoleto"]);
   T.updateUI(); T.runOptimizer();
-  out = $("optimizerResults").innerHTML;
+  out = swapOut();
   assert.ok(out.includes("inactive") && out.includes("15 分"), "inactive player named");
   assert.ok(out.includes("沒有預測資料"), "and the reason the advice stops");
   // a clean lineup has no warning box
   T.selD = ids(["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"]);
   T.updateUI(); T.runOptimizer();
-  assert.ok(!$("optimizerResults").innerHTML.includes("⚠"));
+  assert.ok(!swapOut().includes("⚠"));
 });
 
 test("picker: an empty slot opens a list of the right kind and picking fills the slot", () => {
@@ -1058,13 +1218,12 @@ test("picker: replacing a player, removing leaves an empty slot, Escape closes",
   assert.ok($("pickerModal").classList.contains("hidden") && T.pickerTarget === null, "Escape closes the dialog");
 });
 
-test("picker: the search narrows the list and says so when nothing matches", () => {
+test("picker: there is no search field, every driver or constructor is listed", () => {
   T.openPicker("driver", 4);
-  $("pickerSearch").value = "verst"; T.renderPicker();
-  assert.ok($("pickerList").innerHTML.includes("Max Verstappen") && !$("pickerList").innerHTML.includes("Kimi Antonelli"));
-  $("pickerSearch").value = "zzzz"; T.renderPicker();
-  assert.ok($("pickerList").innerHTML.includes("找不到"));
-  T.closePicker(); $("pickerSearch").value = "";
+  assert.ok(!html.includes('id="pickerSearch"'));
+  const list = $("pickerList").innerHTML;
+  assert.ok(list.includes("Max Verstappen") && list.includes("Kimi Antonelli"));
+  T.closePicker();
 });
 
 test("advice tabs switch between the transfer and the chip panel", () => {
@@ -1124,5 +1283,57 @@ test("team colours: slots and the picker show the colour and the code, the team 
   T.openPicker("driver", 4);
   const rows = $("pickerList").innerHTML;
   assert.ok(rows.includes("#E8002D") && rows.includes("FER") && rows.includes("#3671C6"), "Ferrari and Red Bull drivers in their colours");
+  T.closePicker();
+});
+
+test("drivers with a grid penalty this race are shown in the prediction note and next to their EP", () => {
+  const saved = T.epPayload.adjustments;
+  const name = "Max Verstappen";
+  const id = idByName(name);
+  T.epPayload.adjustments = [
+    { name, delta: 9.9, reason: "grid penalty 30: front_mid (average finish 3.8), 30 places, counted 12", source: "manual" },
+    { name: "Red Bull Racing", delta: 10, reason: "grid penalty of Max Verstappen: constructor part", source: "manual" },
+    { name: "Lando Norris", delta: 1, reason: "slow long runs in practice", source: "manual" }];
+  try {
+    T.renderEpInfo();
+    const info = $("epInfo").innerHTML;
+    assert.ok(info.includes("本站發車位罰退") && info.includes("Max Verstappen（30 格）"), "listed in the note");
+    assert.ok(!info.includes("Red Bull Racing（") && !info.includes("Lando Norris（"), "the constructor part and other adjustments are not penalties");
+    assert.ok(T.epBadge(id).includes("罰退 30 格"), "badge next to the EP");
+    assert.ok(!T.epBadge(idByName("Lando Norris")).includes("罰退"));
+    T.epPayload.adjustments = [{ name, delta: 9.9, reason: "grid penalty 12 (pit lane start): front_mid (average finish 3.8), 12 places, counted 12" }];
+    T.renderEpInfo();
+    assert.ok($("epInfo").innerHTML.includes("Max Verstappen（維修道起跑）"), "a pit lane start is named as such");
+    assert.ok(T.epBadge(id).includes("維修道起跑") && !T.epBadge(id).includes("罰退"));
+    T.epPayload.adjustments = [];
+    T.renderEpInfo();
+    assert.ok(!$("epInfo").innerHTML.includes("本站發車位罰退"), "nothing when nobody has a penalty");
+  } finally { T.epPayload.adjustments = saved; T.renderEpInfo(); }
+});
+
+
+test("driver names in the swap and chip windows are in the colour of their team", () => {
+  const ver = idByName("Max Verstappen"), merc = idByName("Mercedes");
+  T.refreshEpMap();
+  const html = T.coloredName(ver);
+  assert.ok(html.includes("color:#3671C6") && html.includes("Max Verstappen"), "Red Bull blue");
+  assert.ok(T.coloredName(merc).includes("color:#27F4D2") && T.coloredName(merc).includes("Mercedes"), "a constructor has its own colour");
+  assert.ok(T.coloredName(idByName("Lewis Hamilton")).includes("color:#E8002D"), "Ferrari red");
+  // in the windows
+  T.openChipModal("x3_boost");
+  assert.ok(/style="color:#[0-9A-Fa-f]{6}"/.test($("chipModalBody").innerHTML), "chip window");
+  T.closeChipModal();
+  T.runOptimizer();
+  assert.ok(/style="color:#[0-9A-Fa-f]{6}"/.test($("swapModalBody").innerHTML), "swap window");
+});
+
+
+test("the picker list does not write the three letter code under a constructor, drivers keep it", () => {
+  T.openPicker("constructor", 0);
+  assert.ok(!/>MER<|>RBR<|>FER</.test($("pickerList").innerHTML), "no team code for constructors");
+  assert.ok($("pickerList").innerHTML.includes("Mercedes"));
+  T.closePicker();
+  T.openPicker("driver", 4);
+  assert.ok(/>(MER|FER|RBR|MCL)</.test($("pickerList").innerHTML), "drivers still show their team code");
   T.closePicker();
 });

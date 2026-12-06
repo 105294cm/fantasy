@@ -1,3 +1,5 @@
+import json
+import tempfile
 import os
 import sys
 import unittest
@@ -90,6 +92,15 @@ class SeasonAndCarryOverTests(unittest.TestCase):
         self.assertEqual([c["gameday"] for c in info["calendar"]], [3, 4, 5])
         self.assertEqual([c["sprint"] for c in info["calendar"]], [False, True, False])
         self.assertEqual(info["calendar"][1]["meeting"], "GP 4")
+
+    def test_season_year_is_the_year_the_season_starts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "schedule.json")
+            fx = [{"GamedayId": 1, "GDStatus": 4, "SessionType": "Race", "SessionStartDateISO8601": "2026-03-08T04:00:00+00:00", "MeetingName": "A"},
+                  {"GamedayId": 2, "GDStatus": 4, "SessionType": "Race", "SessionStartDateISO8601": "2026-12-06T13:00:00+00:00", "MeetingName": "B"}]
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump({"Data": {"fixtures": fx}}, f)
+            self.assertEqual(ew.season_info(path)["year"], 2026)
 
     def test_season_info_after_the_last_race(self):
         import tempfile
