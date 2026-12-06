@@ -280,6 +280,38 @@ test("the season is named by season.year, not by the date the prediction file wa
   } finally { if (was === undefined) delete season.year; else season.year = was; T.epPayload.generated_at = gen; }
 });
 
+test("a trial lineup is not kept on this device: a reload brings back the last confirmed lineup", () => {
+  $("budgetInput").value = "134.4";
+  const C = ["Mercedes", "Red Bull Racing"].map(idByName);
+  const D = ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName);
+  const trial = idByName("Lance Stroll");
+  const season = T.epPayload.season, was = season.current;
+  const stored = () => JSON.parse(JSON.stringify(T.store.profiles[T.store.active]));
+  try {
+    T.selC = [...C]; T.selD = [...D]; T.updateUI();
+    T.confirmLineup();
+    season.current = was + 1; T.updateUI();                       // next race, nothing confirmed yet
+    T.selD = [trial, ...D.slice(1)]; T.updateUI(); T.saveCurrentProfile();
+    assert.deepStrictEqual([...stored().drivers].sort(), [...D].sort(), "the trial lineup is only on the screen");
+    T.confirmLineup();
+    assert.deepStrictEqual([...stored().drivers].sort(), [trial, ...D.slice(1)].sort(), "confirming keeps it");
+  } finally {
+    season.current = was; T.raceLog = []; T.chipLog = []; T.selC = [...C]; T.selD = [...D]; T.updateUI(); T.saveCurrentProfile();
+  }
+});
+
+test("Wildcard and Limitless say that no free change is carried to the next race", () => {
+  const c0 = [...T.selC], d0 = [...T.selD];
+  try {
+    T.openChipModal("wildcard");
+    assert.ok($("chipModalBody").innerHTML.includes("不會留下免費換人額度"));
+    T.closeChipModal();
+    T.openChipModal("x3_boost");
+    assert.ok(!$("chipModalBody").innerHTML.includes("不會留下免費換人額度"));
+    T.closeChipModal();
+  } finally { T.selC = c0; T.selD = d0; T.updateUI(); }
+});
+
 test("without error data the page still works and just leaves the probabilities out", async () => {
   const saved = JSON.parse(JSON.stringify(T.epPayload));
   delete T.epPayload.risk;
