@@ -2426,7 +2426,7 @@ function unconfirmRace() {
   chipStale = true;
   updateUI();
   saveCurrentProfile();
-  markSyncedAndPush();      // 取消確認也是確認狀態的改變，同步一次
+  // 取消確認不同步：帳號上留的是最後一次按「確認陣容」的資料
   renderChipButtons();
   if (lastChipRes) runChips();
 }
