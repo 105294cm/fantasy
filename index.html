@@ -1299,15 +1299,28 @@ function profileData(p) {
   return { constructors: p.constructors || [], drivers: p.drivers || [], budget: p.budget, maxSwaps: p.maxSwaps, freeTransfers: p.freeTransfers || '2', chipsUsed: p.chipsUsed || [], chipLog: p.chipLog || [], raceLog: p.raceLog || [], limitlessReturn: p.limitlessReturn || null, chipUndo: p.chipUndo || null, swapUndo: p.swapUndo || null, pendingChip: p.pendingChip || null, includePriceValue: p.includePriceValue !== false };
 }
 
+// 存到這台裝置的陣容：試排的陣容只在畫面上，關掉頁面就沒有。這一站還沒確認時存「上一場確認後留下的陣容」，
+// 這一站已確認就存現在的陣容；從沒確認過的人（第一次用）維持存現在的陣容，不然會什麼都留不住。
+function persistedLineup(old) {
+  const season = epPayload && epPayload.season;
+  if (!season) return old ? { constructors: old.constructors || [], drivers: old.drivers || [] } : { constructors: selectedConstructors, drivers: selectedDrivers };
+  if (raceEntry()) return { constructors: selectedConstructors, drivers: selectedDrivers };
+  const e = lastLineupEntry();
+  if (!e) return { constructors: selectedConstructors, drivers: selectedDrivers };
+  const end = endingLineup(e);
+  return { constructors: end.constructors || [], drivers: end.drivers || [] };
+}
+
 function saveCurrentProfile() {
   if (profileRestoring) return;
   const old = profileStore.profiles[profileStore.active];
+  const keep = persistedLineup(old);
   // 預算欄位被清空或輸入無效值時，沿用上次存的預算，不要把 0 存下去
   let budget = getBudget();
   if (!(budget > 0)) budget = (old && old.budget > 0) ? old.budget : DEFAULT_BUDGET;
   const data = {
-    constructors: [...selectedConstructors],
-    drivers: [...selectedDrivers],
+    constructors: [...keep.constructors],
+    drivers: [...keep.drivers],
     budget,
     maxSwaps: document.getElementById('maxSwapsSelect').value,
     freeTransfers: document.getElementById('freeTransfersSelect').value,
@@ -1932,7 +1945,7 @@ function epBadge(id) {
   if (!e) return '';
   const tip = EpLogic.MODELS.map(m => `${m} ${e.ep[m]}`).join(' / ') + (e.adjustment ? `｜已含調整 ${e.adjustment > 0 ? '+' : ''}${e.adjustment}` : '') +
     (e.price_next ? `｜這站後預期價格 ${e.price_next.expected_change >= 0 ? '+' : ''}${e.price_next.expected_change.toFixed(2)}M（上漲機率 ${(e.price_next.p_up * 100).toFixed(0)}%）` : '') +
-    (e.source === 'prior' ? '｜賽季初：只有上一季的資料，預測較不準' : e.source === 'prior+season' ? '｜賽季初：已混合上一季的資料' : '');
+    (e.source === 'prior' ? '｜賽季初：只有上一季的資料，預測較不準' : e.source === 'prior+season' ? '｜賽季初：已混合上一季的資料' : e.source === 'price' ? '｜新車手／新車隊：沒有歷史資料，用遊戲價格估計，預測很不準' : e.source === 'price+season' ? '｜新車手／新車隊：已混合價格估計和這季的資料' : '');
   return ` · <span class="text-fuchsia-300 font-semibold" title="${escHtml(tip)}">EP ${epValue(id).toFixed(1)}</span>` + penaltyBadge(id);
 }
 function refreshEpMap() {
@@ -2265,6 +2278,13 @@ function openChipModal(chip) {
   }
   const row = res && res.chips[chip];
   if (row && row.action === 'wait') html += `<div class="text-slate-300">排程建議：等到第 ${season.current + row.plannedRace} 站再用比較划算。</div>`;
+  if (chip === 'wildcard' || chip === 'limitless') {
+    const pf = plannedFree(), prev = previousEntry();
+    const notes = [`用了${CHIP_LABELS[chip]}的這一站不會留下免費換人額度，下一站只有 2 次。`];
+    if (pf && pf.extra) notes.push('這站本來有上一站留下的第 3 次免費換人，用這個晶片就用不到它。');
+    if (prev && (prev.chip === 'wildcard' || prev.chip === 'limitless')) notes.push(`上一站剛用過 ${CHIP_LABELS[prev.chip]}，連續用額度不會累積。`);
+    html += `<div class="text-amber-300 text-xs bg-amber-950/30 rounded p-2.5">${notes.join('')}</div>`;
+  }
   body.innerHTML = html;
   const foot = document.getElementById('chipModalFooter');
   // 一顆按鈕：套用建議的陣容並記下這站要用這個晶片；已經選了就是「取消」（陣容也換回原本的）
