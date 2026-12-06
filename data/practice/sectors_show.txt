@@ -1,1 +1,57 @@
-2026 round 23: no sector file in data/practice/sectors
+Abu Dhabi Grand Prix 2026: team ranks per session (straight speed against the team's usual rank before this weekend)
+
+P1
+  team            lap  ideal straight  usual  speed km/h   s2
+  redbull         1.0    1.0      4.0    3.4       303.9  5.0
+  mclaren         2.0    2.0      2.0    3.4       306.2  1.0
+  ferrari         3.0    3.0      7.0    6.8       297.3  6.0
+  mercedes        4.0    4.0      6.0    3.4       301.3  2.0
+  haas            5.0    5.0      8.0    7.5       296.9  7.0
+  alpine          6.0    7.0      3.0    4.1       304.3  4.0
+  williams        7.0    9.0      1.0    6.1       308.4  3.0
+  bulls           8.0    6.0      5.0    3.9       301.7  8.0
+  audi            9.0    8.0     10.0    8.1       292.2  9.0
+  cadillac       10.0   10.0      9.0    8.8       296.0 11.0
+  astonmartin    11.0   11.0     11.0   10.4       288.0 10.0
+
+P2
+  team            lap  ideal straight  usual  speed km/h   s2
+  mclaren         1.0    1.0      1.0    3.4       307.4  1.0
+  redbull         2.0    2.0      6.0    3.4       303.8  3.0
+  mercedes        3.0    3.0      2.0    3.4       306.3  4.0
+  ferrari         4.0    4.0      7.0    6.8       301.8  5.0
+  alpine          5.0    5.0      3.0    4.1       305.1  2.0
+  audi            6.0    6.0     10.0    8.1       295.6  8.0
+  haas            7.0    7.0      8.0    7.5       300.3  7.0
+  bulls           8.0    8.0      9.0    3.9       296.3  9.0
+  williams        9.0    9.0      4.0    6.1       304.0  6.0
+  astonmartin    10.0   10.0     11.0   10.4       289.4 11.0
+  cadillac       11.0   11.0      5.0    8.8       303.9 10.0
+
+P3
+  team            lap  ideal straight  usual  speed km/h   s2
+  mclaren         1.0    1.0      3.5    3.4       300.1  1.0
+  mercedes        2.0    3.0      6.0    3.4       299.7  2.0
+  redbull         3.0    2.0      3.5    3.4       300.1  3.0
+  ferrari         4.0    4.0     10.0    6.8       291.6  8.0
+  bulls           5.0    5.0      5.0    3.9       299.9  5.0
+  audi            6.0    6.0      7.0    8.1       299.1  7.0
+  alpine          7.0    7.0      1.0    4.1       306.6  4.0
+  williams        8.0    9.0      2.0    6.1       304.1  6.0
+  haas            9.0    8.0      9.0    7.5       298.1  9.0
+  astonmartin    10.0   10.0     11.0   10.4       284.1 11.0
+  cadillac       11.0   11.0      8.0    8.8       298.6 10.0
+
+Q
+  team            lap  ideal straight  usual  speed km/h   s2
+  redbull         1.0    1.0      4.5    3.4       301.8  1.0
+  mercedes        2.0    2.0      3.0    3.4       302.9  3.0
+  mclaren         3.0    3.0      4.5    3.4       301.8  2.0
+  ferrari         4.0    4.0     10.0    6.8       293.7  5.0
+  bulls           5.0    5.0      6.0    3.9       301.0  6.0
+  alpine          6.0    7.0      1.0    4.1       307.3  4.0
+  audi            7.0    6.0      9.0    8.1       299.8  9.0
+  haas            8.0    8.0      7.0    7.5       300.8  8.0
+  williams        9.0    9.0      2.0    6.1       305.7  7.0
+  astonmartin    10.0   10.0     11.0   10.4       284.9 11.0
+  cadillac       11.0   11.0      8.0    8.8       300.0 10.0
