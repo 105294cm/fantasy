@@ -1,0 +1,82 @@
+name: practice-sectors
+
+# Sector times and speed traps of practice and qualifying of every race weekend 2023-2026 (OpenF1), then the test whether
+# they explain the forecast error beyond the lap time: a team that is slow on the straights in practice (a power unit or
+# energy deployment test) looks slower than it is. Also gives the slope of practice 1, 2 and 3 alone (session weights).
+# Needs the internet, so it runs here. Weekends already fetched are skipped, a weekend with a failing request is tried again
+# in later runs (3 times at most); run it again until it says that 0 weekends were fetched.
+# Result: data/practice/sectors_report.txt and .json, one file per weekend in data/practice/sectors.
+on:
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "Seasons, comma separated"
+        required: true
+        default: "2023,2024,2025,2026"
+      max_new:
+        description: "Most weekends to fetch in this run"
+        required: true
+        default: "40"
+      show_year:
+        description: "Also print the team table of one weekend (year, e.g. 2026; leave empty to skip)"
+        required: false
+        default: "2026"
+      show_round:
+        description: "Round of that weekend (23 = Abu Dhabi 2026)"
+        required: false
+        default: "23"
+
+permissions:
+  contents: write
+
+jobs:
+  sectors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      YEARS: ${{ github.event.inputs.years }}
+      MAX_NEW: ${{ github.event.inputs.max_new }}
+      SHOW_YEAR: ${{ github.event.inputs.show_year }}
+      SHOW_ROUND: ${{ github.event.inputs.show_round }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests (the practice tests that are in the repo)
+        run: |
+          python -m unittest discover -s tests -p "test_practice_*.py" || [ $? -eq 5 ]
+
+      - name: Fetch sector times and speed traps
+        continue-on-error: true
+        run: |
+          python tools/practice_sectors.py fetch --years "$YEARS" --history-dir data/history \
+            --schedule 2026=data/game/raw/schedule.json --cache data/practice/sectors --max-new "$MAX_NEW"
+
+      - name: Analyse
+        if: always()
+        run: |
+          python tools/practice_sectors.py analyse \
+            --events 2023=data/history/events_2023.csv --events 2024=data/history/events_2024.csv \
+            --events 2025=data/history/events_2025.csv --events 2026=data/history/events_2026_like.csv \
+            --cache data/practice/sectors | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Team table of one weekend
+        if: always() && env.SHOW_YEAR != ''
+        continue-on-error: true
+        run: |
+          python tools/practice_sectors.py show --year "$SHOW_YEAR" --round "$SHOW_ROUND" --cache data/practice/sectors \
+            | tee data/practice/sectors_show.txt
+          { echo '```'; cat data/practice/sectors_show.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/practice/sectors data/practice/sectors_report.json data/practice/sectors_report.txt data/practice/sectors_show.txt 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "practice sectors: fetched weekends and report"
+          git pull --rebase || true
+          git push
