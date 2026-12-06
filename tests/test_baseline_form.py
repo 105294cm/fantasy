@@ -27,6 +27,9 @@ class FormTests(unittest.TestCase):
         self.assertIsNone(bf.form_stats({}))
 
 
+NAMES = "_abcdefghij"
+
+
 class BuildTests(unittest.TestCase):
     def test_only_active_players_and_sprint_excluded(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -138,6 +141,29 @@ class PriorTests(unittest.TestCase):
         self.assertGreater(few["Max Verstappen"]["form"], many["Max Verstappen"]["form"])
         self.assertLess(many["Max Verstappen"]["form"], 12.0)
 
+    def test_a_rookie_without_a_prior_is_forecast_from_the_price(self):
+        """Price 10 -> prior 10, price 20 -> prior 20 (a line): the rookie priced 15 gets 15, before and after his first race."""
+        players = {"Data": {"Value": [
+            {"PlayerId": i, "FUllName": f"Driver {NAMES[i]}", "TeamName": "T", "Skill": 1, "Value": 10.0 + i, "IsActive": 1, "SelectedPercentage": "1"}
+            for i in range(1, 8)] + [{"PlayerId": 99, "FUllName": "Rookie", "TeamName": "T", "Skill": 1, "Value": 15.0,
+                                       "IsActive": 1, "SelectedPercentage": "1"}]}}
+        prior = {(1, bf.canonical_key(1, f"Driver {NAMES[i]}")): {"p0": 10.0 + i, "sd": 5.0} for i in range(1, 8)}
+        with tempfile.TemporaryDirectory() as tmp:
+            pj = os.path.join(tmp, "p.json")
+            ev = os.path.join(tmp, "e.csv")
+            with open(pj, "w", encoding="utf-8") as f:
+                json.dump(players, f)
+            with open(ev, "w", encoding="utf-8") as f:
+                f.write("player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,team_id,played,event,frequency,count,value\n")
+            rows = {r["name"]: r for r in bf.build(ev, pj, prior=prior)}
+            self.assertEqual(rows["Rookie"]["source"], "price")
+            self.assertAlmostEqual(rows["Rookie"]["form"], 15.0, places=1)
+            with open(ev, "a", encoding="utf-8") as f:
+                f.write("99,1,1,1,A,Race,1,1,1,Total,-,,30\n")
+            rows = {r["name"]: r for r in bf.build(ev, pj, prior=prior)}
+            self.assertEqual(rows["Rookie"]["source"], "price+season")
+            self.assertAlmostEqual(rows["Rookie"]["form"], (1 * 15.0 + 1 * 30.0) / 2, places=1)
+
     def test_without_a_prior_nothing_changes(self):
         with_none = bf.build(self.events(4, {1: 10, 2: 4, 3: 30}), self.players)
         self.assertTrue(all(r["source"] == "season" for r in with_none))
@@ -153,6 +179,67 @@ class PriorTests(unittest.TestCase):
             rows = list(csv.DictReader(f))
         self.assertIn("source", rows[0])
         self.assertEqual({r["source"] for r in rows}, {"prior"})
+
+
+class MergedEntriesTests(unittest.TestCase):
+    """A driver who changes team is a new player in the game: his entries share the season."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        d = self.tmp.name
+        self.players = os.path.join(d, "players.json")
+        feed = {"Data": {"Value": [
+            {"PlayerId": 114, "FUllName": "Liam Lawson", "TeamName": "Racing Bulls", "Skill": 1, "Value": 10.0, "IsActive": 0, "SelectedPercentage": "1"},
+            {"PlayerId": 116, "FUllName": "Liam Lawson", "TeamName": "Red Bull Racing", "Skill": 1, "Value": 14.0, "IsActive": 1, "SelectedPercentage": "1"},
+            {"PlayerId": 130, "FUllName": "Yuki Tsunoda", "TeamName": "Racing Bulls", "Skill": 1, "Value": 9.0, "IsActive": 1, "SelectedPercentage": "1"},
+            {"PlayerId": 5, "FUllName": "Esteban Ocon", "TeamName": "Haas", "Skill": 1, "Value": 7.0, "IsActive": 0, "SelectedPercentage": "0"},
+        ]}}
+        with open(self.players, "w") as f:
+            json.dump(feed, f)
+        self.events = os.path.join(d, "events.csv")
+        with open(self.events, "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["player_id", "gameday_id", "session_type", "event", "value"])
+            for g in range(1, 6):                       # the old entry scores in weekends 1 to 5
+                w.writerow([114, g, "Race", "Total", 10])
+            for g in range(6, 9):                       # the new entry in weekends 6 to 8
+                w.writerow([116, g, "Race", "Total", 20])
+            for g in range(1, 4):
+                w.writerow([130, g, "Race", "Total", 4])
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_the_active_entry_has_the_whole_season_of_the_driver(self):
+        rows = {r["player_id"]: r for r in bf.build(self.events, self.players)}
+        self.assertNotIn("114", rows)                                   # the inactive entry is not a candidate
+        new = rows["116"]
+        self.assertEqual(new["races"], 8)                               # 5 + 3 weekends, not only 3
+        self.assertEqual(new["entries"], 2)
+        self.assertAlmostEqual(new["season_mean"], (5 * 10 + 3 * 20) / 8)
+        self.assertEqual(rows["130"]["entries"], 1)
+
+    def test_without_the_merge_the_new_entry_would_have_had_three_weekends(self):
+        points = bf.weekend_points(self.events)
+        self.assertEqual(len(points["116"]), 3)
+        series, entries = bf.merged_series(bf.load_players(self.players), points)
+        self.assertEqual(sorted(series["116"]), list(range(1, 9)))
+        self.assertIs(series["114"], series["116"])
+        self.assertNotIn("130", series)
+
+    def test_two_entries_that_score_in_the_same_weekend_add_up(self):
+        with open(self.events, "a", newline="") as f:
+            csv.writer(f).writerow([116, 5, "Qualifying", "Total", 3])      # a change in the middle of weekend 5
+        series, _ = bf.merged_series(bf.load_players(self.players), bf.weekend_points(self.events))
+        # weekend_points only counts qualifying and race, both entries scored in weekend 5
+        self.assertEqual(series["116"][5], 10 + 3)
+
+    def test_roster_notes_name_the_inactive_and_the_doubled_players(self):
+        notes = bf.roster_notes(self.players)
+        self.assertEqual([n["name"] for n in notes["inactive"]], ["Esteban Ocon"])
+        self.assertEqual([n["name"] for n in notes["duplicates"]], ["Liam Lawson"])
+        entries = {e["id"]: e["active"] for e in notes["duplicates"][0]["entries"]}
+        self.assertEqual(entries, {"114": False, "116": True})
 
 
 if __name__ == "__main__":

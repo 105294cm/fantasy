@@ -316,6 +316,34 @@ test("an incomplete lineup gives whole-lineup suggestions, not an error", () => 
   assert.ok(swapOut().includes("從零開始選"));
 });
 
+test("a new season: last season's records stay out, the chips are free again, an empty lineup still gets advice", async () => {
+  const next = JSON.parse(JSON.stringify(sample));
+  const old = { ...T.epPayload.season };
+  next.season = { ...next.season, year: 2027, gamedays: 24, current: 1, remaining: 24, sprint_gamedays: [2, 6, 8, 11, 13, 15, 17, 19, 21, 23],
+    sprint_flags: Array.from({ length: 24 }, (_, i) => [2, 6, 8, 11, 13, 15, 17, 19, 21, 23].includes(i + 1)) };
+  const realFetch = global.fetch;
+  const C = ["Mercedes", "Red Bull Racing"].map(idByName);
+  const D = ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName);
+  try {
+    T.selC = [...C]; T.selD = [...D]; T.updateUI(); T.confirmLineup();         // a 2026 record of this lineup
+    global.fetch = async url => url.includes("web_predictions.json") ? { ok: true, status: 200, json: async () => next } : realFetch(url);
+    await T.fetchPredictions(false);
+    T.updateUI();
+    assert.strictEqual(T.currentSeason(), 2027);
+    assert.strictEqual(T.raceEntry(), null, "the 2026 record is not this season's");
+    assert.strictEqual(T.lineupLocked(), false);
+    assert.ok(T.chipEntry("wildcard") === null, "chips of last season are free again");
+    T.selC = []; T.selD = [];
+    T.updateUI(); T.runOptimizer();
+    assert.ok(swapOut().includes("從零開始選"), "an empty lineup still gets whole-lineup advice");
+  } finally {
+    global.fetch = realFetch;
+    T.epPayload.season = old;
+    await T.fetchPredictions(false);
+    T.raceLog = []; T.chipLog = []; T.selC = [...C]; T.selD = [...D]; T.updateUI();
+  }
+});
+
 test("when the prediction file cannot be loaded the cached copy is kept", async () => {
   predictionsOk = false;
   const ok = await T.fetchPredictions(false);

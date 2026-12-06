@@ -112,5 +112,73 @@ class EarlySeasonTests(unittest.TestCase):
         self.assertEqual(len(res["options"]), 1)                 # only "no change"
 
 
+class LineupWarningTests(unittest.TestCase):
+    ROSTER = {"inactive": [{"name": "Cheap", "entries": [{"id": "9", "team": "X", "active": False}]}],
+              "duplicates": [{"name": "Mid", "entries": [{"id": "3", "team": "A", "active": True}, {"id": "4", "team": "B", "active": False}]}]}
+
+    def test_an_inactive_player_stops_the_optimizer_with_a_clear_message(self):
+        with self.assertRaises(lo.LineupError) as ctx:
+            lo.optimize(ROWS, LINEUP, roster=self.ROSTER)
+        self.assertIn("Cheap is not active", str(ctx.exception))
+        self.assertIn("15 points", str(ctx.exception))
+
+    def test_a_name_with_no_forecast_is_reported(self):
+        bad = dict(LINEUP, drivers=["Star", "Mid", "Ok", "Nobody", "Bad"])
+        with self.assertRaises(lo.LineupError) as ctx:
+            lo.optimize(ROWS, bad)
+        self.assertIn("Nobody has no forecast", str(ctx.exception))
+
+    def test_a_doubled_name_only_warns(self):
+        roster = {"inactive": [], "duplicates": self.ROSTER["duplicates"]}
+        res = lo.optimize(ROWS, LINEUP, roster=roster)
+        self.assertEqual(len(res["warnings"]), 1)
+        self.assertIn("Mid exists twice", res["warnings"][0])
+        self.assertIn("B (inactive)", res["warnings"][0])
+
+    def test_a_clean_lineup_has_no_warnings(self):
+        self.assertEqual(lo.optimize(ROWS, LINEUP, roster={"inactive": [], "duplicates": []})["warnings"], [])
+
+
+class ConstructorChangeCountsTests(unittest.TestCase):
+    """One change is one player out, a driver or a constructor: both use the same free transfers."""
+
+    def options(self, free):
+        lineup = dict(LINEUP, free_transfers=free, max_transfers=3, budget=999)
+        return lo.optimize(ROWS, lineup)["options"]
+
+    def test_a_constructor_swap_uses_a_free_transfer(self):
+        ctor = [o for o in self.options(2) if o["transfers"] == 1 and any(x in LINEUP["constructors"] for x in o["out"])]
+        self.assertTrue(ctor, "there are single constructor swaps")
+        two = [o for o in self.options(2) if o["transfers"] == 2 and any(x in LINEUP["constructors"] for x in o["out"])
+               and any(x in LINEUP["drivers"] for x in o["out"])]
+        self.assertTrue(two, "a driver and a constructor together are two changes")
+
+    def test_the_penalty_follows_the_number_of_changes_whatever_they_are(self):
+        by_free = {f: {(tuple(sorted(o["out"])), tuple(sorted(o["in"]))): o for o in self.options(f) if o["transfers"] >= 1} for f in (1, 2)}
+        for key, o2 in by_free[2].items():
+            o1 = by_free[1][key]
+            expected_drop = 10.0 if o2["transfers"] == 2 else 0.0      # with one free transfer the second change costs 10
+            if o2["transfers"] == 3:
+                expected_drop = 10.0                                   # three changes: two charged against one free, one against two
+            self.assertAlmostEqual(o2["ep_mean_gain"] - o1["ep_mean_gain"], expected_drop, places=1, msg=key)
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class SprintScaleTests(unittest.TestCase):
+    def test_sprint_weekend_scales_points_and_adjustments(self):
+        import json, tempfile, os
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "w.json")
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump({"season": {"sprint_flags": [True, False]}, "chips": {"sprint_ratio": 0.4}}, f)
+            self.assertAlmostEqual(lo.sprint_scale(path), 1.4)
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump({"season": {"sprint_flags": [False, True]}, "chips": {"sprint_ratio": 0.4}}, f)
+            self.assertEqual(lo.sprint_scale(path), 1.0)
+            self.assertEqual(lo.sprint_scale(os.path.join(tmp, "missing.json")), 1.0)
+        rows, adj = lo.apply_sprint_scale([{"form": "10", "season_mean": "20", "last5": "30", "name": "A"}], [{"name": "A", "delta": -2}], 1.5)
+        self.assertEqual((float(rows[0]["form"]), float(rows[0]["season_mean"]), float(rows[0]["last5"])), (15.0, 30.0, 45.0))
+        self.assertEqual(adj[0]["delta"], -3.0)
