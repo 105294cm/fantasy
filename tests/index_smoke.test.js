@@ -1048,11 +1048,12 @@ test("account sync: only the lineup confirmed with the confirm button goes to th
   assert.deepStrictEqual(T.cloudPayload().profiles[T.store.active].drivers, B);
   assert.strictEqual(T.cloudPayload().profiles[T.store.active].chipLog.length, 1);
   assert.strictEqual(T.hasUnsyncedChanges(), false);
-  // undoing the confirmation is a change of the confirmed state too
+  // undoing the confirmation does not sync: the account keeps what was last confirmed
   const n = T.pushRequests;
   assert.strictEqual(T.confirmLineup(), "undone");
-  assert.ok(T.pushRequests > n);
-  assert.strictEqual(T.cloudPayload().profiles[T.store.active].raceLog.length, 0);
+  assert.strictEqual(T.pushRequests, n, "undoing a confirmation does not sync");
+  assert.strictEqual(T.cloudPayload().profiles[T.store.active].raceLog.length, 1, "the account still holds the confirmed race");
+  assert.strictEqual(T.hasUnsyncedChanges(), true);
   T.chipLog = []; T.raceLog = []; T.selC = A.c.slice(); T.selD = A.d.slice(); T.setPendingChip("x3_boost"); T.updateUI(); T.saveCurrentProfile();
 });
 
