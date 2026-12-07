@@ -262,7 +262,17 @@ def analyse(events_by_year, cache_dir, practice_dir=None):
         entry["mae_all"] = mae_by_lambda(part, "sig_all")
         entry["mae_practice"] = mae_by_lambda(part, "sig_practice")
         buckets[label] = entry
-    return {"years": used, "samples": len(samples), "buckets": buckets}
+    by_year = {}
+    for year in used:
+        mine = [s for s in samples if s["weekend"].startswith(f"{year}-")]
+        row = {}
+        for label, lo, hi in (("races 1-3", 1, 3), ("races 4+", 4, 99)):
+            part = [s for s in mine if lo <= s["race"] <= hi]
+            row[label] = {"samples": len(part), "weekends": len({s["weekend"] for s in part}),
+                          "slope_all": slope(part, "sig_all"), "slope_practice": slope(part, "sig_practice"),
+                          "mae_all": mae_by_lambda(part, "sig_all")}
+        by_year[str(year)] = row
+    return {"years": used, "samples": len(samples), "buckets": buckets, "by_year": by_year}
 
 
 def verdict(res):
@@ -290,6 +300,14 @@ def format_report(rep):
               f"{'':12s} " + " ".join(f"lam {lam:<5}" for lam in LAMS)]
     for label, e in rep["buckets"].items():
         lines.append(f"{label:12s} " + " ".join(f"{e['mae_all'][lam]:9.2f}" for lam in LAMS))
+    if rep.get("by_year"):
+        lines += ["", "the same by season (all days; 2026 was the year of the new rules, 2024 and 2025 were not), races 1-3 against 4 on:",
+                  f"{'':6s} {'races':9s} {'weekends':>8s} | {'testing slope':>14s} | {'practice slope':>14s} | MAE lam 0 / 0.25 / 0.5"]
+        for year, row in rep["by_year"].items():
+            for label, e in row.items():
+                m = e["mae_all"]
+                lines.append(f"{year:6s} {label:9s} {e['weekends']:8d} | {fmt(e['slope_all']):>14s} | {fmt(e['slope_practice']):>14s} | "
+                             f"{m[0.0]:.2f} / {m[0.25]:.2f} / {m[0.5]:.2f}")
     lines += ["", "how to read it: a slope near 0 in race 1 means testing says nothing the team's last season did not; a slope above 0",
               "that falls to 0 by race 3-4 means testing matters for the first races only. With 3 seasons, race 1 is 3 weekends: a",
               "direction, not a proof. If practice (right column) takes over from testing by race 2, the testing signal is not needed."]
