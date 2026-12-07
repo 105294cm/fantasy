@@ -1,0 +1,79 @@
+budget path (budget before the race, cost of the team, cash left):
+   1    100.0     97.0     3.0  
+   2    103.2    100.2     3.0  x3_boost
+   3    106.8    103.7     3.1  
+   4    109.7    107.3     2.4  wildcard
+   5    110.2    191.8    limitless
+   6    110.9    107.2     3.7  
+   7    111.2    110.7     0.5  
+   8    112.5    110.1     2.4  
+   9    114.0    111.3     2.7  autopilot
+  10    116.9    116.7     0.2  
+  11    119.6    113.4     6.2  
+  12    122.5    117.3     5.2  final_fix
+  13    124.0    120.3     3.7  
+  14    125.9    121.2     4.7  
+  15    127.6    123.7     3.9  
+  16    128.9    119.3     9.6  
+  17    130.1    129.0     1.1  no_negative
+  18    132.2    129.9     2.3  
+  19    132.9    129.7     3.2  
+  20    132.4    132.3     0.1  
+  21    134.0    132.7     1.3  
+  22    133.7    132.6     1.1  
+  23    134.4    132.4     2.0  
+
+race  changes  free  penalty   points of the user (all rules)
+   1     0      2        0        263.0    
+   2     0      2        0        434.0   x3_boost 
+   3     3      3        0        186.0    
+   4     6      -        0        223.0   wildcard 
+   5     4      -        0        223.0   limitless 
+   6     2      2        0        221.0    
+   7     1      2        0        121.0    
+   8     2      3        0        216.0    
+   9     1      3        0        263.0   autopilot 
+  10     2      3        0        171.0    
+  11     1      3        0        226.0    
+  12     3      3        0        244.0   final_fix driver Liam Lawson 114 inactive -15, Pierre Gasly race only
+  13     2      2        0        427.0    
+  14     1      2        0        208.0    
+  15     1      3        0        223.0    
+  16     2      3        0        242.0    
+  17     3      3        0        328.0   no_negative 
+  18     2      2        0        234.0    
+  19     2      2        0        202.0    
+  20     2      2        0        297.0    
+  21     2      2        0        229.0    
+  22     2      2        0        272.0    
+  23     2      2        0        333.0    
+season total (rebuilt from the game's points): 5786.0
+
+the user's choice against the model's, from the team the user held, with his budget and free transfers (races 4 on,
+without Wildcard, Limitless and the Final Fix race; standard rules, no chips; model: best expected-points change, w = weight of the budget growth value)
+  race | user: pts ex-ante | model w=0: pts ex-ante | model w=0.5: pts ex-ante | hindsight
+    6  |  221.0   226.8 (k=2) |  238.0   266.0 (k=2) |  210.0   264.5 (k=2) |  301.0
+    7  |  121.0   169.0 (k=1) |  123.0   263.0 (k=2) |  123.0   263.0 (k=2) |  286.0
+    8  |  216.0   213.5 (k=2) |  236.0   239.3 (k=3) |  236.0   239.3 (k=3) |  264.0
+    9  |  253.0   215.5 (k=1) |  313.0   240.5 (k=3) |  313.0   240.5 (k=3) |  375.0
+   10  |  171.0   224.7 (k=2) |  213.0   237.5 (k=2) |  213.0   237.5 (k=2) |  290.0
+   11  |  226.0   210.1 (k=1) |  228.0   234.4 (k=2) |  228.0   234.4 (k=2) |  281.0
+   14  |  208.0   221.4 (k=1) |  197.0   249.8 (k=2) |  197.0   249.8 (k=2) |  249.0
+   16  |  242.0   212.5 (k=2) |  238.0   245.4 (k=3) |  253.0   243.6 (k=3) |  382.0
+   17  |  269.0   208.2 (k=3) |  220.0   245.7 (k=3) |  240.0   243.3 (k=3) |  352.0
+   20  |  297.0   215.4 (k=2) |  263.0   240.7 (k=2) |  263.0   240.7 (k=2) |  349.0
+   21  |  229.0   231.1 (k=2) |  292.0   236.8 (k=2) |  252.0   236.6 (k=2) |  434.0
+   22  |  272.0   228.6 (k=2) |  218.0   241.2 (k=2) |  218.0   241.2 (k=2) |  303.0
+  model, expected points only: points +4.5 per race (+-10.7, 7 of 12 races better), expected before the race +30.3
+  model, with the budget growth value: points +1.8 per race (+-9.0, 7 of 12 races better), expected before the race +29.8
+  user: mean 227.1 per race, hindsight best lineup 322.2
+
+chips: gain of the chip in every race with the lineup the user had that race (x3 Boost = points of the two best drivers,
+Autopilot = best driver minus the boosted one, No Negative = all deduction items cancelled)
+  x3_boost     used in race 2:   79.0 | median race   72.0 | best races 13 (126), 4 (96), 17 (96) | rank of the race used 10 of 22
+  autopilot    used in race 9:   10.0 | median race    0.0 | best races 5 (58), 16 (28), 18 (26) | rank of the race used 8 of 23
+  no_negative  used in race 17:   59.0 | median race   21.0 | best races 5 (116), 4 (92), 9 (65) | rank of the race used 4 of 23
+
+where points could have come from, with the lineups the user had:
+  boost always on the best driver of the lineup: +161 points over 20 races
+  x3 Boost, Autopilot and No Negative in their best races ({'x3_boost': 13, 'autopilot': 16, 'no_negative': 9}): +71 points (got 148, best 219)

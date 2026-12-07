@@ -1,0 +1,103 @@
+race chip         user  ceiling  budgetC  ruleC | loss: budget  transfers  rest | practice~points rho
+  1                 263     390      290    290 |          100         0     27 |   +0.64
+  2  x3_boost       355     549      477    447 |           72        30     92 |   +0.35
+  3                 186     392      300    287 |           92        13    101 |   +0.66
+  4  wildcard       223     499      370    370 |          129         0    147 |   +0.61
+  5  limitless      212     389      341    341 |           48         0    129 |   +0.07
+  6                 221     312      301    281 |           11        20     60 |   +0.14
+  7                 121     333      286    255 |           47        31    134 |   +0.55
+  8                 216     359      264    252 |           95        12     36 |   +0.75
+  9  autopilot      263     434      375    367 |           59         8    104 |   +0.56
+ 10                 171     371      290    275 |           81        15    104 |   +0.62
+ 11                 226     341      281    271 |           60        10     45 |   +0.62
+ 12  final_fix      252     410      348    322 |           62        26     70 |   +0.58
+ 13                 427     528      464    445 |           64        19     18 |   +0.51
+ 14                 208     326      254    233 |           72        21     25 |   +0.63
+ 15                 223     366      318    301 |           48        17     78 |   +0.21
+ 16                 242     414      382    356 |           32        26    114 |   +0.66
+ 17  no_negative    269     390      352    323 |           38        29     54 |   +0.72
+ 18                 234     349      321    311 |           28        10     77 |   +0.65
+ 19                 202     358      342    322 |           16        20    120 |   +0.34
+ 20                 297     411      349    329 |           62        20     32 |   +0.74
+ 21                 229     490      434    408 |           56        26    179 |   +0.55
+ 22                 272     355      304    294 |           51        10     22 |   +0.80
+ 23                 333     379      337    333 |           42         4      0 |     n/a
+
+sum over 23 races: ceiling 9145, lost to the budget 1365, to the transfer rule 367, the rest 1768 (user 5645)
+practice order against game points of the drivers: mean rho +0.54, 3 of 22 races below +0.30
+
+big misses (a player outside the lineup 15+ points above the player he could have replaced), by reason:
+  budget             61 misses,   2231 points
+  transfers           5 misses,     69 points
+  practice-strong    15 misses,    372 points
+  practice-weak       8 misses,    250 points
+
+the races with the biggest loss to the rule ceiling, and the misses in them:
+  race 21: user 229, rule ceiling 408 (rest 179), changes made 2 of 2, practice rho +0.55
+      budget           Max Verstappen 60 (practice rank 3) instead of Sergio Perez -17: +77
+      practice-strong  Oscar Piastri 57 (practice rank 7) instead of George Russell 23: +34
+      budget           Lando Norris 46 (practice rank 4) instead of Gabriel Bortoleto 14: +32
+      budget           Lewis Hamilton 33 (practice rank 10) instead of Fernando Alonso 14: +19
+      practice-weak    McLaren 113 (practice rank 4) instead of Mercedes 78: +35
+      budget           Red Bull Racing 74 (practice rank 3) instead of Ferrari 51: +23
+      held and weak: Sergio Perez -17 (practice rank 19)
+  race 4: user 223, rule ceiling 370 (rest 147), changes made 6 of any, practice rho +0.61
+      budget           Max Verstappen 52 (practice rank 6) instead of Liam Lawson -12: +64
+      budget           George Russell 42 (practice rank 2) instead of Gabriel Bortoleto 7: +35
+      budget           Oscar Piastri 41 (practice rank 4) instead of Franco Colapinto 13: +28
+      budget           McLaren 110 (practice rank 3) instead of Audi -27: +137
+      held and weak: Liam Lawson -12 (practice rank 18)
+  race 7: user 121, rule ceiling 255 (rest 134), changes made 1 of 2, practice rho +0.55
+      practice-weak    Lewis Hamilton 56 (practice rank 9) instead of Charles Leclerc 0: +56
+      budget           Lando Norris 23 (practice rank 1) instead of Gabriel Bortoleto 7: +16
+      practice-strong  McLaren 67 (practice rank 1) instead of Mercedes 39: +28
+      budget           Red Bull Racing 59 (practice rank 4) instead of Audi 2: +57
+      held and weak: Charles Leclerc 0 (practice rank 7)
+  race 5: user 212, rule ceiling 341 (rest 129), changes made 0 of any, practice rho +0.07
+      practice-strong  Lewis Hamilton 42 (practice rank 4) instead of Lando Norris 6: +36
+      budget           Charles Leclerc 27 (practice rank 2) instead of Gabriel Bortoleto 5: +22
+      budget           Ferrari 69 (practice rank 2) instead of Audi 11: +58
+  race 19: user 202, rule ceiling 322 (rest 120), changes made 2 of 2, practice rho +0.34
+      practice-weak    Max Verstappen 49 (practice rank 17) instead of Kimi Antonelli 24: +25
+      practice-weak    Lewis Hamilton 38 (practice rank 20) instead of Charles Leclerc 20: +18
+      budget           Liam Lawson 27 (practice rank 6) instead of Fernando Alonso -19: +46
+      practice-strong  Red Bull Racing 78 (practice rank 3) instead of Mercedes 52: +26
+      held and weak: Fernando Alonso -19 (practice rank 12)
+  race 16: user 242, rule ceiling 356 (rest 114), changes made 2 of 3, practice rho +0.66
+      budget           Charles Leclerc 33 (practice rank 1) instead of Sergio Perez 9: +24
+      budget           Lewis Hamilton 32 (practice rank 6) instead of Franco Colapinto 13: +19
+      practice-strong  Red Bull Racing 97 (practice rank 2) instead of Mercedes 39: +58
+      budget           Ferrari 80 (practice rank 1) instead of Audi 38: +42
+  race 9: user 263, rule ceiling 367 (rest 104), changes made 1 of 3, practice rho +0.56
+      practice-strong  Charles Leclerc 54 (practice rank 1) instead of Kimi Antonelli 23: +31
+      budget           George Russell 44 (practice rank 3) instead of Gabriel Bortoleto 16: +28
+      budget           Lando Norris 38 (practice rank 7) instead of Liam Lawson 22: +16
+      budget           Ferrari 92 (practice rank 1) instead of Audi 17: +75
+  race 10: user 171, rule ceiling 275 (rest 104), changes made 2 of 3, practice rho +0.62
+      budget           Lando Norris 40 (practice rank 1) instead of Liam Lawson 3: +37
+      practice-weak    Charles Leclerc 39 (practice rank 11) instead of Lewis Hamilton 22: +17
+      budget           Isack Hadjar 38 (practice rank 8) instead of Arvid Lindblad 5: +33
+      budget           Max Verstappen 26 (practice rank 2) instead of Gabriel Bortoleto 8: +18
+      practice-strong  Red Bull Racing 79 (practice rank 2) instead of Mercedes 42: +37
+      budget           McLaren 71 (practice rank 1) instead of Racing Bulls 15: +56
+      held and weak: Liam Lawson 3 (practice rank 6)
+
+game points of a driver by his practice rank before the race (all races with practice data):
+  practice rank 1-6   whole field  26.3 (130 driver weekends) | the user's drivers  33.0 (39 driver weekends)
+  practice rank 7-12  whole field  11.5 (125 driver weekends) | the user's drivers  12.6 (31 driver weekends)
+  practice rank 13+   whole field   2.9 (223 driver weekends) | the user's drivers   6.1 (35 driver weekends)
+
+drivers the user held in 5+ races: races held, mean practice rank when held, mean points (field mean at that rank bucket in brackets):
+  Kimi Antonelli     16 races, practice rank  4.2, points  39.6 ( 26.3)
+  Gabriel Bortoleto  15 races, practice rank 10.9, points   8.4 ( 11.5)
+  Arvid Lindblad     11 races, practice rank 14.5, points   9.2 (  2.9)
+  Liam Lawson         8 races, practice rank 13.1, points   7.2 (  2.9)
+  Sergio Perez        7 races, practice rank 22.0, points   1.9 (  2.9)
+  Esteban Ocon        6 races, practice rank 15.2, points  11.5 (  2.9)
+  George Russell      6 races, practice rank  2.8, points  35.5 ( 26.3)
+  Franco Colapinto    6 races, practice rank 10.3, points  10.3 ( 11.5)
+  Lewis Hamilton      5 races, practice rank  5.8, points  25.2 ( 26.3)
+  Charles Leclerc     5 races, practice rank  2.4, points  20.6 ( 26.3)
+  Fernando Alonso     5 races, practice rank 15.8, points  -3.4 (  2.9)
+
+held drivers that scored in the bottom third and under 5 points: 16 were weak in practice (rank 9+), 4 were strong (top 8, practice and result disagreed)
