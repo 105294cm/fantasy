@@ -8,32 +8,32 @@
     {
       "name": "Ferrari",
       "current_cost": 29.7,
-      "points_per_million": 2.16
+      "points_per_million": 2.14
     },
     {
       "name": "Red Bull Racing",
       "current_cost": 34,
-      "points_per_million": 1.64
-    },
-    {
-      "name": "Racing Bulls",
-      "current_cost": 19.2,
-      "points_per_million": 1.6
+      "points_per_million": 1.67
     },
     {
       "name": "McLaren",
       "current_cost": 33.9,
-      "points_per_million": 1.56
+      "points_per_million": 1.58
     },
     {
-      "name": "Audi",
-      "current_cost": 13.4,
-      "points_per_million": 1.3
+      "name": "Racing Bulls",
+      "current_cost": 19.2,
+      "points_per_million": 1.54
     },
     {
       "name": "Haas F1 Team",
       "current_cost": 11.8,
-      "points_per_million": 1.27
+      "points_per_million": 1.3
+    },
+    {
+      "name": "Audi",
+      "current_cost": 13.4,
+      "points_per_million": 1.23
     },
     {
       "name": "Alpine",
@@ -43,54 +43,59 @@
     {
       "name": "Williams",
       "current_cost": 13.2,
-      "points_per_million": 0.89
-    },
-    {
-      "name": "Cadillac",
-      "current_cost": 3,
-      "points_per_million": -1.56
+      "points_per_million": 0.97
     },
     {
       "name": "Aston Martin",
       "current_cost": 3,
-      "points_per_million": -1.67
+      "points_per_million": -1.3
+    },
+    {
+      "name": "Cadillac",
+      "current_cost": 3,
+      "points_per_million": -1.65
     }
   ],
   "drivers": [
     {
       "name": "Kimi ANTONELLI",
       "current_cost": 28,
-      "points_per_million": 1.4
+      "points_per_million": 1.38
     },
     {
       "name": "Max VERSTAPPEN",
       "current_cost": 29.7,
-      "points_per_million": 1.09
+      "points_per_million": 1.13
     },
     {
       "name": "Lewis HAMILTON",
       "current_cost": 25.5,
-      "points_per_million": 1.06
+      "points_per_million": 1.05
     },
     {
       "name": "Charles LECLERC",
       "current_cost": 24.8,
-      "points_per_million": 1.01
+      "points_per_million": 0.99
     },
     {
       "name": "George RUSSELL",
       "current_cost": 27.2,
-      "points_per_million": 0.89
-    },
-    {
-      "name": "Liam LAWSON",
-      "current_cost": 12.1,
-      "points_per_million": 0.86
+      "points_per_million": 0.88
     },
     {
       "name": "Lando NORRIS",
       "current_cost": 26.6,
       "points_per_million": 0.85
+    },
+    {
+      "name": "Liam LAWSON",
+      "current_cost": 12.1,
+      "points_per_million": 0.84
+    },
+    {
+      "name": "Oliver BEARMAN",
+      "current_cost": 5,
+      "points_per_million": 0.82
     },
     {
       "name": "Carlos SAINZ",
@@ -103,54 +108,54 @@
       "points_per_million": 0.81
     },
     {
+      "name": "Oscar PIASTRI",
+      "current_cost": 23.1,
+      "points_per_million": 0.8
+    },
+    {
       "name": "Franco COLAPINTO",
       "current_cost": 8.2,
       "points_per_million": 0.78
     },
     {
-      "name": "Oscar PIASTRI",
-      "current_cost": 23.1,
-      "points_per_million": 0.78
+      "name": "Isack HADJAR",
+      "current_cost": 16.9,
+      "points_per_million": 0.74
     },
     {
       "name": "Esteban OCON",
       "current_cost": 10.1,
-      "points_per_million": 0.76
-    },
-    {
-      "name": "Isack HADJAR",
-      "current_cost": 16.9,
-      "points_per_million": 0.76
-    },
-    {
-      "name": "Oliver BEARMAN",
-      "current_cost": 5,
-      "points_per_million": 0.75
+      "points_per_million": 0.72
     },
     {
       "name": "Gabriel BORTOLETO",
       "current_cost": 7.6,
-      "points_per_million": 0.75
+      "points_per_million": 0.64
     },
     {
       "name": "Arvid LINDBLAD",
       "current_cost": 8.2,
-      "points_per_million": 0.71
+      "points_per_million": 0.58
     },
     {
       "name": "Sergio PEREZ",
       "current_cost": 3,
-      "points_per_million": 0.48
+      "points_per_million": 0.55
     },
     {
       "name": "Nico HULKENBERG",
       "current_cost": 7.2,
-      "points_per_million": 0.44
+      "points_per_million": 0.45
     },
     {
       "name": "Fernando ALONSO",
       "current_cost": 3.6,
-      "points_per_million": 0.25
+      "points_per_million": 0.35
+    },
+    {
+      "name": "Rafael CÂMARA",
+      "current_cost": 4.2,
+      "points_per_million": 0.13
     },
     {
       "name": "Ryo HIRAKAWA",
@@ -160,27 +165,22 @@
     {
       "name": "Yuki TSUNODA",
       "current_cost": 9.7,
-      "points_per_million": 0.11
-    },
-    {
-      "name": "Rafael CÂMARA",
-      "current_cost": 4.2,
-      "points_per_million": 0.03
+      "points_per_million": 0.1
     },
     {
       "name": "Alexander ALBON",
       "current_cost": 3.2,
-      "points_per_million": -0.1
+      "points_per_million": -0.04
     },
     {
       "name": "Valtteri BOTTAS",
       "current_cost": 3,
-      "points_per_million": -1.98
+      "points_per_million": -2.16
     },
     {
       "name": "Lance STROLL",
       "current_cost": 3,
-      "points_per_million": -2.74
+      "points_per_million": -2.52
     }
   ]
 }
