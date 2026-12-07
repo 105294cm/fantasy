@@ -73,6 +73,32 @@ class SlopeTests(unittest.TestCase):
         self.assertEqual(min(mae, key=mae.get), 0.5)
 
 
+class ReportTests(unittest.TestCase):
+    def test_analyse_splits_by_season(self):
+        rng = random.Random(2)
+        with tempfile.TemporaryDirectory() as tmp:
+            teams = ["red_bull", "mercedes", "ferrari", "mclaren", "aston_martin", "alpine", "williams"]
+            events = {}
+            for year in (2023, 2024):
+                path = os.path.join(tmp, f"e{year}.csv")
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write("player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,team_id,played,event,frequency,count,value\n")
+                    for g in range(1, 11):
+                        for i, t in enumerate(teams):
+                            f.write(f"{t},2,{g},{g},x,Race,{g},1,1,Total,-,,{60 - 6 * i + rng.gauss(0, 3):.1f}\n")
+                events[year] = path
+            cache = os.path.join(tmp, "testing")
+            os.makedirs(cache)
+            with open(os.path.join(cache, "2024.json"), "w", encoding="utf-8") as f:
+                json.dump({"year": 2024, "sessions": [session(TEAMS)]}, f)
+            rep = pt.analyse(events, cache)
+            self.assertEqual(rep["years"], [2024])
+            self.assertEqual(set(rep["by_year"]["2024"]), {"races 1-3", "races 4+"})
+            self.assertEqual(rep["by_year"]["2024"]["races 1-3"]["weekends"], 3)
+            text = pt.format_report(rep)
+            self.assertIn("by season", text)
+
+
 class FetchTests(unittest.TestCase):
     def test_fetch_keeps_a_year_without_test_data_and_gives_up_after_three_tries(self):
         calls = []
