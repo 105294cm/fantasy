@@ -1,0 +1,58 @@
+name: preseason-testing
+
+# Does pre-season testing pace explain the first races of a season, and for how many races? Run it only when the practice
+# pace of a new season looks very different from last season (the owner's decision: 2027 has the same rules as 2026).
+# Fetches the test sessions of 2023-2026 from OpenF1 (needs the internet, so it runs here), then compares the testing order
+# with last season's order against the forecast error of the first races (tools/preseason_testing.py).
+# A year without test data in OpenF1 is noted and tried again 3 times at most.
+# Result: data/practice/testing/<year>.json, data/practice/testing_report.txt and .json.
+on:
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "Seasons, comma separated (the current season too, once its testing is over)"
+        required: true
+        default: "2023,2024,2025,2026"
+
+permissions:
+  contents: write
+
+jobs:
+  testing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      YEARS: ${{ github.event.inputs.years }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests (the ones that are in the repo)
+        run: |
+          python -m unittest discover -s tests -p "test_preseason_testing.py" || [ $? -eq 5 ]
+
+      - name: Fetch the test sessions
+        continue-on-error: true
+        run: |
+          python tools/preseason_testing.py fetch --years "$YEARS" --cache data/practice/testing
+
+      - name: Analyse
+        if: always()
+        run: |
+          python tools/preseason_testing.py analyse \
+            --events 2023=data/history/events_2023.csv --events 2024=data/history/events_2024.csv \
+            --events 2025=data/history/events_2025.csv --events 2026=data/history/events_2026_like.csv \
+            --cache data/practice/testing --practice data/practice/calibration | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/practice/testing data/practice/testing_report.json data/practice/testing_report.txt 2>/dev/null
+          git diff --cached --quiet || git commit -m "preseason testing: fetched sessions and report"
+          git pull --rebase || true
+          git push
