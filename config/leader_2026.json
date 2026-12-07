@@ -1,0 +1,380 @@
+{
+ "_note": "The lineups of the leader of the 2026 game (ZEEMAX), read from 23 screenshots (one per race, in order). Points as the game showed them (the 2x included). cash = the 'Cost Cap' shown (money left); null in the Limitless race. chip: x3_boost, limitless, autopilot, no_negative, wildcard (Final Fix is not visible in the screenshots). The leader's total after 23 races: 6777.",
+ "start_budget": 100.0,
+ "gamedays": {
+  "1": {
+   "drivers": [
+    "George Russell",
+    "Oliver Bearman",
+    "Charles Leclerc",
+    "Liam Lawson 114",
+    "Arvid Lindblad"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Racing Bulls"
+   ],
+   "boost": "George Russell",
+   "cash": 0.1,
+   "shown_points": 251
+  },
+  "2": {
+   "drivers": [
+    "Kimi Antonelli",
+    "Oliver Bearman",
+    "George Russell",
+    "Liam Lawson 114",
+    "Franco Colapinto"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Racing Bulls"
+   ],
+   "boost": "Kimi Antonelli",
+   "cash": 0.1,
+   "shown_points": 527,
+   "chip": "x3_boost",
+   "triple": "George Russell"
+  },
+  "3": {
+   "drivers": [
+    "Kimi Antonelli",
+    "Charles Leclerc",
+    "George Russell",
+    "Oscar Piastri",
+    "Lewis Hamilton"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli",
+   "cash": null,
+   "shown_points": 387,
+   "chip": "limitless"
+  },
+  "4": {
+   "drivers": [
+    "Kimi Antonelli",
+    "Oliver Bearman",
+    "Sergio Perez",
+    "Liam Lawson 114",
+    "Franco Colapinto"
+   ],
+   "constructors": [
+    "Ferrari",
+    "McLaren"
+   ],
+   "boost": "Kimi Antonelli",
+   "cash": 0.9,
+   "shown_points": 277
+  },
+  "5": {
+   "drivers": [
+    "Kimi Antonelli",
+    "Gabriel Bortoleto",
+    "Sergio Perez",
+    "Liam Lawson 114",
+    "Franco Colapinto"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli",
+   "cash": 3.5,
+   "shown_points": 311
+  },
+  "6": {
+   "drivers": [
+    "Kimi Antonelli",
+    "Franco Colapinto",
+    "Esteban Ocon",
+    "Liam Lawson 114",
+    "Gabriel Bortoleto"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli",
+   "cash": 0.6,
+   "shown_points": 242
+  },
+  "7": {
+   "drivers": [
+    "Kimi Antonelli",
+    "Gabriel Bortoleto",
+    "Pierre Gasly",
+    "Liam Lawson 114",
+    "Nico Hulkenberg"
+   ],
+   "constructors": [
+    "McLaren",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli",
+   "cash": 0.9,
+   "shown_points": 116
+  },
+  "8": {
+   "drivers": [
+    "Kimi Antonelli",
+    "Arvid Lindblad",
+    "Pierre Gasly",
+    "Liam Lawson 114",
+    "Nico Hulkenberg"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli",
+   "cash": 5.5,
+   "shown_points": 232
+  },
+  "9": {
+   "drivers": [
+    "Kimi Antonelli",
+    "Arvid Lindblad",
+    "Isack Hadjar",
+    "Liam Lawson 114",
+    "Gabriel Bortoleto"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli",
+   "cash": 2.6,
+   "shown_points": 309
+  },
+  "10": {
+   "drivers": [
+    "Isack Hadjar",
+    "Arvid Lindblad",
+    "Franco Colapinto",
+    "Kimi Antonelli",
+    "Gabriel Bortoleto"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Mercedes"
+   ],
+   "boost": "Isack Hadjar",
+   "cash": 1.7,
+   "shown_points": 248,
+   "chip": "autopilot"
+  },
+  "11": {
+   "drivers": [
+    "Lewis Hamilton",
+    "Arvid Lindblad",
+    "Charles Leclerc",
+    "Nico Hulkenberg",
+    "Gabriel Bortoleto"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Mercedes"
+   ],
+   "boost": "Lewis Hamilton",
+   "cash": 0.7,
+   "shown_points": 246
+  },
+  "12": {
+   "drivers": [
+    "Lando Norris",
+    "Fernando Alonso",
+    "Charles Leclerc",
+    "Nico Hulkenberg",
+    "Gabriel Bortoleto"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Mercedes"
+   ],
+   "boost": "Lando Norris",
+   "cash": 1.4,
+   "shown_points": 345
+  },
+  "13": {
+   "drivers": [
+    "Kimi Antonelli",
+    "Fernando Alonso",
+    "Charles Leclerc",
+    "Nico Hulkenberg",
+    "Gabriel Bortoleto"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli",
+   "cash": 1.8,
+   "shown_points": 344
+  },
+  "14": {
+   "drivers": [
+    "Kimi Antonelli",
+    "Alexander Albon",
+    "Lando Norris",
+    "Nico Hulkenberg",
+    "Arvid Lindblad"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli",
+   "cash": 1.0,
+   "shown_points": 231,
+   "chip": "no_negative"
+  },
+  "15": {
+   "drivers": [
+    "Kimi Antonelli",
+    "Alexander Albon",
+    "George Russell",
+    "Nico Hulkenberg",
+    "Arvid Lindblad"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli",
+   "cash": 0.2,
+   "shown_points": 250
+  },
+  "16": {
+   "drivers": [
+    "Max Verstappen",
+    "Oliver Bearman",
+    "Nico Hulkenberg",
+    "Kimi Antonelli",
+    "Arvid Lindblad"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Mercedes"
+   ],
+   "boost": "Max Verstappen",
+   "cash": 0.9,
+   "shown_points": 316
+  },
+  "17": {
+   "drivers": [
+    "Max Verstappen",
+    "Oliver Bearman",
+    "Nico Hulkenberg",
+    "Charles Leclerc",
+    "Arvid Lindblad"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Mercedes"
+   ],
+   "boost": "Max Verstappen",
+   "cash": 4.1,
+   "shown_points": 341
+  },
+  "18": {
+   "drivers": [
+    "Max Verstappen",
+    "Arvid Lindblad",
+    "Nico Hulkenberg",
+    "Charles Leclerc",
+    "Liam Lawson 114"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Mercedes"
+   ],
+   "boost": "Max Verstappen",
+   "cash": 0.6,
+   "shown_points": 268
+  },
+  "19": {
+   "drivers": [
+    "Kimi Antonelli",
+    "Liam Lawson 114",
+    "Nico Hulkenberg",
+    "Charles Leclerc",
+    "Gabriel Bortoleto"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli",
+   "cash": 5.9,
+   "shown_points": 233
+  },
+  "20": {
+   "drivers": [
+    "Max Verstappen",
+    "Isack Hadjar",
+    "Nico Hulkenberg",
+    "Charles Leclerc",
+    "Gabriel Bortoleto"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Red Bull Racing"
+   ],
+   "boost": "Max Verstappen",
+   "cash": 0.1,
+   "shown_points": 345
+  },
+  "21": {
+   "drivers": [
+    "Max Verstappen",
+    "Carlos Sainz",
+    "Oliver Bearman",
+    "Kimi Antonelli",
+    "Pierre Gasly"
+   ],
+   "constructors": [
+    "Mercedes",
+    "Red Bull Racing"
+   ],
+   "boost": "Max Verstappen",
+   "cash": 1.5,
+   "shown_points": 388,
+   "chip": "wildcard"
+  },
+  "22": {
+   "drivers": [
+    "Kimi Antonelli",
+    "Arvid Lindblad",
+    "Max Verstappen",
+    "Oliver Bearman",
+    "Pierre Gasly"
+   ],
+   "constructors": [
+    "Mercedes",
+    "Red Bull Racing"
+   ],
+   "boost": "Kimi Antonelli",
+   "cash": 1.1,
+   "shown_points": 247
+  },
+  "23": {
+   "drivers": [
+    "Max Verstappen",
+    "Alexander Albon",
+    "Lando Norris",
+    "Oliver Bearman",
+    "Isack Hadjar"
+   ],
+   "constructors": [
+    "Mercedes",
+    "Red Bull Racing"
+   ],
+   "boost": "Max Verstappen",
+   "cash": 0.2,
+   "shown_points": 323
+  }
+ }
+}
