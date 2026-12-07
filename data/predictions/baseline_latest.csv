@@ -1,34 +1,34 @@
 type,name,team,price,races,form,season_mean,last5,sd,form_per_million,selected_pct,player_id,source,entries
-constructor,Mercedes,,34.0,23,67.43,71.83,64.2,24.01,1.983,36,28,season,1
-constructor,Red Bull Racing,,34.0,23,59.08,53.35,64.0,23.15,1.738,9,29,season,1
-constructor,Ferrari,,29.7,23,53.5,57.39,49.6,20.93,1.801,39,25,season,1
-constructor,McLaren,,33.9,23,52.28,48.3,57.8,28.53,1.542,10,27,season,1
-constructor,Racing Bulls,,19.2,23,27.21,28.13,25.6,12.1,1.417,33,2636,season,1
-constructor,Audi,,13.4,23,21.05,18.09,23.6,13.86,1.571,21,2640,season,1
-constructor,Alpine,,18.8,23,15.64,19.04,19.4,20.12,0.832,7,23,season,1
-constructor,Williams,,13.2,23,9.29,9.04,12.4,11.55,0.704,9,210,season,1
-constructor,Haas F1 Team,,11.8,23,8.78,11.26,6.8,12.33,0.744,23,26,season,1
-constructor,Cadillac,,3.0,23,-3.5,-4.39,-0.4,13.5,-1.167,9,2641,season,1
-constructor,Aston Martin,,3.0,23,-4.25,-6.43,-7.6,25.32,-1.416,4,24,season,1
-driver,Max Verstappen,Red Bull Racing,29.7,23,33.9,29.52,40.6,22.04,1.141,22,131,season,1
-driver,Kimi Antonelli,Mercedes,28.0,23,32.71,35.39,29.8,17.67,1.168,37,11161,season,1
-driver,Lewis Hamilton,Ferrari,25.5,23,21.57,23.96,23.4,12.74,0.846,18,110,season,1
-driver,Lando Norris,McLaren,26.6,23,21.4,19.78,24.8,16.07,0.805,9,117,season,1
-driver,Charles Leclerc,Ferrari,24.8,23,20.78,21.65,15.2,15.59,0.838,25,115,season,1
-driver,George Russell,Mercedes,27.2,23,20.52,21.52,21.0,13.38,0.754,21,124,season,1
-driver,Oscar Piastri,McLaren,23.1,23,19.71,16.43,24.6,17.12,0.853,9,1982,season,1
-driver,Isack Hadjar,Red Bull Racing,16.9,20,16.27,15.05,15.4,8.44,0.963,29,11032,season,1
-driver,Liam Lawson,Racing Bulls,12.1,23,10.27,10.39,11.0,7.91,0.848,29,114,season,2
-driver,Gabriel Bortoleto,Audi,7.6,21,7.39,6.38,11.6,8.82,0.973,33,11051,season,1
-driver,Pierre Gasly,Alpine,9.6,21,6.8,7.38,7.2,10.35,0.709,21,18,season,1
-driver,Nico Hulkenberg,Audi,7.2,22,6.43,3.73,6.0,7.67,0.893,33,111,season,1
-driver,Carlos Sainz,Williams,8.6,22,6.15,5.77,7.8,10.36,0.715,22,125,season,1
-driver,Franco Colapinto,Alpine,8.2,21,4.35,6.0,3.4,12.63,0.531,20,11059,season,1
-driver,Arvid Lindblad,Racing Bulls,8.2,23,3.25,5.74,-3.4,12.36,0.397,43,11149,season,1
-driver,Sergio Perez,Cadillac,3.0,20,1.59,1.35,4.4,12.83,0.529,21,121,season,1
-driver,Rafael Câmara,Haas F1 Team,4.2,3,1.57,1.0,1.0,6.85,0.373,1,11205,season,1
-driver,Oliver Bearman,Haas F1 Team,5.0,21,1.23,2.29,-1.6,11.65,0.247,52,11031,season,1
-driver,Fernando Alonso,Aston Martin,3.6,22,-0.32,-0.14,-3.4,12.36,-0.089,10,12,season,1
-driver,Alexander Albon,Williams,3.2,22,-1.43,-1.36,0.0,10.95,-0.447,11,11,season,1
-driver,Valtteri Bottas,Cadillac,3.0,22,-5.12,-5.59,-6.6,12.95,-1.707,19,13,season,1
-driver,Lance Stroll,Aston Martin,3.0,22,-7.47,-8.86,-4.4,15.83,-2.492,4,129,season,1
+constructor,Mercedes,,34.0,23,72.6,73.74,73.0,18.96,2.135,36,28,season,1
+constructor,Red Bull Racing,,34.0,23,65.07,55.57,74.2,20.53,1.914,9,29,season,1
+constructor,McLaren,,33.9,23,58.02,50.43,67.6,26.3,1.712,10,27,season,1
+constructor,Ferrari,,29.7,23,57.25,58.78,56.0,16.66,1.928,39,25,season,1
+constructor,Racing Bulls,,19.2,23,26.62,27.91,24.6,12.88,1.387,33,2636,season,1
+constructor,Audi,,13.4,23,20.23,17.78,22.2,15.06,1.509,21,2640,season,1
+constructor,Alpine,,18.8,23,17.99,19.91,23.4,19.67,0.957,7,23,season,1
+constructor,Williams,,13.2,23,13.4,10.57,19.4,13.86,1.015,9,210,season,1
+constructor,Haas F1 Team,,11.8,23,11.48,12.26,11.4,12.84,0.973,23,26,season,1
+constructor,Aston Martin,,3.0,23,-1.79,-5.52,-3.4,26.51,-0.595,4,24,season,1
+constructor,Cadillac,,3.0,23,-4.67,-4.83,-2.4,13.67,-1.558,9,2641,season,1
+driver,Max Verstappen,Red Bull Racing,29.7,23,40.7,32.04,52.2,21.64,1.37,22,131,season,1
+driver,Kimi Antonelli,Mercedes,28.0,23,35.06,36.26,33.8,15.56,1.252,37,11161,season,1
+driver,Lando Norris,McLaren,26.6,23,23.39,20.52,28.2,14.79,0.88,9,117,season,1
+driver,Lewis Hamilton,Ferrari,25.5,23,23.21,24.57,26.2,11.33,0.91,18,110,season,1
+driver,Oscar Piastri,McLaren,23.1,23,22.29,17.39,29.0,16.51,0.965,9,1982,season,1
+driver,George Russell,Mercedes,27.2,23,22.16,22.13,23.8,12.58,0.815,21,124,season,1
+driver,Charles Leclerc,Ferrari,24.8,23,21.72,22.0,16.8,14.71,0.876,25,115,season,1
+driver,Isack Hadjar,Red Bull Racing,16.9,20,16.0,14.95,15.0,8.66,0.947,29,11032,season,1
+driver,Liam Lawson,Racing Bulls,12.1,23,10.85,10.61,12.0,7.37,0.897,29,114,season,2
+driver,Pierre Gasly,Alpine,9.6,22,6.83,7.36,8.6,9.65,0.711,21,18,season,1
+driver,Nico Hulkenberg,Audi,7.2,23,6.14,3.74,5.4,7.25,0.853,33,111,season,1
+driver,Carlos Sainz,Williams,8.6,23,6.13,5.78,8.4,9.73,0.713,22,125,season,1
+driver,Gabriel Bortoleto,Audi,7.6,22,4.9,5.5,5.6,10.63,0.644,33,11051,season,1
+driver,Franco Colapinto,Alpine,8.2,22,4.79,6.09,8.6,11.91,0.584,20,11059,season,1
+driver,Rafael Câmara,Haas F1 Team,4.2,4,4.05,3.25,3.25,6.92,0.965,1,11205,season,1
+driver,Oliver Bearman,Haas F1 Team,5.0,22,2.51,2.68,0.0,11.34,0.502,52,11031,season,1
+driver,Sergio Perez,Cadillac,3.0,21,2.18,1.57,3.8,12.03,0.726,21,121,season,1
+driver,Arvid Lindblad,Racing Bulls,8.2,23,0.91,4.87,-7.4,14.14,0.11,43,11149,season,1
+driver,Fernando Alonso,Aston Martin,3.6,23,0.77,0.26,-2.0,11.99,0.215,10,12,season,1
+driver,Alexander Albon,Williams,3.2,23,-0.79,-1.13,-0.6,10.44,-0.248,11,11,season,1
+driver,Lance Stroll,Aston Martin,3.0,23,-5.78,-8.17,-5.4,15.58,-1.925,4,129,season,1
+driver,Valtteri Bottas,Cadillac,3.0,23,-6.63,-6.13,-6.4,12.85,-2.21,19,13,season,1

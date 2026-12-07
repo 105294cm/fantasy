@@ -119,6 +119,9 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 11,1,22,22,Qatar Grand Prix,Race,7418,210,1,Race Position,17th,,0
 11,1,22,22,Qatar Grand Prix,Race,7418,210,1,race overtake bonus,4,4,4
 11,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,210,1,Qualifying Position,17th,,0
+11,1,23,23,Abu Dhabi Grand Prix,Race,7423,210,1,Total,-,,4
+11,1,23,23,Abu Dhabi Grand Prix,Race,7423,210,1,Race Position,17th,,0
+11,1,23,23,Abu Dhabi Grand Prix,Race,7423,210,1,race overtake bonus,4,4,4
 12,1,1,1,Australian Grand Prix,Qualifying,7307,24,1,Qualifying Position,17th,,0
 12,1,1,1,Australian Grand Prix,Race,7308,24,1,Total,-,,-14
 12,1,1,1,Australian Grand Prix,Race,7308,24,1,Race not classified,-,,-20
@@ -243,6 +246,10 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 12,1,22,22,Qatar Grand Prix,Race,7418,24,1,Race not classified,-,,-20
 12,1,22,22,Qatar Grand Prix,Race,7418,24,1,race overtake bonus,4,4,4
 12,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,24,1,Qualifying Position,19th,,0
+12,1,23,23,Abu Dhabi Grand Prix,Race,7423,24,1,Total,-,,9
+12,1,23,23,Abu Dhabi Grand Prix,Race,7423,24,1,Race Position,16th,,0
+12,1,23,23,Abu Dhabi Grand Prix,Race,7423,24,1,Race position gained,3,3,3
+12,1,23,23,Abu Dhabi Grand Prix,Race,7423,24,1,race overtake bonus,6,6,6
 13,1,1,1,Australian Grand Prix,Qualifying,7307,2641,1,Qualifying Position,19th,,0
 13,1,1,1,Australian Grand Prix,Race,7308,2641,1,Total,-,,-16
 13,1,1,1,Australian Grand Prix,Race,7308,2641,1,Race not classified,-,,-20
@@ -357,6 +364,9 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 13,1,22,22,Qatar Grand Prix,Race,7418,2641,1,Race position gained,2,2,2
 13,1,22,22,Qatar Grand Prix,Race,7418,2641,1,race overtake bonus,3,3,3
 13,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,2641,1,Qualifying Position,21th,,0
+13,1,23,23,Abu Dhabi Grand Prix,Race,7423,2641,1,Total,-,,-18
+13,1,23,23,Abu Dhabi Grand Prix,Race,7423,2641,1,Race not classified,-,,-20
+13,1,23,23,Abu Dhabi Grand Prix,Race,7423,2641,1,race overtake bonus,2,2,2
 18,1,1,1,Australian Grand Prix,Qualifying,7307,23,1,Qualifying Position,14th,,0
 18,1,1,1,Australian Grand Prix,Race,7308,23,1,Total,-,,11
 18,1,1,1,Australian Grand Prix,Race,7308,23,1,Race Position,10th,,1
@@ -491,6 +501,10 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 18,1,22,22,Qatar Grand Prix,Race,7418,23,1,Race Position lost,2,2,-2
 18,1,22,22,Qatar Grand Prix,Race,7418,23,1,race overtake bonus,2,2,2
 18,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,23,1,Qualifying Position,11th,,0
+18,1,23,23,Abu Dhabi Grand Prix,Race,7423,23,1,Total,-,,7
+18,1,23,23,Abu Dhabi Grand Prix,Race,7423,23,1,Race Position,9th,,2
+18,1,23,23,Abu Dhabi Grand Prix,Race,7423,23,1,Race position gained,2,2,2
+18,1,23,23,Abu Dhabi Grand Prix,Race,7423,23,1,race overtake bonus,3,3,3
 23,2,1,1,Australian Grand Prix,Qualifying,7307,23,1,Total,-,,3
 23,2,1,1,Australian Grand Prix,Qualifying,7307,23,1,Both Driver Q2,-,,3
 23,2,1,1,Australian Grand Prix,Qualifying,7307,23,1,Qualifying Position,-,,0
@@ -688,6 +702,11 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 23,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,23,1,Total,-,,3
 23,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,23,1,Both Driver Q2,-,,3
 23,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,23,1,Qualifying Position,-,,0
+23,2,23,23,Abu Dhabi Grand Prix,Race,7423,23,1,Total,-,,20
+23,2,23,23,Abu Dhabi Grand Prix,Race,7423,23,1,Race Position,-,,2
+23,2,23,23,Abu Dhabi Grand Prix,Race,7423,23,1,Race position gained,4,4,4
+23,2,23,23,Abu Dhabi Grand Prix,Race,7423,23,1,Fastest Pitstop,-,,5
+23,2,23,23,Abu Dhabi Grand Prix,Race,7423,23,1,race overtake bonus,9,9,9
 24,2,1,1,Australian Grand Prix,Qualifying,7307,24,1,Total,-,,-6
 24,2,1,1,Australian Grand Prix,Qualifying,7307,24,1,Qualifying Position,-,,0
 24,2,1,1,Australian Grand Prix,Qualifying,7307,24,1,QF not classified,-,,-5
@@ -898,6 +917,11 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 24,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,24,1,Total,-,,-1
 24,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,24,1,Qualifying Position,-,,0
 24,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,24,1,No Driver Q2,-,,-1
+24,2,23,23,Abu Dhabi Grand Prix,Race,7423,24,1,Total,-,,21
+24,2,23,23,Abu Dhabi Grand Prix,Race,7423,24,1,Race Position,-,,0
+24,2,23,23,Abu Dhabi Grand Prix,Race,7423,24,1,Race position gained,5,5,5
+24,2,23,23,Abu Dhabi Grand Prix,Race,7423,24,1,Fastest Pitstop,-,,5
+24,2,23,23,Abu Dhabi Grand Prix,Race,7423,24,1,race overtake bonus,11,11,11
 25,2,1,1,Australian Grand Prix,Qualifying,7307,25,1,Total,-,,21
 25,2,1,1,Australian Grand Prix,Qualifying,7307,25,1,Qualifying Position,-,,11
 25,2,1,1,Australian Grand Prix,Qualifying,7307,25,1,Both Driver Q3,-,,10
@@ -1107,6 +1131,11 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 25,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,25,1,Total,-,,18
 25,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,25,1,Qualifying Position,-,,8
 25,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,25,1,Both Driver Q3,-,,10
+25,2,23,23,Abu Dhabi Grand Prix,Race,7423,25,1,Total,-,,32
+25,2,23,23,Abu Dhabi Grand Prix,Race,7423,25,1,Race Position,-,,14
+25,2,23,23,Abu Dhabi Grand Prix,Race,7423,25,1,Race position gained,1,1,1
+25,2,23,23,Abu Dhabi Grand Prix,Race,7423,25,1,Fastest Pitstop,-,,10
+25,2,23,23,Abu Dhabi Grand Prix,Race,7423,25,1,race overtake bonus,7,7,7
 26,2,1,1,Australian Grand Prix,Qualifying,7307,26,1,Total,-,,3
 26,2,1,1,Australian Grand Prix,Qualifying,7307,26,1,Both Driver Q2,-,,3
 26,2,1,1,Australian Grand Prix,Qualifying,7307,26,1,Qualifying Position,-,,0
@@ -1305,6 +1334,11 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 26,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,26,1,Total,-,,1
 26,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,26,1,Qualifying Position,-,,0
 26,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,26,1,One Driver Q2,-,,1
+26,2,23,23,Abu Dhabi Grand Prix,Race,7423,26,1,Total,-,,23
+26,2,23,23,Abu Dhabi Grand Prix,Race,7423,26,1,Race Position,-,,1
+26,2,23,23,Abu Dhabi Grand Prix,Race,7423,26,1,Race position gained,7,7,7
+26,2,23,23,Abu Dhabi Grand Prix,Race,7423,26,1,Fastest Pitstop,-,,2
+26,2,23,23,Abu Dhabi Grand Prix,Race,7423,26,1,race overtake bonus,13,13,13
 27,2,1,1,Australian Grand Prix,Qualifying,7307,27,1,Total,-,,21
 27,2,1,1,Australian Grand Prix,Qualifying,7307,27,1,Qualifying Position,-,,11
 27,2,1,1,Australian Grand Prix,Qualifying,7307,27,1,Both Driver Q3,-,,10
@@ -1509,6 +1543,11 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 27,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,27,1,Total,-,,20
 27,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,27,1,Qualifying Position,-,,10
 27,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,27,1,Both Driver Q3,-,,10
+27,2,23,23,Abu Dhabi Grand Prix,Race,7423,27,1,Total,-,,49
+27,2,23,23,Abu Dhabi Grand Prix,Race,7423,27,1,Race Position,-,,28
+27,2,23,23,Abu Dhabi Grand Prix,Race,7423,27,1,Race position gained,5,5,5
+27,2,23,23,Abu Dhabi Grand Prix,Race,7423,27,1,Fastest Pitstop,-,,10
+27,2,23,23,Abu Dhabi Grand Prix,Race,7423,27,1,race overtake bonus,6,6,6
 28,2,1,1,Australian Grand Prix,Qualifying,7307,28,1,Total,-,,29
 28,2,1,1,Australian Grand Prix,Qualifying,7307,28,1,Qualifying Position,-,,19
 28,2,1,1,Australian Grand Prix,Qualifying,7307,28,1,Both Driver Q3,-,,10
@@ -1726,6 +1765,11 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 28,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,28,1,Total,-,,27
 28,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,28,1,Qualifying Position,-,,17
 28,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,28,1,Both Driver Q3,-,,10
+28,2,23,23,Abu Dhabi Grand Prix,Race,7423,28,1,Total,-,,44
+28,2,23,23,Abu Dhabi Grand Prix,Race,7423,28,1,Race Position,-,,27
+28,2,23,23,Abu Dhabi Grand Prix,Race,7423,28,1,Race Position lost,2,2,-2
+28,2,23,23,Abu Dhabi Grand Prix,Race,7423,28,1,Fastest Pitstop,-,,10
+28,2,23,23,Abu Dhabi Grand Prix,Race,7423,28,1,race overtake bonus,9,9,9
 29,2,1,1,Australian Grand Prix,Qualifying,7307,29,1,Total,-,,8
 29,2,1,1,Australian Grand Prix,Qualifying,7307,29,1,Qualifying Position,-,,8
 29,2,1,1,Australian Grand Prix,Qualifying,7307,29,1,QF not classified,-,,-5
@@ -1935,6 +1979,12 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 29,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,29,1,Total,-,,27
 29,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,29,1,Qualifying Position,-,,17
 29,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,29,1,Both Driver Q3,-,,10
+29,2,23,23,Abu Dhabi Grand Prix,Race,7423,29,1,Total,-,,51
+29,2,23,23,Abu Dhabi Grand Prix,Race,7423,29,1,Race Position,-,,29
+29,2,23,23,Abu Dhabi Grand Prix,Race,7423,29,1,Race Position lost,4,4,-4
+29,2,23,23,Abu Dhabi Grand Prix,Race,7423,29,1,Race Fastest lap,-,,10
+29,2,23,23,Abu Dhabi Grand Prix,Race,7423,29,1,Fastest Pitstop,-,,5
+29,2,23,23,Abu Dhabi Grand Prix,Race,7423,29,1,race overtake bonus,11,11,11
 110,1,1,1,Australian Grand Prix,Qualifying,7307,25,1,Total,-,,4
 110,1,1,1,Australian Grand Prix,Qualifying,7307,25,1,Qualifying Position,7th,,4
 110,1,1,1,Australian Grand Prix,Race,7308,25,1,Total,-,,21
@@ -2083,6 +2133,9 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 110,1,22,22,Qatar Grand Prix,Race,7418,25,1,race overtake bonus,2,2,2
 110,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,25,1,Total,-,,5
 110,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,25,1,Qualifying Position,6th,,5
+110,1,23,23,Abu Dhabi Grand Prix,Race,7423,25,1,Total,-,,14
+110,1,23,23,Abu Dhabi Grand Prix,Race,7423,25,1,Race Position,6th,,8
+110,1,23,23,Abu Dhabi Grand Prix,Race,7423,25,1,race overtake bonus,6,6,6
 111,1,1,1,Australian Grand Prix,Qualifying,7307,2640,1,Qualifying Position,11th,,0
 111,1,1,1,Australian Grand Prix,Race,7308,2640,1,Total,-,,-20
 111,1,1,1,Australian Grand Prix,Race,7308,2640,1,Race not classified,-,,-20
@@ -2207,6 +2260,9 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 111,1,22,22,Qatar Grand Prix,Race,7418,2640,1,Race position gained,3,3,3
 111,1,22,22,Qatar Grand Prix,Race,7418,2640,1,race overtake bonus,3,3,3
 111,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,2640,1,Qualifying Position,12th,,0
+111,1,23,23,Abu Dhabi Grand Prix,Race,7423,2640,1,Total,-,,4
+111,1,23,23,Abu Dhabi Grand Prix,Race,7423,2640,1,Race Position,12th,,0
+111,1,23,23,Abu Dhabi Grand Prix,Race,7423,2640,1,race overtake bonus,4,4,4
 114,1,1,1,Australian Grand Prix,Qualifying,7307,2636,1,Total,-,,3
 114,1,1,1,Australian Grand Prix,Qualifying,7307,2636,1,Qualifying Position,8th,,3
 114,1,1,1,Australian Grand Prix,Race,7308,2636,1,Total,-,,2
@@ -2331,6 +2387,10 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 114,1,22,22,Qatar Grand Prix,Race,7418,2636,1,race overtake bonus,2,2,2
 114,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,2636,1,Total,-,,1
 114,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,2636,1,Qualifying Position,10th,,1
+114,1,23,23,Abu Dhabi Grand Prix,Race,7423,2636,1,Total,-,,5
+114,1,23,23,Abu Dhabi Grand Prix,Race,7423,2636,1,Race Position,13th,,0
+114,1,23,23,Abu Dhabi Grand Prix,Race,7423,2636,1,Race Position lost,3,3,-3
+114,1,23,23,Abu Dhabi Grand Prix,Race,7423,2636,1,race overtake bonus,8,8,8
 115,1,1,1,Australian Grand Prix,Qualifying,7307,25,1,Total,-,,7
 115,1,1,1,Australian Grand Prix,Qualifying,7307,25,1,Qualifying Position,4th,,7
 115,1,1,1,Australian Grand Prix,Race,7308,25,1,Total,-,,22
@@ -2483,6 +2543,10 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 115,1,22,22,Qatar Grand Prix,Race,7418,25,1,race overtake bonus,4,4,4
 115,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,25,1,Total,-,,3
 115,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,25,1,Qualifying Position,8th,,3
+115,1,23,23,Abu Dhabi Grand Prix,Race,7423,25,1,Total,-,,8
+115,1,23,23,Abu Dhabi Grand Prix,Race,7423,25,1,Race Position,7th,,6
+115,1,23,23,Abu Dhabi Grand Prix,Race,7423,25,1,Race position gained,1,1,1
+115,1,23,23,Abu Dhabi Grand Prix,Race,7423,25,1,race overtake bonus,1,1,1
 116,1,12,12,Dutch Grand Prix,Qualifying,7373,29,1,Total,-,,3
 116,1,12,12,Dutch Grand Prix,Qualifying,7373,29,1,Qualifying Position,8th,,3
 116,1,12,12,Dutch Grand Prix,Race,7374,29,1,Total,-,,9
@@ -2648,6 +2712,10 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 117,1,22,22,Qatar Grand Prix,Race,7418,27,1,race overtake bonus,4,4,4
 117,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,27,1,Total,-,,4
 117,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,27,1,Qualifying Position,7th,,4
+117,1,23,23,Abu Dhabi Grand Prix,Race,7423,27,1,Total,-,,17
+117,1,23,23,Abu Dhabi Grand Prix,Race,7423,27,1,Race Position,5th,,10
+117,1,23,23,Abu Dhabi Grand Prix,Race,7423,27,1,Race position gained,2,2,2
+117,1,23,23,Abu Dhabi Grand Prix,Race,7423,27,1,race overtake bonus,5,5,5
 118,1,1,1,Australian Grand Prix,Qualifying,7307,26,1,Qualifying Position,13th,,0
 118,1,1,1,Australian Grand Prix,Race,7308,26,1,Total,-,,9
 118,1,1,1,Australian Grand Prix,Race,7308,26,1,Race Position,11th,,0
@@ -2883,6 +2951,10 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 121,1,22,22,Qatar Grand Prix,Race,7418,2641,1,Race position gained,4,4,4
 121,1,22,22,Qatar Grand Prix,Race,7418,2641,1,race overtake bonus,3,3,3
 121,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,2641,1,Qualifying Position,22th,,0
+121,1,23,23,Abu Dhabi Grand Prix,Race,7423,2641,1,Total,-,,6
+121,1,23,23,Abu Dhabi Grand Prix,Race,7423,2641,1,Race Position,19th,,0
+121,1,23,23,Abu Dhabi Grand Prix,Race,7423,2641,1,Race position gained,3,3,3
+121,1,23,23,Abu Dhabi Grand Prix,Race,7423,2641,1,race overtake bonus,3,3,3
 124,1,1,1,Australian Grand Prix,Qualifying,7307,28,1,Total,-,,10
 124,1,1,1,Australian Grand Prix,Qualifying,7307,28,1,Qualifying Position,1st,,10
 124,1,1,1,Australian Grand Prix,Race,7308,28,1,Total,-,,29
@@ -3028,6 +3100,10 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 124,1,22,22,Qatar Grand Prix,Race,7418,28,1,race overtake bonus,3,3,3
 124,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,28,1,Total,-,,8
 124,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,28,1,Qualifying Position,3rd,,8
+124,1,23,23,Abu Dhabi Grand Prix,Race,7423,28,1,Total,-,,14
+124,1,23,23,Abu Dhabi Grand Prix,Race,7423,28,1,Race Position,4th,,12
+124,1,23,23,Abu Dhabi Grand Prix,Race,7423,28,1,Race Position lost,1,1,-1
+124,1,23,23,Abu Dhabi Grand Prix,Race,7423,28,1,race overtake bonus,3,3,3
 125,1,1,1,Australian Grand Prix,Qualifying,7307,210,1,Total,-,,-5
 125,1,1,1,Australian Grand Prix,Qualifying,7307,210,1,QF not classified,-,,-5
 125,1,1,1,Australian Grand Prix,Race,7308,210,1,Total,-,,14
@@ -3156,6 +3232,10 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 125,1,22,22,Qatar Grand Prix,Race,7418,210,1,Race position gained,1,1,1
 125,1,22,22,Qatar Grand Prix,Race,7418,210,1,race overtake bonus,3,3,3
 125,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,210,1,Qualifying Position,15th,,0
+125,1,23,23,Abu Dhabi Grand Prix,Race,7423,210,1,Total,-,,6
+125,1,23,23,Abu Dhabi Grand Prix,Race,7423,210,1,Race Position,14th,,0
+125,1,23,23,Abu Dhabi Grand Prix,Race,7423,210,1,Race position gained,1,1,1
+125,1,23,23,Abu Dhabi Grand Prix,Race,7423,210,1,race overtake bonus,5,5,5
 129,1,1,1,Australian Grand Prix,Qualifying,7307,24,1,Total,-,,-5
 129,1,1,1,Australian Grand Prix,Qualifying,7307,24,1,QF not classified,-,,-5
 129,1,1,1,Australian Grand Prix,Race,7308,24,1,Total,-,,-18
@@ -3272,6 +3352,10 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 129,1,22,22,Qatar Grand Prix,Race,7418,24,1,Race not classified,-,,-20
 129,1,22,22,Qatar Grand Prix,Race,7418,24,1,race overtake bonus,1,1,1
 129,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,24,1,Qualifying Position,20th,,0
+129,1,23,23,Abu Dhabi Grand Prix,Race,7423,24,1,Total,-,,7
+129,1,23,23,Abu Dhabi Grand Prix,Race,7423,24,1,Race Position,18th,,0
+129,1,23,23,Abu Dhabi Grand Prix,Race,7423,24,1,Race position gained,2,2,2
+129,1,23,23,Abu Dhabi Grand Prix,Race,7423,24,1,race overtake bonus,5,5,5
 130,1,12,12,Dutch Grand Prix,Qualifying,7373,2636,1,Qualifying Position,12th,,0
 130,1,12,12,Dutch Grand Prix,Race,7374,2636,1,Total,-,,6
 130,1,12,12,Dutch Grand Prix,Race,7374,2636,1,Race Position,11th,,0
@@ -3442,6 +3526,12 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 131,1,22,22,Qatar Grand Prix,Race,7418,29,1,race overtake bonus,3,3,3
 131,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,29,1,Total,-,,7
 131,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,29,1,Qualifying Position,4th,,7
+131,1,23,23,Abu Dhabi Grand Prix,Race,7423,29,1,Total,-,,58
+131,1,23,23,Abu Dhabi Grand Prix,Race,7423,29,1,Driver Of Day,-,,10
+131,1,23,23,Abu Dhabi Grand Prix,Race,7423,29,1,Race Position,1st,,25
+131,1,23,23,Abu Dhabi Grand Prix,Race,7423,29,1,Race position gained,3,3,3
+131,1,23,23,Abu Dhabi Grand Prix,Race,7423,29,1,Race Fastest lap,-,,10
+131,1,23,23,Abu Dhabi Grand Prix,Race,7423,29,1,race overtake bonus,10,10,10
 210,2,1,1,Australian Grand Prix,Qualifying,7307,210,1,Total,-,,-4
 210,2,1,1,Australian Grand Prix,Qualifying,7307,210,1,Qualifying Position,-,,0
 210,2,1,1,Australian Grand Prix,Qualifying,7307,210,1,QF not classified,-,,-5
@@ -3652,6 +3742,12 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 210,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,210,1,Total,-,,1
 210,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,210,1,Qualifying Position,-,,0
 210,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,210,1,One Driver Q2,-,,1
+210,2,23,23,Abu Dhabi Grand Prix,Race,7423,210,1,Total,-,,35
+210,2,23,23,Abu Dhabi Grand Prix,Race,7423,210,1,Race Position,-,,0
+210,2,23,23,Abu Dhabi Grand Prix,Race,7423,210,1,Race position gained,1,1,1
+210,2,23,23,Abu Dhabi Grand Prix,Race,7423,210,1,Fastest Pitstop,-,,20
+210,2,23,23,Abu Dhabi Grand Prix,Race,7423,210,1,2nd Fastest Pitstop,-,,5
+210,2,23,23,Abu Dhabi Grand Prix,Race,7423,210,1,race overtake bonus,9,9,9
 1982,1,1,1,Australian Grand Prix,Qualifying,7307,27,1,Total,-,,6
 1982,1,1,1,Australian Grand Prix,Qualifying,7307,27,1,Qualifying Position,5th,,6
 1982,1,1,1,Australian Grand Prix,Race,7308,27,1,Total,-,,-20
@@ -3798,6 +3894,10 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 1982,1,22,22,Qatar Grand Prix,Race,7418,27,1,race overtake bonus,3,3,3
 1982,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,27,1,Total,-,,6
 1982,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,27,1,Qualifying Position,5th,,6
+1982,1,23,23,Abu Dhabi Grand Prix,Race,7423,27,1,Total,-,,22
+1982,1,23,23,Abu Dhabi Grand Prix,Race,7423,27,1,Race Position,2nd,,18
+1982,1,23,23,Abu Dhabi Grand Prix,Race,7423,27,1,Race position gained,3,3,3
+1982,1,23,23,Abu Dhabi Grand Prix,Race,7423,27,1,race overtake bonus,1,1,1
 2636,2,1,1,Australian Grand Prix,Qualifying,7307,2636,1,Total,-,,15
 2636,2,1,1,Australian Grand Prix,Qualifying,7307,2636,1,Qualifying Position,-,,5
 2636,2,1,1,Australian Grand Prix,Qualifying,7307,2636,1,Both Driver Q3,-,,10
@@ -4011,6 +4111,12 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 2636,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,2636,1,Total,-,,13
 2636,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,2636,1,Qualifying Position,-,,3
 2636,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,2636,1,Both Driver Q3,-,,10
+2636,2,23,23,Abu Dhabi Grand Prix,Race,7423,2636,1,Total,-,,-5
+2636,2,23,23,Abu Dhabi Grand Prix,Race,7423,2636,1,Race Position,-,,0
+2636,2,23,23,Abu Dhabi Grand Prix,Race,7423,2636,1,Race not classified,-,,-20
+2636,2,23,23,Abu Dhabi Grand Prix,Race,7423,2636,1,Race Position lost,3,3,-3
+2636,2,23,23,Abu Dhabi Grand Prix,Race,7423,2636,1,Fastest Pitstop,-,,10
+2636,2,23,23,Abu Dhabi Grand Prix,Race,7423,2636,1,race overtake bonus,8,8,8
 2640,2,1,1,Australian Grand Prix,Qualifying,7307,2640,1,Total,-,,6
 2640,2,1,1,Australian Grand Prix,Qualifying,7307,2640,1,Qualifying Position,-,,1
 2640,2,1,1,Australian Grand Prix,Qualifying,7307,2640,1,One Driver Q3,-,,5
@@ -4219,6 +4325,11 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 2640,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,2640,1,Total,-,,3
 2640,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,2640,1,Both Driver Q2,-,,3
 2640,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,2640,1,Qualifying Position,-,,0
+2640,2,23,23,Abu Dhabi Grand Prix,Race,7423,2640,1,Total,-,,-7
+2640,2,23,23,Abu Dhabi Grand Prix,Race,7423,2640,1,Race Position,-,,0
+2640,2,23,23,Abu Dhabi Grand Prix,Race,7423,2640,1,Race not classified,-,,-20
+2640,2,23,23,Abu Dhabi Grand Prix,Race,7423,2640,1,Fastest Pitstop,-,,2
+2640,2,23,23,Abu Dhabi Grand Prix,Race,7423,2640,1,race overtake bonus,11,11,11
 2641,2,1,1,Australian Grand Prix,Qualifying,7307,2641,1,Total,-,,-1
 2641,2,1,1,Australian Grand Prix,Qualifying,7307,2641,1,Qualifying Position,-,,0
 2641,2,1,1,Australian Grand Prix,Qualifying,7307,2641,1,No Driver Q2,-,,-1
@@ -4420,6 +4531,12 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 2641,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,2641,1,Total,-,,-1
 2641,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,2641,1,Qualifying Position,-,,0
 2641,2,23,23,Abu Dhabi Grand Prix,Qualifying,7422,2641,1,No Driver Q2,-,,-1
+2641,2,23,23,Abu Dhabi Grand Prix,Race,7423,2641,1,Total,-,,-10
+2641,2,23,23,Abu Dhabi Grand Prix,Race,7423,2641,1,Race Position,-,,0
+2641,2,23,23,Abu Dhabi Grand Prix,Race,7423,2641,1,Race not classified,-,,-20
+2641,2,23,23,Abu Dhabi Grand Prix,Race,7423,2641,1,Race position gained,3,3,3
+2641,2,23,23,Abu Dhabi Grand Prix,Race,7423,2641,1,Fastest Pitstop,-,,2
+2641,2,23,23,Abu Dhabi Grand Prix,Race,7423,2641,1,race overtake bonus,5,5,5
 11031,1,1,1,Australian Grand Prix,Qualifying,7307,26,1,Qualifying Position,12th,,0
 11031,1,1,1,Australian Grand Prix,Race,7308,26,1,Total,-,,20
 11031,1,1,1,Australian Grand Prix,Race,7308,26,1,Race Position,7th,,6
@@ -4550,6 +4667,10 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 11031,1,22,22,Qatar Grand Prix,Qualifying,7417,26,1,Qualifying Position,11th,,0
 11031,1,22,22,Qatar Grand Prix,Race,7418,26,1,Race Position,11th,,0
 11031,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,26,1,Qualifying Position,14th,,0
+11031,1,23,23,Abu Dhabi Grand Prix,Race,7423,26,1,Total,-,,11
+11031,1,23,23,Abu Dhabi Grand Prix,Race,7423,26,1,Race Position,10th,,1
+11031,1,23,23,Abu Dhabi Grand Prix,Race,7423,26,1,Race position gained,4,4,4
+11031,1,23,23,Abu Dhabi Grand Prix,Race,7423,26,1,race overtake bonus,6,6,6
 11032,1,1,1,Australian Grand Prix,Qualifying,7307,29,1,Total,-,,8
 11032,1,1,1,Australian Grand Prix,Qualifying,7307,29,1,Qualifying Position,3rd,,8
 11032,1,1,1,Australian Grand Prix,Race,7308,29,1,Total,-,,-16
@@ -4676,6 +4797,10 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 11032,1,22,22,Qatar Grand Prix,Race,7418,29,1,race overtake bonus,7,7,7
 11032,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,29,1,Total,-,,10
 11032,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,29,1,Qualifying Position,1st,,10
+11032,1,23,23,Abu Dhabi Grand Prix,Race,7423,29,1,Total,-,,-2
+11032,1,23,23,Abu Dhabi Grand Prix,Race,7423,29,1,Race Position,8th,,4
+11032,1,23,23,Abu Dhabi Grand Prix,Race,7423,29,1,Race Position lost,7,7,-7
+11032,1,23,23,Abu Dhabi Grand Prix,Race,7423,29,1,race overtake bonus,1,1,1
 11051,1,1,1,Australian Grand Prix,Qualifying,7307,2640,1,Total,-,,1
 11051,1,1,1,Australian Grand Prix,Qualifying,7307,2640,1,Qualifying Position,10th,,1
 11051,1,1,1,Australian Grand Prix,Race,7308,2640,1,Total,-,,12
@@ -4801,6 +4926,9 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 11051,1,22,22,Qatar Grand Prix,Race,7418,2640,1,Race position gained,3,3,3
 11051,1,22,22,Qatar Grand Prix,Race,7418,2640,1,race overtake bonus,4,4,4
 11051,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,2640,1,Qualifying Position,16th,,0
+11051,1,23,23,Abu Dhabi Grand Prix,Race,7423,2640,1,Total,-,,-13
+11051,1,23,23,Abu Dhabi Grand Prix,Race,7423,2640,1,Race not classified,-,,-20
+11051,1,23,23,Abu Dhabi Grand Prix,Race,7423,2640,1,race overtake bonus,7,7,7
 11059,1,1,1,Australian Grand Prix,Qualifying,7307,23,1,Qualifying Position,16th,,0
 11059,1,1,1,Australian Grand Prix,Race,7308,23,1,Total,-,,6
 11059,1,1,1,Australian Grand Prix,Race,7308,23,1,Race Position,14th,,0
@@ -4931,6 +5059,10 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 11059,1,22,22,Qatar Grand Prix,Race,7418,23,1,Race position gained,1,1,1
 11059,1,22,22,Qatar Grand Prix,Race,7418,23,1,race overtake bonus,3,3,3
 11059,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,23,1,Qualifying Position,13th,,0
+11059,1,23,23,Abu Dhabi Grand Prix,Race,7423,23,1,Total,-,,8
+11059,1,23,23,Abu Dhabi Grand Prix,Race,7423,23,1,Race Position,11th,,0
+11059,1,23,23,Abu Dhabi Grand Prix,Race,7423,23,1,Race position gained,2,2,2
+11059,1,23,23,Abu Dhabi Grand Prix,Race,7423,23,1,race overtake bonus,6,6,6
 11149,1,1,1,Australian Grand Prix,Qualifying,7307,2636,1,Total,-,,2
 11149,1,1,1,Australian Grand Prix,Qualifying,7307,2636,1,Qualifying Position,9th,,2
 11149,1,1,1,Australian Grand Prix,Race,7308,2636,1,Total,-,,13
@@ -5066,6 +5198,8 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 11149,1,22,22,Qatar Grand Prix,Race,7418,2636,1,race overtake bonus,5,5,5
 11149,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,2636,1,Total,-,,2
 11149,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,2636,1,Qualifying Position,9th,,2
+11149,1,23,23,Abu Dhabi Grand Prix,Race,7423,2636,1,Total,-,,-20
+11149,1,23,23,Abu Dhabi Grand Prix,Race,7423,2636,1,Race not classified,-,,-20
 11161,1,1,1,Australian Grand Prix,Qualifying,7307,28,1,Total,-,,9
 11161,1,1,1,Australian Grand Prix,Qualifying,7307,28,1,Qualifying Position,2nd,,9
 11161,1,1,1,Australian Grand Prix,Race,7308,28,1,Total,-,,23
@@ -5227,6 +5361,10 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 11161,1,22,22,Qatar Grand Prix,Race,7418,28,1,race overtake bonus,2,2,2
 11161,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,28,1,Total,-,,9
 11161,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,28,1,Qualifying Position,2nd,,9
+11161,1,23,23,Abu Dhabi Grand Prix,Race,7423,28,1,Total,-,,20
+11161,1,23,23,Abu Dhabi Grand Prix,Race,7423,28,1,Race Position,3rd,,15
+11161,1,23,23,Abu Dhabi Grand Prix,Race,7423,28,1,Race Position lost,1,1,-1
+11161,1,23,23,Abu Dhabi Grand Prix,Race,7423,28,1,race overtake bonus,6,6,6
 11167,1,19,19,Mexico City Grand Prix,Qualifying,7403,26,1,Qualifying Position,18th,,0
 11167,1,19,19,Mexico City Grand Prix,Race,7404,26,1,Total,-,,16
 11167,1,19,19,Mexico City Grand Prix,Race,7404,26,1,Race Position,10th,,1
@@ -5247,3 +5385,7 @@ player_id,skill,gameday_id,meeting_number,meeting_name,session_type,race_day_id,
 11205,1,22,22,Qatar Grand Prix,Race,7418,26,1,Race position gained,2,2,2
 11205,1,22,22,Qatar Grand Prix,Race,7418,26,1,race overtake bonus,4,4,4
 11205,1,23,23,Abu Dhabi Grand Prix,Qualifying,7422,26,1,Qualifying Position,18th,,0
+11205,1,23,23,Abu Dhabi Grand Prix,Race,7423,26,1,Total,-,,10
+11205,1,23,23,Abu Dhabi Grand Prix,Race,7423,26,1,Race Position,15th,,0
+11205,1,23,23,Abu Dhabi Grand Prix,Race,7423,26,1,Race position gained,3,3,3
+11205,1,23,23,Abu Dhabi Grand Prix,Race,7423,26,1,race overtake bonus,7,7,7
