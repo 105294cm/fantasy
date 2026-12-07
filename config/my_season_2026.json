@@ -1,0 +1,340 @@
+{
+ "_note": "Lineups of the user's 2026 season, gameday by gameday. boost = driver with the 2x (3x with the x3_boost chip). chip: x3_boost, wildcard, limitless, autopilot, final_fix, no_negative. final_fix_swap: driver replaced before the race. Names as in the game's roster; Lawson 114 is the Racing Bulls entry, 116 the Red Bull entry.",
+ "start_budget": 100.0,
+ "gamedays": {
+  "1": {
+   "drivers": [
+    "Esteban Ocon",
+    "Pierre Gasly",
+    "Arvid Lindblad",
+    "George Russell",
+    "Oliver Bearman"
+   ],
+   "constructors": [
+    "Haas F1 Team",
+    "Mercedes"
+   ],
+   "boost": "George Russell"
+  },
+  "2": {
+   "drivers": [
+    "Pierre Gasly",
+    "Oliver Bearman",
+    "Esteban Ocon",
+    "Arvid Lindblad",
+    "George Russell"
+   ],
+   "constructors": [
+    "Haas F1 Team",
+    "Mercedes"
+   ],
+   "boost": "Oliver Bearman",
+   "chip": "x3_boost",
+   "triple": "George Russell"
+  },
+  "3": {
+   "drivers": [
+    "Lewis Hamilton",
+    "Oliver Bearman",
+    "Esteban Ocon",
+    "Arvid Lindblad",
+    "Kimi Antonelli"
+   ],
+   "constructors": [
+    "Haas F1 Team",
+    "Ferrari"
+   ],
+   "boost": "Kimi Antonelli"
+  },
+  "4": {
+   "drivers": [
+    "Lando Norris",
+    "Franco Colapinto",
+    "Gabriel Bortoleto",
+    "Liam Lawson 114",
+    "Kimi Antonelli"
+   ],
+   "constructors": [
+    "Audi",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli",
+   "chip": "wildcard"
+  },
+  "5": {
+   "drivers": [
+    "Lando Norris",
+    "Oscar Piastri",
+    "Max Verstappen",
+    "George Russell",
+    "Kimi Antonelli"
+   ],
+   "constructors": [
+    "McLaren",
+    "Mercedes"
+   ],
+   "boost": "George Russell",
+   "chip": "limitless"
+  },
+  "6": {
+   "drivers": [
+    "Charles Leclerc",
+    "Esteban Ocon",
+    "Gabriel Bortoleto",
+    "Liam Lawson 114",
+    "Kimi Antonelli"
+   ],
+   "constructors": [
+    "Audi",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli"
+  },
+  "7": {
+   "drivers": [
+    "Charles Leclerc",
+    "Esteban Ocon",
+    "Gabriel Bortoleto",
+    "Liam Lawson 114",
+    "George Russell"
+   ],
+   "constructors": [
+    "Audi",
+    "Mercedes"
+   ],
+   "boost": "George Russell"
+  },
+  "8": {
+   "drivers": [
+    "Lewis Hamilton",
+    "Esteban Ocon",
+    "Gabriel Bortoleto",
+    "Liam Lawson 114",
+    "Kimi Antonelli"
+   ],
+   "constructors": [
+    "Audi",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli"
+  },
+  "9": {
+   "drivers": [
+    "Lewis Hamilton",
+    "Franco Colapinto",
+    "Gabriel Bortoleto",
+    "Liam Lawson 114",
+    "Kimi Antonelli"
+   ],
+   "constructors": [
+    "Audi",
+    "Mercedes"
+   ],
+   "boost": null,
+   "chip": "autopilot"
+  },
+  "10": {
+   "drivers": [
+    "Lewis Hamilton",
+    "Arvid Lindblad",
+    "Gabriel Bortoleto",
+    "Liam Lawson 114",
+    "Kimi Antonelli"
+   ],
+   "constructors": [
+    "Racing Bulls",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli"
+  },
+  "11": {
+   "drivers": [
+    "Lewis Hamilton",
+    "Arvid Lindblad",
+    "Gabriel Bortoleto",
+    "Liam Lawson 114",
+    "Kimi Antonelli"
+   ],
+   "constructors": [
+    "Racing Bulls",
+    "Ferrari"
+   ],
+   "boost": "Kimi Antonelli"
+  },
+  "12": {
+   "drivers": [
+    "Lando Norris",
+    "Arvid Lindblad",
+    "Gabriel Bortoleto",
+    "Liam Lawson 114",
+    "Kimi Antonelli"
+   ],
+   "constructors": [
+    "Audi",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli",
+   "chip": "final_fix",
+   "final_fix_swap": {
+    "out": "Liam Lawson 114",
+    "in": "Pierre Gasly"
+   },
+   "inactive_penalty": -15
+  },
+  "13": {
+   "drivers": [
+    "George Russell",
+    "Arvid Lindblad",
+    "Gabriel Bortoleto",
+    "Franco Colapinto",
+    "Kimi Antonelli"
+   ],
+   "constructors": [
+    "Audi",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli"
+  },
+  "14": {
+   "drivers": [
+    "Lando Norris",
+    "Arvid Lindblad",
+    "Gabriel Bortoleto",
+    "Franco Colapinto",
+    "Kimi Antonelli"
+   ],
+   "constructors": [
+    "Audi",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli"
+  },
+  "15": {
+   "drivers": [
+    "George Russell",
+    "Arvid Lindblad",
+    "Gabriel Bortoleto",
+    "Franco Colapinto",
+    "Kimi Antonelli"
+   ],
+   "constructors": [
+    "Audi",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli"
+  },
+  "16": {
+   "drivers": [
+    "Max Verstappen",
+    "Arvid Lindblad",
+    "Sergio Perez",
+    "Franco Colapinto",
+    "Kimi Antonelli"
+   ],
+   "constructors": [
+    "Audi",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli"
+  },
+  "17": {
+   "drivers": [
+    "Max Verstappen",
+    "Arvid Lindblad",
+    "Sergio Perez",
+    "Charles Leclerc",
+    "Lance Stroll"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Mercedes"
+   ],
+   "boost": "Max Verstappen",
+   "chip": "no_negative"
+  },
+  "18": {
+   "drivers": [
+    "Max Verstappen",
+    "Oliver Bearman",
+    "Sergio Perez",
+    "Charles Leclerc",
+    "Fernando Alonso"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Mercedes"
+   ],
+   "boost": "Max Verstappen"
+  },
+  "19": {
+   "drivers": [
+    "Kimi Antonelli",
+    "Gabriel Bortoleto",
+    "Sergio Perez",
+    "Charles Leclerc",
+    "Fernando Alonso"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli"
+  },
+  "20": {
+   "drivers": [
+    "Kimi Antonelli",
+    "Gabriel Bortoleto",
+    "Sergio Perez",
+    "Max Verstappen",
+    "Fernando Alonso"
+   ],
+   "constructors": [
+    "Ferrari",
+    "McLaren"
+   ],
+   "boost": "Max Verstappen"
+  },
+  "21": {
+   "drivers": [
+    "Kimi Antonelli",
+    "Gabriel Bortoleto",
+    "Sergio Perez",
+    "George Russell",
+    "Fernando Alonso"
+   ],
+   "constructors": [
+    "Ferrari",
+    "Mercedes"
+   ],
+   "boost": "George Russell"
+  },
+  "22": {
+   "drivers": [
+    "Kimi Antonelli",
+    "Gabriel Bortoleto",
+    "Sergio Perez",
+    "Oscar Piastri",
+    "Fernando Alonso"
+   ],
+   "constructors": [
+    "Red Bull Racing",
+    "Mercedes"
+   ],
+   "boost": "Kimi Antonelli"
+  },
+  "23": {
+   "drivers": [
+    "Max Verstappen",
+    "Oscar Piastri",
+    "Fernando Alonso",
+    "Sergio Perez",
+    "Oliver Bearman"
+   ],
+   "constructors": [
+    "Mercedes",
+    "Red Bull Racing"
+   ],
+   "boost": "Max Verstappen"
+  }
+ }
+}
