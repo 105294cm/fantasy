@@ -156,7 +156,7 @@ class Season:
             out, inn = self.ids[swap["out"]], self.ids[swap["in"]]
             pts = lambda p: self.driver_points(g, p, kind)
             total = sum(pts(p) for p in drivers if p != out) + sum(pts(p) for p in constructors)
-            total += e.get("inactive_penalty", 0.0) + self.driver_points(g, inn, "race")
+            total += e.get("inactive_penalty", 0.0) + e.get("final_fix_extra", 0.0) + self.driver_points(g, inn, "race")
             total += pts(boost) if boost and boost != out else 0.0
             note = f"driver {swap['out']} inactive {e.get('inactive_penalty', 0)}, {swap['in']} race only"
         else:
