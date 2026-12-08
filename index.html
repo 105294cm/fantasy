@@ -1886,7 +1886,7 @@ function pickItem(id) {
   const item = findItemById(id);
   if (!item || slots.includes(id)) return;
   const oldItem = old ? findItemById(old) : null;
-  if (item.price > getBudget() - getCurrentCost() + (oldItem ? oldItem.price : 0) + 0.001) return;   // 超預算
+  if (!noBudgetLimit() && item.price > getBudget() - getCurrentCost() + (oldItem ? oldItem.price : 0) + 0.001) return;   // 超預算（Limitless 不擋）
   if (old) slots[index] = id;
   else if (slots.length < SLOT_MAX[type]) slots.push(id);
   closePicker();
