@@ -340,7 +340,7 @@
       if (item && p.ep) {
         const ep = {};
         Object.keys(p.ep).forEach(m => { ep[m] = typeof p.ep[m] === 'number' ? p.ep[m] * k : p.ep[m]; });
-        byId[item.id] = { ep: k === 1 ? p.ep : ep, scale: k, races: p.races || 0, adjustment: p.adjustment || 0, price_next: p.price_next || null, actual: p.actual || null, source: p.source || 'season', team: p.team || null };
+        byId[item.id] = { ep: k === 1 ? p.ep : ep, scale: k, races: p.races || 0, adjustment: p.adjustment || 0, price_next: p.price_next || null, actual: p.actual || null, actual_pos: p.actual_pos || null, actual_race: p.actual_race || null, source: p.source || 'season', team: p.team || null };
       }
     });
     return byId;
@@ -2869,19 +2869,34 @@ function bestAfterTransfers(budget, chip, unlimitedBest) {
 }
 
 // 這站陣容的實際得分，用預測檔裡每位選手每一站的得分算：各選手得分加總 + 加倍（x3 Boost：最高那位 x3、第二高 x2；
-// Autopilot：加倍給實際得分最高的車手）− 換人扣分。No Negative、Final Fix 的特別規則沒有算。那一站還沒有比賽資料就回傳 null
+// Autopilot：加倍給實際得分最高的車手）− 換人扣分。No Negative 只算加分項目；Final Fix 要有換出、換進的記錄。那一站還沒有比賽資料就回傳 null
 function computedActual(e) {
   if (!e || !e.race) return null;
-  const pts = id => { const a = epById[id] && epById[id].actual; return a && a[String(e.race)] !== undefined ? a[String(e.race)] : null; };
+  const g = String(e.race);
+  const table = key => id => { const a = epById[id] && epById[id][key]; return a && a[g] !== undefined ? a[g] : null; };
+  const chip = e.chip;
+  const kind = chip === 'no_negative' ? 'actual_pos' : 'actual';      // No Negative：所有扣分都不算，只算加分項目
+  const pts = table(kind);
   const ids = [...(e.constructors || []), ...(e.drivers || [])];
   if (!ids.length || ids.every(id => pts(id) === null)) return null;
   const v = id => pts(id) || 0;
-  let total = ids.reduce((s, id) => s + v(id), 0);
   const drivers = e.drivers || [];
-  if (e.chip === 'autopilot') total += drivers.length ? Math.max(...drivers.map(v)) : 0;
-  else if (e.boost && drivers.includes(e.boost)) {
-    total += v(e.boost) * (e.chip === 'x3_boost' ? 2 : 1);
-    if (e.chip === 'x3_boost' && e.second && drivers.includes(e.second)) total += v(e.second);
+  let total;
+  const ff = chip === 'final_fix' && e.finalFix && e.finalFix.out && e.finalFix.in ? e.finalFix : null;
+  if (ff) {
+    // Final Fix：換出的車手不計分（只有未出賽扣分），換進來的車手只算正賽，加倍給換出的車手時不加倍
+    const raceOnly = table('actual_race');
+    if (raceOnly(ff.in) === null) return null;
+    total = drivers.filter(id => id !== ff.out).reduce((s2, id) => s2 + v(id), 0) + (e.constructors || []).reduce((s2, id) => s2 + v(id), 0)
+      + (parseFloat(ff.inactive) || 0) + raceOnly(ff.in);
+    if (e.boost && e.boost !== ff.out && drivers.includes(e.boost)) total += v(e.boost);
+  } else {
+    total = ids.reduce((s2, id) => s2 + v(id), 0);
+    if (chip === 'autopilot') total += drivers.length ? Math.max(...drivers.map(v)) : 0;      // 加倍自動給這站真正得分最高的車手
+    else if (e.boost && drivers.includes(e.boost)) {
+      total += v(e.boost) * (chip === 'x3_boost' ? 2 : 1);
+      if (chip === 'x3_boost' && e.second && drivers.includes(e.second)) total += v(e.second);
+    }
   }
   return Math.round((total - (e.penalty || 0)) * 10) / 10;
 }
@@ -2892,6 +2907,26 @@ function modelActualFor(e) {
   return computedActual({ race: e.race, chip: e.chip, constructors: m.constructors, drivers: m.drivers, boost: m.boost, second: m.second, penalty: m.penalty || 0 });
 }
 function actualFor(e) { return typeof e.actual === 'number' ? e.actual : computedActual(e); }
+
+// Final Fix：這站確認的是賽前陣容，賽後換了誰要記下來（換出、換進、換出車手的未出賽扣分），實際得分才算得對
+function setFinalFix(race, field, value) {
+  const e = raceLog.find(x => x.season === currentSeason() && x.race === race);
+  if (!e) return;
+  e.finalFix = Object.assign({ out: '', in: '', inactive: 0 }, e.finalFix || {}, { [field]: value });
+  saveCurrentProfile();
+  renderRaceGap();
+}
+function finalFixHtml(rows) {
+  const list = rows.filter(e => e.chip === 'final_fix');
+  if (!list.length) return '';
+  const opt = (ids, sel) => '<option value="">選車手</option>' + ids.map(id => `<option value="${id}"${id === sel ? ' selected' : ''}>${escHtml((findItemById(id) || {}).name || id)}</option>`).join('');
+  return list.map(e => {
+    const ff = e.finalFix || {};
+    return `<div class="text-[11px] text-slate-300 flex flex-wrap items-center gap-1.5">第 ${e.race} 站 Final Fix：換出 <select onchange="setFinalFix(${e.race}, 'out', this.value)" class="field !py-0.5">${opt(e.drivers || [], ff.out)}</select>` +
+      ` 換進 <select onchange="setFinalFix(${e.race}, 'in', this.value)" class="field !py-0.5">${opt(db.drivers.map(x => x.id).filter(id => !(e.drivers || []).includes(id)), ff.in)}</select>` +
+      ` 換出車手的扣分 <input type="number" step="1" value="${ff.inactive || 0}" onchange="setFinalFix(${e.race}, 'inactive', this.value)" class="field !px-1.5 !py-0.5 w-16 text-right" aria-label="換出車手的未出賽扣分" /></div>`;
+  }).join('');
+}
 
 // 自己填的實際得分蓋過自動算的；清空就回到自動算的
 function setRaceActual(race, value) {
@@ -2960,7 +2995,7 @@ function raceGapHtml() {
   return `<div class="rounded-lg bg-[#1a2540] p-3 space-y-1.5" id="raceGapBox"><div class="text-sm font-bold text-white">實際得分 vs 模型預期（累積）</div>` +
     (rows.length
       ? `<table class="w-full text-[11px]"><thead><tr class="text-slate-400 text-left"><th class="font-normal pb-1">站</th><th class="font-normal pb-1">實際得分</th><th class="font-normal pb-1">你的陣容預期</th><th class="font-normal pb-1">上一站換人後最高預期</th><th class="font-normal pb-1">差距</th></tr></thead><tbody>${body}${total}</tbody></table>` +
-        raceGapChartHtml(rows) + '<div class="text-[10px] text-slate-400">上一站換人後最高預期 = 按「確認陣容」時，模型從上一站留下的陣容，照免費次數、−10 扣分和最多換幾人的設定，換人後預期得分最高的那組（不一定是你最後選的）；表裡是那組陣容的實際得分（含加倍和換人扣分），滑鼠移上去看當時的預期；第 1 站、Wildcard、Limitless 沒有換人限制，就是預算內預期最高的陣容；更新前確認的站沒有這個數字。差距 = 你的實際得分 − 這組陣容的實際得分。實際得分是用預測檔裡每位選手那站的得分自動算（含加倍、換人扣分；No Negative、Final Fix 的特別規則沒有算），算得不對可以自己填，清空就回到自動。</div>'
+        finalFixHtml(rows) + raceGapChartHtml(rows) + '<div class="text-[10px] text-slate-400">上一站換人後最高預期 = 按「確認陣容」時，模型從上一站留下的陣容，照免費次數、−10 扣分和最多換幾人的設定，換人後預期得分最高的那組（不一定是你最後選的）；表裡是那組陣容的實際得分（含加倍和換人扣分），滑鼠移上去看當時的預期；第 1 站、Wildcard、Limitless 沒有換人限制，就是預算內預期最高的陣容；更新前確認的站沒有這個數字。差距 = 你的實際得分 − 這組陣容的實際得分。實際得分照遊戲規則和這站用的晶片自動算：加倍／x3／Autopilot、No Negative（只算加分項目）、Final Fix（要在上面填換出、換進的車手）、換人扣分；算得不對可以自己填，清空就回到自動。</div>'
       : '<div class="text-[11px] text-slate-400">還沒有確認過的陣容。按右上角「確認陣容」後，這裡會逐站記下你的陣容和模型的預期，比賽結束、預測檔更新後，會自動算出實際得分，看累積的差距。</div>') + '</div>';
 }
 function renderRaceGap() {
