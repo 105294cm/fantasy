@@ -69,7 +69,7 @@ globalThis.__t = {
   updateUI, runOptimizer, openSwapModal, applyCombo, applySwap, undoSwap, get swapUndo() { return swapUndo; }, lineupLocked, confirmLineup, restoreLastLineup, hasUnsyncedChanges, lineupKeyOf, swapBase, saveCurrentProfile, applyProfile, fetchPredictions, fetchRemoteJson,
   openPicker, closePicker, pickItem, removeFromPicker, setPickerSort, comparePick, renderPicker, setAdviceTab,
   get pickerTarget() { return pickerTarget; }, toggleSelect, teamStyle, teamOf, teamCardStyle,
-  findItemById, setBoost, currentBoost, currentSecond, getJsonUrl, runChips, usedChips, epBadge, refreshEpMap,
+  findItemById, setBoost, currentBoost, currentSecond, modelActualFor, getJsonUrl, runChips, usedChips, epBadge, refreshEpMap,
   cloudPayload, mergeStores, hasUnsyncedChanges, get pushRequests() { return pushRequests; }, setPendingChip, renderEpInfo, restoreLastLineup, expectedPair, setRaceActual, computedActual, revertChipLineup, get chipUndo() { return chipUndo; }, get lastChipScratch() { return lastChipScratch; }, runChips, confirmLineup, plannedFree, transferStatus, renderFreeInfo, previousEntry, renderConfirmButton, raceEntry, swapPairs, unmarkChip, openChipModal, closeChipModal, applyChipLineup, useChip, coloredName, renderChipButtons, currentSeason, chipEntry,
   get chipLog() { return chipLog; }, set chipLog(v) { chipLog = v; }, get chipModalChip() { return chipModalChip; }, get lastChipRes() { return lastChipRes; }, get pendingChip() { return pendingChip; }, get raceLog() { return raceLog; }, set raceLog(v) { raceLog = v; },
 };`);
@@ -781,7 +781,8 @@ test("chip details: explanation text is gone, actual points are compared with th
   assert.ok(A.d.includes(r1.boost), "the boost is on one of the drivers");
   assert.ok(h.includes("累積（2 站）") && h.includes("自動"), "worked out by the page");
   assert.ok(h.includes((want1 + want2).toFixed(0)), "the actual points add up, boost and penalty included");
-  const best = r1.exp.best + r2.exp.best;
+  assert.ok(r1.exp.model && r1.exp.model.drivers.length === 5 && typeof r1.exp.after === 'number', "the model's recommended lineup is recorded");
+  const best = T.modelActualFor(r1) + T.modelActualFor(r2);      // the actual points of the lineup the model recommended
   assert.ok(h.includes(((want1 + want2 - best) >= 0 ? "+" : "") + (want1 + want2 - best).toFixed(0)), "the cumulative gap to the model");
   // a race without data in the file is left out of the total; a value typed in wins over the worked-out one and clearing it goes back
   T.epPayload.season.current = cur;
@@ -789,7 +790,7 @@ test("chip details: explanation text is gone, actual points are compared with th
   T.runChips();
   assert.ok($("chipResults").innerHTML.includes("累積（1 站）"), "only the race with data counts");
   T.setRaceActual(cur, "70");
-  assert.ok($("chipResults").innerHTML.includes("累積（2 站）") && $("chipResults").innerHTML.includes("手填"));
+  assert.ok($("chipResults").innerHTML.includes("手填") && $("chipResults").innerHTML.includes("累積（1 站）"), "typed value shown; the gap needs the model lineup's points too, which this race has not got");
   T.setRaceActual(cur, "");
   assert.strictEqual(T.raceEntry().actual, undefined);
   assert.ok($("chipResults").innerHTML.includes("累積（1 站）"));
@@ -1564,4 +1565,26 @@ test("x3 Boost: the 3X and the 2X driver can both be chosen by hand and swap rol
   T.confirmLineup();
   assert.deepStrictEqual([T.raceEntry().boost, T.raceEntry().second], [b0, free]);
   T.chipLog = []; T.raceLog = []; T.pendingChip = null; T.updateUI();
+});
+
+test("race gap chart: a line chart below the table with actual, own expected and model best per race", () => {
+  const cur = T.epPayload.season.current;
+  $("budgetInput").value = "400"; T.chipLog = []; T.raceLog = []; T.pendingChip = null;
+  const A = { c: [idByName("Mercedes"), idByName("Red Bull Racing")], d: ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName) };
+  T.epPayload.season.current = cur - 1; T.selC = A.c.slice(); T.selD = A.d.slice(); T.updateUI(); T.confirmLineup();
+  T.epPayload.season.current = cur; T.updateUI(); T.confirmLineup();
+  T.raceLog.forEach((e, i) => { e.actual = 200 + 30 * i; });
+  // the recommended lineup's actual points come from the players' points in the file
+  T.raceLog.forEach(e => [...e.exp.model.constructors, ...e.exp.model.drivers].forEach((id, k) => {
+    const pl = T.epPayload.players.find(p => p.ep === T.epById[id].ep); pl.actual = Object.assign(pl.actual || {}, { [e.race]: 10 + k });
+  }));
+  T.refreshEpMap();
+  T.runChips();
+  const h = $("chipResults").innerHTML;
+  assert.ok(h.includes("<svg") && h.includes("逐站實際選擇與上一站換人後最高預期折線圖"), "the chart is there");
+  assert.ok(h.includes("實際選擇") && h.includes("上一站換人後最高預期"), "legend");
+  assert.ok(!h.includes("你的陣容預期</text>") && !h.includes("模型最高預期</text>"), "only two series in the chart");
+  assert.strictEqual((h.match(/<path d="M/g) || []).length, 2, "two lines");
+  assert.ok(h.indexOf("<svg") > h.indexOf("</table>"), "below the table");
+  T.chipLog = []; T.raceLog = []; T.epPayload.season.current = cur; T.updateUI();
 });
