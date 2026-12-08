@@ -124,6 +124,7 @@
           <label for="freeTransfersSelect" class="text-slate-400">免費換人</label>
           <select id="freeTransfersSelect" onchange="saveCurrentProfile(); renderFreeInfo()" class="field">
             <option value="2" selected>2 次</option>
+            <option value="99">不限（第 1 站完全自由）</option>
             <option value="3">3 次（前一站留下 1 次）</option>
             <option value="1">1 次</option>
             <option value="0">0 次</option>
@@ -2441,6 +2442,7 @@ function confirmLineup() {
   const race = season ? season.current : null;
   const nameOf = id => (findItemById(id) || {}).name || id;
   const old = raceEntry();
+  if (!confirmTransferSummary(race)) return false;
   // 沒有另外選晶片，重新確認就沿用這一站原本記的晶片；選了別的晶片，原本那筆晶片紀錄拿掉（一站只用一個晶片）
   const chip = pendingChip || (old && old.chip) || null;
   const entry = {
@@ -2460,7 +2462,8 @@ function confirmLineup() {
   entry.changes = chip === 'limitless' ? 0 : (chip === 'wildcard' ? 0 : ts.changes);
   entry.penalty = stBase.penalty || 0;
   // Wildcard / Limitless 那一站不留名額，下一站一樣是 2 次
-  entry.carry = (chip === 'wildcard' || chip === 'limitless') ? false : (entry.changes === null ? null : entry.free - entry.changes > 0);
+  entry.carry = (chip === 'wildcard' || chip === 'limitless' || race === 1) ? false : (entry.changes === null ? null : entry.free - entry.changes > 0);
+  if (race === 1) { entry.changes = null; entry.penalty = 0; }
   if (pendingChip === 'limitless' && limitlessReturn) entry.returnTo = { constructors: [...limitlessReturn.constructors], drivers: [...limitlessReturn.drivers] };
   else if (!pendingChip && old && old.chip === 'limitless') { if (old.returnTo) entry.returnTo = old.returnTo; if (old.restored) entry.restored = true; }
   // 這一站的預算和當時的價格：下一站的預算用它加上價格變動算出來（Limitless 那站只看回到的陣容）
@@ -2494,6 +2497,43 @@ function confirmLineup() {
   return true;
 }
 
+// 按確認陣容時跳出：相對上一站的換人次數、誰換成誰、扣分。按取消就不記錄
+function transferSummaryText(race) {
+  const nm = id => (findItemById(id) || {}).name || id;
+  const chip = chipOfThisRace();
+  const head = `第 ${race} 站 確認陣容` + (chip ? `（${CHIP_LABELS[chip] || chip}）` : '');
+  if (race === 1) return `${head}\n第 1 站完全自由選取：不算換人、不扣分。\n\n確定送出這組陣容？`;
+  const p = previousEntry();
+  if (chip === 'wildcard' || chip === 'limitless') {
+    const lines = [head, `${CHIP_LABELS[chip]}：換人不限次數、不扣分，下一站一樣是 2 次免費。`];
+    if (p) {
+      const e0 = endingLineup(p), bf = new Set([...(e0.constructors || []), ...(e0.drivers || [])]);
+      const nw = [...selectedConstructors, ...selectedDrivers];
+      const pr = swapPairs([...bf].filter(id => !nw.includes(id)), nw.filter(id => !bf.has(id))).map(([x, y]) => `  ${nm(x)} → ${nm(y)}`);
+      lines.push(`與第 ${p.race} 站留下的陣容相比（僅供參考）：${pr.length ? '' : '沒有變動'}`, ...pr);
+    }
+    lines.push(chip === 'limitless' ? '下一站的換人次數，是跟這一站之前的陣容比（Limitless 的陣容比賽後會還原）。' : '下一站的換人次數，是跟這一站換好的陣容比（Wildcard 的陣容會保留）。', '', '確定送出這組陣容？');
+    return lines.join('\n');
+  }
+  if (!p) return `${head}\n沒有第 ${race - 1} 站的確認紀錄，無法計算換人次數。\n\n確定送出這組陣容？`;
+  const end = endingLineup(p);
+  const before = new Set([...(end.constructors || []), ...(end.drivers || [])]);
+  const now = [...selectedConstructors, ...selectedDrivers];
+  const ins = now.filter(id => !before.has(id));
+  const outs = [...before].filter(id => !now.includes(id));
+  const free = freeNow();
+  const pen = 10 * Math.max(0, ins.length - free);
+  const pairs = swapPairs(outs, ins).map(([a, b]) => `  ${nm(a)} → ${nm(b)}`);
+  const lines = [head, `與第 ${p.race} 站相比：換了 ${ins.length} 人（本站免費 ${free} 次${pen ? `，扣 ${pen} 分` : '，不扣分'}）`];
+  if (pairs.length) lines.push(...pairs); else lines.push('  （陣容沒有變動）');
+  lines.push(ins.length < free ? `下一站會多 1 次免費換人（本站沒用完）` : '下一站沒有額外名額', '', '確定送出這組陣容？');
+  return lines.join('\n');
+}
+function confirmTransferSummary(race) {
+  if (race === null || race === undefined) return true;
+  return typeof confirm !== 'function' ? true : confirm(transferSummaryText(race));
+}
+
 // ===== 換人名額：每站 2 次免費，前一站有沒用完的就多 1 次（3 次）；超過免費次數，每多換一人 -10 分 =====
 function previousEntry() {
   const season = epPayload && epPayload.season;
@@ -2511,6 +2551,9 @@ function changeCount(prev, c, d) {
 
 // 本站有幾次免費換人：看上一站的確認紀錄（有留下名額就是 3，沒有就是 2）；沒有上一站的紀錄就回傳 null，由你自己選
 function plannedFree() {
+  const cur = epPayload && epPayload.season ? epPayload.season.current : null;
+  if (cur === 1) return { free: 99, extra: false, first: true };          // 第 1 站：完全自由選取，不算換人、不扣分
+  if (cur === 2) return { free: 2, extra: false, second: true };          // 第 2 站：一定是 2 次（第 1 站沒有留下名額）
   const p = previousEntry();
   if (!p || p.carry === undefined || p.carry === null) return null;
   return { free: p.carry ? 3 : 2, extra: !!p.carry };
@@ -2613,7 +2656,9 @@ function renderFreeInfo() {
   if (!season) { box.innerHTML = ''; return; }
   const pl = plannedFree(), p = previousEntry(), free = freeNow();
   const lines = [];
-  lines.push(pl
+  if (pl && pl.first) lines.push('第 1 站：陣容完全自由選取（不限預算內的人選，不算換人、不扣分）');
+  else if (pl && pl.second) lines.push('本站免費換人 <b class="text-slate-200">2</b> 次（第 2 站固定 2 次）');
+  else lines.push(pl
     ? `本站免費換人 <b class="text-slate-200">${pl.free}</b> 次${pl.extra ? '<span class="text-emerald-400">（含前一站留下的 1 次）</span>' : '（前一站沒有留下名額）'}`
     : `本站免費換人 <b class="text-slate-200">${free}</b> 次${p ? '' : '（沒有上一站的確認紀錄，名額請在「換人建議」自己選）'}`);
   const st = transferStatus();
