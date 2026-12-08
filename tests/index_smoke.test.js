@@ -69,7 +69,7 @@ globalThis.__t = {
   updateUI, runOptimizer, openSwapModal, applyCombo, applySwap, undoSwap, get swapUndo() { return swapUndo; }, lineupLocked, confirmLineup, restoreLastLineup, hasUnsyncedChanges, lineupKeyOf, swapBase, saveCurrentProfile, applyProfile, fetchPredictions, fetchRemoteJson,
   openPicker, closePicker, pickItem, removeFromPicker, setPickerSort, comparePick, renderPicker, setAdviceTab,
   get pickerTarget() { return pickerTarget; }, toggleSelect, teamStyle, teamOf, teamCardStyle,
-  findItemById, setBoost, currentBoost, currentSecond, modelActualFor, getJsonUrl, runChips, usedChips, epBadge, refreshEpMap,
+  findItemById, setBoost, currentBoost, currentSecond, modelActualFor, setFinalFix, finalFixHtml, getJsonUrl, runChips, usedChips, epBadge, refreshEpMap,
   cloudPayload, mergeStores, hasUnsyncedChanges, get pushRequests() { return pushRequests; }, setPendingChip, renderEpInfo, restoreLastLineup, expectedPair, setRaceActual, computedActual, revertChipLineup, get chipUndo() { return chipUndo; }, get lastChipScratch() { return lastChipScratch; }, runChips, confirmLineup, plannedFree, transferStatus, renderFreeInfo, previousEntry, renderConfirmButton, raceEntry, swapPairs, unmarkChip, openChipModal, closeChipModal, applyChipLineup, useChip, coloredName, renderChipButtons, currentSeason, chipEntry,
   get chipLog() { return chipLog; }, set chipLog(v) { chipLog = v; }, get chipModalChip() { return chipModalChip; }, get lastChipRes() { return lastChipRes; }, get pendingChip() { return pendingChip; }, get raceLog() { return raceLog; }, set raceLog(v) { raceLog = v; },
 };`);
@@ -1587,4 +1587,35 @@ test("race gap chart: a line chart below the table with actual, own expected and
   assert.strictEqual((h.match(/<path d="M/g) || []).length, 2, "two lines");
   assert.ok(h.indexOf("<svg") > h.indexOf("</table>"), "below the table");
   T.chipLog = []; T.raceLog = []; T.epPayload.season.current = cur; T.updateUI();
+});
+
+test("actual points follow the chip rules: No Negative counts only the positive items, Autopilot, x3, Final Fix", () => {
+  const cur = T.epPayload.season.current;
+  $("budgetInput").value = "400"; T.chipLog = []; T.raceLog = []; T.pendingChip = null;
+  const A = { c: [idByName("Mercedes"), idByName("Red Bull Racing")], d: ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName) };
+  const ids = [...A.c, ...A.d], inId = idByName("Max Verstappen");
+  const entryOf = id => T.epPayload.players.find(p => p.ep === T.epById[id].ep);
+  const tot = [30, 25, 10, 5, 15, 20, 12], pos = [34, 25, 14, 9, 15, 20, 12], race = [24, 20, 8, 4, 12, 16, 10];
+  ids.forEach((id, i) => { const pl = entryOf(id); pl.actual = { [cur]: tot[i] }; pl.actual_pos = { [cur]: pos[i] }; pl.actual_race = { [cur]: race[i] }; });
+  const vp = entryOf(inId); vp.actual = { [cur]: 50 }; vp.actual_pos = { [cur]: 52 }; vp.actual_race = { [cur]: 41 };
+  T.refreshEpMap();
+  const base = { race: cur, constructors: A.c, drivers: A.d, boost: A.d[0], second: A.d[1], penalty: 10 };
+  const sumOf = a => a.reduce((x, y) => x + y, 0);
+  const dTot = tot.slice(2), dPos = pos.slice(2);
+  // normal: all points, the boost driver twice
+  assert.strictEqual(T.computedActual({ ...base }), sumOf(tot) + tot[2] - 10);
+  // No Negative: positive items only, the boost driver twice
+  assert.strictEqual(T.computedActual({ ...base, chip: "no_negative" }), sumOf(pos) + pos[2] - 10);
+  // Autopilot: the boost goes to the driver who really scored most
+  assert.strictEqual(T.computedActual({ ...base, chip: "autopilot" }), sumOf(tot) + Math.max(...dTot) - 10);
+  // x3 Boost: 3x on the boost driver, 2x on the second
+  assert.strictEqual(T.computedActual({ ...base, chip: "x3_boost" }), sumOf(tot) + 2 * tot[2] + tot[3] - 10);
+  // Final Fix: the driver who goes out scores nothing (only the inactive penalty), the one who comes in scores the race only
+  const ffOut = A.d[2];                                           // not the boost driver
+  const ff = T.computedActual({ ...base, boost: A.d[0], chip: "final_fix", finalFix: { out: ffOut, in: inId, inactive: -3 } });
+  assert.strictEqual(ff, sumOf(tot) - tot[4] + 41 - 3 + tot[2] - 10);
+  // without the swap recorded the page cannot know and says nothing
+  assert.strictEqual(T.computedActual({ ...base, chip: "final_fix" }), sumOf(tot) + tot[2] - 10);
+  ids.concat(inId).forEach(id => { const pl = entryOf(id); delete pl.actual; delete pl.actual_pos; delete pl.actual_race; });
+  T.refreshEpMap(); T.chipLog = []; T.raceLog = []; T.updateUI();
 });

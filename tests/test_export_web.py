@@ -159,6 +159,28 @@ class ActualBlockTests(unittest.TestCase):
         self.assertNotIn("C", out)
 
 
+class ActualPartsTests(unittest.TestCase):
+    def test_positive_items_and_race_session_points(self):
+        import csv as _csv
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            events = os.path.join(tmp, "events.csv")
+            with open(events, "w", newline="", encoding="utf-8") as f:
+                w = _csv.writer(f)
+                w.writerow(["player_id", "skill", "gameday_id", "session_type", "event", "value"])
+                w.writerow(["a", 1, 2, "Race", "Position", 25])
+                w.writerow(["a", 1, 2, "Race", "Overtakes", 6])
+                w.writerow(["a", 1, 2, "Race", "Fastest lap", -5])
+                w.writerow(["a", 1, 2, "Race", "Total", 26])
+                w.writerow(["a", 1, 2, "Sprint", "Position", 8])
+                w.writerow(["a", 1, 2, "Sprint", "Total", 8])
+            rows = [{"name": "A", "player_id": "a"}, {"name": "B", "player_id": "b"}]
+            out = ew.actual_parts_block(rows, [{"name": "A"}, {"name": "B"}], events)
+        self.assertEqual(out["A"]["positive"], {"2": 39.0})
+        self.assertEqual(out["A"]["race"], {"2": 26.0})
+        self.assertNotIn("B", out)
+
+
 class PriceBlockTests(unittest.TestCase):
     def test_expected_change_from_last_two_races_and_the_error_spread(self):
         import csv as _csv
