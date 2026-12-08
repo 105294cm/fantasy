@@ -133,6 +133,22 @@ def actual_block(rows, payload_players, events_csv):
     return out
 
 
+def actual_parts_block(rows, payload_players, events_csv):
+    """{name: {"positive": {gameday: points}, "race": {gameday: points}}}: the points without any deduction (No Negative) and the
+    points of the race session alone (Final Fix: the player who comes in scores the race only), so the page can follow the chip rules."""
+    import my_season
+    _, positive, race = my_season.item_tables(events_csv)
+    pid = {r["name"]: r["player_id"] for r in rows}
+    out = {}
+    for pl in payload_players:
+        key = pid.get(pl["name"])
+        pos = {str(g): round(v, 1) for (k, g), v in sorted(positive.items()) if k == key}
+        rc = {str(g): round(v, 1) for (k, g), v in sorted(race.items()) if k == key}
+        if pos or rc:
+            out[pl["name"]] = {"positive": pos, "race": rc}
+    return out
+
+
 def budget_block(events_csv, players_json, prices_csv):
     """How the budget grows for a well managed team that holds the best expected-points lineup through the price
     changes, by race number (used as the growth path at the start of a season)."""
@@ -221,6 +237,11 @@ def main(argv=None):
             for pl in payload["players"]:
                 if pl["name"] == name:
                     pl["actual"] = by
+        for name, parts in actual_parts_block(rows, payload["players"], args.events).items():
+            for pl in payload["players"]:
+                if pl["name"] == name:
+                    pl["actual_pos"] = parts["positive"]
+                    pl["actual_race"] = parts["race"]
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
