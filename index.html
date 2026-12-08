@@ -2829,7 +2829,43 @@ function expectedPair(c, d, budget, chip, boostId, secondId) {
   const own = ok ? ids.reduce((s, id) => s + m(id), 0) + ownBoost + ownX3 : null;
   if (own === null && !best) return null;
   const bestScore = best ? best.score + (chip === 'x3_boost' ? x3Extra(best.drivers, m) : 0) : null;
-  return { own: own === null ? null : Math.round(own * 10) / 10, best: bestScore === null ? null : Math.round(bestScore * 10) / 10 };
+  const aft = bestAfterTransfers(budget, chip, best);
+  const r1 = v => (v === null || v === undefined ? null : Math.round(v * 10) / 10);
+  return { own: r1(own), best: r1(bestScore), after: aft ? r1(aft.score) : null, model: aft ? { constructors: aft.constructors, drivers: aft.drivers, boost: aft.boost, second: aft.second, penalty: aft.penalty } : null };
+}
+
+// 模型推薦的陣容：上一站留下的陣容，照換人規則（免費次數、超過每人 −10、最多換幾人）換人後，預期得分最高的那組。
+// 它不一定是你最後選的。第 1 站、Wildcard、Limitless、或沒有上一站的確認紀錄時沒有換人限制，就是預算內的最高預期陣容。
+// 回傳 { score, constructors, drivers, boost, second, penalty }，之後比賽有結果，就用這組算它的實際得分
+function bestAfterTransfers(budget, chip, unlimitedBest) {
+  const season = epPayload && epPayload.season;
+  if (!season) return null;
+  const m = id => EpLogic.meanEp(epById, id);
+  const pack = (score, c, d, penalty) => {
+    const order = [...d].sort((a, b) => (m(b) || 0) - (m(a) || 0));
+    return { score, constructors: [...c], drivers: [...d], boost: order[0] || null, second: order[1] || null, penalty };
+  };
+  const p = previousEntry();
+  if (season.current === 1 || chip === 'wildcard' || chip === 'limitless' || !p) {
+    if (!unlimitedBest) return null;
+    const score = unlimitedBest.score + (chip === 'x3_boost' ? x3Extra(unlimitedBest.drivers, m) : 0);
+    return pack(score, unlimitedBest.constructors, unlimitedBest.drivers, 0);
+  }
+  const prev = endingLineup(p);
+  const maxVal = document.getElementById('maxSwapsSelect').value;
+  const free = freeNow();
+  const res = EpLogic.optimize({
+    db, byId: epById, constructors: [...(prev.constructors || [])], drivers: [...(prev.drivers || [])],
+    budget, freeTransfers: free, penalty: 10, maxTransfers: maxVal === 'unlimited' ? 4 : (parseInt(maxVal, 10) || 3)
+  });
+  if (res.error || !res.options.length) return null;
+  const baseMean = EpLogic.MODELS.reduce((a, k) => a + res.current.scores[k], 0) / EpLogic.MODELS.length;
+  let best = null, bestV = -Infinity;
+  res.options.forEach(o => {
+    const v = baseMean + o.ep_mean_gain + (chip === 'x3_boost' ? x3Extra(o.drivers, m) : 0);
+    if (v > bestV) { best = o; bestV = v; }
+  });
+  return best ? pack(bestV, best.constructors, best.drivers, 10 * Math.max(0, best.transfers - free)) : null;
 }
 
 // 這站陣容的實際得分，用預測檔裡每位選手每一站的得分算：各選手得分加總 + 加倍（x3 Boost：最高那位 x3、第二高 x2；
@@ -2849,6 +2885,12 @@ function computedActual(e) {
   }
   return Math.round((total - (e.penalty || 0)) * 10) / 10;
 }
+// 模型推薦陣容（確認時記下的）在那一站的實際得分；還沒有比賽資料或沒有記錄就回傳 null
+function modelActualFor(e) {
+  const m = e && e.exp && e.exp.model;
+  if (!m) return null;
+  return computedActual({ race: e.race, chip: e.chip, constructors: m.constructors, drivers: m.drivers, boost: m.boost, second: m.second, penalty: m.penalty || 0 });
+}
 function actualFor(e) { return typeof e.actual === 'number' ? e.actual : computedActual(e); }
 
 // 自己填的實際得分蓋過自動算的；清空就回到自動算的
@@ -2861,6 +2903,42 @@ function setRaceActual(race, value) {
   renderRaceGap();
 }
 
+// 逐站折線圖：實際得分、你的陣容預期、模型最高預期（沒有資料的站，那條線就在那裡斷開）
+function raceGapChartHtml(rows) {
+  if (!rows.length) return '';
+  const W = 640, H = 230, L = 38, R = 12, T = 12, B = 44;
+  const series = [
+    { name: '實際選擇', color: '#34d399', get: e => { const a = actualFor(e); return a === null ? null : a; } },
+    { name: '上一站換人後最高預期', color: '#e879f9', get: e => modelActualFor(e) }
+  ];
+  const vals = series.flatMap(sr => rows.map(sr.get)).filter(v => v !== null);
+  if (!vals.length) return '';
+  let lo = Math.min(0, ...vals), hi = Math.max(...vals);
+  if (hi - lo < 10) hi = lo + 10;
+  const step = [10, 20, 25, 50, 100, 200].find(x => (hi - lo) / x <= 6) || 200;
+  hi = Math.ceil(hi / step) * step; lo = Math.floor(lo / step) * step;
+  const n = rows.length;
+  const x = i => L + (n === 1 ? (W - L - R) / 2 : (W - L - R) * i / (n - 1));
+  const y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  let g = '';
+  for (let v = lo; v <= hi + 1e-9; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="#2a3a5c" stroke-width="1"/><text x="${L - 5}" y="${(y(v) + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="#94a3b8">${v}</text>`;
+  const every = n > 16 ? 2 : 1;
+  rows.forEach((e, i) => { if (i % every === 0) g += `<text x="${x(i).toFixed(1)}" y="${H - B + 14}" text-anchor="middle" font-size="10" fill="#94a3b8">${e.race || '?'}</text>`; });
+  g += `<text x="${(L + W - R) / 2}" y="${H - B + 28}" text-anchor="middle" font-size="10" fill="#94a3b8">站次</text>`;
+  const lines = series.map(sr => {
+    let d = '', pen = false, dots = '';
+    rows.forEach((e, i) => {
+      const v = sr.get(e);
+      if (v === null) { pen = false; return; }
+      d += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)} `; pen = true;
+      dots += `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3" fill="${sr.color}"><title>第 ${e.race} 站 ${sr.name} ${v.toFixed(0)}</title></circle>`;
+    });
+    return `<path d="${d.trim()}" fill="none" stroke="${sr.color}" stroke-width="2" stroke-linejoin="round"/>${dots}`;
+  }).join('');
+  const legend = series.map((sr, i) => `<g transform="translate(${L + i * 110},${H - 8})"><line x1="0" x2="16" y1="-3" y2="-3" stroke="${sr.color}" stroke-width="2"/><text x="20" y="0" font-size="10" fill="#cbd5e1">${sr.name}</text></g>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" class="w-full" role="img" aria-label="逐站實際選擇與上一站換人後最高預期折線圖">${g}${lines}${legend}</svg>`;
+}
+
 // 實際得分 vs 模型預期，逐站和累積：你不一定會照模型最高分選，這裡看差多少
 function raceGapHtml() {
   const rows = raceLog.filter(x => x.season === currentSeason()).sort((a, b) => (a.race || 0) - (b.race || 0));
@@ -2870,18 +2948,19 @@ function raceGapHtml() {
   const body = rows.map(e => {
     const ex = e.exp || {};
     const act = actualFor(e), has = act !== null, manual = typeof e.actual === 'number';
-    if (has && ex.best !== null && ex.best !== undefined) { cumA += act; cumB += ex.best; cumO += ex.own || 0; n++; }
-    const diff = has && ex.best !== null && ex.best !== undefined ? act - ex.best : null;
+    const aft = modelActualFor(e);
+    if (has && aft !== null) { cumA += act; cumB += aft; cumO += ex.own || 0; n++; }
+    const diff = has && aft !== null ? act - aft : null;
     return `<tr class="border-t border-[#1e2a44]"><td class="py-1 pr-2 text-slate-300">第 ${e.race || '?'} 站${e.chip ? ' <span class="text-fuchsia-300">' + CHIP_LABELS[e.chip] + '</span>' : ''}</td>` +
       `<td class="py-1 pr-2"><input type="number" step="0.1" value="${has ? act : ''}" placeholder="還沒有資料" onchange="setRaceActual(${e.race}, this.value)" class="field !px-1.5 !py-0.5 w-20 text-right" aria-label="第 ${e.race} 站實際得分" />${has ? `<span class="text-[10px] ${manual ? 'text-amber-300' : 'text-slate-500'} ml-1">${manual ? '手填' : '自動'}</span>` : ''}</td>` +
-      `<td class="py-1 pr-2 text-slate-300">${f(ex.own)}</td><td class="py-1 pr-2 text-slate-300">${f(ex.best)}</td>` +
+      `<td class="py-1 pr-2 text-slate-300">${f(ex.own)}</td><td class="py-1 pr-2 text-slate-300"${typeof ex.after === 'number' ? ` title="預期 ${ex.after.toFixed(0)} 分"` : ''}>${f(aft)}</td>` +
       `<td class="py-1 ${diff === null ? 'text-slate-500' : diff >= 0 ? 'text-emerald-400' : 'text-amber-300'} font-bold">${diff === null ? '–' : sg(diff)}</td></tr>`;
   }).join('');
   const total = n ? `<tr class="border-t-2 border-[#2a3a5c] font-bold"><td class="py-1 pr-2 text-white">累積（${n} 站）</td><td class="py-1 pr-2 text-white">${cumA.toFixed(0)}</td><td class="py-1 pr-2 text-slate-200">${cumO.toFixed(0)}</td><td class="py-1 pr-2 text-slate-200">${cumB.toFixed(0)}</td><td class="py-1 ${cumA - cumB >= 0 ? 'text-emerald-400' : 'text-amber-300'}">${sg(cumA - cumB)}</td></tr>` : '';
   return `<div class="rounded-lg bg-[#1a2540] p-3 space-y-1.5" id="raceGapBox"><div class="text-sm font-bold text-white">實際得分 vs 模型預期（累積）</div>` +
     (rows.length
-      ? `<table class="w-full text-[11px]"><thead><tr class="text-slate-400 text-left"><th class="font-normal pb-1">站</th><th class="font-normal pb-1">實際得分</th><th class="font-normal pb-1">你的陣容預期</th><th class="font-normal pb-1">模型最高預期</th><th class="font-normal pb-1">差距</th></tr></thead><tbody>${body}${total}</tbody></table>` +
-        '<div class="text-[10px] text-slate-400">差距 = 實際得分 − 模型最高預期（按「確認陣容」時，預算內預期得分最高的陣容）。實際得分是用預測檔裡每位選手那站的得分自動算（含加倍、換人扣分；No Negative、Final Fix 的特別規則沒有算），算得不對可以自己填，清空就回到自動。</div>'
+      ? `<table class="w-full text-[11px]"><thead><tr class="text-slate-400 text-left"><th class="font-normal pb-1">站</th><th class="font-normal pb-1">實際得分</th><th class="font-normal pb-1">你的陣容預期</th><th class="font-normal pb-1">上一站換人後最高預期</th><th class="font-normal pb-1">差距</th></tr></thead><tbody>${body}${total}</tbody></table>` +
+        raceGapChartHtml(rows) + '<div class="text-[10px] text-slate-400">上一站換人後最高預期 = 按「確認陣容」時，模型從上一站留下的陣容，照免費次數、−10 扣分和最多換幾人的設定，換人後預期得分最高的那組（不一定是你最後選的）；表裡是那組陣容的實際得分（含加倍和換人扣分），滑鼠移上去看當時的預期；第 1 站、Wildcard、Limitless 沒有換人限制，就是預算內預期最高的陣容；更新前確認的站沒有這個數字。差距 = 你的實際得分 − 這組陣容的實際得分。實際得分是用預測檔裡每位選手那站的得分自動算（含加倍、換人扣分；No Negative、Final Fix 的特別規則沒有算），算得不對可以自己填，清空就回到自動。</div>'
       : '<div class="text-[11px] text-slate-400">還沒有確認過的陣容。按右上角「確認陣容」後，這裡會逐站記下你的陣容和模型的預期，比賽結束、預測檔更新後，會自動算出實際得分，看累積的差距。</div>') + '</div>';
 }
 function renderRaceGap() {
