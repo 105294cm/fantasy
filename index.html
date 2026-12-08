@@ -1788,29 +1788,53 @@ function coloredName(id) {
 function teamCodePrefix(team, type) { const c = type === 'constructor' ? '' : teamStyle(team).code; return c ? `<span class="font-semibold text-slate-300">${c}</span> · ` : ''; }
 
 // ===== 2 倍加成的車手：預設給預期得分最高的，也可以自己點車手旁邊的 2X 改（只在畫面上，確認時才記下來）=====
-let manualBoost = null;      // { key: 哪一站, id: 車手 }
+let manualBoost = null, manualSecond = null;      // { key: 哪一站, id: 車手 }；manualSecond 只有 x3 Boost 用（拿 2 倍的那位）
+const manualOk = (m, drivers) => m && m.key === budgetRaceKey() && drivers.includes(m.id);
 function currentBoost() {
   const drivers = selectedDrivers;
   if (!drivers.length) return null;
   if (lineupLocked()) { const e = raceEntry(); if (e && e.boost && drivers.includes(e.boost)) return e.boost; }
-  if (manualBoost && manualBoost.key === budgetRaceKey() && drivers.includes(manualBoost.id)) return manualBoost.id;
+  if (manualOk(manualBoost, drivers)) return manualBoost.id;
   return EpLogic.bestBoost(drivers, epById) || drivers[0];
 }
-function setBoost(id) {
+// x3 Boost：3 倍給 currentBoost，2 倍給你指定的另一位，沒指定就是其餘車手裡預期得分最高的
+function currentSecond() {
+  const drivers = selectedDrivers, b = currentBoost();
+  if (drivers.length < 2) return null;
+  if (lineupLocked()) { const e = raceEntry(); if (e && e.second && e.second !== b && drivers.includes(e.second)) return e.second; }
+  if (manualOk(manualSecond, drivers) && manualSecond.id !== b) return manualSecond.id;
+  const m = id => EpLogic.meanEp(epById, id);
+  return drivers.filter(id => id !== b).sort((x, y) => (m(y) || 0) - (m(x) || 0))[0] || null;
+}
+function setBoost(id, role) {
   if (lineupLocked()) { lockedNotice(); return; }
   if (!selectedDrivers.includes(id)) return;
-  manualBoost = { key: budgetRaceKey(), id };      // 點另一位：原本那位自動取消
+  const key = budgetRaceKey();
+  if (role === 'second' && effectiveChipSafe() === 'x3_boost') {
+    const b = currentBoost(), prevSecond = currentSecond();
+    if (id === b) { manualBoost = { key, id: prevSecond }; manualSecond = { key, id }; }      // 3 倍的那位改拿 2 倍：兩個互換
+    else manualSecond = { key, id };
+  } else {
+    const prevBoost = currentBoost(), sec = effectiveChipSafe() === 'x3_boost' ? currentSecond() : null;
+    manualBoost = { key, id };      // 點另一位：原本那位自動取消
+    if (sec !== null) manualSecond = { key, id: id === sec ? prevBoost : sec };      // x3：原本拿 2 倍的就是被點的那位，兩個互換
+  }
   updateUI();
 }
 function boostBadge(id, locked) {
-  const on = currentBoost() === id;
-  const label = effectiveChipSafe() === 'x3_boost' && on ? '3X' : '2X';
+  const x3 = effectiveChipSafe() === 'x3_boost';
+  const b = currentBoost(), sec = x3 ? currentSecond() : null;
   const font = "font-family:'Segoe Script','Brush Script MT','Snell Roundhand','Comic Sans MS',cursive;font-style:italic;font-weight:700";
-  const style = on
-    ? `${font};color:#ef4444;border:2px solid #ef4444;border-radius:9999px;padding:0 6px;line-height:1.35`
-    : `${font};color:#64748b;border:2px solid transparent;border-radius:9999px;padding:0 6px;line-height:1.35`;
-  if (locked) return on ? `<span class="flex items-center text-xs px-1" style="${style}" title="這一站的 2 倍加成">${label}</span>` : '';
-  return `<button type="button" onclick="setBoost('${id}')" aria-label="${on ? '目前的' : '改給這位'}加倍車手" title="${on ? '這位拿 2 倍（點別位車手的 2X 可更換）' : '點一下，把 2 倍改給這位'}" class="self-center text-xs hover:opacity-80 transition" style="${style}">${label}</button>`;
+  const mk = (label, on, role, tip) => {
+    const hot = label === '3X' ? '#22c55e' : '#ef4444';      // 3X 用綠色，2X 用紅色
+    const style = on
+      ? `${font};color:${hot};border:2px solid ${hot};border-radius:9999px;padding:0 6px;line-height:1.35`
+      : `${font};color:#64748b;border:2px solid transparent;border-radius:9999px;padding:0 6px;line-height:1.35`;
+    if (locked) return on ? `<span class="flex items-center text-xs px-1" style="${style}" title="${tip}">${label}</span>` : '';
+    return `<button type="button" onclick="setBoost('${id}'${role === 'second' ? ", 'second'" : ''})" aria-label="${tip}" title="${on ? tip : '點一下，改給這位'}" class="self-center text-xs hover:opacity-80 transition" style="${style}">${label}</button>`;
+  };
+  if (!x3) return mk('2X', b === id, 'boost', '這一站的 2 倍加成');
+  return mk('3X', b === id, 'boost', '3 倍加成') + mk('2X', sec === id, 'second', '2 倍加成');
 }
 function effectiveChipSafe() { try { return effectiveChip(); } catch (e) { return null; } }
 
@@ -2359,6 +2383,9 @@ function applyChipLineup() {
   }
   swapUndo = null;
   applyCombo([...x.constructors], [...x.drivers]);
+  // 晶片建議的 2 倍車手（x3 Boost 是拿 3 倍的那位）：直接指定，不留下之前手動點的位置
+  manualBoost = x.boost && x.drivers.includes(x.boost) ? { key: budgetRaceKey(), id: x.boost } : null;
+  manualSecond = chipModalChip === 'x3_boost' && x.second && x.drivers.includes(x.second) ? { key: budgetRaceKey(), id: x.second } : null;
   if (chipUndo) { chipUndo.applied = lineupKeyOf(selectedConstructors, selectedDrivers); chipUndo.chip = chipModalChip; }
   updateUI();                       // 套用的晶片記好之後，右上角的預期得分才算得到那個晶片
   saveCurrentProfile();
@@ -2374,6 +2401,7 @@ function snapshotForLimitless() {
 
 // 把陣容改回選 Limitless 之前的那組
 function restoreAfterLimitless() {
+  manualBoost = null; manualSecond = null;      // 陣容換回去：2 倍回到預設
   if (limitlessReturn) {
     selectedConstructors = limitlessReturn.constructors.filter(id => findItemById(id));
     selectedDrivers = limitlessReturn.drivers.filter(id => findItemById(id));
@@ -2383,6 +2411,7 @@ function restoreAfterLimitless() {
 
 // 套用過晶片建議的陣容、後來決定不用（取消或改選別的晶片）：自動換回套用之前的陣容；中間自己又改過就不動
 function undoChipApplied() {
+  manualBoost = null; manualSecond = null;      // 陣容換回去：2 倍回到預設
   const u = chipUndo;
   chipUndo = null;
   if (!u) return false;
@@ -2482,11 +2511,11 @@ function confirmLineup() {
   const ts = transferStatus(selectedConstructors, selectedDrivers);
   const stBase = chip === 'wildcard' || chip === 'limitless' ? { changes: 0, penalty: 0 } : ts;
   entry.free = freeNow();
-  const ex = expectedPair(selectedConstructors, selectedDrivers, chip === 'limitless' ? 400 : getBudget(), chip, currentBoost());
+  const ex = expectedPair(selectedConstructors, selectedDrivers, chip === 'limitless' ? 400 : getBudget(), chip, currentBoost(), currentSecond());
   if (ex) entry.exp = ex;
   const byEp = [...selectedDrivers].sort((a, b) => (EpLogic.meanEp(epById, b) || 0) - (EpLogic.meanEp(epById, a) || 0));
   const bChosen = currentBoost();      // 加倍的車手：你點選的（沒點就是預期得分最高的）；x3 Boost 的 x2 給其餘車手裡預期最高的
-  if (byEp.length) { entry.boost = bChosen || byEp[0]; const rest = byEp.filter(id => id !== entry.boost); if (rest[0]) entry.second = rest[0]; }
+  if (byEp.length) { entry.boost = bChosen || byEp[0]; const sc = currentSecond(); if (sc) entry.second = sc; }
   if (old && typeof old.actual === 'number') entry.actual = old.actual;      // 重新確認不清掉已填的實際得分
   entry.changes = chip === 'limitless' ? 0 : (chip === 'wildcard' ? 0 : ts.changes);
   entry.penalty = stBase.penalty || 0;
@@ -2609,7 +2638,7 @@ function gameScoreEstimate() {
   const ids = [...selectedConstructors, ...selectedDrivers];
   if (!epPayload || selectedConstructors.length !== 2 || selectedDrivers.length !== 5 || !ids.every(id => epById[id])) return null;
   const chip = effectiveChip();
-  const pair = expectedPair(selectedConstructors, selectedDrivers, getBudget(), chip, currentBoost());
+  const pair = expectedPair(selectedConstructors, selectedDrivers, getBudget(), chip, currentBoost(), currentSecond());
   if (!pair || pair.own === null) return null;
   let score = pair.own;
   const parts = [`選手加總＋加倍 ${pair.own.toFixed(0)}`];
@@ -2722,6 +2751,7 @@ function renderRestoreButton() {
 }
 
 function restoreLastLineup() {
+  manualBoost = null; manualSecond = null;      // 陣容換回去：2 倍回到預設
   if (lineupLocked()) { lockedNotice(); return; }
   const e = lastLineupEntry();
   if (!e) return;
@@ -2783,7 +2813,7 @@ function x3Extra(driverIds, epOf) {
 }
 
 // 預期得分（含加倍，chip 是 x3_boost 時含 3 倍）：自己的陣容，和模型在預算內能選到的最高分。確認陣容時記在那一站，之後和實際得分比
-function expectedPair(c, d, budget, chip, boostId) {
+function expectedPair(c, d, budget, chip, boostId, secondId) {
   if (!epPayload || !Object.keys(epById).length) return null;
   const drv = {}, cons = {};
   const minR = EpLogic.defaultMinRaces(epById);
@@ -2795,7 +2825,7 @@ function expectedPair(c, d, budget, chip, boostId) {
   const m = id => EpLogic.meanEp(epById, id);
   const bId = boostId && d.includes(boostId) ? boostId : null;      // 自己指定的 2 倍車手；沒指定就是預期得分最高的
   const ownBoost = ok ? (bId ? m(bId) : Math.max(...d.map(m))) : 0;
-  const ownX3 = ok && chip === 'x3_boost' ? (bId ? m(bId) + Math.max(...d.filter(id => id !== bId).map(m)) : x3Extra(d, m)) : 0;
+  const ownX3 = ok && chip === 'x3_boost' ? (bId ? m(bId) + (secondId && secondId !== bId && d.includes(secondId) ? m(secondId) : Math.max(...d.filter(id => id !== bId).map(m))) : x3Extra(d, m)) : 0;
   const own = ok ? ids.reduce((s, id) => s + m(id), 0) + ownBoost + ownX3 : null;
   if (own === null && !best) return null;
   const bestScore = best ? best.score + (chip === 'x3_boost' ? x3Extra(best.drivers, m) : 0) : null;
@@ -2949,7 +2979,7 @@ function undoSwap() {
   saveCurrentProfile();
   runEpOptimizer();
 }
-function applyCombo(cIds, dIds) { selectedConstructors = cIds; selectedDrivers = dIds; closeSwapModal(); updateUI(); }
+function applyCombo(cIds, dIds) { selectedConstructors = cIds; selectedDrivers = dIds; manualBoost = null; manualSecond = null; closeSwapModal(); updateUI(); }
 
 let swapHtml = '';
 // 視窗開著時，後面的頁面不要跟著捲（手機上一捲，視窗的標題和叉叉就被帶出畫面）
