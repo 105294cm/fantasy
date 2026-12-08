@@ -1466,3 +1466,25 @@ test("transfer slots: after Limitless the changes are counted against the lineup
     }
   } finally { global.confirm = oldConfirm; T.epPayload.season.current = cur; T.chipLog = []; T.raceLog = []; T.updateUI(); }
 });
+
+test("Limitless: a lineup picked by hand in the picker is not stopped by the budget", () => {
+  const cur = T.epPayload.season.current;
+  T.chipLog = []; T.raceLog = []; T.pendingChip = null; T.limitlessReturn = null;
+  $("budgetInput").value = "60";            // lower than any lineup costs
+  T.selC = [idByName("Mercedes"), idByName("Red Bull Racing")]; T.selD = ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName);
+  T.updateUI();
+  const price = id => T.findItemById(id).price;
+  const pick = (type, i, id) => { T.openPicker(type, i); T.pickItem(id); };
+  const slotBefore = T.selD[0];
+  pick("driver", 0, idByName("Max Verstappen"));
+  assert.strictEqual(T.selD[0], slotBefore, "without a chip the budget stops an expensive pick");
+  T.closePicker();
+  T.setPendingChip("limitless");
+  for (const [i, name] of ["Max Verstappen", "Lando Norris", "Oscar Piastri", "Charles Leclerc", "Kimi Antonelli"].entries()) pick("driver", i, idByName(name));
+  pick("constructor", 0, idByName("Mercedes")); pick("constructor", 1, idByName("McLaren"));
+  assert.strictEqual(T.selD[0], idByName("Max Verstappen"));
+  assert.strictEqual(T.selC[1], idByName("McLaren"));
+  assert.ok(T.selD.concat(T.selC).reduce((x, id) => x + price(id), 0) > 60, "the lineup costs more than the budget and was accepted");
+  T.setPendingChip("limitless");     // cancel
+  T.chipLog = []; T.raceLog = []; T.pendingChip = null; T.limitlessReturn = null; T.epPayload.season.current = cur; T.updateUI();
+});
