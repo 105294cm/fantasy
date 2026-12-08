@@ -69,7 +69,7 @@ globalThis.__t = {
   updateUI, runOptimizer, openSwapModal, applyCombo, applySwap, undoSwap, get swapUndo() { return swapUndo; }, lineupLocked, confirmLineup, restoreLastLineup, hasUnsyncedChanges, lineupKeyOf, swapBase, saveCurrentProfile, applyProfile, fetchPredictions, fetchRemoteJson,
   openPicker, closePicker, pickItem, removeFromPicker, setPickerSort, comparePick, renderPicker, setAdviceTab,
   get pickerTarget() { return pickerTarget; }, toggleSelect, teamStyle, teamOf, teamCardStyle,
-  findItemById, setBoost, currentBoost, getJsonUrl, runChips, usedChips, epBadge, refreshEpMap,
+  findItemById, setBoost, currentBoost, currentSecond, getJsonUrl, runChips, usedChips, epBadge, refreshEpMap,
   cloudPayload, mergeStores, hasUnsyncedChanges, get pushRequests() { return pushRequests; }, setPendingChip, renderEpInfo, restoreLastLineup, expectedPair, setRaceActual, computedActual, revertChipLineup, get chipUndo() { return chipUndo; }, get lastChipScratch() { return lastChipScratch; }, runChips, confirmLineup, plannedFree, transferStatus, renderFreeInfo, previousEntry, renderConfirmButton, raceEntry, swapPairs, unmarkChip, openChipModal, closeChipModal, applyChipLineup, useChip, coloredName, renderChipButtons, currentSeason, chipEntry,
   get chipLog() { return chipLog; }, set chipLog(v) { chipLog = v; }, get chipModalChip() { return chipModalChip; }, get lastChipRes() { return lastChipRes; }, get pendingChip() { return pendingChip; }, get raceLog() { return raceLog; }, set raceLog(v) { raceLog = v; },
 };`);
@@ -1514,4 +1514,54 @@ test("2X: goes to the highest expected driver by default, can be moved by hand, 
   T.setBoost(auto);                                   // locked: ignored
   assert.strictEqual(T.currentBoost(), other);
   T.chipLog = []; T.raceLog = []; T.updateUI();
+});
+
+test("2X: applying a chip's advised lineup sets the advised 2X driver, not the one clicked by hand before", () => {
+  const cur = T.epPayload.season.current;
+  T.chipLog = []; T.raceLog = []; T.pendingChip = null; T.limitlessReturn = null; T.chipUndo = null;
+  $("budgetInput").value = "400"; T.epPayload.season.current = cur;
+  T.selC = [idByName("Mercedes"), idByName("Red Bull Racing")]; T.selD = ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName);
+  T.updateUI();
+  T.setBoost(T.selD[4]);                                    // hand-picked 2X
+  T.runChips();
+  T.openChipModal("x3_boost");
+  const adv = T.lastChipRes.lineups.chips.x3_boost;
+  T.applyChipLineup();
+  assert.ok(adv.drivers.includes(adv.boost));
+  assert.strictEqual(T.currentBoost(), adv.boost, "the advised x3 driver holds the multiplier");
+  // and a hand change afterwards is still possible
+  const other = T.selD.find(id => id !== adv.boost);
+  T.setBoost(other);
+  assert.strictEqual(T.currentBoost(), other);
+  T.chipLog = []; T.raceLog = []; T.pendingChip = null; T.chipUndo = null; T.updateUI();
+});
+
+test("x3 Boost: the 3X and the 2X driver can both be chosen by hand and swap roles", () => {
+  const cur = T.epPayload.season.current;
+  T.chipLog = []; T.raceLog = []; T.pendingChip = null; T.limitlessReturn = null; T.chipUndo = null;
+  $("budgetInput").value = "400"; T.epPayload.season.current = cur;
+  T.selC = [idByName("Mercedes"), idByName("Red Bull Racing")]; T.selD = ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName);
+  T.updateUI();
+  const m = id => EpLogic.meanEp(T.epById, id);
+  T.setPendingChip("x3_boost");
+  const b0 = T.currentBoost(), s0 = T.currentSecond();
+  assert.notStrictEqual(b0, s0);
+  const html = $("selectedDriversGrid").innerHTML;
+  assert.strictEqual((html.match(/>3X</g) || []).length, 5, "every driver shows a 3X and a 2X");
+  assert.strictEqual((html.match(/>2X</g) || []).length, 5);
+  assert.strictEqual((html.match(/border:2px solid #22c55e/g) || []).length, 1, "the 3X driver has a green circle");
+  assert.strictEqual((html.match(/border:2px solid #ef4444/g) || []).length, 1, "the 2X driver has a red circle");
+  const free = T.selD.find(id => id !== b0 && id !== s0);
+  T.setBoost(free, "second");                                // new 2X driver
+  assert.strictEqual(T.currentSecond(), free); assert.strictEqual(T.currentBoost(), b0);
+  T.setBoost(free);                                          // the 2X driver is made the 3X driver: they swap
+  assert.strictEqual(T.currentBoost(), free); assert.strictEqual(T.currentSecond(), b0);
+  T.setBoost(free, "second");                                // the 3X driver is made the 2X driver: they swap
+  assert.strictEqual(T.currentSecond(), free); assert.strictEqual(T.currentBoost(), b0);
+  const pair = T.expectedPair(T.selC, T.selD, 400, "x3_boost", T.currentBoost(), T.currentSecond()).own;
+  const base = T.selC.concat(T.selD).reduce((x, id) => x + m(id), 0);
+  assert.ok(Math.abs(pair - (base + m(b0) * 2 + m(free))) < 0.11, "3x on the first, 2x on the second");
+  T.confirmLineup();
+  assert.deepStrictEqual([T.raceEntry().boost, T.raceEntry().second], [b0, free]);
+  T.chipLog = []; T.raceLog = []; T.pendingChip = null; T.updateUI();
 });
