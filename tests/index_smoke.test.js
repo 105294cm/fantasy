@@ -1398,3 +1398,71 @@ test("the picker list does not write the three letter code under a constructor, 
   assert.ok(/>(MER|FER|RBR|MCL)</.test($("pickerList").innerHTML), "drivers still show their team code");
   T.closePicker();
 });
+
+test("transfer slots: race 1 is free choice, race 2 is always two, the confirm popup lists who is replaced by whom", () => {
+  const A = { c: [idByName("Mercedes"), idByName("Red Bull Racing")], d: ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName) };
+  const cur = T.epPayload.season.current;
+  const select = $("freeTransfersSelect");
+  $("budgetInput").value = "400";
+  T.chipLog = []; T.raceLog = []; T.pendingChip = null;
+  const at = (race, c, d) => { T.epPayload.season.current = race; T.selC = c.slice(); T.selD = d.slice(); T.updateUI(); };
+  const texts = []; const oldConfirm = global.confirm; global.confirm = m => { texts.push(m); return true; };
+  try {
+    at(1, A.c, A.d);
+    assert.deepStrictEqual(T.plannedFree(), { free: 99, extra: false, first: true });
+    assert.strictEqual(select.value, "99");
+    assert.ok($("freeInfo").innerHTML.includes("完全自由"));
+    T.confirmLineup();
+    assert.ok(texts[0].includes("完全自由選取"));
+    assert.strictEqual(T.raceEntry().carry, false);
+    assert.strictEqual(T.raceEntry().penalty, 0);
+    // race 2: two free changes whatever race 1 did
+    const B = { c: A.c, d: [...A.d.slice(0, 3), idByName("Lewis Hamilton"), idByName("Lando Norris")] };
+    at(2, B.c, B.d);
+    assert.deepStrictEqual(T.plannedFree(), { free: 2, extra: false, second: true });
+    assert.strictEqual(select.value, "2");
+    T.confirmLineup();
+    const t2 = texts[1];
+    assert.ok(t2.includes("換了 2 人") && t2.includes("免費 2 次") && t2.includes("不扣分") && t2.includes("→"), t2);
+    assert.ok(t2.includes("Sergio Perez") && t2.includes("Lewis Hamilton"));
+    assert.strictEqual(T.raceEntry().changes, 2);
+    assert.strictEqual(T.raceEntry().carry, false);
+    // race 3 follows the record of race 2: no extra slot, so a third change costs 10
+    const C = { c: [idByName("Ferrari"), A.c[1]], d: [...B.d.slice(0, 2), idByName("Charles Leclerc"), idByName("Max Verstappen"), idByName("Oliver Bearman")] };
+    at(3, C.c, C.d);
+    assert.deepStrictEqual(T.plannedFree(), { free: 2, extra: false });
+    T.confirmLineup();
+    assert.ok(texts[2].includes("換了 4 人") && texts[2].includes("扣 20 分"), texts[2]);
+    // a cancelled popup records nothing
+    global.confirm = () => false;
+    const n = T.raceLog.length;
+    at(4, C.c, C.d);
+    assert.strictEqual(T.confirmLineup(), false);
+    assert.strictEqual(T.raceLog.length, n);
+  } finally { global.confirm = oldConfirm; T.epPayload.season.current = cur; T.chipLog = []; T.raceLog = []; T.updateUI(); }
+});
+
+test("transfer slots: after Limitless the changes are counted against the lineup before it, after Wildcard against the Wildcard lineup", () => {
+  const cur = T.epPayload.season.current;
+  $("budgetInput").value = "400";
+  const A = { c: [idByName("Mercedes"), idByName("Red Bull Racing")], d: ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName) };
+  const W = { c: [idByName("Ferrari"), idByName("McLaren")], d: ["Max Verstappen", "Lando Norris", "Charles Leclerc", "Lewis Hamilton", "Oliver Bearman"].map(idByName) };
+  const at = (race, c, d) => { T.epPayload.season.current = race; T.selC = c.slice(); T.selD = d.slice(); T.updateUI(); };
+  const texts = []; const oldConfirm = global.confirm; global.confirm = m => { texts.push(m); return true; };
+  try {
+    for (const chip of ["limitless", "wildcard"]) {
+      T.chipLog = []; T.raceLog = []; T.pendingChip = null; T.limitlessReturn = null;
+      at(cur - 2, A.c, A.d); T.confirmLineup();
+      at(cur - 1, A.c, A.d); T.setPendingChip(chip);            // the chip is chosen while the old lineup is still on screen
+      at(cur - 1, W.c, W.d); T.confirmLineup();
+      const t = texts[texts.length - 1];
+      assert.ok(t.includes("不限次數") && t.includes("→"), t);
+      assert.ok(t.includes(chip === "limitless" ? "之前的陣容" : "Wildcard 的陣容會保留"), t);
+      // next race: back to A (Limitless) means no change; Wildcard keeps W so A is five changes
+      T.epPayload.season.current = cur; T.selC = A.c.slice(); T.selD = A.d.slice(); T.updateUI();
+      const st = T.transferStatus();
+      if (chip === "limitless") assert.strictEqual(st.changes, 0, "Limitless: compared with the lineup before it");
+      else assert.ok(st.changes >= 5, "Wildcard: compared with the Wildcard lineup");
+    }
+  } finally { global.confirm = oldConfirm; T.epPayload.season.current = cur; T.chipLog = []; T.raceLog = []; T.updateUI(); }
+});
