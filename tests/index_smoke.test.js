@@ -69,7 +69,7 @@ globalThis.__t = {
   updateUI, runOptimizer, openSwapModal, applyCombo, applySwap, undoSwap, get swapUndo() { return swapUndo; }, lineupLocked, confirmLineup, restoreLastLineup, hasUnsyncedChanges, lineupKeyOf, swapBase, saveCurrentProfile, applyProfile, fetchPredictions, fetchRemoteJson,
   openPicker, closePicker, pickItem, removeFromPicker, setPickerSort, comparePick, renderPicker, setAdviceTab,
   get pickerTarget() { return pickerTarget; }, toggleSelect, teamStyle, teamOf, teamCardStyle,
-  findItemById, getJsonUrl, runChips, usedChips, epBadge, refreshEpMap,
+  findItemById, setBoost, currentBoost, getJsonUrl, runChips, usedChips, epBadge, refreshEpMap,
   cloudPayload, mergeStores, hasUnsyncedChanges, get pushRequests() { return pushRequests; }, setPendingChip, renderEpInfo, restoreLastLineup, expectedPair, setRaceActual, computedActual, revertChipLineup, get chipUndo() { return chipUndo; }, get lastChipScratch() { return lastChipScratch; }, runChips, confirmLineup, plannedFree, transferStatus, renderFreeInfo, previousEntry, renderConfirmButton, raceEntry, swapPairs, unmarkChip, openChipModal, closeChipModal, applyChipLineup, useChip, coloredName, renderChipButtons, currentSeason, chipEntry,
   get chipLog() { return chipLog; }, set chipLog(v) { chipLog = v; }, get chipModalChip() { return chipModalChip; }, get lastChipRes() { return lastChipRes; }, get pendingChip() { return pendingChip; }, get raceLog() { return raceLog; }, set raceLog(v) { raceLog = v; },
 };`);
@@ -1487,4 +1487,31 @@ test("Limitless: a lineup picked by hand in the picker is not stopped by the bud
   assert.ok(T.selD.concat(T.selC).reduce((x, id) => x + price(id), 0) > 60, "the lineup costs more than the budget and was accepted");
   T.setPendingChip("limitless");     // cancel
   T.chipLog = []; T.raceLog = []; T.pendingChip = null; T.limitlessReturn = null; T.epPayload.season.current = cur; T.updateUI();
+});
+
+test("2X: goes to the highest expected driver by default, can be moved by hand, and counts in the estimate and the confirmed entry", () => {
+  const cur = T.epPayload.season.current;
+  T.chipLog = []; T.raceLog = []; T.pendingChip = null; T.limitlessReturn = null;
+  $("budgetInput").value = "400"; T.epPayload.season.current = cur;
+  T.selC = [idByName("Mercedes"), idByName("Red Bull Racing")]; T.selD = ["Kimi Antonelli", "Oscar Piastri", "Fernando Alonso", "Sergio Perez", "Gabriel Bortoleto"].map(idByName);
+  T.updateUI();
+  const m = id => EpLogic.meanEp(T.epById, id);
+  const auto = T.currentBoost();
+  assert.strictEqual(auto, [...T.selD].sort((a, b) => m(b) - m(a))[0], "default: highest expected points");
+  const html0 = $("selectedDriversGrid").innerHTML;
+  assert.strictEqual((html0.match(/>2X</g) || []).length, 5, "every driver shows a 2X");
+  assert.strictEqual((html0.match(/border:2px solid #ef4444/g) || []).length, 1, "only one is red");
+  const other = T.selD.find(id => id !== auto);
+  const scoreAuto = T.expectedPair(T.selC, T.selD, 400, null, auto).own;
+  T.setBoost(other);
+  assert.strictEqual(T.currentBoost(), other);
+  assert.strictEqual((($("selectedDriversGrid").innerHTML).match(/border:2px solid #ef4444/g) || []).length, 1, "the old one is no longer red");
+  const scoreOther = T.expectedPair(T.selC, T.selD, 400, null, other).own;
+  assert.ok(Math.abs((scoreAuto - scoreOther) - (m(auto) - m(other))) < 0.11, "the estimate follows the chosen driver");
+  T.confirmLineup();
+  assert.strictEqual(T.raceEntry().boost, other, "the confirmed entry records the chosen driver");
+  assert.strictEqual(T.currentBoost(), other, "a confirmed race keeps it");
+  T.setBoost(auto);                                   // locked: ignored
+  assert.strictEqual(T.currentBoost(), other);
+  T.chipLog = []; T.raceLog = []; T.updateUI();
 });
