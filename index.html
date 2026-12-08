@@ -1787,6 +1787,33 @@ function coloredName(id) {
 // 車手旁邊寫車隊縮寫；車隊自己不用寫
 function teamCodePrefix(team, type) { const c = type === 'constructor' ? '' : teamStyle(team).code; return c ? `<span class="font-semibold text-slate-300">${c}</span> · ` : ''; }
 
+// ===== 2 倍加成的車手：預設給預期得分最高的，也可以自己點車手旁邊的 2X 改（只在畫面上，確認時才記下來）=====
+let manualBoost = null;      // { key: 哪一站, id: 車手 }
+function currentBoost() {
+  const drivers = selectedDrivers;
+  if (!drivers.length) return null;
+  if (lineupLocked()) { const e = raceEntry(); if (e && e.boost && drivers.includes(e.boost)) return e.boost; }
+  if (manualBoost && manualBoost.key === budgetRaceKey() && drivers.includes(manualBoost.id)) return manualBoost.id;
+  return EpLogic.bestBoost(drivers, epById) || drivers[0];
+}
+function setBoost(id) {
+  if (lineupLocked()) { lockedNotice(); return; }
+  if (!selectedDrivers.includes(id)) return;
+  manualBoost = { key: budgetRaceKey(), id };      // 點另一位：原本那位自動取消
+  updateUI();
+}
+function boostBadge(id, locked) {
+  const on = currentBoost() === id;
+  const label = effectiveChipSafe() === 'x3_boost' && on ? '3X' : '2X';
+  const font = "font-family:'Segoe Script','Brush Script MT','Snell Roundhand','Comic Sans MS',cursive;font-style:italic;font-weight:700";
+  const style = on
+    ? `${font};color:#ef4444;border:2px solid #ef4444;border-radius:9999px;padding:0 6px;line-height:1.35`
+    : `${font};color:#64748b;border:2px solid transparent;border-radius:9999px;padding:0 6px;line-height:1.35`;
+  if (locked) return on ? `<span class="flex items-center text-xs px-1" style="${style}" title="這一站的 2 倍加成">${label}</span>` : '';
+  return `<button type="button" onclick="setBoost('${id}')" aria-label="${on ? '目前的' : '改給這位'}加倍車手" title="${on ? '這位拿 2 倍（點別位車手的 2X 可更換）' : '點一下，把 2 倍改給這位'}" class="self-center text-xs hover:opacity-80 transition" style="${style}">${label}</button>`;
+}
+function effectiveChipSafe() { try { return effectiveChip(); } catch (e) { return null; } }
+
 // 陣容的一個位置：點整張卡片換人，右邊是移出
 function renderSlots(containerId, ids, maxCount, type) {
   const el = document.getElementById(containerId);
@@ -1806,6 +1833,7 @@ function renderSlots(containerId, ids, maxCount, type) {
           <div class="text-sm font-semibold text-slate-100 truncate">${escHtml(item.name)}</div>
           <div class="tnum text-[11px] text-slate-300">${teamCodePrefix(team, type)}$${item.price.toFixed(1)}M${epBadge(item.id)}</div>
         </button>
+        ${type === 'driver' ? boostBadge(item.id, locked) : ''}
         ${locked ? '<span class="px-2.5 text-xs text-emerald-400 flex items-center" title="這站已確認">✓</span>' : `<button type="button" onclick="toggleSelect('${type}', '${item.id}')" aria-label="移出陣容：${escHtml(item.name)}" class="px-2.5 text-xs text-slate-400 hover:text-rose-400 hover:bg-white/5 transition">✕</button>`}
       </div>`;
   }
@@ -2454,10 +2482,11 @@ function confirmLineup() {
   const ts = transferStatus(selectedConstructors, selectedDrivers);
   const stBase = chip === 'wildcard' || chip === 'limitless' ? { changes: 0, penalty: 0 } : ts;
   entry.free = freeNow();
-  const ex = expectedPair(selectedConstructors, selectedDrivers, chip === 'limitless' ? 400 : getBudget(), chip);
+  const ex = expectedPair(selectedConstructors, selectedDrivers, chip === 'limitless' ? 400 : getBudget(), chip, currentBoost());
   if (ex) entry.exp = ex;
   const byEp = [...selectedDrivers].sort((a, b) => (EpLogic.meanEp(epById, b) || 0) - (EpLogic.meanEp(epById, a) || 0));
-  if (byEp.length) { entry.boost = byEp[0]; if (byEp[1]) entry.second = byEp[1]; }      // 加倍的車手：預期得分最高的（x3 Boost 的 x2 給第二高）
+  const bChosen = currentBoost();      // 加倍的車手：你點選的（沒點就是預期得分最高的）；x3 Boost 的 x2 給其餘車手裡預期最高的
+  if (byEp.length) { entry.boost = bChosen || byEp[0]; const rest = byEp.filter(id => id !== entry.boost); if (rest[0]) entry.second = rest[0]; }
   if (old && typeof old.actual === 'number') entry.actual = old.actual;      // 重新確認不清掉已填的實際得分
   entry.changes = chip === 'limitless' ? 0 : (chip === 'wildcard' ? 0 : ts.changes);
   entry.penalty = stBase.penalty || 0;
@@ -2580,7 +2609,7 @@ function gameScoreEstimate() {
   const ids = [...selectedConstructors, ...selectedDrivers];
   if (!epPayload || selectedConstructors.length !== 2 || selectedDrivers.length !== 5 || !ids.every(id => epById[id])) return null;
   const chip = effectiveChip();
-  const pair = expectedPair(selectedConstructors, selectedDrivers, getBudget(), chip);
+  const pair = expectedPair(selectedConstructors, selectedDrivers, getBudget(), chip, currentBoost());
   if (!pair || pair.own === null) return null;
   let score = pair.own;
   const parts = [`選手加總＋加倍 ${pair.own.toFixed(0)}`];
@@ -2754,7 +2783,7 @@ function x3Extra(driverIds, epOf) {
 }
 
 // 預期得分（含加倍，chip 是 x3_boost 時含 3 倍）：自己的陣容，和模型在預算內能選到的最高分。確認陣容時記在那一站，之後和實際得分比
-function expectedPair(c, d, budget, chip) {
+function expectedPair(c, d, budget, chip, boostId) {
   if (!epPayload || !Object.keys(epById).length) return null;
   const drv = {}, cons = {};
   const minR = EpLogic.defaultMinRaces(epById);
@@ -2764,7 +2793,10 @@ function expectedPair(c, d, budget, chip) {
   const ids = [...c, ...d];
   const ok = c.length === 2 && d.length === 5 && ids.every(id => epById[id]);
   const m = id => EpLogic.meanEp(epById, id);
-  const own = ok ? ids.reduce((s, id) => s + m(id), 0) + Math.max(...d.map(m)) + (chip === 'x3_boost' ? x3Extra(d, m) : 0) : null;
+  const bId = boostId && d.includes(boostId) ? boostId : null;      // 自己指定的 2 倍車手；沒指定就是預期得分最高的
+  const ownBoost = ok ? (bId ? m(bId) : Math.max(...d.map(m))) : 0;
+  const ownX3 = ok && chip === 'x3_boost' ? (bId ? m(bId) + Math.max(...d.filter(id => id !== bId).map(m)) : x3Extra(d, m)) : 0;
+  const own = ok ? ids.reduce((s, id) => s + m(id), 0) + ownBoost + ownX3 : null;
   if (own === null && !best) return null;
   const bestScore = best ? best.score + (chip === 'x3_boost' ? x3Extra(best.drivers, m) : 0) : null;
   return { own: own === null ? null : Math.round(own * 10) / 10, best: bestScore === null ? null : Math.round(bestScore * 10) / 10 };
